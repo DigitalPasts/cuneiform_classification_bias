@@ -14,12 +14,12 @@ coverage>=0.5, min_tokens>=20), broken down by project:
      is coverage * total, read from the census, so it matches everything else.
      Reported alongside the raw total-token length for comparison.
 
-All quantities come from the census (results/data_validation_per_text.csv), so no
+All quantities come from the census (data/census/data_validation_per_text.csv), so no
 re-parsing is needed. Writes results/corpus_stats_by_project.csv and prints a
 corpus-wide summary.
 
-    PYTHONUTF8=1 python scripts/corpus_stats.py                    # chosen dataset
-    PYTHONUTF8=1 python scripts/corpus_stats.py -b 1.0 -c 0.8 -m 10 --level norm
+    PYTHONUTF8=1 python scripts/analysis/corpus_stats.py                    # chosen dataset
+    PYTHONUTF8=1 python scripts/analysis/corpus_stats.py -b 1.0 -c 0.8 -m 10 --level norm
 """
 from __future__ import annotations
 
@@ -35,8 +35,8 @@ for _s in (sys.stdout, sys.stderr):
 
 import pandas as pd
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-CENSUS_CSV = REPO_ROOT / "results" / "data_validation_per_text.csv"
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+CENSUS_CSV = REPO_ROOT / "data" / "census" / "data_validation_per_text.csv"
 OUT_CSV = REPO_ROOT / "results" / "corpus_stats_by_project.csv"
 LEVEL_TAG = {"norm": "nm", "lemma": "lm", "translit": "tl"}
 
@@ -51,7 +51,7 @@ def main() -> None:
     args = ap.parse_args()
 
     if not CENSUS_CSV.exists():
-        sys.exit(f"Census not found: {CENSUS_CSV}. Run scripts/validate_data.py first.")
+        sys.exit(f"Census not found: {CENSUS_CSV}. Run scripts/census/validate_data.py first.")
     census = pd.read_csv(CENSUS_CSV)
 
     cov_col = f"{LEVEL_TAG[args.level]}_cov_{args.break_t:.1f}"

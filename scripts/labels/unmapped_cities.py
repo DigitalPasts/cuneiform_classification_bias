@@ -15,12 +15,12 @@ catalogue row with no word CSV never enters any dataset. It also flags how many 
 fall inside a chosen (break x coverage x min-length) dataset, so the counts are
 directly actionable for provenance merging.
 
-Output: ``results/unmapped_cities.csv`` — one row per unmapped raw city:
+Output: ``data/label_review/unmapped_cities.csv`` — one row per unmapped raw city:
 ``raw_provenience, n_texts, n_texts_in_dataset, n_projects, projects``
 (``projects`` = "slug(count)" list, sorted by count).
 
-    PYTHONUTF8=1 python scripts/unmapped_cities.py                 # defaults to the chosen dataset
-    PYTHONUTF8=1 python scripts/unmapped_cities.py -b 0.5 -c 0.5 -m 20
+    PYTHONUTF8=1 python scripts/labels/unmapped_cities.py                 # defaults to the chosen dataset
+    PYTHONUTF8=1 python scripts/labels/unmapped_cities.py -b 0.5 -c 0.5 -m 20
 """
 from __future__ import annotations
 
@@ -38,9 +38,9 @@ import pandas as pd
 
 import oracc_parser.settings as settings
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-CENSUS_CSV = REPO_ROOT / "results" / "data_validation_per_text.csv"
-OUT_CSV = REPO_ROOT / "results" / "unmapped_cities.csv"
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+CENSUS_CSV = REPO_ROOT / "data" / "census" / "data_validation_per_text.csv"
+OUT_CSV = REPO_ROOT / "data" / "label_review" / "unmapped_cities.csv"
 PLACEHOLDER = "CITY NOT MAPPED YET"
 
 
@@ -64,7 +64,7 @@ def main() -> None:
     ap.add_argument("-m", "--min-tokens", type=int, default=20)
     args = ap.parse_args()
 
-    cache = REPO_ROOT / "results" / "flat_cache" / f"flat_break{args.break_t:.1f}.parquet"
+    cache = REPO_ROOT / "data" / "flat_cache" / f"flat_break{args.break_t:.1f}.parquet"
     if not cache.exists():
         sys.exit(f"Flat cache not found: {cache}. Run build_dataset.py at break_t={args.break_t} first.")
 

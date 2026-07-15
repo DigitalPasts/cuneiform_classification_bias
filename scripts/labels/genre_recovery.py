@@ -3,7 +3,7 @@ Genre-recovery review artifacts for the chosen corpus.
 
 Produces two CSVs:
 
-1. results/genre_mapping.csv  — EDITABLE. One row per distinct raw genre-source
+1. data/label_maps/genre_mapping.csv  — EDITABLE. One row per distinct raw genre-source
    value (from `genre`, else the `genres` fallback, else `subgenre`), with a
    `suggested_category` you can overwrite. Suggestions target a *medium* set of
    ~14 classes: Letter, Administrative, Legal, Treaty, Royal Inscription,
@@ -12,11 +12,11 @@ Produces two CSVs:
    (sort by suggested_category). Once edited, we load this file back into
    label_mapping.py to finalize the genre map.
 
-2. results/corpus_metadata_temp.csv — per-text metadata for the whole corpus with
+2. data/label_review/corpus_metadata_temp.csv — per-text metadata for the whole corpus with
    the ORIGINAL `genre` and `subgenre` preserved (+ designation/provenance/period),
    so texts can be checked manually.
 
-    PYTHONUTF8=1 python scripts/genre_recovery.py
+    PYTHONUTF8=1 python scripts/labels/genre_recovery.py
 """
 from __future__ import annotations
 
@@ -31,12 +31,12 @@ for _s in (sys.stdout, sys.stderr):
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+sys.path.insert(0, str(REPO_ROOT / "scripts" / "corpus"))
 import label_mapping as lm
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-MAP_CSV = REPO_ROOT / "results" / "genre_mapping.csv"
-META_CSV = REPO_ROOT / "results" / "corpus_metadata_temp.csv"
+MAP_CSV = REPO_ROOT / "data" / "label_maps" / "genre_mapping.csv"
+META_CSV = REPO_ROOT / "data" / "label_review" / "corpus_metadata_temp.csv"
 
 # Chosen corpus
 BREAK_T, COVERAGE, MIN_TOKENS = 0.5, 0.5, 20

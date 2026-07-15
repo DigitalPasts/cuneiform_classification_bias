@@ -13,8 +13,8 @@ If that file is absent, it falls back to every catalogue fetch_data() provides.
 
 Run from the repo root with the `oracc_bias` conda env (Python 3.12):
 
-    python scripts/download_data.py
-    python scripts/download_data.py --check   # just report what's present, no download
+    python scripts/download/download_data.py
+    python scripts/download/download_data.py --check   # just report what's present, no download
 
 Typical wall-clock: ~20-40 min on a normal connection. Idempotent / resumable:
 projects already on disk are skipped.
@@ -32,8 +32,8 @@ from tqdm import tqdm
 from oracc_parser.download.fetch_data import fetch_data, extract_project_csvs
 import oracc_parser.settings as settings
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-SLUGS_JSON = REPO_ROOT / "scripts" / "project_slugs.json"
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+SLUGS_JSON = Path(__file__).resolve().parent / "project_slugs.json"
 
 
 def pinned_slugs() -> list[str] | None:

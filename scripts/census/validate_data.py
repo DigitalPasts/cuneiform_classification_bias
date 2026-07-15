@@ -37,14 +37,14 @@ Robustness / performance
 * Per-project results are checkpointed to LOCAL disk (system temp), so the run
   is resumable and never writes big files straight to the Google-Drive path
   (which intermittently throws OSError [Errno 22]). The final CSV is built
-  locally then copied into results/.
+  locally then copied into data/census/.
 
 Run from the repo root (so oracc-parser's DATA_DIR resolves to ./oracc_data):
 
-    python scripts/validate_data.py                      # all projects (resumable)
-    python scripts/validate_data.py --limit-projects 3   # smoke test (+verify)
-    python scripts/validate_data.py --summary-only       # re-aggregate checkpoints
-    python scripts/validate_data.py --fresh              # recompute checkpoints
+    python scripts/census/validate_data.py                      # all projects (resumable)
+    python scripts/census/validate_data.py --limit-projects 3   # smoke test (+verify)
+    python scripts/census/validate_data.py --summary-only       # re-aggregate checkpoints
+    python scripts/census/validate_data.py --fresh              # recompute checkpoints
 """
 from __future__ import annotations
 
@@ -64,8 +64,8 @@ from oracc_parser.io.word_csv import load_word_csv
 from oracc_parser.parsing.text_builder import words_to_text
 import oracc_parser.settings as settings
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUT = REPO_ROOT / "results" / "data_validation_per_text.csv"
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+DEFAULT_OUT = REPO_ROOT / "data" / "census" / "data_validation_per_text.csv"
 CHECKPOINT_DIR = Path(tempfile.gettempdir()) / "oracc_bias_validation" / "per_project"
 
 # Break-tolerance sweep: keep words whose broken-sign fraction <= t.

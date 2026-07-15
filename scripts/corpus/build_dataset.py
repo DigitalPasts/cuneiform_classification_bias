@@ -10,18 +10,18 @@ The three thresholds
 * ``coverage_cutoff``  : keep a text only if its coverage at ``break_t`` is >= this.
 * ``min_tokens``       : keep a text only if it has >= this many tokens.
 
-Coverage is read from the census (``results/data_validation_per_text.csv``) so it
+Coverage is read from the census (``data/census/data_validation_per_text.csv``) so it
 is exactly the number reviewed there. By default coverage means NORMALIZATION
 coverage (``level="norm"``); ``lemma`` / ``translit`` are also available. Numbers
 and proper nouns are already masked-as-present in the census, matching how the
 experiments will treat them.
 
-What it produces (in ``results/datasets/``)
-------------------------------------------
-1. ``dataset_b{break}_c{cov}_m{min}.csv`` — the corpus itself: one row per kept
-   text with metadata + the four word-level strings (transliteration,
-   normalization, lemmatization, unicode) from ``get_full_flat_table``.
-2. ``labels_b{break}_c{cov}_m{min}.png`` — a 2x2 figure: the distribution of the
+What it produces
+----------------
+1. ``data/dataset/dataset_{tag}.csv`` — the corpus itself: one row per kept text
+   with metadata + the four word-level strings (transliteration, normalization,
+   lemmatization, unicode) from ``get_full_flat_table``.
+2. ``results/figures/labels_{tag}.png`` — a 2x2 figure: the distribution of the
    ``project``, ``genre``, ``provenance`` and ``period`` columns (top-N + Other),
    each panel titled with its number of distinct values.
 
@@ -31,15 +31,15 @@ experiments see), which can differ from the raw catalogue columns in the census.
 Performance
 -----------
 ``break_t`` changes the parse (over-broken words become ``X``), so the full flat
-table is parsed once per break level and cached to ``results/flat_cache/``.
+table is parsed once per break level and cached to ``data/flat_cache/``.
 ``coverage_cutoff`` and ``min_tokens`` are pure row filters, so once a break level
 is cached, sweeping them is instant. First parse of a break level ~= 12 min.
 
 Run from the repo root with the ``oracc_bias`` env. On Windows, stdout is forced
 to UTF-8 (oracc-parser prints emoji that cp1252 cannot encode).
 
-    python scripts/build_dataset.py --break-t 1.0 --coverage 0.8 --min-tokens 10
-    python scripts/build_dataset.py -b 0.5 -c 0.9 -m 20 --level norm --no-corpus
+    python scripts/corpus/build_dataset.py --break-t 1.0 --coverage 0.8 --min-tokens 10
+    python scripts/corpus/build_dataset.py -b 0.5 -c 0.9 -m 20 --level norm --no-corpus
 """
 from __future__ import annotations
 
@@ -68,10 +68,12 @@ from oracc_parser.models.config import RunConfig
 from oracc_parser.pipeline import _parse_from_word_dfs, get_full_flat_table, parse_project
 import oracc_parser.settings as settings
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-CENSUS_CSV = REPO_ROOT / "results" / "data_validation_per_text.csv"
-CACHE_DIR = REPO_ROOT / "results" / "flat_cache"
-OUT_DIR = REPO_ROOT / "results" / "datasets"
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+DATA = REPO_ROOT / "data"
+CENSUS_CSV = DATA / "census" / "data_validation_per_text.csv"
+CACHE_DIR = DATA / "flat_cache"
+OUT_DIR = DATA / "dataset"                       # dataset CSVs
+FIG_DIR = REPO_ROOT / "results" / "figures"      # label-distribution PNGs
 
 LABEL_COLS = ["project", "genre", "provenance", "period"]
 # Figure panels: (column, panel title). The project panel is collapsed to the
@@ -260,7 +262,7 @@ def build_dataset(break_t: float, *, min_real_tokens: int | None = None,
     if level not in LEVEL_TAG:
         sys.exit(f"level must be one of {list(LEVEL_TAG)}; got {level!r}")
     if not CENSUS_CSV.exists():
-        sys.exit(f"Census not found: {CENSUS_CSV}. Run scripts/validate_data.py first.")
+        sys.exit(f"Census not found: {CENSUS_CSV}. Run scripts/census/validate_data.py first.")
     real_mode = min_real_tokens is not None
 
     census = pd.read_csv(CENSUS_CSV)
@@ -298,7 +300,7 @@ def build_dataset(break_t: float, *, min_real_tokens: int | None = None,
         corpus,
         {"break_t": break_t, "min_real_tokens": min_real_tokens,
          "coverage": coverage_cutoff, "min_tokens": min_tokens, "level": level},
-        OUT_DIR / f"labels_{tag}.png", top_n=top_n)
+        FIG_DIR / f"labels_{tag}.png", top_n=top_n)
     print(f"\nFigure -> {png}")
 
     csv_path = None

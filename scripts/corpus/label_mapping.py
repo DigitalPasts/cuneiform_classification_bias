@@ -7,8 +7,8 @@ reproducible and the rules are reviewable. Import `add_normalized_labels(df)` fr
 `build_dataset.py` once the maps are settled; run this file directly to emit a
 review CSV of the current provenance classes.
 
-    PYTHONUTF8=1 python scripts/label_mapping.py            # chosen dataset -> results/provenance_cities.csv
-    PYTHONUTF8=1 python scripts/label_mapping.py -b 1.0 -c 0.8 -m 10
+    PYTHONUTF8=1 python scripts/corpus/label_mapping.py            # chosen dataset -> data/label_review/provenance_cities.csv
+    PYTHONUTF8=1 python scripts/corpus/label_mapping.py -b 1.0 -c 0.8 -m 10
 
 Extend the GENRE and PERIOD sections below as those maps are decided.
 """
@@ -26,8 +26,9 @@ for _s in (sys.stdout, sys.stderr):
 
 import pandas as pd
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-CENSUS_CSV = REPO_ROOT / "results" / "data_validation_per_text.csv"
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+DATA = REPO_ROOT / "data"
+CENSUS_CSV = DATA / "census" / "data_validation_per_text.csv"
 
 # census coverage-column prefix per level
 LEVEL_TAG = {"norm": "nm", "lemma": "lm", "translit": "tl"}
@@ -107,7 +108,7 @@ def apply_provenance_rare_merge(df: pd.DataFrame,
 # subgenre fallback) looked up in the hand-reviewed medium map. That single CSV
 # encodes BOTH the blank recovery and the merge to ~12 classes; edit the CSV, not
 # code. `genre_mapping.csv` is user-owned — this module only reads it.
-GENRE_MAP_CSV = REPO_ROOT / "results" / "genre_mapping.csv"
+GENRE_MAP_CSV = DATA / "label_maps" / "genre_mapping.csv"
 GENRE_UNMAPPED = "«UNMAPPED»"  # sentinel prefix for a raw value not in the CSV
 _genre_map: dict[tuple[str, str], str] | None = None
 
@@ -337,7 +338,7 @@ def select_corpus_ids(census: pd.DataFrame, break_t: float = CHOSEN_BREAK_T,
 def load_corpus(break_t: float = CHOSEN_BREAK_T,
                 min_real_tokens: int = CHOSEN_MIN_REAL_TOKENS,
                 level: str = "norm") -> pd.DataFrame:
-    cache = REPO_ROOT / "results" / "flat_cache" / f"flat_break{break_t:.1f}.parquet"
+    cache = DATA / "flat_cache" / f"flat_break{break_t:.1f}.parquet"
     if not cache.exists():
         sys.exit(f"Flat cache not found: {cache}. Run build_dataset.py at break_t={break_t}.")
     census = pd.read_csv(CENSUS_CSV)
@@ -368,7 +369,7 @@ def main() -> None:
     args = ap.parse_args()
 
     label = args.label
-    out_path = args.out or (REPO_ROOT / "results"
+    out_path = args.out or (DATA / "label_review"
                             / DEFAULT_OUT.get(label, f"{label}_distribution.csv"))
 
     corp = load_corpus(args.break_t, args.min_real_tokens)

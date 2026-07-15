@@ -5,8 +5,14 @@ oracc_data/
 docs/
 
 # --- Datasets / models / experiment artifacts ---
-data/
-datasets/
+# Ignore all of data/ (large regenerable caches, the census, dataset exports) EXCEPT
+# the hand-curated label maps and the frozen splits, which MUST stay version-tracked.
+data/**
+!data/
+!data/label_maps/
+!data/label_maps/**
+!data/dataset/
+!data/dataset/splits.csv
 outputs/
 results/
 runs/
