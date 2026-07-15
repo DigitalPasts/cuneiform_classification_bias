@@ -1,18 +1,21 @@
 # --- Project-specific: large / private data ---
-# raw + processed ORACC data, too big to commit (regenerated via scripts/download_data.py)
+# raw + processed ORACC data, too big to commit (regenerated via scripts/download/download_data.py)
 oracc_data/
-# working notes, drafts, and the original paper PDF
-docs/
+# NOTE: docs/ is intentionally TRACKED (worklogs, plan, package-gaps) so a collaborator
+# + their agent can read the project. (Un-ignored 2026-07-15 for the model-run handoff.)
 
 # --- Datasets / models / experiment artifacts ---
 # Ignore all of data/ (large regenerable caches, the census, dataset exports) EXCEPT
-# the hand-curated label maps and the frozen splits, which MUST stay version-tracked.
+# the hand-curated label maps, the frozen splits, and the FROZEN DATASET (the artifact
+# the collaborator's models consume) — these MUST stay version-tracked.
 data/**
 !data/
 !data/label_maps/
 !data/label_maps/**
 !data/dataset/
 !data/dataset/splits.csv
+!data/dataset/frozen/
+!data/dataset/frozen/**
 outputs/
 results/
 runs/
