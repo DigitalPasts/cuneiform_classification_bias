@@ -8,8 +8,15 @@ The grid needs **only** the frozen dataset and PyTorch/Transformers: no oracc-pa
 ORACC data, no re-parsing.
 
 Background reading (in `docs/`): `worklog.md` (current state: corpus, labels, splits,
-baselines, sensitivity), `fable_suggestions_130726.md` (model choices, tokenizer handling,
-truncation, statistics plan) and `data/dataset/frozen/DATA_CARD.md` (the dataset).
+baselines, sensitivity; **§9.1 = the current grid design**), `fable_suggestions_130726.md`
+(the July plan: tokenizer handling, truncation, statistics; its model lineup is
+superseded by worklog §9.1) and `data/dataset/frozen/DATA_CARD.md` (the dataset).
+
+> **Status (2026-11-18): the code is behind the design.** The decided grid (worklog §9.1)
+> uses mmBERT instead of XLM-R, ByT5-base, a per-model learning-rate sweep, multiple
+> seeds, per-length-band test scores and runtime/energy logging. `scripts/models/` does
+> not implement these yet (it still has XLM-R, ByT5-small, one fixed LR, one seed).
+> Implement them before step 3 below; until then the commands run the old configuration.
 
 ## The data
 
@@ -33,10 +40,15 @@ not in the scripts.
 | `train.py` | fine-tunes ONE cell (model × level × task) |
 | `run_grid.py` | runs the whole grid, resumable, collects `summary.csv` |
 
-Models: **mDeBERTa-v3**, **CAMeLBERT-mix**, **CANINE-c**, **ByT5** (small by default;
-base is the paper-preferred run; try it on the 24 GB card), and **XLM-R** (optional). Levels:
-transliteration, lemmatization, normalization, unsegmented unicode. Tasks: genre,
-provenance, period.
+Models (decided, worklog §9.1): **mDeBERTa-v3-base**, **mmBERT-base** (replaces XLM-R),
+**CAMeLBERT-mix**, **CANINE-c**, **ByT5-base** (encoder + mean-pool head; base only, ByT5
+size scaling is future work). Levels: transliteration, lemmatization, normalization,
+unsegmented unicode. Tasks: genre, provenance, period.
+
+Protocol: each model's learning rate is chosen from a small sweep (~3 values) on VAL
+macro-F1, and runs are repeated over ≥3 seeds (report mean ± sd). Why: with one shared
+recipe, model-family comparisons on Akkadian can be artefacts of the learning rate
+(La Rosa et al., MRL 2026).
 
 ## Run order
 
@@ -57,9 +69,10 @@ On Windows, also `set PYTHONUTF8=1` (cuneiform text in logs).
 ```bash
 python scripts/models/tokenizer_audit.py      # -> results/models/tokenizer_audit.csv
 ```
-Expect a high **UNK rate** and **fertility** for the subword models (mDeBERTa, CAMeLBERT,
-XLM-R) on the unicode level; this is what motivates the vocab extension. Note
-`pct_truncated` per model × level. **This table goes in the paper.**
+Expect a high **UNK rate** and **fertility** for the subword models (mDeBERTa, CAMeLBERT)
+on the unicode level; this is what motivates the vocab extension. Check whether mmBERT's
+Gemma-2 tokenizer falls back to bytes on cuneiform (low UNK, high fertility) rather than
+UNK. Note `pct_truncated` per model × level. **This table goes in the paper.**
 
 **2. Smoke-test one cheap cell** (checks the pipeline + device):
 ```bash
@@ -68,14 +81,16 @@ python scripts/models/train.py --model camelbert --task period --level normaliza
 Confirm it prints `device=cuda` and writes `results/models/camelbert_period_normalization.json`.
 
 **3. Run the grid** (resumable: safe to stop and restart; finished cells are skipped).
-Fast subword models first, then CANINE, then ByT5 (heaviest):
+Fast subword models first, then CANINE, then ByT5 (heaviest). The commands below are the
+current ones; the LR-sweep / seed flags are still to be added (see the status note above):
 ```bash
 python scripts/models/run_grid.py --models mdeberta camelbert
 python scripts/models/run_grid.py --models canine
 python scripts/models/run_grid.py --models byt5
-python scripts/models/run_grid.py --include-optional --models xlmr   # optional
 ```
-That is 4 models × 4 levels × 3 tasks = 48 cells (60 with XLM-R).
+That is 5 models × 4 levels × 3 tasks = 60 cells, times the LR-sweep values and seeds.
+Use the smoke test's wall-clock to decide whether seeds run on every cell or only on the
+headline cells.
 
 **4. Collect results:**
 ```bash
@@ -85,8 +100,10 @@ python scripts/models/run_grid.py --summary-only   # -> results/models/summary.c
 ## Device / memory notes
 
 - **CUDA (RTX 4090, 24 GB):** not yet tested on this card. If a model OOMs (ByT5-base is
-  the likeliest), lower
-  `batch` for it in `config.py` (or use gradient accumulation) rather than dropping to small.
+  the likeliest), use bf16 + gradient checkpointing and lower `batch` in `config.py` with
+  gradient accumulation, rather than dropping to ByT5-small.
+- **mmBERT** needs a `transformers` version with ModernBERT support (bump
+  `requirements-models.txt`, currently `>=4.44`).
 - **ByT5** works on bytes; cuneiform is 4 bytes/sign, so sequences are long. `max_len` is
   capped at 1024 by default (see the audit for how much that truncates).
 - **Apple Silicon:** `export PYTORCH_ENABLE_MPS_FALLBACK=1` before every run.
@@ -103,14 +120,17 @@ Keep `docs/worklog_models.md` (a template) up to date while the grid runs. What 
 paper needs:
 
 1. **Main results grid:** `results/models/summary.csv` (test accuracy, macro-F1,
-   weighted-F1 per model × level × task).
+   weighted-F1 per model × level × task), as mean ± sd over seeds, with the LR each
+   model's sweep selected.
+1b. **Per-length-band test scores** (real-token bands 10–14 / 15–19 / 20–24 / 25+) from
+   the saved test predictions. Continues the sensitivity analysis (worklog §6b).
 2. **Tokenizer diagnostics:** `results/models/tokenizer_audit.csv`, plus the vocab
    tokens added per cell.
 3. **Per-class breakdowns**, especially provenance (are the small cities learned at
    all?). The `_preds.npy` files hold test predictions for confusion matrices.
-4. **Exact config:** any deviation from `config.py` defaults (batch sizes, ByT5 small vs
-   base, epochs, `EXTEND_VOCAB`, `max_len`) and why.
+4. **Exact config:** any deviation from `config.py` defaults (batch sizes, epochs,
+   `EXTEND_VOCAB`, `max_len`, LR sweep values, seeds) and why.
 5. **Truncation actually applied** (max_len per family) and its impact.
-6. **Compute + environment:** device, wall-clock per cell and total, torch/transformers
-   versions, retries or failures.
+6. **Compute + environment:** device, wall-clock **and GPU energy (Wh)** per run and in
+   total, torch/transformers versions, retries or failures. Reported in the paper.
 7. **Anything surprising:** crashes, NaNs, a level or model that behaves oddly.

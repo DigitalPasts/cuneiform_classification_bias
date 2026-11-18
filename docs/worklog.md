@@ -27,8 +27,10 @@ the full rebuild order is in the README.
 
 **State.** Corpus rebuilt with oracc-parser 0.1.6 (§2); threshold **lowered to ≥10 real
 norm tokens → 16,571 texts** after the sensitivity check (§6b); labels merged (§3);
-per-task **splits frozen** (§4); **corpus FROZEN** (§9); NB/LR baselines re-run (§6).
-**Next:** transformer grid (run locally, `MODEL_GRID_GUIDE.md`); MI stats (§8).
+per-task **splits frozen** (§4); **corpus FROZEN** (§9); NB/LR baselines re-run (§6);
+**transformer-grid design revised** (§9: mmBERT for XLM-R, ByT5-base, LR sweep + seeds,
+per-length-band scoring, energy logging). **Next:** implement the §9 design changes in
+`scripts/models/` (not done yet), then run the grid (`MODEL_GRID_GUIDE.md`); MI stats (§8).
 
 Everything is loaded in code via `label_mapping.load_corpus()` +
 `add_normalized_labels()` (instant once the flat cache exists). Rebuild the materialized
@@ -49,8 +51,10 @@ reasoning, model lineup, statistics plan and calendar are in
 **Scope decisions locked in:**
 - **Cut BabyLemmatizer** (separate data-journal paper later); annotated-only corpus.
 - **Fresh dataset** (no continuity constraint).
-- **Model grid = tokenizer granularity × pretraining language:** mDeBERTa-v3,
-  XLM-R (optional), CAMeLBERT-mix, CANINE-c, ByT5 encoder + NB/LogReg baselines.
+- **Model grid = tokenizer granularity × pretraining language** (revised 2026-11-18,
+  §9): mDeBERTa-v3-base, **mmBERT-base** (replaces XLM-R), CAMeLBERT-mix, CANINE-c,
+  **ByT5-base** encoder + NB/LogReg baselines; per-model **LR sweep + multiple seeds**.
+  ByT5 *size scaling* is out of scope (future article).
 - **Mutual-information stats section** separating linguistic signal from editorial
   fingerprints; optional project-leakage probe + cross-project splits.
 - Classification targets: **genre / provenance / period**.
@@ -370,10 +374,12 @@ parquet + torch/transformers.)
 **Next steps.** Done: ~~data~~, ~~census~~, ~~corpus threshold~~ (revised to ≥10),
 ~~label merges~~, ~~splits~~, ~~unicode fix~~, ~~baselines~~, ~~sensitivity~~, ~~freeze~~,
 ~~oracc-parser 0.1.6 rebuild~~.
-1. Run the transformer grid locally (`MODEL_GRID_GUIDE.md`, RTX 4090).
+1. Implement the §9 design changes in `scripts/models/` (model list, LR sweep, seeds,
+   energy logging, per-length-band scoring + a `real_tokens` column in the frozen
+   corpus), smoke-test, then run the transformer grid locally (`MODEL_GRID_GUIDE.md`).
 2. CPU-only **mutual-information** stats (paper §5), incl. the leakage angles in §3.
-3. Optional: score the grid on the length-banded test set (§6b) to see whether the
-   short-text gap holds for transformers.
+3. Optional: cross-project (held-out project) evaluation — now with a citable
+   precedent (publication-held-out validation in the Deep Past survey, §9).
 4. Assemble results (baselines + grid + MI + tokenizer diagnostics + sensitivity) into
    the paper tables.
 
@@ -399,7 +405,71 @@ the grid is run **locally** (RTX 4090, 24 GB, CUDA). `MODEL_GRID_GUIDE.md` (form
   **vocab extension**), `tokenizer_audit.py` (fertility/UNK/seq-length/%truncated — run
   first), `train.py` (one cell via HF Trainer, early-stop on val macro-F1, TEST metrics),
   `run_grid.py` (resumable grid → `results/models/summary.csv`).
-  Grid: **mDeBERTa-v3, CAMeLBERT-mix, CANINE-c, ByT5(-small default)** + XLM-R optional,
-  × 4 levels × 3 tasks. `requirements-models.txt` for deps.
+  `requirements-models.txt` for deps.
 - **Not yet run/verified:** the data loader was tested (splits + label ids + unsegment);
   the training scripts are only syntax-checked. Smoke-test one cell first (guide step 2).
+
+### 9.1 Grid design — DECIDED 2026-11-18 (supersedes the July plan's lineup)
+
+Reviewed after a 2026-11 check for newer models and a read of our Deep Past competition
+survey (under review). **Code in `scripts/models/` does NOT implement this yet** (it still
+has XLM-R, ByT5-small, one fixed LR per model, one seed).
+
+**Lineup (main grid: 5 models × 4 levels × 3 tasks):**
+
+| slot | model (HF id) | why |
+|---|---|---|
+| multilingual subword | mDeBERTa-v3-base (`microsoft/mdeberta-v3-base`) | the model reviewers expect |
+| multilingual subword | **mmBERT-base** (`jhu-clsp/mmBERT-base`) — *replaces XLM-R* | current SOTA multilingual encoder (ICML 2026; ModernBERT arch., 1,800+ langs, beats XLM-R on XTREME/XNLI, 8k context, MIT). Gemma-2 tokenizer (256k) — check in the tokenizer audit whether cuneiform falls back to bytes rather than UNK (a subword↔byte midpoint) |
+| language-specific subword | CAMeLBERT-mix | Semitic-transfer hypothesis; no clearly better Arabic encoder found (AraModernBERT evidence mixed) |
+| character-level | CANINE-c | no codepoint-level successor exists |
+| byte-level | **ByT5-base** encoder (`google/byt5-base`) — *was small* | ByT5-family dominated the Deep Past challenge; base is the paper-preferred size |
+
+No pretrained Akkadian LM exists to add (confirmed by La Rosa et al. 2026).
+
+**ByT5 size: base only; scaling = future work.** ByT5 puts almost all parameters in
+transformer layers (approx. encoder: small 0.22B / base 0.41B / large 0.86B / XL 2.6B, vs
+~110–300M total for the other models, ~86–110M of them non-embedding for mDeBERTa/mmBERT),
+so a large/XL main cell would confound tokenizer type with model size. Deep Past teams and
+La Rosa et al. (MT: +7.3 pts 300M→580M, +1–2 at 1.2B) suggest size helps for translation;
+whether it does for classification is left for a separate article (mention in Limitations /
+Future work). Note even base is larger than the subword models — state it in the paper.
+
+**Training protocol (decided; exact values to fix at implementation):**
+- **Per-model learning-rate sweep, selected on VAL macro-F1** (val is reserved for this).
+  Motivation: La Rosa et al. (MRL 2026) show a single shared recipe manufactured a 17–21
+  pt byte-vs-subword gap that fell below 2 pts once each family's LR was tuned — our
+  level × model comparisons are exactly this kind. Proposal: 3 values per model
+  (subword/CANINE e.g. {1e-5, 2e-5, 5e-5}; ByT5 e.g. {1e-4, 3e-4, 1e-3}). *To fix:* sweep
+  per (model, level) on one task and reuse, vs per cell.
+- **Multiple seeds (≥3)**; report mean ± sd. Level differences in the baselines are a few
+  points, i.e. seed-variance scale. *To fix:* all main-grid cells vs headline cells only,
+  once per-run wall-clock is known from the smoke test.
+- **Per-length-band test scores:** score every model's saved TEST predictions by
+  real-token band (10–14 / 15–19 / 20–24 / 25+) — no extra training; continues §6b.
+  Needs a `real_tokens` column in the frozen corpus (from the census) — add before the grid.
+  (The §6b length-banded test set itself can't be reused: its texts are in the ≥10 TRAIN split.)
+- **Runtime + energy logging per run** (wall-clock; GPU energy in Wh from `nvidia-smi`
+  power sampling or similar), reported with the results — as the Deep Past survey
+  recommends for humanities-facing systems.
+- Cross-project (held-out project) evaluation stays **optional**.
+- Implementation notes: mmBERT needs a `transformers` version with ModernBERT support
+  (bump `requirements-models.txt`, currently `>=4.44`); ByT5-base on the 4090 likely needs
+  bf16 + gradient checkpointing; `max_len` per family (512 subword / 2048 CANINE / 1024
+  ByT5) to be confirmed against the tokenizer audit's truncation numbers.
+
+**Related work picked up in this review** (fresh lit pass for the paper):
+- La Rosa, Choi & Siu (MRL 2026), *What Improves Akkadian Machine Translation, and What
+  Only Seems To?* — controlled ByT5 vs mT5 on Old Assyrian; LR tuning dominates
+  family/preprocessing comparisons; "no pretrained Akkadian LMs exist".
+- Our Deep Past competition survey (under review; 2,674 teams, 254 coded) — ByT5
+  dominance; provenance-aware corpora and publication-held-out evaluation (supports our
+  cross-project split); normalization can erase legitimate editorial variation (our
+  thesis, from the generation side); report hardware/runtime/energy. Masking proper nouns
+  (our levels) means classifiers can't key on archive-specific names — say so in Methods.
+- mmBERT: *A Modern Multilingual Encoder with Annealed Language Learning* (JHU CLSP,
+  arXiv 2509.06888; ICML 2026) — check the author list when citing.
+- "Enheduanna" — a Hugging Face model (`AlexSychovUN/enheduanna`) described as mBERT with
+  an extended sign vocabulary doing restoration + period/genre/provenience attribution —
+  i.e. our task. **Unverified** (page now requires login, no paper found); track down
+  before submission, a reviewer may raise it.
