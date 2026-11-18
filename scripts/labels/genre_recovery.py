@@ -103,15 +103,16 @@ def main() -> None:
         sys.exit(f"REFUSING to overwrite {MAP_CSV} (user-edited). "
                  f"Pass --force to regenerate the draft, or delete the file first.")
     corp = lm.load_corpus()
-    corp = lm.attach_catalogue_fields(corp)  # raw_provenience, genres, subgenre, designation
+    corp = lm.attach_catalogue_fields(corp)  # raw_provenience, raw_genre, genres, subgenre, designation
     corp["umbrella"] = corp["project"].astype(str).str.split("-").str[0]
-    for col in ("genre", "genres", "subgenre", "designation"):
+    for col in ("raw_genre", "genres", "subgenre", "designation"):
         corp[col] = corp[col].fillna("").astype(str).str.strip()
 
-    # Effective genre source per text: genre -> genres -> subgenre -> (none)
+    # Effective genre source per text: genre -> genres -> subgenre -> (none).
+    # Uses the RAW catalogue genre; oracc-parser >=0.1.6's `genre` already falls back.
     def eff(row):
-        if row["genre"]:
-            return ("genre", row["genre"])
+        if row["raw_genre"]:
+            return ("genre", row["raw_genre"])
         if row["genres"]:
             return ("genres", row["genres"])
         if row["subgenre"]:

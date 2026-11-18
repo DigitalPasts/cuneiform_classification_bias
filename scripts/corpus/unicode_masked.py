@@ -114,11 +114,20 @@ def word_csv_path(project: str, text_id: str) -> Path:
     return settings.word_csv_dir() / project / f"{text_id}.csv"
 
 
-def build_for_corpus(break_t: float) -> Path:
+def cache_path(break_t: float, min_real_tokens: int = lm.CHOSEN_MIN_REAL_TOKENS) -> Path:
+    """Cache file for a corpus. The chosen corpus (>=20 real tokens) keeps the
+    original name; other real-token thresholds get an `_r{N}` suffix."""
+    suffix = "" if min_real_tokens == lm.CHOSEN_MIN_REAL_TOKENS else f"_r{min_real_tokens}"
+    return CACHE_DIR / f"unicode_masked_b{break_t:.1f}{suffix}.parquet"
+
+
+def build_for_corpus(break_t: float,
+                     min_real_tokens: int = lm.CHOSEN_MIN_REAL_TOKENS) -> Path:
     _load_lookups()
     mask_set = load_mask_set()
-    corp = lm.load_corpus(break_t)
-    print(f"Corpus: {len(corp):,} texts  (break_t={break_t}, mask set={sorted(mask_set)})")
+    corp = lm.load_corpus(break_t, min_real_tokens)
+    print(f"Corpus: {len(corp):,} texts  (break_t={break_t}, real_tokens>={min_real_tokens}, "
+          f"mask set={sorted(mask_set)})")
 
     rows = []
     missing = 0
@@ -139,7 +148,7 @@ def build_for_corpus(break_t: float) -> Path:
 
     out = pd.DataFrame(rows)
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    cache = CACHE_DIR / f"unicode_masked_b{break_t:.1f}.parquet"
+    cache = cache_path(break_t, min_real_tokens)
     out.to_parquet(cache, index=False)
     print(f"Wrote {cache}  ({len(out):,} rows)")
     return cache
@@ -149,8 +158,11 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-b", "--break-t", type=float, default=lm.CHOSEN_BREAK_T)
+    ap.add_argument("-r", "--min-real-tokens", type=int, default=lm.CHOSEN_MIN_REAL_TOKENS,
+                    help="real-token threshold of the corpus to build for (default: chosen 20; "
+                         "other values are for the sensitivity check)")
     args = ap.parse_args()
-    build_for_corpus(args.break_t)
+    build_for_corpus(args.break_t, args.min_real_tokens)
 
 
 if __name__ == "__main__":

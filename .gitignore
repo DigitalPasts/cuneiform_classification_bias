@@ -17,7 +17,11 @@ data/**
 !data/dataset/frozen/
 !data/dataset/frozen/**
 outputs/
-results/
+# results/ is regenerable and ignored, EXCEPT the small real-token sensitivity CSVs
+# (a paper section; produced against the >=20 corpus, which only lives in git history).
+results/**
+!results/sensitivity/
+!results/sensitivity/**
 runs/
 checkpoints/
 wandb/

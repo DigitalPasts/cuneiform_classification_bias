@@ -243,7 +243,11 @@ def apply_period_rare_merge(df: pd.DataFrame, min_texts: int = PERIOD_MIN_TEXTS,
 # Application helpers
 # ===========================================================================
 
-CATALOGUE_FIELDS = ("provenience", "genres", "subgenre", "designation", "date", "goal_year")
+CATALOGUE_FIELDS = ("provenience", "genre", "genres", "subgenre", "designation", "date",
+                    "goal_year")
+# Raw catalogue columns renamed on attach, so they can't collide with (or be
+# confused for) oracc-parser's processed output columns of similar name.
+CATALOGUE_RENAME = {"provenience": "raw_provenience", "genre": "raw_genre"}
 
 
 def attach_catalogue_fields(df: pd.DataFrame,
@@ -251,8 +255,11 @@ def attach_catalogue_fields(df: pd.DataFrame,
     """Attach raw ORACC catalogue columns needed by the recovery rules.
 
     `provenience` is renamed `raw_provenience` (keyed on by the city-recovery
-    rules); `genres`/`subgenre` feed the blank-genre recovery. Joins on
-    (project slug in dash form, text_id).
+    rules); `genre` is renamed `raw_genre` — since oracc-parser 0.1.6 the parser's
+    own `genre` output already applies the genres/subgenre/rule fallbacks, so our
+    (source, raw_value) genre-map lookup must read the RAW catalogue column.
+    `genres`/`subgenre` feed the same lookup. Joins on (project slug in dash
+    form, text_id).
     """
     import oracc_parser.settings as settings
     frames = []
@@ -269,13 +276,15 @@ def attach_catalogue_fields(df: pd.DataFrame,
         if f not in look.columns:
             look[f] = ""
     look = look.drop_duplicates(subset=["_proj", "text_id"], keep="first")
+    look = look.rename(columns=CATALOGUE_RENAME)
 
     df = df.copy()
     df["_proj"] = df["project"].astype(str).str.replace("/", "-", regex=False)
     df = df.merge(look, on=["_proj", "text_id"], how="left").drop(columns="_proj")
     for f in fields:
-        df[f] = df[f].fillna("")
-    return df.rename(columns={"provenience": "raw_provenience"})
+        col = CATALOGUE_RENAME.get(f, f)
+        df[col] = df[col].fillna("")
+    return df
 
 
 def attach_raw_provenience(df: pd.DataFrame) -> pd.DataFrame:
@@ -289,7 +298,7 @@ def add_normalized_labels(df: pd.DataFrame, rare_merge: bool = True) -> pd.DataF
     With `rare_merge` (default), the corpus-count-dependent rare-city cutoff is
     applied after string normalization — so counts reflect the passed corpus.
     """
-    if not {"raw_provenience", "genres", "subgenre", "date", "goal_year",
+    if not {"raw_provenience", "raw_genre", "genres", "subgenre", "date", "goal_year",
             "designation"}.issubset(df.columns):
         df = attach_catalogue_fields(df)
     else:
@@ -300,9 +309,10 @@ def add_normalized_labels(df: pd.DataFrame, rare_merge: bool = True) -> pd.DataF
     ]
     if rare_merge:
         df = apply_provenance_rare_merge(df)
-    genre = df["genre"] if "genre" in df.columns else pd.Series([""] * len(df))
+    # RAW catalogue genre, not oracc-parser's `genre` (which, since 0.1.6, already
+    # holds the genres/subgenre/rule fallback and would miss the source-keyed map).
     df["genre_norm"] = [normalize_genre(g, gs, sg)
-                        for g, gs, sg in zip(genre, df["genres"], df["subgenre"])]
+                        for g, gs, sg in zip(df["raw_genre"], df["genres"], df["subgenre"])]
     # Recover still-blank genres from project / publication (designation).
     desig = df["designation"] if "designation" in df.columns else pd.Series([""] * len(df))
     df["genre_norm"] = [recover_blank_genre(p, d) if gn == "" else gn
