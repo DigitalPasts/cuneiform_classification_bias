@@ -2,9 +2,11 @@
 Build (model, tokenizer) per model key, handle the three tokenizer families, and the
 optional subword vocab extension.
 
-- subword / char (mDeBERTa, XLM-R, CAMeLBERT, CANINE): `AutoModelForSequenceClassification`.
+- subword / char (mDeBERTa, mmBERT, CAMeLBERT, CANINE): `AutoModelForSequenceClassification`.
 - byte (ByT5): no HF seq-classification head exists for T5, so we wrap `T5EncoderModel`
   with mean-pooling + a linear head (`ByT5ForSequenceClassification`), Trainer-compatible.
+  It is a plain `nn.Module` whose encoder shares its embedding tensor, so checkpoints
+  must be saved with `save_safetensors=False` (train.py does this for the byte family).
 """
 from __future__ import annotations
 
@@ -36,6 +38,14 @@ class ByT5ForSequenceClassification(nn.Module):
         self.config.id2label = id2label
         self.config.label2id = label2id
         self.num_labels = num_labels
+
+    # Trainer(gradient_checkpointing=True) calls these on the model it is given.
+    def gradient_checkpointing_enable(self, gradient_checkpointing_kwargs=None):
+        self.encoder.gradient_checkpointing_enable(
+            gradient_checkpointing_kwargs=gradient_checkpointing_kwargs)
+
+    def gradient_checkpointing_disable(self):
+        self.encoder.gradient_checkpointing_disable()
 
     def forward(self, input_ids=None, attention_mask=None, labels=None, **_):
         h = self.encoder(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state

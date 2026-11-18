@@ -16,7 +16,7 @@ Output (git-TRACKED so a clone has the data without regenerating):
   - data/dataset/frozen/corpus_frozen.parquet    (~19 MB; read with pandas+pyarrow)
   - data/dataset/frozen/DATA_CARD.md             (row/class/split counts + how to load)
 
-Columns: id, project, umbrella, transliteration, lemmatization, normalization,
+Columns: id, project, umbrella, real_tokens, transliteration, lemmatization, normalization,
 unicode_masked (word-segmented; unsegment for the "unseg_unicode" level),
 genre_norm, provenance_norm, period_norm, split_genre, split_provenance, split_period.
 All corpus rows are kept; a text excluded from a task has "" in that split column.
@@ -46,7 +46,7 @@ OUT_DIR = REPO_ROOT / "data" / "dataset" / "frozen"
 
 LEVELS = ["transliteration", "lemmatization", "normalization", "unicode_masked"]
 TASKS = {"genre": "genre_norm", "provenance": "provenance_norm", "period": "period_norm"}
-COLS = (["id", "project", "umbrella"] + LEVELS + list(TASKS.values())
+COLS = (["id", "project", "umbrella", "real_tokens"] + LEVELS + list(TASKS.values())
         + [f"split_{t}" for t in TASKS])
 
 
@@ -65,6 +65,12 @@ def build() -> pd.DataFrame:
     df["unicode_masked"] = df["unicode_masked"].fillna("")
     for c in [f"split_{t}" for t in TASKS]:
         df[c] = df[c].fillna("")
+    # real tokens per text (the corpus-filter quantity), for per-length-band scoring
+    real = lm.real_token_counts(pd.read_csv(lm.CENSUS_CSV))
+    df["real_tokens"] = df["id"].map(real)
+    if df["real_tokens"].isna().any():
+        sys.exit(f"{int(df['real_tokens'].isna().sum())} corpus ids missing from the census")
+    df["real_tokens"] = df["real_tokens"].astype(int)
     return df[COLS].reset_index(drop=True)
 
 
@@ -97,6 +103,8 @@ def data_card(df: pd.DataFrame) -> str:
         "",
         "## Columns",
         "- `id`, `project`, `umbrella` — text id, ORACC (sub)project, umbrella project.",
+        "- `real_tokens` — number of real (present, unbroken at `break_t`) normalization "
+        "tokens: the corpus-filter quantity, used for per-length-band scoring.",
         "- `transliteration`, `lemmatization`, `normalization` — three word levels "
         "(already carry masks `CN`/`NUM`/… and `X` for broken words).",
         "- `unicode_masked` — the fourth level, **word-segmented** cuneiform with the "

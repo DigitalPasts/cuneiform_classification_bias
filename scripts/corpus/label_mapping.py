@@ -347,9 +347,17 @@ def select_corpus_ids(census: pd.DataFrame, break_t: float = CHOSEN_BREAK_T,
                       min_real_tokens: int = CHOSEN_MIN_REAL_TOKENS,
                       level: str = "norm") -> set[str]:
     """Text ids with >= min_real_tokens real tokens at break_t."""
+    eff = real_token_counts(census, break_t, level)
+    return set(eff.index[eff >= min_real_tokens])
+
+
+def real_token_counts(census: pd.DataFrame, break_t: float = CHOSEN_BREAK_T,
+                      level: str = "norm") -> pd.Series:
+    """id -> number of REAL tokens (present and unbroken at break_t) = coverage × total.
+    The single definition used by the corpus filter and the frozen `real_tokens` column."""
     col = f"{LEVEL_TAG[level]}_cov_{break_t:.1f}"
-    eff = (census[col] * census["n_tokens"]).round()
-    return set(census.loc[eff >= min_real_tokens, "id"])
+    eff = (census[col] * census["n_tokens"]).round().astype(int)
+    return pd.Series(eff.values, index=census["id"].values, name="real_tokens")
 
 
 def load_corpus(break_t: float = CHOSEN_BREAK_T,

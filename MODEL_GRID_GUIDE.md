@@ -12,11 +12,11 @@ baselines, sensitivity; **§9.1 = the current grid design**), `fable_suggestions
 (the July plan: tokenizer handling, truncation, statistics; its model lineup is
 superseded by worklog §9.1) and `data/dataset/frozen/DATA_CARD.md` (the dataset).
 
-> **Status (2026-11-18): the code is behind the design.** The decided grid (worklog §9.1)
-> uses mmBERT instead of XLM-R, ByT5-base, a per-model learning-rate sweep, multiple
-> seeds, per-length-band test scores and runtime/energy logging. `scripts/models/` does
-> not implement these yet (it still has XLM-R, ByT5-small, one fixed LR, one seed).
-> Implement them before step 3 below; until then the commands run the old configuration.
+> **Status (2026-11-18): implemented, not yet run.** `scripts/models/` implements the
+> decided grid (worklog §9.1). The bookkeeping (LR selection, seed aggregation, summaries,
+> length-band scoring) is tested offline with fake runs, and the energy meter on this
+> GPU at idle. **No training has run yet**: the torch env doesn't exist and the smoke
+> test (step 2) is the first real check.
 
 ## The data
 
@@ -27,18 +27,26 @@ are comparable. Corpus size, classes and split sizes are in `DATA_CARD.md`.
 
 ## The model code (`scripts/models/`)
 
-All design choices live in **`scripts/models/config.py`**: models, hyperparameters,
-sequence lengths, and the `EXTEND_VOCAB` / `KEEP_CHECKPOINTS` switches. Edit them there,
-not in the scripts.
+All design choices live in **`scripts/models/config.py`**: models and their LR sweep
+values, seeds, the sweep scope (`SWEEP_SCOPE`: `per_cell` or `per_level`), which cells
+get the extra seeds (`SEED_CELLS`), bf16, gradient checkpointing, energy logging, and
+the `EXTEND_VOCAB` / `KEEP_CHECKPOINTS` switches. Edit them there, not in the scripts.
 
 | file | what it does |
 |---|---|
-| `config.py` | the grid + all hyperparameters (**edit here**) |
-| `data.py` | loads the frozen dataset → per (task, level) train/val/test |
+| `config.py` | the grid, sweep/seed protocol and all hyperparameters (**edit here**) |
+| `data.py` | loads the frozen dataset → per (task, level) train/val/test (+ text ids) |
 | `modeling.py` | builds each model/tokenizer; ByT5 encoder head; subword vocab extension |
 | `tokenizer_audit.py` | fertility / UNK rate / sequence-length table (**run first, CPU-only**) |
-| `train.py` | fine-tunes ONE cell (model × level × task) |
-| `run_grid.py` | runs the whole grid, resumable, collects `summary.csv` |
+| `train.py` | fine-tunes ONE run (model × level × task × LR × seed), logs runtime + GPU energy |
+| `run_grid.py` | LR sweep → selection on VAL → seeds; resumable; `--plan` counts runs |
+| `score_length_bands.py` | per-length-band test scores from the saved predictions |
+| `energy.py` | wall-clock + GPU energy (NVML counter) per run |
+
+Outputs (`results/models/`): `runs/<tag>.json` + `runs/<tag>_test_preds.csv` per run;
+`runs.csv` (all runs), `selected_lr.csv`, `summary.csv` (per cell at the selected LR,
+mean ± sd over seeds, plus runtime/energy), `length_bands_runs.csv`,
+`length_bands_summary.csv`, `tokenizer_audit.csv`.
 
 Models (decided, worklog §9.1): **mDeBERTa-v3-base**, **mmBERT-base** (replaces XLM-R),
 **CAMeLBERT-mix**, **CANINE-c**, **ByT5-base** (encoder + mean-pool head; base only, ByT5
@@ -74,36 +82,46 @@ on the unicode level; this is what motivates the vocab extension. Check whether 
 Gemma-2 tokenizer falls back to bytes on cuneiform (low UNK, high fertility) rather than
 UNK. Note `pct_truncated` per model × level. **This table goes in the paper.**
 
-**2. Smoke-test one cheap cell** (checks the pipeline + device):
+**2. Smoke-test one cheap run per model** (checks the pipeline, device, memory, and
+gives the per-run wall-clock for budgeting). A run with `--epochs` writes to
+`results/models/smoke/`, so it never counts as a grid run:
 ```bash
 python scripts/models/train.py --model camelbert --task period --level normalization --epochs 1
+python scripts/models/train.py --model byt5 --task period --level unseg_unicode --epochs 1
 ```
-Confirm it prints `device=cuda` and writes `results/models/camelbert_period_normalization.json`.
+Confirm it prints `device=cuda`, a GPU energy figure, and writes the JSON + predictions
+CSV. Run ByT5 on `unseg_unicode` (the longest inputs) to check memory.
 
-**3. Run the grid** (resumable: safe to stop and restart; finished cells are skipped).
-Fast subword models first, then CANINE, then ByT5 (heaviest). The commands below are the
-current ones; the LR-sweep / seed flags are still to be added (see the status note above):
+**3. Budget, then run the grid.** `--plan` counts the runs (no training). With the
+defaults (`SWEEP_SCOPE="per_cell"`, 3 LRs, 3 seeds on every cell) the full grid is
+**300 runs**: 180 sweep + 120 extra-seed runs. Multiply by the smoke-test wall-clock
+(× ~`EPOCHS`) before committing; the cheaper switches are `SWEEP_SCOPE="per_level"`
+(sweep on `SWEEP_TASK` only) and `SEED_CELLS` (extra seeds on headline cells only).
 ```bash
-python scripts/models/run_grid.py --models mdeberta camelbert
+python scripts/models/run_grid.py --plan
+python scripts/models/run_grid.py --models mdeberta mmbert camelbert   # fast ones first
 python scripts/models/run_grid.py --models canine
 python scripts/models/run_grid.py --models byt5
 ```
-That is 5 models × 4 levels × 3 tasks = 60 cells, times the LR-sweep values and seeds.
-Use the smoke test's wall-clock to decide whether seeds run on every cell or only on the
-headline cells.
+Resumable: finished runs (`runs/<tag>.json`) are skipped. Per model it runs the LR sweep
+(seed `SEEDS[0]`), selects each cell's LR on **VAL** macro-F1, then runs the other
+seeds at that LR. `--phase sweep|seeds` runs one phase only.
 
 **4. Collect results:**
 ```bash
-python scripts/models/run_grid.py --summary-only   # -> results/models/summary.csv
+python scripts/models/run_grid.py --summary-only      # runs.csv, selected_lr.csv, summary.csv
+python scripts/models/score_length_bands.py           # length_bands_*.csv
 ```
 
 ## Device / memory notes
 
-- **CUDA (RTX 4090, 24 GB):** not yet tested on this card. If a model OOMs (ByT5-base is
-  the likeliest), use bf16 + gradient checkpointing and lower `batch` in `config.py` with
-  gradient accumulation, rather than dropping to ByT5-small.
-- **mmBERT** needs a `transformers` version with ModernBERT support (bump
-  `requirements-models.txt`, currently `>=4.44`).
+- **CUDA (RTX 4090, 24 GB):** not yet tested on this card. bf16 is on by default
+  (`BF16`); ByT5-base runs with gradient checkpointing, batch 4 × accumulation 4. If a
+  model OOMs, lower its `batch` and raise `grad_accum` in `config.py` (same effective
+  batch) rather than dropping to ByT5-small.
+- **Energy** is the NVML counter for the whole GPU: run nothing else on the card while
+  the grid runs. Needs `nvidia-ml-py` (in `requirements-models.txt`).
+- **mmBERT** needs `transformers>=4.48` (ModernBERT); `requirements-models.txt` pins it.
 - **ByT5** works on bytes; cuneiform is 4 bytes/sign, so sequences are long. `max_len` is
   capped at 1024 by default (see the audit for how much that truncates).
 - **Apple Silicon:** `export PYTORCH_ENABLE_MPS_FALLBACK=1` before every run.

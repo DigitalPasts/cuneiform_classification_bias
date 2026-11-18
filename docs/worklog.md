@@ -29,8 +29,9 @@ the full rebuild order is in the README.
 norm tokens → 16,571 texts** after the sensitivity check (§6b); labels merged (§3);
 per-task **splits frozen** (§4); **corpus FROZEN** (§9); NB/LR baselines re-run (§6);
 **transformer-grid design revised** (§9: mmBERT for XLM-R, ByT5-base, LR sweep + seeds,
-per-length-band scoring, energy logging). **Next:** implement the §9 design changes in
-`scripts/models/` (not done yet), then run the grid (`MODEL_GRID_GUIDE.md`); MI stats (§8).
+per-length-band scoring, energy logging), **implemented in `scripts/models/` but not yet
+run**. **Next:** model env + tokenizer audit + smoke tests, then the grid
+(`MODEL_GRID_GUIDE.md`); MI stats (§8).
 
 Everything is loaded in code via `label_mapping.load_corpus()` +
 `add_normalized_labels()` (instant once the flat cache exists). Rebuild the materialized
@@ -374,9 +375,9 @@ parquet + torch/transformers.)
 **Next steps.** Done: ~~data~~, ~~census~~, ~~corpus threshold~~ (revised to ≥10),
 ~~label merges~~, ~~splits~~, ~~unicode fix~~, ~~baselines~~, ~~sensitivity~~, ~~freeze~~,
 ~~oracc-parser 0.1.6 rebuild~~.
-1. Implement the §9 design changes in `scripts/models/` (model list, LR sweep, seeds,
-   energy logging, per-length-band scoring + a `real_tokens` column in the frozen
-   corpus), smoke-test, then run the transformer grid locally (`MODEL_GRID_GUIDE.md`).
+1. Create the `oracc_models` env, run the tokenizer audit and the smoke tests
+   (`MODEL_GRID_GUIDE.md` steps 0–2), fix the sweep/seed scope from the measured
+   wall-clock (`run_grid.py --plan`), then run the transformer grid locally.
 2. CPU-only **mutual-information** stats (paper §5), incl. the leakage angles in §3.
 3. Optional: cross-project (held-out project) evaluation — now with a citable
    precedent (publication-held-out validation in the Deep Past survey, §9).
@@ -412,8 +413,14 @@ the grid is run **locally** (RTX 4090, 24 GB, CUDA). `MODEL_GRID_GUIDE.md` (form
 ### 9.1 Grid design — DECIDED 2026-11-18 (supersedes the July plan's lineup)
 
 Reviewed after a 2026-11 check for newer models and a read of our Deep Past competition
-survey (under review). **Code in `scripts/models/` does NOT implement this yet** (it still
-has XLM-R, ByT5-small, one fixed LR per model, one seed).
+survey (under review). **Implemented in `scripts/models/` (2026-11-18), not yet run**:
+config (lineup, `lrs` per model, `SEEDS`, `SWEEP_SCOPE`/`SWEEP_TASK`, `SEED_CELLS`, bf16,
+grad checkpointing, `LOG_ENERGY`), `train.py` (one run = model × task × level × LR ×
+seed; JSON + per-text test predictions), `run_grid.py` (sweep → VAL selection → seeds;
+`--plan`), `score_length_bands.py`, `energy.py` (NVML energy counter), and a
+`real_tokens` column in the frozen corpus. Bookkeeping tested offline with fake runs;
+energy meter checked at idle on the 4090; no training yet (no torch env). Defaults
+(per-cell sweep, 3 seeds everywhere) = **300 runs**; decide scope after the smoke test.
 
 **Lineup (main grid: 5 models × 4 levels × 3 tasks):**
 

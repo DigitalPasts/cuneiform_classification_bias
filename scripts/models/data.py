@@ -38,8 +38,9 @@ def load_frozen() -> pd.DataFrame:
     return pd.read_parquet(C.FROZEN)
 
 
-def get_task_level(task: str, level: str) -> tuple[dict[str, tuple[list[str], list[int]]], list[str]]:
-    """Returns ({'train':(texts,labels), 'val':…, 'test':…}, class_names)."""
+def get_task_level(task: str, level: str) -> tuple[dict[str, tuple[list[str], list[int], list[str]]], list[str]]:
+    """Returns ({'train':(texts,labels,ids), 'val':…, 'test':…}, class_names).
+    `ids` are the frozen-corpus text ids (for joining predictions to e.g. `real_tokens`)."""
     df = load_frozen()
     col, needs_unseg = C.LEVELS[level]
     split_col, label_col = f"split_{task}", f"{task}_norm"
@@ -55,5 +56,6 @@ def get_task_level(task: str, level: str) -> tuple[dict[str, tuple[list[str], li
     out = {}
     for s in ("train", "val", "test"):
         part = d[d[split_col] == s]
-        out[s] = (part["_text"].tolist(), part["_label"].astype(int).tolist())
+        out[s] = (part["_text"].tolist(), part["_label"].astype(int).tolist(),
+                  part["id"].astype(str).tolist())
     return out, classes

@@ -11,6 +11,7 @@ df = pd.read_parquet('data/dataset/frozen/corpus_frozen.parquet')
 
 ## Columns
 - `id`, `project`, `umbrella` — text id, ORACC (sub)project, umbrella project.
+- `real_tokens` — number of real (present, unbroken at `break_t`) normalization tokens: the corpus-filter quantity, used for per-length-band scoring.
 - `transliteration`, `lemmatization`, `normalization` — three word levels (already carry masks `CN`/`NUM`/… and `X` for broken words).
 - `unicode_masked` — the fourth level, **word-segmented** cuneiform with the SAME masks/`X`/`UNK` as the others. For the *unsegmented* unicode level, split every cuneiform token into codepoints but keep ASCII tags whole (`scripts/corpus/unicode_masked.unsegment`, re-exported by the model loader).
 - `genre_norm`, `provenance_norm`, `period_norm` — merged task labels.
