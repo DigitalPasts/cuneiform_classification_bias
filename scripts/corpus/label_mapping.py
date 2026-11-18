@@ -194,7 +194,10 @@ def recover_blank_genre(project: str, designation: str = "") -> str:
 # Cosmetic case fix (oracc-parser emits these two lowercased):
 PERIOD_CASE = {"achaemenid": "Achaemenid", "hellenistic": "Hellenistic"}
 # Merge overlapping late periods: Seleucid ⊂ Hellenistic (user, Session 3).
-PERIOD_MERGE = {"Seleucid": "Hellenistic"}
+# `Unknown` is not a period: fold it into `Uncertain` (a non-target bucket), as
+# provenance does. Needed once the corpus went to >= 10 real tokens, where `Unknown`
+# reaches the 20-text rare cutoff and would otherwise become a target class.
+PERIOD_MERGE = {"Seleucid": "Hellenistic", "Unknown": "Uncertain"}
 # Blank-period rescues (raw `period` is empty for the blanks, so no city-style
 # recovery; these other catalogue columns help):
 #   - raw `date` "7th century BC" -> Neo-Assyrian (108 asbp = Ashurbanipal/Nineveh)
@@ -329,11 +332,15 @@ def add_normalized_labels(df: pd.DataFrame, rare_merge: bool = True) -> pd.DataF
 # CLI: review CSV of the current provenance classes
 # ===========================================================================
 
-# --- Chosen corpus (Session 3): break_t=0.5, >= 20 REAL norm tokens ---------
+# --- Chosen corpus: break_t=0.5, >= 10 REAL norm tokens ----------------------
 # "real" = present-and-unbroken norm tokens (non-X, non-UNK; masked count present)
-# = coverage * total. No coverage-ratio cutoff. See worklog §2.6.
+# = coverage * total. No coverage-ratio cutoff. See worklog §2.
+# Lowered 20 -> 10 on 2026-11-18 after the real-token sensitivity check
+# (scripts/analysis/sensitivity_real_tokens.py): models trained on >= 20 lose
+# 14-19 accuracy points on 5-9-token texts, and training on shorter texts recovers
+# much of that while leaving scores on long texts unchanged.
 CHOSEN_BREAK_T = 0.5
-CHOSEN_MIN_REAL_TOKENS = 20
+CHOSEN_MIN_REAL_TOKENS = 10
 
 
 def select_corpus_ids(census: pd.DataFrame, break_t: float = CHOSEN_BREAK_T,

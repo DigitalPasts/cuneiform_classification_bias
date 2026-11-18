@@ -1,10 +1,18 @@
 """
 Sensitivity of the NB/LR baselines to the real-token corpus threshold.
 
-The frozen corpus keeps texts with >= 20 REAL normalization tokens at break_t=0.5
-(worklog §2). This re-runs the baselines with the TRAINING threshold at
-N = 5, 10, 15, 20, 25, scored on a test set that is the same for every N, so only the
-training data varies. Two test sets (``--test-set``):
+The frozen corpus keeps texts with >= label_mapping.CHOSEN_MIN_REAL_TOKENS REAL
+normalization tokens at break_t=0.5 (worklog §2). This re-runs the baselines with the
+TRAINING threshold at N = 5, 10, 15, 20, 25, scored on a test set that is the same for
+every N, so only the training data varies. Two test sets (``--test-set``):
+
+PROVENANCE OF THE PAPER NUMBERS: the tracked results in results/sensitivity/ were
+produced against the >= 20 frozen corpus (13,463 texts, oracc-parser 0.1.6), i.e. at
+commit f5af050 ("Rebuild corpus with oracc-parser 0.1.6 (>=20 ...)"), when the chosen
+threshold was still 20. Those results led to lowering it to 10. Rerunning this script
+now uses the >= 10 frozen corpus (its class sets / val / test splits) and the
+reference-threshold assertion at N=10, so the numbers will differ; check out
+f5af050 to reproduce the paper section exactly.
 
 ``frozen25`` (default) — does adding shorter TRAINING texts change anything?
   Test, per task: the frozen TEST texts that also have >= 25 real tokens.
@@ -29,7 +37,7 @@ Both modes:
     texts whose label is not a frozen class are left out of that task.
   * Same vectorizers/models as scripts/analysis/baseline_clf.py.
 
-Outputs (results/sensitivity/):
+Outputs (results/sensitivity/rerun_r{CHOSEN}/; the paper copies sit one level up):
   frozen25:      real_tokens_summary.csv, real_tokens_corpus.csv
   length-bands:  length_bands_summary.csv   one row per (N, task, level, model, band)
                  length_bands_corpus.csv    train sizes per N
@@ -64,7 +72,9 @@ import unicode_masked as um  # noqa: E402
 from baseline_clf import LEVELS, TASK_LABEL, _vec, run_cell  # noqa: E402
 
 FROZEN = REPO_ROOT / "data" / "dataset" / "frozen" / "corpus_frozen.parquet"
-OUT_DIR = REPO_ROOT / "results" / "sensitivity"
+# Default output is a subfolder so a rerun never overwrites the tracked paper results
+# directly under results/sensitivity/ (see the provenance note above).
+OUT_DIR = REPO_ROOT / "results" / "sensitivity" / f"rerun_r{lm.CHOSEN_MIN_REAL_TOKENS}"
 BREAK_T = lm.CHOSEN_BREAK_T
 DEFAULT_THRESHOLDS = [5, 10, 15, 20, 25]
 

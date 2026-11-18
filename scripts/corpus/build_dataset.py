@@ -317,8 +317,9 @@ def main() -> None:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-b", "--break-t", type=float, default=0.5,
                     help="break threshold 0.1..1.0 (max_break_fraction); default 0.5")
-    ap.add_argument("-r", "--min-real-tokens", type=int, default=20,
-                    help="CHOSEN logic: min present-and-unbroken norm tokens; default 20")
+    ap.add_argument("-r", "--min-real-tokens", type=int, default=10,
+                    help="CHOSEN logic: min present-and-unbroken norm tokens; default 10 "
+                         "(= label_mapping.CHOSEN_MIN_REAL_TOKENS)")
     ap.add_argument("-c", "--coverage", type=float, default=None,
                     help="legacy coverage mode: min coverage at break_t (needs -m)")
     ap.add_argument("-m", "--min-tokens", type=int, default=None,

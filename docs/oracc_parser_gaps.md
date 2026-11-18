@@ -5,6 +5,18 @@ the package (repo: `github.com/shaharspencer/oracc-parser`). None currently bloc
 each has a local workaround — but they cost real debugging time and some silently affect
 data. Kept here so they're easy to find when we open issues / PRs.
 
+> **STATUS 2026-11-18: fixed upstream in oracc-parser 0.1.6** (commit `e37ff59`,
+> Zenodo record 24336925), which the corpus is now built with:
+> §1 empty-CSV crash, fixed (skipped with a warning; the empty balt CSV is also dropped
+> from Zenodo) · §2 city table, fixed (3 rows mapped + lenient lookup; verified our 3
+> recovery rules are now redundant) · §3 `to_mask`, fixed · §4 emoji, fixed · §5 genre
+> and period fallbacks, fixed (`genre_source`/`period_source`; our 11-class map ships as
+> `genre_class`, which agrees with our `genre_norm` on every corpus text; package period
+> rules agree with ours on every text) · missing `atae/saab0509`, fixed (adds 142 texts).
+> Our local workarounds are kept: they are now no-ops, and `label_mapping` must read the
+> RAW catalogue `genre` (`raw_genre`), since the parser's `genre` already falls back.
+> The `[study]` merges below remain ours by design.
+>
 > **Developer-facing version:** [`oracc_parser_report.md`](oracc_parser_report.md)
 > (2026-11-17) is the cleaned-up, self-contained report to send upstream, with
 > paste-ready table fixes. It also covers the **missing `atae/saab0509` project on

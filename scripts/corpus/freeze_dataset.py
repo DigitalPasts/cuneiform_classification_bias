@@ -3,12 +3,12 @@ FREEZE the corpus — the single self-contained artifact every model consumes.
 
 Combines, per text, the four word-level strings + the three merged labels + the
 three frozen per-task splits into one file, so downstream training (baselines,
-transformers, LLMs — including a collaborator running them elsewhere) needs NOTHING
+transformers, LLMs, possibly on another machine) needs NOTHING
 but this file: no oracc-parser, no flat cache, no re-parse.
 
 Inputs (all already produced):
-  - label_mapping.load_corpus() + add_normalized_labels()  (break_t=0.5, >=20 real
-    norm tokens -> 13,447 texts; genre/provenance/period_norm)
+  - label_mapping.load_corpus() + add_normalized_labels()  (break_t=0.5, >= 10 real
+    norm tokens = label_mapping.CHOSEN_*; genre/provenance/period_norm)
   - data/flat_cache/unicode_masked_b0.5.parquet            (mask/X-aligned unicode, §5)
   - data/dataset/splits.csv                                (per-task 80/10/10, seed 42)
 
@@ -19,7 +19,7 @@ Output (git-TRACKED so a clone has the data without regenerating):
 Columns: id, project, umbrella, transliteration, lemmatization, normalization,
 unicode_masked (word-segmented; unsegment for the "unseg_unicode" level),
 genre_norm, provenance_norm, period_norm, split_genre, split_provenance, split_period.
-All 13,447 rows are kept; a text excluded from a task has "" in that split column.
+All corpus rows are kept; a text excluded from a task has "" in that split column.
 
     PYTHONUTF8=1 python scripts/corpus/freeze_dataset.py
 """
@@ -68,13 +68,25 @@ def build() -> pd.DataFrame:
     return df[COLS].reset_index(drop=True)
 
 
+def _oracc_version() -> str:
+    import oracc_parser
+    return getattr(oracc_parser, "__version__", "?")
+
+
+def _zenodo_record() -> str:
+    import oracc_parser.settings as settings
+    return settings.zenodo_url().rstrip("/").split("/")[-1]
+
+
 def data_card(df: pd.DataFrame) -> str:
     lines = [
         "# Frozen dataset — corpus_frozen",
         "",
         f"**{len(df):,} texts.** Frozen corpus for the cuneiform editorial-bias study.",
-        "Corpus filter: `break_t=0.5`, **≥20 real normalization tokens** (see the main "
-        "worklog §2). Labels merged per `scripts/corpus/label_mapping.py` (§3); splits "
+        f"Corpus filter: `break_t={lm.CHOSEN_BREAK_T}`, "
+        f"**≥{lm.CHOSEN_MIN_REAL_TOKENS} real normalization tokens** (see the main "
+        "worklog §2). Built with oracc-parser "
+        f"{_oracc_version()} (Zenodo record {_zenodo_record()}). Labels merged per `scripts/corpus/label_mapping.py` (§3); splits "
         "are the frozen per-task stratified 80/10/10 (seed 42, §4).",
         "",
         "## Load it",

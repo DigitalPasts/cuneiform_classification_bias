@@ -115,8 +115,8 @@ def word_csv_path(project: str, text_id: str) -> Path:
 
 
 def cache_path(break_t: float, min_real_tokens: int = lm.CHOSEN_MIN_REAL_TOKENS) -> Path:
-    """Cache file for a corpus. The chosen corpus (>=20 real tokens) keeps the
-    original name; other real-token thresholds get an `_r{N}` suffix."""
+    """Cache file for a corpus. The chosen corpus (lm.CHOSEN_MIN_REAL_TOKENS real
+    tokens) keeps the plain name; other real-token thresholds get an `_r{N}` suffix."""
     suffix = "" if min_real_tokens == lm.CHOSEN_MIN_REAL_TOKENS else f"_r{min_real_tokens}"
     return CACHE_DIR / f"unicode_masked_b{break_t:.1f}{suffix}.parquet"
 

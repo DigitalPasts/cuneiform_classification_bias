@@ -2,7 +2,7 @@
 NB / Logistic-Regression baselines — how hard is each task at each word level?
 
 A difficulty probe before the transformer grid, on the chosen corpus (break_t=0.5,
->=20 real norm tokens) with the merged labels from label_mapping.py. Uses the frozen
+>= label_mapping.CHOSEN_MIN_REAL_TOKENS = 10 real norm tokens) with the merged labels from label_mapping.py. Uses the frozen
 per-task splits from make_splits.py (data/dataset/splits.csv): train on the task's TRAIN
 split, evaluate on its TEST split (val is reserved for the LLMs). The same splits are
 reused by the transformer / LLM runs, so numbers are comparable.
