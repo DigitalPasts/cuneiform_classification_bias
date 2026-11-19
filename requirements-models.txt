@@ -6,7 +6,7 @@
 # ships the MPS backend.
 
 torch>=2.2            # CUDA / MPS / CPU
-transformers>=4.48    # >=4.48 for ModernBERT (mmBERT); also needs processing_class (>=4.46)
+transformers>=5,<6    # v5 API (warmup_steps as ratio, safetensors-only saves); has ModernBERT (mmBERT)
 datasets>=2.19
 accelerate>=0.30      # required by transformers.Trainer
 sentencepiece>=0.1.99 # mDeBERTa-v3 tokenizer

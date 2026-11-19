@@ -7,8 +7,8 @@
 > numbers for the paper's Methods / Dataset sections. Kept pruned to what's
 > current — superseded decisions are removed, not archived.
 
-Last updated: **2026-11-18** (Session 6: oracc-parser 0.1.6 rebuild, real-token
-sensitivity, threshold lowered to ≥10).
+Last updated: **2026-11-19** (Session 7: model envs, tokenizer audit, smoke tests,
+chunking of long texts, chunked baselines).
 
 ---
 
@@ -25,13 +25,18 @@ the full rebuild order is in the README.
 - Run scripts with `PYTHONUTF8=1` on Windows (cuneiform in stdout). 0.1.6 removed the
   package's emoji prints, so this is no longer strictly required for oracc-parser itself.
 
-**State.** Corpus rebuilt with oracc-parser 0.1.6 (§2); threshold **lowered to ≥10 real
-norm tokens → 16,571 texts** after the sensitivity check (§6b); labels merged (§3);
-per-task **splits frozen** (§4); **corpus FROZEN** (§9); NB/LR baselines re-run (§6);
-**transformer-grid design revised** (§9: mmBERT for XLM-R, ByT5-base, LR sweep + seeds,
-per-length-band scoring, energy logging), **implemented in `scripts/models/` but not yet
-run**. **Next:** model env + tokenizer audit + smoke tests, then the grid
-(`MODEL_GRID_GUIDE.md`); MI stats (§8).
+**State.**
+- Corpus rebuilt with oracc-parser 0.1.6 (§2); threshold **lowered to ≥10 real norm
+  tokens → 16,571 texts** after the sensitivity check (§6b).
+- Labels merged (§3); per-task **splits frozen** (§4); **corpus FROZEN** (§9).
+- **Long texts chunked** at line boundaries into ≤100-word units: **30,712 units**,
+  5,671 texts split (§2b).
+- NB/LR baselines run on both the whole-text and the chunked corpus (§6).
+- **Transformer grid** (§9.1) implemented, both model envs built (mDeBERTa needs
+  transformers 4), tokenizer audit + smoke tests done (§9.2).
+- **Open:** the sweep/seed budget (`SWEEP_SCOPE`, `SEED_CELLS`).
+
+**Next:** fix the budget, run the grid (`MODEL_GRID_GUIDE.md`), then MI stats (§8).
 
 Everything is loaded in code via `label_mapping.load_corpus()` +
 `add_normalized_labels()` (instant once the flat cache exists). Rebuild the materialized
@@ -115,6 +120,80 @@ default `-r 10`; `-c/-m` is a legacy coverage-mode path kept only for exploratio
 projects on this machine) into `data/flat_cache/flat_break{t}.parquet`; the real-token
 filter is then an instant row-select. Writes `data/dataset/dataset_{tag}.csv` (metadata +
 `umbrella` column + the four level strings) and `results/figures/labels_{tag}.png`.
+
+---
+
+## 2b. Chunking long texts — DECIDED 2026-11-19 (`scripts/corpus/chunk_corpus.py`)
+
+**Why.** Every model has a fixed input limit: 512 subword tokens, 2,048 CANINE codepoints,
+ByT5 bytes. The tokenizer audit showed 9–22% of texts over 512 subword tokens, and the
+models would silently keep only the beginning. Instead, long texts are **cut in advance**
+into pieces that fit, and each piece is its own unit carrying its parent's labels. This
+is also a realistic task: fragmentary tablets still need attribution.
+
+**Rules.**
+- **Unit = tablet lines.** All four levels have identical line breaks, so chunk
+  boundaries are identical at every level. Word counts per line differ between levels
+  in ~22% of texts, so word-based cuts would not align.
+- **Cap = 100 normalization words** (incl. `X`/masks). A longer text is cut into
+  n = ceil(words / 100) contiguous, near-equal parts at line boundaries, so 130 words
+  become 2 × ~65, not 100 + 30. n is raised if a part still exceeds the cap. A single
+  line over the cap is split into near-equal word runs; this happened 5 times.
+- **Each chunk must pass the corpus filter** (≥10 real tokens); shorter chunks are
+  dropped (760). If no chunk of a text passes, the text is kept whole (80 texts), so no
+  text leaves the corpus.
+- **Labels and frozen per-task splits are inherited**, so all chunks of a text are in
+  the same split (asserted in `chunk_corpus.py` and the grid's offline tests).
+
+**Cap choice.** Measured by tokenizing every chunk with every model as trained (with vocab
+extension; `scripts/models/calibrate_chunk_cap.py` →
+`data/dataset/chunked/cap_calibration.csv`). Criterion: ≤1% of chunks over any model's
+limit at any level. The binding cell is **ByT5 on unsegmented unicode** (4 UTF-8 bytes
+per sign); the subword models on transliteration/unicode come next. Lemmatization,
+normalization, CANINE and CAMeLBERT never bind. Worst cell per option:
+
+| option | texts split | units | chunks dropped | worst cell over limit |
+|---|---:|---:|---:|---|
+| cap 80, ByT5 1,024 | 7,190 (43%) | 35,957 | 1,340 | 0.54% (0.20% of tokens lost) |
+| **cap 100, ByT5 2,048 (chosen)** | 5,671 (34%) | 30,712 | 760 | ≤0.4% (subword unicode/translit.); ByT5 0.02% |
+| cap 120, ByT5 2,048 | 4,546 (27%) | 27,355 | 471 | 2.8% (0.7% of tokens lost) |
+
+ByT5 at 1,024 with cap 100 would truncate 3.9% of unicode chunks, hence 2,048 (batch
+2 × accumulation 8, no gradient checkpointing; §9.2).
+
+**Result** (`data/dataset/chunked/`: `corpus_chunked.parquet` [git-tracked],
+`CHUNK_CARD.md`, `chunking_by_label.csv`, `chunking_by_split.csv`):
+16,571 texts → **30,712 units**; **5,671 texts split (34.2%)** into 19,812 chunks
+(median 2, mean 3.5, max 73 per text; 3,024 into 2, 995 into 3, 1,364 into 4+).
+
+**Which texts were split (paper material).** Splitting is very uneven across classes,
+because text length is:
+- **period:** Parthian 95.5% of texts split, Hellenistic 70.3%, Achaemenid 46.7%,
+  Neo-Assyrian 38.0%, vs Neo-Babylonian 16.8%, Old Babylonian 14.4%, Old Assyrian 11.5%.
+- **genre:** Ritual/Incantation 69.8%, Literary 67.0%, Laws 60.4%, Scholarly 56.6%, vs
+  Administrative 15.2%; Legal 33.8%, Letter 36.4%.
+- **provenance:** Kutha 86.1%, Byblos 81.9%, Huzirina 65.4%, Babylon 57.3%, vs Tell
+  Rimah 4.0%, Guzana 4.1%, Šibaniba 5.1%.
+
+Consequence: **unit-level class balance shifts toward long-text classes.** For example,
+Hellenistic is 7.8% of period texts but 14.2% of units, Parthian 0.7% → 2.9%, and
+Administrative 24.2% of genre texts → 16.2% of units. Training therefore sees long-text
+classes more often than the text counts suggest, and chunk-level test scores weight
+them more. **Not rebalanced** (decided 2026-11-19): the chunked baselines show no cost at
+the text level (§6), so chunks are not loss-weighted by 1/n_chunks.
+
+**Figure:** `scripts/analysis/chunking_figure.py` →
+`results/figures/chunking_class_shift.{png,pdf}`. For each class, its share of the task's
+texts before vs units after chunking (dumbbell, log scale), plus the % of its texts split.
+
+**Scoring.** Every model is scored at both units:
+- **chunk:** each unit as an independent text (the fragment-attribution task);
+- **text:** the chunk class probabilities averaged per `parent_id`, then argmax
+  (comparable with the unchunked corpus and the earlier baselines).
+
+LR selection and early stopping use chunk-level VAL macro-F1. Length bands
+(`score_length_bands.py`) band chunks by their own real tokens and texts by the
+whole-text real tokens.
 
 ---
 
@@ -256,6 +335,49 @@ but the macro-F1 ranking is mixed. The
 not directly comparable with the earlier ≥20 baselines (different test sets: the ≥10
 test split includes 10–19-token texts).
 
+**Chunked rerun** (`baseline_clf.py --chunked` → `results/baselines/chunked/`; §2b). Train
+and test on the 30,712 chunks; score per chunk, and per text (chunk `predict_proba`
+averaged per parent). Same vectorizers and splits. TEST accuracy / macro-F1:
+```
+task        level            unit   maj    NB acc/f1M     LR acc/f1M
+genre       transliteration  chunk  0.198  0.798/0.663    0.873/0.669
+genre       transliteration  text   0.249  0.797/0.650    0.877/0.652
+genre       lemmatization    chunk  0.198  0.820/0.689    0.881/0.674
+genre       lemmatization    text   0.249  0.827/0.673    0.886/0.653
+genre       normalization    chunk  0.198  0.814/0.682    0.879/0.669
+genre       normalization    text   0.249  0.812/0.662    0.882/0.636
+genre       unseg_unicode    chunk  0.198  0.835/0.713    0.893/0.694
+genre       unseg_unicode    text   0.249  0.833/0.686    0.900/0.717
+provenance  transliteration  chunk  0.322  0.626/0.360    0.774/0.385
+provenance  transliteration  text   0.339  0.614/0.368    0.770/0.393
+provenance  lemmatization    chunk  0.322  0.608/0.369    0.752/0.356
+provenance  lemmatization    text   0.339  0.613/0.379    0.755/0.368
+provenance  normalization    chunk  0.322  0.612/0.389    0.766/0.423
+provenance  normalization    text   0.339  0.608/0.391    0.781/0.443
+provenance  unseg_unicode    chunk  0.322  0.667/0.401    0.783/0.377
+provenance  unseg_unicode    text   0.339  0.671/0.394    0.781/0.383
+period      transliteration  chunk  0.448  0.802/0.666    0.872/0.748
+period      transliteration  text   0.460  0.857/0.705    0.892/0.777
+period      lemmatization    chunk  0.448  0.770/0.642    0.861/0.751
+period      lemmatization    text   0.460  0.818/0.670    0.894/0.781
+period      normalization    chunk  0.448  0.806/0.672    0.877/0.771
+period      normalization    text   0.460  0.852/0.695    0.903/0.791
+period      unseg_unicode    chunk  0.448  0.805/0.709    0.885/0.771
+period      unseg_unicode    text   0.460  0.848/0.721    0.907/0.796
+```
+**Reading:** text-level scores vs the unchunked baselines above (same 1,638 / 1,418 / 1,599
+test texts):
+- **Accuracy** is up slightly in 23 of 24 cells (+.001 to +.019; LR
+  provenance/unicode −.001).
+- **LR macro-F1** is up in all 12 cells (+.001 to +.067, mean +.028; e.g.
+  genre/transliteration .614 → .652, provenance/normalization .393 → .443).
+- **NB macro-F1** is mixed: it is **down .019–.032 on provenance at every level**
+  (smaller cities lose recall), and within −.006 to +.015 elsewhere.
+
+So chunking costs nothing at the text level, and helps LR. At the chunk level, scores
+are lower than at the text level for period (NB −.04 to −.05 accuracy) and similar for
+genre and provenance. The transformer grid reports both units the same way.
+
 ---
 
 ## 6b. Real-token threshold sensitivity — `scripts/analysis/sensitivity_real_tokens.py`
@@ -343,6 +465,7 @@ cuneiform_classification_bias\
                unicode_masked.py   # mask/X-aligned unicode rebuild (§5; -r for other thresholds)
                make_splits.py      # per-task 80/10/10 splits (§4)
                freeze_dataset.py   # -> data/dataset/frozen/ (self-contained artifact, §9)
+               chunk_corpus.py     # -> data/dataset/chunked/ (long texts cut at lines, §2b)
     labels/    genre_recovery.py   # DRAFTS genre_mapping.csv (don't overwrite user edits!)
                blank_review.py     # per-project review of still-unrecovered genre/provenance
                unmapped_cities.py  # inspect CITY NOT MAPPED YET -> raw cities
@@ -350,15 +473,17 @@ cuneiform_classification_bias\
                label_figure.py     # 2x2 normalized-label figure
                baseline_clf.py     # NB/LR difficulty probe (§6)
                sensitivity_real_tokens.py  # real-token threshold sensitivity (§6b)
-    models/    config, data, modeling, tokenizer_audit, train, run_grid   # transformer grid (§9)
+    models/    config, data, modeling, tokenizer_audit, calibrate_chunk_cap, train, run_grid,
+               score_length_bands, energy   # transformer grid (§9)
   data/                 # mostly gitignored; git-tracked: label_maps/*, dataset/{splits.csv,frozen/}
     census/       data_validation_per_text.csv (+ summary.txt)
     flat_cache/   flat_break0.5.parquet, unicode_masked_b0.5.parquet (+ _r5 for the sensitivity check)
     label_maps/   genre_mapping.csv (USER-EDITED; +.bak, +additions)  [tracked]
     label_review/ provenance_cities / *_distribution / *_blank_* / *_unmapped_* / ...
-    dataset/      dataset_b0.5_r10_norm.csv, splits.csv [tracked], frozen/ [TRACKED: corpus_frozen.parquet + DATA_CARD.md]
+    dataset/      dataset_b0.5_r10_norm.csv, splits.csv [tracked], frozen/ [TRACKED: corpus_frozen.parquet + DATA_CARD.md],
+                  chunked/ [TRACKED: corpus_chunked.parquet, CHUNK_CARD.md, chunking_by_*.csv, cap_calibration.csv]
   results/              # gitignored except sensitivity/
-    baselines/    summary.csv, perclass/        # NB/LR (§6)
+    baselines/    summary.csv, perclass/, chunked/   # NB/LR (§6)
     sensitivity/  real_tokens_*.csv, length_bands_*.csv  [TRACKED; ≥20 reference, §6b]
     models/       summary.csv, tokenizer_audit.csv, <cell>.json  # transformer grid
     figures/      label_figure_b0.5_r10_norm.png/pdf, labels_b0.5_r10_norm.png
@@ -375,9 +500,9 @@ parquet + torch/transformers.)
 **Next steps.** Done: ~~data~~, ~~census~~, ~~corpus threshold~~ (revised to ≥10),
 ~~label merges~~, ~~splits~~, ~~unicode fix~~, ~~baselines~~, ~~sensitivity~~, ~~freeze~~,
 ~~oracc-parser 0.1.6 rebuild~~.
-1. Create the `oracc_models` env, run the tokenizer audit and the smoke tests
-   (`MODEL_GRID_GUIDE.md` steps 0–2), fix the sweep/seed scope from the measured
-   wall-clock (`run_grid.py --plan`), then run the transformer grid locally.
+1. Fix the sweep/seed scope from the measured wall-clock (`run_grid.py --plan`), then
+   run the transformer grid locally. Envs, audit, chunking and smoke tests are done
+   (§2b, §9.2).
 2. CPU-only **mutual-information** stats (paper §5), incl. the leakage angles in §3.
 3. Optional: cross-project (held-out project) evaluation — now with a citable
    precedent (publication-held-out validation in the Deep Past survey, §9).
@@ -407,8 +532,8 @@ the grid is run **locally** (RTX 4090, 24 GB, CUDA). `MODEL_GRID_GUIDE.md` (form
   first), `train.py` (one cell via HF Trainer, early-stop on val macro-F1, TEST metrics),
   `run_grid.py` (resumable grid → `results/models/summary.csv`).
   `requirements-models.txt` for deps.
-- **Not yet run/verified:** the data loader was tested (splits + label ids + unsegment);
-  the training scripts are only syntax-checked. Smoke-test one cell first (guide step 2).
+- The models train on the **chunked** corpus (§2b; `config.DATASET`) and are scored per
+  chunk and per text. Env, audit and smoke-test findings: §9.2.
 
 ### 9.1 Grid design — DECIDED 2026-11-18 (supersedes the July plan's lineup)
 
@@ -460,10 +585,10 @@ Future work). Note even base is larger than the subword models — state it in t
   power sampling or similar), reported with the results — as the Deep Past survey
   recommends for humanities-facing systems.
 - Cross-project (held-out project) evaluation stays **optional**.
-- Implementation notes: mmBERT needs a `transformers` version with ModernBERT support
-  (bump `requirements-models.txt`, currently `>=4.44`); ByT5-base on the 4090 likely needs
-  bf16 + gradient checkpointing; `max_len` per family (512 subword / 2048 CANINE / 1024
-  ByT5) to be confirmed against the tokenizer audit's truncation numbers.
+- Implementation notes (resolved in §2b/§9.2): mmBERT runs under transformers 5;
+  `max_len` is 512 subword / 2,048 CANINE / 2,048 ByT5, with long texts chunked so that
+  ≤0.4% of units exceed any limit. ByT5-base fits in bf16 **without** gradient
+  checkpointing (batch 2 × accumulation 8).
 
 **Related work picked up in this review** (fresh lit pass for the paper):
 - La Rosa, Choi & Siu (MRL 2026), *What Improves Akkadian Machine Translation, and What
@@ -480,3 +605,74 @@ Future work). Note even base is larger than the subword models — state it in t
   an extended sign vocabulary doing restoration + period/genre/provenience attribution —
   i.e. our task. **Unverified** (page now requires login, no paper found); track down
   before submission, a reviewer may raise it.
+
+### 9.2 Model env + implementation findings (2026-11-19)
+
+**Two envs.** `oracc_models` (torch 2.11.0+cu128, **transformers 5.23.0**;
+`requirements-models.txt`) runs mmBERT, CAMeLBERT, CANINE and ByT5.
+`oracc_models_t4` (same torch, **transformers 4.57.6**; `requirements-models-t4.txt`)
+runs **mDeBERTa only**. `train.py` refuses a model whose `transformers` requirement
+(config) isn't met, and `run_grid.py` skips it with a message, so each model is run from
+its own env. Disk: each env ≈5 GB; `conda env remove -n oracc_models_t4` deletes only
+that env once mDeBERTa is done.
+
+**mDeBERTa diverges under transformers 5.** In fp32, the forward pass is NaN after one
+optimizer step. This also happens on CPU, without bf16, without vocab extension, at
+every level and with plain AdamW. With torch held constant, the identical loop under
+4.57.6 trains normally (loss 2.28 → 0.7–1.0 over 150 steps, twice). One-epoch smoke run
+(period × unseg_unicode, unchunked): macro-F1 **.377** under v4, vs .07 (diverged)
+under v5. Not reported upstream yet.
+
+**transformers 5 API changes handled** (`train.py`/`modeling.py` work under both v4 and
+v5):
+- `warmup_ratio` was removed; `warmup_steps` takes a float as a ratio. Under v4 a float
+  `warmup_steps` silently means ~0 warmup, hence the version switch in `_version_args`.
+- Gradient checkpointing is now `activation_checkpointing`.
+- Checkpoints are safetensors-only: the ByT5 wrapper's `state_dict` drops the tied
+  embedding alias and makes strided tensors contiguous; `_keys_to_ignore_on_save` and
+  `tie_weights` are needed for the best-model reload.
+
+**Vocab extension fixed** (`modeling.maybe_extend_vocab`), from the tokenizer audit:
+- A word is added if the tokenizer splits it into >1 piece **or maps it to UNK**. Before,
+  CAMeLBERT's single-UNK cuneiform words were never added; with the fix, its unicode UNK
+  rate is 68.6% → 0%.
+- Words are added as **`AddedToken(single_word=True)`**. By default added tokens also
+  matched *inside* longer words and mangled mDeBERTa's segmentation; with the fix,
+  normalization tokens/word are 2.09 → 1.75.
+- New rows are **mean-initialised**. mDeBERTa's embedding matrix has 251,000 rows but its
+  tokenizer 250,102 entries, so new ids landed on untrained padding rows.
+
+**Two length tables, two purposes.**
+- `results/models/tokenizer_audit.csv` (rerun on the chunked corpus) measures the
+  **native** tokenizers: the paper's tokenizer-coverage table. UNK on unicode: mDeBERTa
+  40%, CAMeLBERT 62%. mmBERT has 0% UNK but fertility 3.85, so natively 32% of unicode
+  chunks exceed 512.
+- `data/dataset/chunked/cap_calibration.csv` measures the tokenizers **as trained**
+  (vocab extension fitted on genre train). That is what the models actually truncate:
+  ≤0.39% of chunks in every model × level.
+- The unchunked native audit is not kept in the repo.
+
+**mmBERT** (Gemma-2 tokenizer, no UNK) falls back to raw bytes only on cuneiform
+(73% of unicode tokens natively; 0% after extension) and on `⸣` in transliteration
+(6.3%). Its limit stays 512 like the other subword models; chunking (§2b) makes that
+sufficient.
+
+**ByT5 memory** (worst case: every sequence at full length, bf16, AdamW; RTX 4090 24 GB):
+
+| max_len | batch | grad ckpt | peak | ms/sequence |
+|---:|---:|---|---:|---:|
+| 1,024 | 4 | on | 7.1 GiB | 74 |
+| 1,024 | 4 | off | 15.8 GiB | 57 |
+| 2,048 | 4 | on | 8.1 GiB | 184 |
+| **2,048** | **2** | **off** | **17.2 GiB** | **153** |
+| 2,048 | 4 | off | >24 GiB (spills) | 3,555 |
+
+**Chosen: max_len 2,048, batch 2 × accumulation 8, no gradient checkpointing** (§2b).
+Every model has effective batch 16, and none uses checkpointing. Checkpointing doesn't
+change the computation (activations are recomputed with the same RNG state), only memory
+and runtime/energy, so leaving it off keeps ByT5's reported cost comparable.
+
+**Windows caveat:** past 24 GiB the driver silently spills GPU memory into system RAM
+(no OOM error) and runs 40–100× slower; an oversized batch looks like a hung run. NVIDIA
+Control Panel → "CUDA – Sysmem Fallback Policy" → "Prefer No Sysmem Fallback" turns
+that into a normal OOM.

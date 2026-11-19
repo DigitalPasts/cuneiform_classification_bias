@@ -26,9 +26,17 @@ of what the paper interrogates, and it is exactly what the transformers will see
     PYTHONUTF8=1 python scripts/corpus/make_splits.py       # once, freezes data/dataset/splits.csv
     PYTHONUTF8=1 python scripts/corpus/unicode_masked.py     # once, builds the aligned unicode
     PYTHONUTF8=1 python scripts/analysis/baseline_clf.py
+    PYTHONUTF8=1 python scripts/analysis/baseline_clf.py --chunked   # worklog §2b
+
+--chunked: train/test on the CHUNKED corpus (data/dataset/chunked/corpus_chunked.parquet:
+long texts cut at line boundaries into units that fit the transformers' input limits,
+each with its parent's labels + split), the same units the transformer grid uses. Scores
+are reported per chunk (unit="chunk") and per text (unit="text": each text's chunk class
+probabilities averaged, argmax). Writes results/baselines/chunked/.
 """
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -53,6 +61,7 @@ from unicode_masked import unsegment
 SPLITS_CSV = REPO_ROOT / "data" / "dataset" / "splits.csv"
 UNI_CACHE = REPO_ROOT / "data" / "flat_cache" / f"unicode_masked_b{lm.CHOSEN_BREAK_T:.1f}.parquet"
 OUT_DIR = REPO_ROOT / "results" / "baselines"
+CHUNKED = REPO_ROOT / "data" / "dataset" / "chunked" / "corpus_chunked.parquet"
 
 SEED = 42
 NGRAM = (1, 3)
@@ -95,6 +104,7 @@ def run_cell(task: str, level: str, df: pd.DataFrame) -> tuple[list[dict], pd.Da
     maj_label = ytr.value_counts().idxmax()
     maj_acc = float((yte == maj_label).mean())
 
+    has_parent = "parent_id" in d.columns
     rows, perclass = [], None
     for model_tag, tfidf, clf in (
         ("nb", False, MultinomialNB()),
@@ -106,14 +116,20 @@ def run_cell(task: str, level: str, df: pd.DataFrame) -> tuple[list[dict], pd.Da
         clf.fit(Xtr, ytr)
         pred = clf.predict(Xte)
 
-        rows.append({
-            "task": task, "level": level, "model": model_tag,
-            "n_train": len(tr), "n_test": len(te), "n_classes": len(classes),
-            "n_features": Xtr.shape[1], "majority_acc": maj_acc,
-            "accuracy": accuracy_score(yte, pred),
-            "f1_macro": f1_score(yte, pred, average="macro", zero_division=0),
-            "f1_weighted": f1_score(yte, pred, average="weighted", zero_division=0),
-        })
+        base = {"task": task, "level": level, "model": model_tag,
+                "n_train": len(tr), "n_classes": len(classes),
+                "n_features": Xtr.shape[1]}
+        rows.append({**base, "unit": "chunk" if has_parent else "text", "n_test": len(te),
+                     "majority_acc": maj_acc, **_scores(yte, pred)})
+        if has_parent:   # text level: mean chunk probabilities per parent text
+            proba = pd.DataFrame(clf.predict_proba(Xte), columns=clf.classes_,
+                                 index=te.index)
+            mean = proba.groupby(te["parent_id"]).mean()
+            tgold = te.groupby("parent_id")[label_col].first().loc[mean.index]
+            tpred = mean.idxmax(axis=1)
+            rows.append({**base, "unit": "text", "n_test": len(mean),
+                         "majority_acc": float((tgold == maj_label).mean()),
+                         **_scores(tgold, tpred)})
         if model_tag == "lr":
             p, r, f, s = precision_recall_fscore_support(
                 yte, pred, labels=classes, average=None, zero_division=0)
@@ -122,12 +138,17 @@ def run_cell(task: str, level: str, df: pd.DataFrame) -> tuple[list[dict], pd.Da
     return rows, perclass
 
 
-def main() -> None:
+def _scores(gold, pred) -> dict:
+    return {"accuracy": accuracy_score(gold, pred),
+            "f1_macro": f1_score(gold, pred, average="macro", zero_division=0),
+            "f1_weighted": f1_score(gold, pred, average="weighted", zero_division=0)}
+
+
+def load_unchunked() -> pd.DataFrame:
     if not SPLITS_CSV.exists():
         sys.exit(f"{SPLITS_CSV} missing — run scripts/corpus/make_splits.py first.")
     if not UNI_CACHE.exists():
         sys.exit(f"{UNI_CACHE} missing — run scripts/corpus/unicode_masked.py first.")
-
     print("Loading corpus + labels + splits + aligned unicode ...")
     corp = lm.add_normalized_labels(lm.load_corpus())
     splits = pd.read_csv(SPLITS_CSV, dtype=str, keep_default_na=False)
@@ -135,25 +156,42 @@ def main() -> None:
     df = corp.merge(splits, on="id", how="left").merge(uni, on="id", how="left")
     df["unicode_masked"] = df["unicode_masked"].fillna("")
     print(f"  {len(df):,} texts\n")
+    return df
 
-    (OUT_DIR / "perclass").mkdir(parents=True, exist_ok=True)
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--chunked", action="store_true",
+                    help="use the chunked corpus (chunk- and text-level scores)")
+    args = ap.parse_args()
+    out_dir = OUT_DIR / "chunked" if args.chunked else OUT_DIR
+    if args.chunked:
+        if not CHUNKED.exists():
+            sys.exit(f"{CHUNKED} missing — run scripts/corpus/chunk_corpus.py first.")
+        df = pd.read_parquet(CHUNKED)
+        print(f"Chunked corpus: {len(df):,} units from {df['parent_id'].nunique():,} texts\n")
+    else:
+        df = load_unchunked()
+
+    (out_dir / "perclass").mkdir(parents=True, exist_ok=True)
     summary = []
     for task in TASK_LABEL:
         for level in LEVELS:
             rows, perclass = run_cell(task, level, df)
             summary.extend(rows)
-            perclass.to_csv(OUT_DIR / "perclass" / f"lr_{task}_{level}.csv",
+            perclass.to_csv(out_dir / "perclass" / f"lr_{task}_{level}.csv",
                             encoding="utf-8")
-            r = {x["model"]: x for x in rows}
-            print(f"{task:11} {level:16} cls={rows[0]['n_classes']:>2} "
-                  f"maj={rows[0]['majority_acc']:.3f} | "
-                  f"NB acc={r['nb']['accuracy']:.3f} f1M={r['nb']['f1_macro']:.3f} | "
-                  f"LR acc={r['lr']['accuracy']:.3f} f1M={r['lr']['f1_macro']:.3f}")
+            for unit in dict.fromkeys(x["unit"] for x in rows):
+                r = {x["model"]: x for x in rows if x["unit"] == unit}
+                print(f"{task:11} {level:16} {unit:5} cls={r['nb']['n_classes']:>2} "
+                      f"maj={r['nb']['majority_acc']:.3f} | "
+                      f"NB acc={r['nb']['accuracy']:.3f} f1M={r['nb']['f1_macro']:.3f} | "
+                      f"LR acc={r['lr']['accuracy']:.3f} f1M={r['lr']['f1_macro']:.3f}")
         print()
 
     out = pd.DataFrame(summary)
-    out.to_csv(OUT_DIR / "summary.csv", index=False, encoding="utf-8")
-    print(f"Wrote {OUT_DIR / 'summary.csv'}  and per-class tables in {OUT_DIR / 'perclass'}")
+    out.to_csv(out_dir / "summary.csv", index=False, encoding="utf-8")
+    print(f"Wrote {out_dir / 'summary.csv'}  and per-class tables in {out_dir / 'perclass'}")
 
 
 if __name__ == "__main__":

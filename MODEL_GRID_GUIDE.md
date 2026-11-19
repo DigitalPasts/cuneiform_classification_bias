@@ -1,29 +1,41 @@
 # Model-grid guide — running the transformer grid
 
-How to run the transformer grid (model × word level × task) on the frozen corpus. The
+How to run the transformer grid (model × word level × task) on the chunked corpus. The
 grid runs locally on the lab workstation (NVIDIA RTX 4090, 24 GB, CUDA); the code is
 device-agnostic, so the same commands work on Apple Silicon (MPS), CPU or Colab.
 
-The grid needs **only** the frozen dataset and PyTorch/Transformers: no oracc-parser, no
-ORACC data, no re-parsing.
+The grid needs **only** the chunked dataset (plus the frozen one, for text-level
+scoring) and PyTorch/Transformers: no oracc-parser, no ORACC data, no re-parsing.
 
 Background reading (in `docs/`): `worklog.md` (current state: corpus, labels, splits,
 baselines, sensitivity; **§9.1 = the current grid design**), `fable_suggestions_130726.md`
 (the July plan: tokenizer handling, truncation, statistics; its model lineup is
-superseded by worklog §9.1) and `data/dataset/frozen/DATA_CARD.md` (the dataset).
+superseded by worklog §9.1), `data/dataset/frozen/DATA_CARD.md` (the dataset) and
+`data/dataset/chunked/CHUNK_CARD.md` (the chunking, worklog §2b). Env and implementation
+findings: worklog §9.2.
 
-> **Status (2026-11-18): implemented, not yet run.** `scripts/models/` implements the
-> decided grid (worklog §9.1). The bookkeeping (LR selection, seed aggregation, summaries,
-> length-band scoring) is tested offline with fake runs, and the energy meter on this
-> GPU at idle. **No training has run yet**: the torch env doesn't exist and the smoke
-> test (step 2) is the first real check.
+> **Status (2026-11-19): envs built, smoke-tested, grid not yet run.** Both envs exist
+> (step 0); the tokenizer audit and one-epoch smoke runs of every model are done
+> (worklog §9.2). Long texts are now chunked (worklog §2b). The bookkeeping (chunked
+> loader, text-level aggregation, LR selection, seed aggregation, length bands) is tested
+> offline. **Open:** the sweep/seed budget (`SWEEP_SCOPE`, `SEED_CELLS`).
 
 ## The data
 
-One self-contained file: **`data/dataset/frozen/corpus_frozen.parquet`**. Each row has
-the four word levels, the three task labels and the three **frozen per-task 80/10/10
-splits**. Use the splits exactly: the NB/LR baselines use the same ones, so the numbers
-are comparable. Corpus size, classes and split sizes are in `DATA_CARD.md`.
+The models train on **`data/dataset/chunked/corpus_chunked.parquet`** (`config.DATASET`),
+derived from the frozen corpus `data/dataset/frozen/corpus_frozen.parquet` by
+`scripts/corpus/chunk_corpus.py`. Texts longer than 100 normalization words are cut at
+line boundaries into near-equal chunks, so nothing is truncated by the models (≤0.4% of
+chunks exceed any model's limit). Each chunk is one unit with its parent's labels and
+**frozen per-task 80/10/10 split**, so all chunks of a text are in the same split.
+16,571 texts → 30,712 units; 5,671 texts split. Details and per-class distributions:
+`CHUNK_CARD.md` and worklog §2b.
+
+Every run is scored twice: per **chunk**, and per **text** (the chunk class
+probabilities averaged over each `parent_id`, then argmax). LR selection and early
+stopping use chunk-level VAL macro-F1. The NB/LR baselines have a matching `--chunked`
+run (`results/baselines/chunked/`). Set `config.DATASET = config.FROZEN` to train on
+whole texts instead.
 
 ## The model code (`scripts/models/`)
 
@@ -35,18 +47,20 @@ the `EXTEND_VOCAB` / `KEEP_CHECKPOINTS` switches. Edit them there, not in the sc
 | file | what it does |
 |---|---|
 | `config.py` | the grid, sweep/seed protocol and all hyperparameters (**edit here**) |
-| `data.py` | loads the frozen dataset → per (task, level) train/val/test (+ text ids) |
+| `data.py` | loads the chunked dataset → per (task, level) train/val/test (+ unit ids); chunk → text aggregation |
 | `modeling.py` | builds each model/tokenizer; ByT5 encoder head; subword vocab extension |
 | `tokenizer_audit.py` | fertility / UNK rate / sequence-length table (**run first, CPU-only**) |
+| `calibrate_chunk_cap.py` | how many chunks exceed each model's limit at a given chunk cap (CPU) |
 | `train.py` | fine-tunes ONE run (model × level × task × LR × seed), logs runtime + GPU energy |
 | `run_grid.py` | LR sweep → selection on VAL → seeds; resumable; `--plan` counts runs |
 | `score_length_bands.py` | per-length-band test scores from the saved predictions |
 | `energy.py` | wall-clock + GPU energy (NVML counter) per run |
 
-Outputs (`results/models/`): `runs/<tag>.json` + `runs/<tag>_test_preds.csv` per run;
-`runs.csv` (all runs), `selected_lr.csv`, `summary.csv` (per cell at the selected LR,
-mean ± sd over seeds, plus runtime/energy), `length_bands_runs.csv`,
-`length_bands_summary.csv`, `tokenizer_audit.csv`.
+Outputs (`results/models/`): per run `runs/<tag>.json`, `runs/<tag>_test_preds.csv`
+(per chunk) and `runs/<tag>_test_text_preds.csv` (per text); `runs.csv` (all runs),
+`selected_lr.csv`, `summary.csv` (per cell at the selected LR, mean ± sd over seeds, chunk-
+and text-level metrics, runtime/energy), `length_bands_runs.csv`,
+`length_bands_summary.csv` (both units), `tokenizer_audit.csv`.
 
 Models (decided, worklog §9.1): **mDeBERTa-v3-base**, **mmBERT-base** (replaces XLM-R),
 **CAMeLBERT-mix**, **CANINE-c**, **ByT5-base** (encoder + mean-pool head; base only, ByT5
@@ -60,8 +74,11 @@ recipe, model-family comparisons on Akkadian can be artefacts of the learning ra
 
 ## Run order
 
-**0. Environment.** Use a separate env from the data pipeline's `oracc_bias`, so the
-torch stack doesn't touch it:
+**0. Environments.** Two envs, both separate from the data pipeline's `oracc_bias`:
+- `oracc_models` (transformers 5): mmBERT, CAMeLBERT, CANINE, ByT5;
+- `oracc_models_t4` (transformers 4): **mDeBERTa only**. Under transformers 5,
+  mDeBERTa's training diverges to NaN (worklog §9.2). `train.py` refuses to run a model
+  in the wrong env, and `run_grid.py` skips it.
 ```bash
 conda create -n oracc_models python=3.12 -y
 conda activate oracc_models
@@ -69,7 +86,11 @@ conda activate oracc_models
 pip install torch --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements-models.txt
 python -c "import torch; print(torch.__version__, torch.cuda.is_available())"   # expect True
-python -c "import pandas as pd; print(pd.read_parquet('data/dataset/frozen/corpus_frozen.parquet').shape)"
+
+conda create -n oracc_models_t4 python=3.12 -y      # the same, with the v4 requirements
+conda activate oracc_models_t4
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements-models-t4.txt
 ```
 On Windows, also `set PYTHONUTF8=1` (cuneiform text in logs).
 
@@ -88,9 +109,11 @@ gives the per-run wall-clock for budgeting). A run with `--epochs` writes to
 ```bash
 python scripts/models/train.py --model camelbert --task period --level normalization --epochs 1
 python scripts/models/train.py --model byt5 --task period --level unseg_unicode --epochs 1
+# in oracc_models_t4:
+python scripts/models/train.py --model mdeberta --task period --level unseg_unicode --epochs 1
 ```
-Confirm it prints `device=cuda`, a GPU energy figure, and writes the JSON + predictions
-CSV. Run ByT5 on `unseg_unicode` (the longest inputs) to check memory.
+Confirm it prints `device=cuda`, a GPU energy figure, and writes the JSON + both
+prediction CSVs. Run ByT5 on `unseg_unicode` (the longest inputs) to check memory.
 
 **3. Budget, then run the grid.** `--plan` counts the runs (no training). With the
 defaults (`SWEEP_SCOPE="per_cell"`, 3 LRs, 3 seeds on every cell) the full grid is
@@ -99,10 +122,12 @@ defaults (`SWEEP_SCOPE="per_cell"`, 3 LRs, 3 seeds on every cell) the full grid 
 (sweep on `SWEEP_TASK` only) and `SEED_CELLS` (extra seeds on headline cells only).
 ```bash
 python scripts/models/run_grid.py --plan
-python scripts/models/run_grid.py --models mdeberta mmbert camelbert   # fast ones first
+python scripts/models/run_grid.py --models mmbert camelbert           # oracc_models
+python scripts/models/run_grid.py --models mdeberta                  # oracc_models_t4
 python scripts/models/run_grid.py --models canine
 python scripts/models/run_grid.py --models byt5
 ```
+Both envs write to the same `results/models/runs/`; run `--summary-only` from either.
 Resumable: finished runs (`runs/<tag>.json`) are skipped. Per model it runs the LR sweep
 (seed `SEEDS[0]`), selects each cell's LR on **VAL** macro-F1, then runs the other
 seeds at that LR. `--phase sweep|seeds` runs one phase only.
@@ -115,15 +140,24 @@ python scripts/models/score_length_bands.py           # length_bands_*.csv
 
 ## Device / memory notes
 
-- **CUDA (RTX 4090, 24 GB):** not yet tested on this card. bf16 is on by default
-  (`BF16`); ByT5-base runs with gradient checkpointing, batch 4 × accumulation 4. If a
-  model OOMs, lower its `batch` and raise `grad_accum` in `config.py` (same effective
-  batch) rather than dropping to ByT5-small.
+- **CUDA (RTX 4090, 24 GB):** bf16 is on by default (`BF16`). Every model trains with
+  effective batch 16 and **no gradient checkpointing**. ByT5-base uses batch 2 ×
+  accumulation 8 at 2,048 bytes, with a 17.2 GiB worst-case peak (worklog §9.2). If a model
+  OOMs, lower its `batch` and raise `grad_accum` in `config.py` (same effective batch)
+  rather than dropping to ByT5-small.
+- **Windows:** past 24 GiB the driver silently spills GPU memory into system RAM and
+  runs 40–100× slower, so an oversized batch looks like a hang. Set NVIDIA Control Panel →
+  "CUDA – Sysmem Fallback Policy" → "Prefer No Sysmem Fallback" to get an OOM error
+  instead.
 - **Energy** is the NVML counter for the whole GPU: run nothing else on the card while
   the grid runs. Needs `nvidia-ml-py` (in `requirements-models.txt`).
-- **mmBERT** needs `transformers>=4.48` (ModernBERT); `requirements-models.txt` pins it.
-- **ByT5** works on bytes; cuneiform is 4 bytes/sign, so sequences are long. `max_len` is
-  capped at 1024 by default (see the audit for how much that truncates).
+- **transformers versions:** the code runs under v5 (`oracc_models`: 5.23.0) and v4
+  (`oracc_models_t4`: 4.57.6), switching the `TrainingArguments` names by version
+  (`train._version_args`). mmBERT needs v5 (ModernBERT); mDeBERTa needs v4. Under v5,
+  ByT5's checkpoints are safetensors-only: the wrapper's `state_dict` drops the tied
+  embedding alias and makes strided tensors contiguous so they can be saved.
+- **ByT5** works on bytes; cuneiform is 4 bytes/sign, so sequences are long, hence
+  `max_len` 2,048 (chosen with the chunk cap, worklog §2b).
 - **Apple Silicon:** `export PYTORCH_ENABLE_MPS_FALLBACK=1` before every run.
 - **DeBERTa-v3** needs `sentencepiece` (in the requirements). **ByT5** uses a custom
   encoder + mean-pool classification head (`modeling.ByT5ForSequenceClassification`).
@@ -138,17 +172,19 @@ Keep `docs/worklog_models.md` (a template) up to date while the grid runs. What 
 paper needs:
 
 1. **Main results grid:** `results/models/summary.csv` (test accuracy, macro-F1,
-   weighted-F1 per model × level × task), as mean ± sd over seeds, with the LR each
-   model's sweep selected.
+   weighted-F1 per model × level × task, **per chunk and per text**), as mean ± sd over
+   seeds, with the LR each model's sweep selected.
 1b. **Per-length-band test scores** (real-token bands 10–14 / 15–19 / 20–24 / 25+) from
    the saved test predictions. Continues the sensitivity analysis (worklog §6b).
 2. **Tokenizer diagnostics:** `results/models/tokenizer_audit.csv`, plus the vocab
    tokens added per cell.
 3. **Per-class breakdowns**, especially provenance (are the small cities learned at
-   all?). The `_preds.npy` files hold test predictions for confusion matrices.
+   all?). The `runs/<tag>_test_preds.csv` / `_test_text_preds.csv` files hold the test
+   predictions for confusion matrices.
 4. **Exact config:** any deviation from `config.py` defaults (batch sizes, epochs,
    `EXTEND_VOCAB`, `max_len`, LR sweep values, seeds) and why.
-5. **Truncation actually applied** (max_len per family) and its impact.
+5. **Truncation actually applied** (max_len per family; ≤0.4% of chunks after chunking,
+   `data/dataset/chunked/cap_calibration.csv`).
 6. **Compute + environment:** device, wall-clock **and GPU energy (Wh)** per run and in
    total, torch/transformers versions, retries or failures. Reported in the paper.
 7. **Anything surprising:** crashes, NaNs, a level or model that behaves oddly.

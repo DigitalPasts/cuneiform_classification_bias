@@ -123,7 +123,10 @@ def full_grid_size(models, tasks, levels) -> dict[str, int]:
 # Summaries
 # ---------------------------------------------------------------------------
 
-METRICS = ["test_accuracy", "test_f1_macro", "test_f1_weighted", "val_f1_macro"]
+# unit (chunk)-level, then text-level (chunk probabilities averaged per text, §2b)
+METRICS = ["test_accuracy", "test_f1_macro", "test_f1_weighted", "val_f1_macro",
+           "test_text_accuracy", "test_text_f1_macro", "test_text_f1_weighted",
+           "val_text_f1_macro"]
 
 
 def summarize(runs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -171,7 +174,8 @@ def write_summary() -> None:
     summ.to_csv(C.OUT_DIR / "summary.csv", index=False, encoding="utf-8")
     if not summ.empty:
         show = ["model", "task", "level", "lr", "n_seeds",
-                "test_accuracy_mean", "test_f1_macro_mean", "test_f1_macro_sd"]
+                "test_accuracy_mean", "test_f1_macro_mean", "test_f1_macro_sd",
+                "test_text_accuracy_mean", "test_text_f1_macro_mean"]
         with pd.option_context("display.width", 200, "display.float_format", "{:.3f}".format):
             print(summ[[c for c in show if c in summ]].to_string(index=False))
     print(f"\nWrote runs.csv ({len(runs)} runs), selected_lr.csv, summary.csv "
@@ -232,7 +236,15 @@ def main() -> None:
 
     print(f"Models {models} × tasks {args.tasks} × levels {args.levels}; "
           f"device {C.get_device()}; phase {args.phase}\n", flush=True)
+    from importlib.metadata import version as _pkg_version
+    from train import _version_ok
+    tf_version = _pkg_version("transformers")
     for m in models:
+        need = C.MODELS[m].get("transformers")
+        if need and not _version_ok(tf_version, need):
+            print(f"## SKIPPING {m}: needs transformers {need}, this env has {tf_version} "
+                  f"— run it from its own env (MODEL_GRID_GUIDE.md).", flush=True)
+            continue
         if args.phase in ("all", "sweep"):
             for run in planned_runs([m], args.tasks, args.levels, load_runs())["sweep"]:
                 _run(*run)

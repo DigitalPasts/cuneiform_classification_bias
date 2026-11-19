@@ -5,8 +5,8 @@ optional subword vocab extension.
 - subword / char (mDeBERTa, mmBERT, CAMeLBERT, CANINE): `AutoModelForSequenceClassification`.
 - byte (ByT5): no HF seq-classification head exists for T5, so we wrap `T5EncoderModel`
   with mean-pooling + a linear head (`ByT5ForSequenceClassification`), Trainer-compatible.
-  It is a plain `nn.Module` whose encoder shares its embedding tensor, so checkpoints
-  must be saved with `save_safetensors=False` (train.py does this for the byte family).
+  It is a plain `nn.Module` whose encoder shares its embedding tensor; its `state_dict`
+  drops the alias so the Trainer's safetensors checkpoint save works (transformers 5).
 """
 from __future__ import annotations
 
@@ -39,13 +39,41 @@ class ByT5ForSequenceClassification(nn.Module):
         self.config.label2id = label2id
         self.num_labels = num_labels
 
-    # Trainer(gradient_checkpointing=True) calls these on the model it is given.
-    def gradient_checkpointing_enable(self, gradient_checkpointing_kwargs=None):
-        self.encoder.gradient_checkpointing_enable(
-            gradient_checkpointing_kwargs=gradient_checkpointing_kwargs)
+    # Trainer(activation_checkpointing=True) calls these on the model it is given
+    # (transformers 5 name; "gradient checkpointing" before v5).
+    def activation_checkpointing_enable(self, activation_checkpointing_kwargs=None,
+                                        every_n_layers: int = 1, offload: bool = False):
+        self.encoder.activation_checkpointing_enable(
+            activation_checkpointing_kwargs=activation_checkpointing_kwargs,
+            every_n_layers=every_n_layers, offload=offload)
 
-    def gradient_checkpointing_disable(self):
-        self.encoder.gradient_checkpointing_disable()
+    def activation_checkpointing_disable(self):
+        self.encoder.activation_checkpointing_disable()
+
+    # The alias state_dict() drops. Trainer's best-model reload reports it as missing,
+    # matches it against this list and then calls tie_weights() (transformers 5).
+    _keys_to_ignore_on_save = ["encoder.encoder.embed_tokens.weight"]
+
+    def tie_weights(self):
+        self.encoder.encoder.embed_tokens.weight = self.encoder.shared.weight
+
+    def state_dict(self, *args, **kwargs):
+        """Drop aliased entries (T5's `shared.weight` == `encoder.embed_tokens.weight`):
+        transformers 5 saves a non-PreTrainedModel with `safetensors.save_file`, which
+        refuses shared tensors. The best-model reload is non-strict `load_state_dict`, and
+        loading the kept key restores the alias too (same tensor)."""
+        sd = super().state_dict(*args, **kwargs)
+        seen = set()
+        for k in list(sd):
+            v = sd[k]
+            if isinstance(v, torch.Tensor) and v.numel() > 0:
+                if v.data_ptr() in seen:
+                    del sd[k]
+                else:
+                    seen.add(v.data_ptr())
+                    if not v.is_contiguous():   # v5 T5 weights can be strided views;
+                        sd[k] = v.contiguous()  # safetensors refuses those
+        return sd
 
     def forward(self, input_ids=None, attention_mask=None, labels=None, **_):
         h = self.encoder(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
@@ -76,10 +104,20 @@ def build(model_key: str, classes: list[str]):
 
 def maybe_extend_vocab(model_key: str, model, tokenizer, train_texts: list[str]) -> int:
     """For subword models only: add frequent whitespace tokens the tokenizer would
-    otherwise split into many pieces, as new vocab items (embeddings randomly init).
-    Returns the number of tokens added. No-op for char/byte families or when disabled."""
+    otherwise shatter into pieces or map to UNK, as new whole-word vocab items whose
+    embeddings start at the mean of the pretrained vocabulary's embeddings.
+    Returns the number of tokens added. No-op for char/byte families or when disabled.
+
+    Two details matter (both measured, worklog §9.2):
+      - `single_word=True`: by default an added token also matches INSIDE longer words
+        (an added "ša" would cut "šarru" into "ša"+"rru"), which mangled mDeBERTa's
+        segmentation (normalization 1.75 -> 2.09 tokens/word).
+      - explicit mean init: mDeBERTa's embedding matrix (251,000 rows) is larger than its
+        tokenizer (250,102), so new ids land on untrained padding rows and
+        `resize_token_embeddings` shrinks instead of mean-initialising them."""
     if not C.EXTEND_VOCAB or C.MODELS[model_key]["family"] != "subword":
         return 0
+    from transformers import AddedToken
     cnt: Counter[str] = Counter()
     for t in train_texts:
         cnt.update(t.split())
@@ -87,11 +125,20 @@ def maybe_extend_vocab(model_key: str, model, tokenizer, train_texts: list[str])
     for tok, freq in cnt.most_common():
         if freq < C.MIN_TOKEN_FREQ:
             break
-        if len(tokenizer.tokenize(tok)) > 1:      # tokenizer shatters it -> worth adding
+        pieces = tokenizer.tokenize(tok)
+        # add it if the tokenizer shatters it, OR maps (part of) it to UNK: WordPiece
+        # (CAMeLBERT) turns an unknown cuneiform sign into ONE [UNK], which the
+        # "shattered" test alone never catches.
+        if len(pieces) > 1 or (tokenizer.unk_token is not None
+                               and tokenizer.unk_token in pieces):
             new.append(tok)
             if len(new) >= C.MAX_NEW_TOKENS:
                 break
     if new:
-        tokenizer.add_tokens(new)
+        old_len = len(tokenizer)
+        tokenizer.add_tokens([AddedToken(w, single_word=True) for w in new])
         model.resize_token_embeddings(len(tokenizer))
+        emb = model.get_input_embeddings().weight
+        with torch.no_grad():
+            emb[old_len:len(tokenizer)] = emb[:old_len].mean(0, keepdim=True)
     return len(new)
