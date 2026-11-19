@@ -672,6 +672,27 @@ Every model has effective batch 16, and none uses checkpointing. Checkpointing d
 change the computation (activations are recomputed with the same RNG state), only memory
 and runtime/energy, so leaving it off keeps ByT5's reported cost comparable.
 
+**Evaluation memory (fixed 2026-11-19).** The first chunked ByT5 smoke run evaluated at
+the shared batch of 32. Training took 16 min, but evaluation filled the 24 GB card and
+spilled into system RAM: 3 passes took ~58 min at ~100 W, for 74 min / 206 Wh in total.
+Evaluation alone is cheap (probe at 2,048, no grad: 3.1 / 3.7 / 4.9 GiB at batch
+4 / 8 / 16). The likely cause is eval allocating on top of the memory pool cached from
+training.
+
+Fixes:
+- `eval_batch` per model in `config.py`: ByT5 uses 8.
+- `train.py` releases the CUDA cache before each evaluation.
+
+Neither changes predictions. ByT5 rerun (period × unseg_unicode, 1 epoch, seed 42):
+- **1,102 s / 111 Wh**: 17 min of training + 40–48 s per eval pass, peak 18.4 GB.
+- Scores: chunk acc .823 / macro-F1 .582; text .851 / .607.
+- The first run, same seed, got .834 / .617 and .876 / .650. Same-seed runs differ
+  through GPU nondeterminism, and one-epoch macro-F1 on period's tiny classes is
+  volatile; the grid's seeds absorb this.
+
+CANINE evaluates at 32: its probe peak is 17.7 GiB at 2,048, but its smoke run was
+normal (237 s). Watch its first grid run.
+
 **Windows caveat:** past 24 GiB the driver silently spills GPU memory into system RAM
 (no OOM error) and runs 40–100× slower; an oversized batch looks like a hung run. NVIDIA
 Control Panel → "CUDA – Sysmem Fallback Policy" → "Prefer No Sysmem Fallback" turns

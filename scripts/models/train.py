@@ -81,7 +81,15 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
     import transformers
     from datasets import Dataset
     from transformers import (DataCollatorWithPadding, EarlyStoppingCallback, Trainer,
-                              TrainingArguments, set_seed)
+                              TrainerCallback, TrainingArguments, set_seed)
+
+    class _FreeCachedMemory(TrainerCallback):
+        # Release the CUDA blocks cached from training before each epoch's evaluation:
+        # otherwise eval allocates on top of them and, on Windows, spills past 24 GB into
+        # system RAM (ByT5: eval 10-30x slower; worklog §9.2). No effect on results.
+        def on_epoch_end(self, args, state, control, **kw):
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
 
     set_seed(seed)
     spec = C.MODELS[model_key]
@@ -120,7 +128,7 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
         learning_rate=lr,
         per_device_train_batch_size=spec["batch"],
         gradient_accumulation_steps=spec.get("grad_accum", 1),
-        per_device_eval_batch_size=C.EVAL_BATCH,
+        per_device_eval_batch_size=spec.get("eval_batch", C.EVAL_BATCH),
         weight_decay=C.WEIGHT_DECAY,
         **version_args,                                # warmup + grad checkpointing (v4/v5)
         eval_strategy="epoch",
@@ -143,11 +151,14 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
         train_dataset=ds["train"], eval_dataset=ds["val"],
         processing_class=tokenizer, data_collator=collator,
         compute_metrics=_compute_metrics,
-        callbacks=[EarlyStoppingCallback(early_stopping_patience=C.EARLY_STOP_PATIENCE)],
+        callbacks=[EarlyStoppingCallback(early_stopping_patience=C.EARLY_STOP_PATIENCE),
+                   _FreeCachedMemory()],
     )
 
     with EnergyMeter(enabled=C.LOG_ENERGY and device == "cuda") as meter:
         trainer.train()
+        if device == "cuda":
+            torch.cuda.empty_cache()                   # see _FreeCachedMemory
         test_out = trainer.predict(ds["test"])
         val_out = trainer.predict(ds["val"], metric_key_prefix="val")
     cost = meter.result()
@@ -177,6 +188,7 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
         "task": task, "level": level, "lr": lr, "seed": seed,
         "device": device, "bf16": use_bf16, "grad_ckpt": grad_ckpt,
         "batch": spec["batch"], "grad_accum": spec.get("grad_accum", 1),
+        "eval_batch": spec.get("eval_batch", C.EVAL_BATCH),
         "n_classes": len(classes), "max_len": spec["max_len"],
         "vocab_added": n_added,
         "n_train": len(splits["train"][0]), "n_test": len(splits["test"][0]),

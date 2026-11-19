@@ -43,6 +43,7 @@ LEVELS = {
 # Per model:
 #   lrs        learning rates swept (selected on VAL macro-F1; see SWEEP_SCOPE)
 #   batch      per-device train batch; grad_accum multiplies it (effective batch)
+#   eval_batch per-device eval/predict batch (default EVAL_BATCH); no effect on scores
 #   grad_ckpt  gradient checkpointing (memory for speed; default off, and no model uses
 #              it: it doesn't change training, only memory and runtime/energy)
 #   transformers  required transformers major version ("<5" / ">=5"); train.py refuses
@@ -71,7 +72,8 @@ MODELS = {
     # other model; no gradient checkpointing (none of the models use it): worst case
     # 17.2 GiB on the 24 GB RTX 4090 (worklog §9.2 memory probe).
     "byt5":      dict(hf="google/byt5-base",                        family="byte",    max_len=2048,
-                      lrs=[1e-4, 3e-4, 1e-3], batch=2, grad_accum=8),
+                      lrs=[1e-4, 3e-4, 1e-3], batch=2, grad_accum=8,
+                      eval_batch=8),   # eval at 2,048: 3.7 GiB peak; 32 spilled (§9.2)
 }
 
 # --- learning-rate sweep + seeds (worklog §9.1) ---
@@ -92,7 +94,7 @@ EPOCHS = 10
 EARLY_STOP_PATIENCE = 3          # epochs w/o val macro-F1 improvement -> stop
 WEIGHT_DECAY = 0.01
 WARMUP_RATIO = 0.06
-EVAL_BATCH = 32
+EVAL_BATCH = 32                  # per-model override: `eval_batch` (affects speed/memory only)
 BF16 = True                      # used only on CUDA devices that support bf16
 
 # Tokenizer handling for the subword models (no cuneiform codepoints natively):
