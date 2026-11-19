@@ -828,5 +828,5 @@ minute the run died. Not a code bug. Rerun when the GPU is free:
 `python scripts/models/train.py --model mdeberta --task period --level unseg_unicode
 --lr 2e-5 --epochs 1 --out-dir results/models/smoke_chunked` in `oracc_models_t4`.
 
-**Commits this session (master).** `184ff10` ByT5 eval-memory fix (not yet pushed when
-written); then the information analyses, figure script, figures and these notes.
+**Commits this session (master).** `184ff10` ByT5 eval-memory fix (pushed); `5e6a07b`
+information analyses, figure script, figures and these notes.
