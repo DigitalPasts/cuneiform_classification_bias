@@ -1,0 +1,10 @@
+task,split,n_texts,n_split_texts,n_units_after_chunking
+genre,train,13102,4495,24234
+genre,val,1638,549,3067
+genre,test,1638,575,3076
+provenance,train,11337,3842,20624
+provenance,val,1417,481,2618
+provenance,test,1418,478,2556
+period,train,12792,4340,23612
+period,val,1599,538,2997
+period,test,1599,536,2772

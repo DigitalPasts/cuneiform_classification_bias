@@ -7,30 +7,40 @@
 > numbers for the paper's Methods / Dataset sections. Kept pruned to what's
 > current — superseded decisions are removed, not archived.
 
-Last updated: **2026-07-15** (Session 4).
+Last updated: **2026-11-19** (Session 7: model envs, tokenizer audit, smoke tests,
+chunking of long texts, chunked baselines).
 
 ---
 
 ## 0. RESUME HERE (for a new session)
 
-Local repo: `C:\Users\user\projects\cuneiform_classification_bias`. The ORACC data
-is **not** committed — regenerate it from Zenodo (`scripts/download/download_data.py`).
+Local repo: `C:\Users\aromach\Documents\GitHub\cuneiform_classification_bias`. The ORACC
+data is **not** committed — regenerate it from Zenodo (`scripts/download/download_data.py`);
+the full rebuild order is in the README.
 
-- **Env:** `conda activate oracc_bias` (Python 3.12; `oracc-parser` 0.1.5; +
-  `matplotlib`, `pyarrow`, `scikit-learn`). Interpreter:
-  `C:/Users/user/anaconda3/envs/oracc_bias/python.exe`.
-- **ALWAYS run oracc-parser scripts with `PYTHONUTF8=1`** on Windows — the package
-  prints a 📂 emoji that cp1252 stdout can't encode → `UnicodeEncodeError` aborts.
+- **Env:** `conda activate oracc_bias` (Python 3.12; **`oracc-parser` 0.1.6** from PyPI,
+  byte-identical to the upstream repo at `e37ff59`; + pandas, scikit-learn, pyarrow,
+  matplotlib, tabulate). Interpreter: `C:/Users/aromach/anaconda3/envs/oracc_bias/python.exe`.
+  The transformer grid uses its own env (`MODEL_GRID_GUIDE.md`).
+- Run scripts with `PYTHONUTF8=1` on Windows (cuneiform in stdout). 0.1.6 removed the
+  package's emoji prints, so this is no longer strictly required for oracc-parser itself.
 
-**State.** Corpus DECIDED (`break_t=0.5`, **≥20 real norm tokens → 13,447 texts**, §2);
-all three labels merged (§3); per-task **splits frozen** (§4); **unicode mask/X
-alignment fixed** (§5); **NB/LR baselines run** (§6); **corpus FROZEN** (§9) and the
-**transformer grid handed to a collaborator** (§9). **Next (ours): MI stats (§8).**
+**State.**
+- Corpus rebuilt with oracc-parser 0.1.6 (§2); threshold **lowered to ≥10 real norm
+  tokens → 16,571 texts** after the sensitivity check (§6b).
+- Labels merged (§3); per-task **splits frozen** (§4); **corpus FROZEN** (§9).
+- **Long texts chunked** at line boundaries into ≤100-word units: **30,712 units**,
+  5,671 texts split (§2b).
+- NB/LR baselines run on both the whole-text and the chunked corpus (§6).
+- **Transformer grid** (§9.1) implemented, both model envs built (mDeBERTa needs
+  transformers 4), tokenizer audit + smoke tests done (§9.2).
+- **Open:** the sweep/seed budget (`SWEEP_SCOPE`, `SEED_CELLS`).
+
+**Next:** fix the budget, run the grid (`MODEL_GRID_GUIDE.md`), then MI stats (§8).
 
 Everything is loaded in code via `label_mapping.load_corpus()` +
-`add_normalized_labels()` (the flat cache exists, so this is instant). Rebuild the
-materialized corpus/figure with
-`PYTHONUTF8=1 python scripts/corpus/build_dataset.py -b 0.5 -r 20`.
+`add_normalized_labels()` (instant once the flat cache exists). Rebuild the materialized
+corpus/figure with `PYTHONUTF8=1 python scripts/corpus/build_dataset.py -b 0.5 -r 10`.
 
 ---
 
@@ -46,9 +56,11 @@ reasoning, model lineup, statistics plan and calendar are in
 
 **Scope decisions locked in:**
 - **Cut BabyLemmatizer** (separate data-journal paper later); annotated-only corpus.
-- **Fresh dataset** (no continuity constraint), ~13k texts.
-- **Model grid = tokenizer granularity × pretraining language:** mDeBERTa-v3,
-  XLM-R (optional), CAMeLBERT-mix, CANINE-c, ByT5 encoder + NB/LogReg baselines.
+- **Fresh dataset** (no continuity constraint).
+- **Model grid = tokenizer granularity × pretraining language** (revised 2026-11-18,
+  §9): mDeBERTa-v3-base, **mmBERT-base** (replaces XLM-R), CAMeLBERT-mix, CANINE-c,
+  **ByT5-base** encoder + NB/LogReg baselines; per-model **LR sweep + multiple seeds**.
+  ByT5 *size scaling* is out of scope (future article).
 - **Mutual-information stats section** separating linguistic signal from editorial
   fingerprints; optional project-leakage probe + cross-project splits.
 - Classification targets: **genre / provenance / period**.
@@ -57,46 +69,131 @@ reasoning, model lineup, statistics plan and calendar are in
 
 ## 2. Corpus definition — DECIDED
 
-**Data.** 138 projects, 43,371 per-text word CSVs (~532 MB, 31 umbrella zips on
-Zenodo). `scripts/download/download_data.py [--check]` regenerates + verifies them.
-The on-disk CSVs are already `oracc-parser` output (schema =
-`record_to_word_dataframe`); no re-parsing of raw ORACC JSON is needed.
+**Data.** oracc-parser 0.1.6, Zenodo record **24336925** (2026-11-18): **139 projects,
+43,512 per-text word CSVs** (31 umbrella zips). vs the previous record (20625379): adds
+`atae/saab0509` (142 texts; it was dropped by a trailing slash in the package metadata)
+and drops the empty `balt/P365637.csv`; every other word CSV is unchanged.
+`scripts/download/download_data.py [--check]` regenerates + verifies them against the
+pinned list `scripts/download/project_slugs.json`. The on-disk CSVs are already
+`oracc-parser` output (schema = `record_to_word_dataframe`); no re-parsing of raw ORACC
+JSON is needed.
 
 **Census** (`scripts/census/validate_data.py` → `data/census/data_validation_per_text.csv`):
 one row per text with per-break-threshold coverage `nm_cov_{t}/lm_cov_{t}/tl_cov_{t}`
 at `t = 0.1…1.0`. Numbers & proper nouns are masked (counted present), matching the
-experiments. Parsed corpus = **43,370 texts** (43,371 − 1 genuinely-empty
-`balt/P365637.csv`).
+experiments. Parsed corpus = **43,512 texts**.
 
 **Sparsity — a headline dataset fact (paper material):** median normalization
 coverage is **0.000 at every break threshold**; mean only ~0.27–0.36. More than half
 of all texts (even ≥10 tokens) carry essentially no normalization. The annotation
 layer is sparse.
 
-**Corpus filter (DECIDED):** keep texts with **≥ 20 REAL norm tokens at `break_t=0.5`**
-→ **13,447 texts**. A *real* token = present-and-unbroken norm token (non-`X`,
-non-`UNK`; masked numbers/PNs count present) = `coverage(break_t) × total_tokens`.
-`break_t=0.5` is the *definition of a real token* — a token counts only if ≤50% of its
-signs survive. This is a clean guarantee (every text has ≥20 usable tokens) with no
-coverage-ratio knob.
+**Corpus filter (DECIDED, revised 2026-11-18):** keep texts with **≥ 10 REAL norm tokens
+at `break_t=0.5`** → **16,571 texts**. A *real* token = present-and-unbroken norm token
+(non-`X`, non-`UNK`; masked numbers/PNs count present) = `coverage(break_t) ×
+total_tokens`. `break_t=0.5` is the *definition of a real token* — a token counts only
+if ≤50% of its signs survive. An absolute count gives a clean guarantee (every text has
+≥10 usable tokens) with no coverage-ratio knob.
 
-Sweep (real tokens ≥ N, no coverage cutoff):
+Sweep (real tokens ≥ N, no coverage cutoff; census on the 0.1.6 data):
 ```
    N   break_t=0.5   break_t=1.0
-  20     13,447        14,779
-  25     12,069        13,386
-  30     10,847        12,190
+   5     18,092        18,797
+  10     16,571        17,553
+  15     14,966        16,214
+  20     13,463        14,800
+  25     12,080        13,399
+  30     10,853        12,201
 ```
-The baselines (§6) confirm ≥20 gives sensible task difficulty — **staying at ≥20**
-(the earlier "maybe bump to ≥25" is resolved: no).
 
-**Builder** (`scripts/corpus/build_dataset.py`, flags `-b break_t -r min_real_tokens`;
-`-c/-m` is a legacy coverage-mode path kept only for exploration). `break_t` changes
-the parse, so each break level is parsed once (~50 min for all 138 projects) into
-`data/flat_cache/flat_break{t}.parquet` (both 0.5 and 1.0 cached); the real-token
-filter is then an instant row-select. Writes `data/dataset/dataset_{tag}.csv`
-(metadata + `umbrella` column + the four level strings) and
-`results/figures/labels_{tag}.png`. Two upstream bugs are worked around here — see §7.
+**Why 10 (was 20).** The threshold was 20 through Session 5 (chosen from the sweep as a
+practical cut; the baselines showed sensible difficulty). The real-token sensitivity
+check (§6b) showed that ≥20 costs nothing on texts with ≥20 tokens but generalizes poorly
+to fragmentary texts (−14 to −19 accuracy points on 5–9-token texts), and that adding
+short texts to TRAINING recovers much of that. Fragmentary texts matter to the study, so
+the threshold was lowered to 10, which captures most of that gain. The ≥20 corpus
+(13,463 texts, 0.1.6) is preserved in git at commit `f5af050`.
+
+**Builder** (`scripts/corpus/build_dataset.py`, flags `-b break_t -r min_real_tokens`,
+default `-r 10`; `-c/-m` is a legacy coverage-mode path kept only for exploration).
+`break_t` changes the parse, so each break level is parsed once (~12 min for all 139
+projects on this machine) into `data/flat_cache/flat_break{t}.parquet`; the real-token
+filter is then an instant row-select. Writes `data/dataset/dataset_{tag}.csv` (metadata +
+`umbrella` column + the four level strings) and `results/figures/labels_{tag}.png`.
+
+---
+
+## 2b. Chunking long texts — DECIDED 2026-11-19 (`scripts/corpus/chunk_corpus.py`)
+
+**Why.** Every model has a fixed input limit: 512 subword tokens, 2,048 CANINE codepoints,
+ByT5 bytes. The tokenizer audit showed 9–22% of texts over 512 subword tokens, and the
+models would silently keep only the beginning. Instead, long texts are **cut in advance**
+into pieces that fit, and each piece is its own unit carrying its parent's labels. This
+is also a realistic task: fragmentary tablets still need attribution.
+
+**Rules.**
+- **Unit = tablet lines.** All four levels have identical line breaks, so chunk
+  boundaries are identical at every level. Word counts per line differ between levels
+  in ~22% of texts, so word-based cuts would not align.
+- **Cap = 100 normalization words** (incl. `X`/masks). A longer text is cut into
+  n = ceil(words / 100) contiguous, near-equal parts at line boundaries, so 130 words
+  become 2 × ~65, not 100 + 30. n is raised if a part still exceeds the cap. A single
+  line over the cap is split into near-equal word runs; this happened 5 times.
+- **Each chunk must pass the corpus filter** (≥10 real tokens); shorter chunks are
+  dropped (760). If no chunk of a text passes, the text is kept whole (80 texts), so no
+  text leaves the corpus.
+- **Labels and frozen per-task splits are inherited**, so all chunks of a text are in
+  the same split (asserted in `chunk_corpus.py` and the grid's offline tests).
+
+**Cap choice.** Measured by tokenizing every chunk with every model as trained (with vocab
+extension; `scripts/models/calibrate_chunk_cap.py` →
+`data/dataset/chunked/cap_calibration.csv`). Criterion: ≤1% of chunks over any model's
+limit at any level. The binding cell is **ByT5 on unsegmented unicode** (4 UTF-8 bytes
+per sign); the subword models on transliteration/unicode come next. Lemmatization,
+normalization, CANINE and CAMeLBERT never bind. Worst cell per option:
+
+| option | texts split | units | chunks dropped | worst cell over limit |
+|---|---:|---:|---:|---|
+| cap 80, ByT5 1,024 | 7,190 (43%) | 35,957 | 1,340 | 0.54% (0.20% of tokens lost) |
+| **cap 100, ByT5 2,048 (chosen)** | 5,671 (34%) | 30,712 | 760 | ≤0.4% (subword unicode/translit.); ByT5 0.02% |
+| cap 120, ByT5 2,048 | 4,546 (27%) | 27,355 | 471 | 2.8% (0.7% of tokens lost) |
+
+ByT5 at 1,024 with cap 100 would truncate 3.9% of unicode chunks, hence 2,048 (batch
+2 × accumulation 8, no gradient checkpointing; §9.2).
+
+**Result** (`data/dataset/chunked/`: `corpus_chunked.parquet` [git-tracked],
+`CHUNK_CARD.md`, `chunking_by_label.csv`, `chunking_by_split.csv`):
+16,571 texts → **30,712 units**; **5,671 texts split (34.2%)** into 19,812 chunks
+(median 2, mean 3.5, max 73 per text; 3,024 into 2, 995 into 3, 1,364 into 4+).
+
+**Which texts were split (paper material).** Splitting is very uneven across classes,
+because text length is:
+- **period:** Parthian 95.5% of texts split, Hellenistic 70.3%, Achaemenid 46.7%,
+  Neo-Assyrian 38.0%, vs Neo-Babylonian 16.8%, Old Babylonian 14.4%, Old Assyrian 11.5%.
+- **genre:** Ritual/Incantation 69.8%, Literary 67.0%, Laws 60.4%, Scholarly 56.6%, vs
+  Administrative 15.2%; Legal 33.8%, Letter 36.4%.
+- **provenance:** Kutha 86.1%, Byblos 81.9%, Huzirina 65.4%, Babylon 57.3%, vs Tell
+  Rimah 4.0%, Guzana 4.1%, Šibaniba 5.1%.
+
+Consequence: **unit-level class balance shifts toward long-text classes.** For example,
+Hellenistic is 7.8% of period texts but 14.2% of units, Parthian 0.7% → 2.9%, and
+Administrative 24.2% of genre texts → 16.2% of units. Training therefore sees long-text
+classes more often than the text counts suggest, and chunk-level test scores weight
+them more. **Not rebalanced** (decided 2026-11-19): the chunked baselines show no cost at
+the text level (§6), so chunks are not loss-weighted by 1/n_chunks.
+
+**Figure:** `scripts/analysis/chunking_figure.py` →
+`results/figures/chunking_class_shift.{png,pdf}`. For each class, its share of the task's
+texts before vs units after chunking (dumbbell, log scale), plus the % of its texts split.
+
+**Scoring.** Every model is scored at both units:
+- **chunk:** each unit as an independent text (the fragment-attribution task);
+- **text:** the chunk class probabilities averaged per `parent_id`, then argmax
+  (comparable with the unchunked corpus and the earlier baselines).
+
+LR selection and early stopping use chunk-level VAL macro-F1. Length bands
+(`score_length_bands.py`) band chunks by their own real tokens and texts by the
+whole-text real tokens.
 
 ---
 
@@ -105,44 +202,53 @@ filter is then an instant row-select. Writes `data/dataset/dataset_{tag}.csv`
 `add_normalized_labels(df)` adds `provenance_norm / genre_norm / period_norm`. Run the
 module directly (`--label provenance|genre|period`) to emit per-class review CSVs to
 `data/label_review/`. Recovery rules that pull from *other* raw catalogue fields are
-catalogued in `docs/oracc_parser_gaps.md §5`.
+catalogued in `docs/oracc_parser_gaps.md §5`; since oracc-parser 0.1.6 the package
+applies the same fallbacks itself (verified identical on every corpus text, §7).
 
-**Provenance — 154 raw → 27 classes** (25 cities + `Other` 485 + `Uncertain` 1,629):
-1. *City recovery* (3 oracc-parser mapping gaps, keyed on raw `provenience`):
-   `Babylon (mod. Bābil)→Babylon`, `Upi (mod. Opis)→Opis`, `Kish (mod. Tell Ingharra)→Kish`.
+**Important (0.1.6):** the parser's `genre` output now already falls back to
+`genres`/`subgenre`/rules, so `label_mapping` reads the **raw catalogue `genre`**
+(attached as `raw_genre`) for the `(source, raw_value)` genre-map lookup.
+
+**Provenance — 29 classes** (+ `Other` 486 + `Uncertain` 1,913, both non-target):
+1. *City recovery* (keyed on raw `provenience`): `Babylon (mod. Bābil)→Babylon`,
+   `Upi (mod. Opis)→Opis`, `Kish (mod. Tell Ingharra)→Kish`. Now redundant: the 0.1.6
+   city table maps all three itself.
 2. *Uncertain collapse:* `{CITY NOT MAPPED YET, Uncertain, unknown} → Uncertain`.
 3. *Rare-city cutoff:* a city needs **≥20 texts** to be its own class; smaller → `Other`.
-   `Other` + `Uncertain` are excluded from the provenance target → **25 city classes**.
-Top: Nineveh 3,705, Uruk 2,042, Assur 1,533, Babylon 955, Nimrud 831…
-Still-unmapped review (`scripts/labels/blank_review.py`): 56 texts / 8 raw
-proveniences, nearly all **regions** (Babylonia 28, Egypt 10, Assyria 10, Persia 2,
-Various 3) — little left to recover.
+   `Other` + `Uncertain` are excluded from the provenance target.
+Top: Nineveh 4,795, Uruk 2,549, Assur 1,979, Babylon 1,016, Nimrud 978, Ugarit 680…
+New classes vs the ≥20 corpus (crossed the 20-text cutoff): Susa 24, Tell Billa 24,
+Kish 23, Persepolis 20. The parser's remaining `CITY NOT MAPPED YET` are nearly all
+**regions** (Babylonia, Egypt, Assyria, Persia, Various).
 
-**Genre — 11 target classes.** Effective raw value (`genre → genres → subgenre`)
-looked up in the **user-curated `data/label_maps/genre_mapping.csv`** (0 unmapped;
-module only reads it), plus blank recovery (`recover_blank_genre`) from other catalogue
-fields: whole-project `asbp-ninmed`+`ccpo` → **Scholarly**; `balt` by publication
-(exact leading `designation` token — note `UCP 9/1`≠`UCP 9/12`, `GCCI 1`≠`GCCI 2`)
-`VS 3`+`AnOr 08` → **Legal**, `YOS 17`+`GCCI 1`+`UCP 9/1` → **Administrative**.
-Classes: Legal 3,600, Administrative 2,945, Letter 2,908, Royal Inscription 1,338,
-Astronomical 1,086, Scholarly 754, Ritual/Incantation 267, Literary 192, Lexical 86,
-Treaty 84, Laws 84. Non-target: `Uncertain` 47 + blank **56** (was 458 before the
-recovery). Residual blanks reviewed in `data/label_review/genre_blank_*`.
+**Genre — 11 target classes.** Effective raw value (`genre → genres → subgenre`) looked
+up in the **user-curated `data/label_maps/genre_mapping.csv`** (module only reads it),
+plus blank recovery (`recover_blank_genre`) from other catalogue fields: whole-project
+`asbp-ninmed`+`ccpo` → **Scholarly**; `balt` by publication (exact leading `designation`
+token — note `UCP 9/1`≠`UCP 9/12`, `GCCI 1`≠`GCCI 2`) `VS 3`+`AnOr 08` → **Legal**,
+`YOS 17`+`GCCI 1`+`UCP 9/1` → **Administrative**.
+Classes: Legal 4,078, Administrative 3,956, Letter 3,503, Royal Inscription 1,839,
+Astronomical 1,235, Scholarly 941, Ritual/Incantation 321, Literary 212, Laws 101,
+Lexical 101, Treaty 91. Non-target: `Uncertain` 77 + blank 116. 0 unmapped.
+The ≥10 corpus brought 19 raw values (22 texts, mostly `tcma` subgenres) not in the map;
+they were added by analogy to existing rows and reviewed by the user (2026-11-18; the
+rows' `Comments` say so) — 20 texts joined target classes, 2 went to `Uncertain`.
 
 **Period — 9 target classes.** `normalize_period(period, date, goal_year)`: title-case
-`achaemenid`/`hellenistic`; merge **`Seleucid`→`Hellenistic`**; blank rescues (`period`
-is empty for blanks) — `date` "7th century BC" → Neo-Assyrian (108 asbp), `goal_year`
-present → Hellenistic (adsd-adart6, coarse: goal year ≈ predicted not composition
-year); rare **≥20 cutoff** → `Other`. Classes: Neo-Assyrian 5,743, Neo-Babylonian
-2,109, Middle Assyrian 1,714, Hellenistic 1,162 (incl. Seleucid + goal-year),
-Achaemenid 851, Middle Babylonian 831, Old Babylonian 450, Parthian 109, Old Assyrian
-32. Non-target: `Other` 12 + `Uncertain` 39 + `First Millennium` 80 + blank 315.
+`achaemenid`/`hellenistic` (now done by 0.1.6 itself); merge **`Seleucid`→`Hellenistic`**;
+fold **`Unknown`→`Uncertain`** (added 2026-11-18: at ≥10, `Unknown` reaches the 20-text
+cutoff and would otherwise become a target class); blank rescues — `date` "7th century
+BC" → Neo-Assyrian (asbp), `goal_year` present → Hellenistic (adsd-adart6, coarse: goal
+year ≈ predicted not composition year); rare **≥20 cutoff** → `Other`.
+Classes: Neo-Assyrian 7,346, Neo-Babylonian 2,635, Middle Assyrian 2,127, Hellenistic
+1,254, Middle Babylonian 995, Achaemenid 901, Old Babylonian 561, Parthian 110, Old
+Assyrian 61. Non-target: `Other` 18 + `Uncertain` 93 + `First Millennium` 88 + blank 382.
 
 **Per-task drop-sets (what's excluded from each classification target):** genre → drop
-blank/`Uncertain`; provenance → drop `Other`/`Uncertain`; period → drop
-`Other`/`Uncertain`/`First Millennium`/blank. (Encoded as `label_mapping`
-constants `PROVENANCE_NON_CITY`, `PERIOD_NON_TARGET`; the paper figure and splits read
-them so they can't drift.)
+blank/`Uncertain`/unmapped; provenance → drop `Other`/`Uncertain`; period → drop
+`Other`/`Uncertain`/`First Millennium`/blank. (Encoded as `label_mapping` constants
+`PROVENANCE_NON_CITY`, `PERIOD_NON_TARGET`; the paper figure and splits read them so they
+can't drift.)
 
 **Leakage notes (paper §5 material).**
 - **ID-type ≈ genre/period:** Q-numbers are ~100% royal inscriptions (rinap/riao/ribo),
@@ -152,19 +258,21 @@ them so they can't drift.)
   letter/report subtypes; adsd the astronomical ones).
 - **Damage ↔ label:** admitting more broken / low-coverage texts shifts class balance
   toward fragmentary Neo-Assyrian royal-archive material (top provenance → Nineveh, top
-  project → saao, Neo-Assyrian period share up). A clean, quantifiable demonstration of
-  the thesis to report.
+  project → saao, Neo-Assyrian period share up). Visible again going ≥20 → ≥10: Nineveh
+  +1,090, Neo-Assyrian +1,587; the biggest new contributors are `balt` (551) and
+  `tcma-assur` (222). A clean, quantifiable demonstration of the thesis to report.
 
 ---
 
 ## 4. Splits — `scripts/corpus/make_splits.py` → `data/dataset/splits.csv`
 
 A **separate stratified 80/10/10 split per task** (each stratified on its own label,
-seed 42), reused by the baselines *and* the LLMs so their numbers are comparable.
-Columns `split_genre / split_provenance / split_period`, each `train|val|test` or `""`
-(excluded from that task). Sizes: genre **13,344 / 11 cls**, provenance
-**11,333 / 25 cls**, period **13,001 / 9 cls**. Baselines train on TRAIN, evaluate on
-TEST; **val is reserved for LLM model-selection**.
+seed 42), reused by the baselines *and* the transformers so their numbers are
+comparable. Columns `split_genre / split_provenance / split_period`, each
+`train|val|test` or `""` (excluded from that task). Sizes: genre **16,378 / 11 cls**
+(train 13,102 / val 1,638 / test 1,638), provenance **14,172 / 29 cls** (11,337 / 1,417
+/ 1,418), period **15,990 / 9 cls** (12,792 / 1,599 / 1,599). Baselines train on TRAIN,
+evaluate on TEST; **val is reserved for transformer model selection**.
 
 ---
 
@@ -179,110 +287,208 @@ precedence **X > mask > UNK**, de-dup by `ref`), emitting each kept word's cunei
 signs — from the on-disk word CSVs (per-sign `unicode`+`break_info`, `raw_pos`,
 `signs_break_pct`), no JSON re-parse. Output is word-segmented (an ASCII tag OR a word's
 concatenated signs); the baseline's `unsegment()` splits cuneiform to one codepoint per
-token while keeping ASCII tags whole. Cache:
-`data/flat_cache/unicode_masked_b0.5.parquet`.
+token while keeping ASCII tags whole. Cache: `data/flat_cache/unicode_masked_b0.5.parquet`
+(the chosen corpus; `-r N` builds `unicode_masked_b0.5_rN.parquet` for other thresholds).
 
 Validated: mask/`X`/`UNK` slots align 1:1 with transliteration. Residual diffs are all
 benign — frag-internal ATF markup (`{{ }}` erasure, `;`), logogram/mask-name string
 collisions (`EN` = *bēlu*), and **unrenderable-sign `X`** (signs with no Unicode
 codepoint, stored as `X` — a genuine coverage gap at the unicode layer, on-theme for
-the paper). Logged as gap #5 in `docs/oracc_parser_gaps.md`.
+the paper). Not reported upstream on purpose: the sign-level design is intentional.
 
 ---
 
-## 6. Baselines — `scripts/analysis/baseline_clf.py` (RUN)
+## 6. Baselines — `scripts/analysis/baseline_clf.py` (RUN on the ≥10 corpus)
 
 **Design.** Four word levels — transliteration (the RAW column, with ATF marks),
 lemmatization, normalization, unsegmented unicode (§5). Vectorizer:
 `token_pattern=r"(?u)\S+"` (whitespace tokens — keeps 1-char tokens, subscripts,
 hyphens, `{det}`/`⸢⸣`/`{{}}` marks intact instead of splitting into nonsense),
-`lowercase=False`, `ngram_range=(1,3)` all levels, **fit on TRAIN only** (the 2023 code
-leaked vocab/IDF across CV folds), sparse. **NB → raw COUNTS, LR → TF-IDF.**
-Damage/mask tokens (`X`/`UNK`/`CN`/`NUM`/…) are **kept** (honest; = what the
-transformers will see).
+`lowercase=False`, `ngram_range=(1,3)` all levels, `min_df=20`, `max_df=0.85`, **fit on
+TRAIN only** (the 2023 code leaked vocab/IDF across CV folds), sparse. **NB → raw
+COUNTS, LR → TF-IDF.** Damage/mask tokens (`X`/`UNK`/`CN`/`NUM`/…) are **kept** (honest;
+= what the transformers will see).
 
-**Results** (TEST accuracy / macro-F1; `results/baselines/summary.csv` + per-class in
-`results/baselines/perclass/`):
+**Results** (≥10 corpus, TEST accuracy / macro-F1; `results/baselines/summary.csv` +
+per-class in `results/baselines/perclass/`):
 ```
 task        level            cls  maj    NB acc/f1M     LR acc/f1M
-genre       transliteration   11  0.270  0.796/0.652    0.861/0.675
-genre       lemmatization     11  0.270  0.840/0.699    0.881/0.686
-genre       normalization     11  0.270  0.819/0.684    0.876/0.658
-genre       unseg_unicode     11  0.270  0.845/0.706    0.887/0.683
-provenance  transliteration   25  0.327  0.631/0.411    0.755/0.369
-provenance  lemmatization     25  0.327  0.607/0.400    0.754/0.353
-provenance  normalization     25  0.327  0.616/0.408    0.764/0.366
-provenance  unseg_unicode     25  0.327  0.653/0.443    0.765/0.368
-period      transliteration    9  0.442  0.865/0.734    0.899/0.718
-period      lemmatization      9  0.442  0.820/0.680    0.884/0.702
-period      normalization      9  0.442  0.855/0.698    0.892/0.737
-period      unseg_unicode      9  0.442  0.854/0.734    0.897/0.702
+genre       transliteration   11  0.249  0.786/0.635    0.863/0.614
+genre       lemmatization     11  0.249  0.816/0.679    0.876/0.598
+genre       normalization     11  0.249  0.802/0.656    0.869/0.588
+genre       unseg_unicode     11  0.249  0.827/0.679    0.895/0.651
+provenance  transliteration   29  0.339  0.603/0.395    0.768/0.391
+provenance  lemmatization     29  0.339  0.604/0.398    0.752/0.367
+provenance  normalization     29  0.339  0.589/0.411    0.774/0.393
+provenance  unseg_unicode     29  0.339  0.662/0.426    0.782/0.367
+period      transliteration    9  0.460  0.856/0.701    0.889/0.754
+period      lemmatization      9  0.460  0.813/0.666    0.892/0.771
+period      normalization      9  0.460  0.846/0.684    0.898/0.784
+period      unseg_unicode      9  0.460  0.846/0.720    0.904/0.775
 ```
-**Reading:** genre & period are **easy** (LR acc .86–.90, far above majority .27/.44);
-**provenance is the hard task** (25 classes, LR acc ~.76 but macro-F1 only ~.37 — small
-cities barely learned; the low macro-F1 flags the class imbalance — revisit the ≥20-city
-cutoff / do per-class analysis). Levels sit within a few points of each other for these
-bag-of-ngram models — a first hint the representation layer matters less than expected
-here; the **transformer × level grid is where the editorial-bias signal should show**.
+**Reading:** genre & period are **easy** (LR acc .86–.90, far above majority .25/.46);
+**provenance is the hard task** (29 classes, LR acc ~.77 but macro-F1 only ~.37–.39 —
+small cities barely learned). Levels sit within a few points of each other for these
+bag-of-ngram models; unseg-unicode has the best accuracy in most task × model cells,
+but the macro-F1 ranking is mixed. The
+**transformer × level grid is where the editorial-bias signal should show**. Numbers are
+not directly comparable with the earlier ≥20 baselines (different test sets: the ≥10
+test split includes 10–19-token texts).
+
+**Chunked rerun** (`baseline_clf.py --chunked` → `results/baselines/chunked/`; §2b). Train
+and test on the 30,712 chunks; score per chunk, and per text (chunk `predict_proba`
+averaged per parent). Same vectorizers and splits. TEST accuracy / macro-F1:
+```
+task        level            unit   maj    NB acc/f1M     LR acc/f1M
+genre       transliteration  chunk  0.198  0.798/0.663    0.873/0.669
+genre       transliteration  text   0.249  0.797/0.650    0.877/0.652
+genre       lemmatization    chunk  0.198  0.820/0.689    0.881/0.674
+genre       lemmatization    text   0.249  0.827/0.673    0.886/0.653
+genre       normalization    chunk  0.198  0.814/0.682    0.879/0.669
+genre       normalization    text   0.249  0.812/0.662    0.882/0.636
+genre       unseg_unicode    chunk  0.198  0.835/0.713    0.893/0.694
+genre       unseg_unicode    text   0.249  0.833/0.686    0.900/0.717
+provenance  transliteration  chunk  0.322  0.626/0.360    0.774/0.385
+provenance  transliteration  text   0.339  0.614/0.368    0.770/0.393
+provenance  lemmatization    chunk  0.322  0.608/0.369    0.752/0.356
+provenance  lemmatization    text   0.339  0.613/0.379    0.755/0.368
+provenance  normalization    chunk  0.322  0.612/0.389    0.766/0.423
+provenance  normalization    text   0.339  0.608/0.391    0.781/0.443
+provenance  unseg_unicode    chunk  0.322  0.667/0.401    0.783/0.377
+provenance  unseg_unicode    text   0.339  0.671/0.394    0.781/0.383
+period      transliteration  chunk  0.448  0.802/0.666    0.872/0.748
+period      transliteration  text   0.460  0.857/0.705    0.892/0.777
+period      lemmatization    chunk  0.448  0.770/0.642    0.861/0.751
+period      lemmatization    text   0.460  0.818/0.670    0.894/0.781
+period      normalization    chunk  0.448  0.806/0.672    0.877/0.771
+period      normalization    text   0.460  0.852/0.695    0.903/0.791
+period      unseg_unicode    chunk  0.448  0.805/0.709    0.885/0.771
+period      unseg_unicode    text   0.460  0.848/0.721    0.907/0.796
+```
+**Reading:** text-level scores vs the unchunked baselines above (same 1,638 / 1,418 / 1,599
+test texts):
+- **Accuracy** is up slightly in 23 of 24 cells (+.001 to +.019; LR
+  provenance/unicode −.001).
+- **LR macro-F1** is up in all 12 cells (+.001 to +.067, mean +.028; e.g.
+  genre/transliteration .614 → .652, provenance/normalization .393 → .443).
+- **NB macro-F1** is mixed: it is **down .019–.032 on provenance at every level**
+  (smaller cities lose recall), and within −.006 to +.015 elsewhere.
+
+So chunking costs nothing at the text level, and helps LR. At the chunk level, scores
+are lower than at the text level for period (NB −.04 to −.05 accuracy) and similar for
+genre and provenance. The transformer grid reports both units the same way.
 
 ---
 
-## 7. Upstream `oracc-parser` bugs (→ `docs/oracc_parser_gaps.md`)
+## 6b. Real-token threshold sensitivity — `scripts/analysis/sensitivity_real_tokens.py`
 
-Found while building the study; each has a local workaround. Full detail + repro in
-the gaps doc (also companion data-journal-paper material):
-1. **`parse_project` crashes on one empty word CSV** (kills the whole project) →
-   `build_dataset.parse_project_robust` falls back to a file-by-file load.
-2. **City-mapping table misses spelling variants** → `CITY NOT MAPPED YET`; recovered
-   in `label_mapping` (§3).
-3. **`to_mask` flag always `False`** (compares a "yes"/"no" column against `"true"`) —
-   latent, harmless (masking uses the explicit `mask_pos` list).
-4. **Emoji `print` crashes cp1252 stdout** → run with `PYTHONUTF8=1`.
-5. **Unicode level drops masks + word-level X** → rebuilt (§5).
-6. **Label fields blank when a sibling catalogue column has the answer** (genre from
-   `genres`/`subgenre`; period from `date`/`goal_year`; city variants) → recovered
-   downstream (§3).
-*Also, a join-key mismatch to watch (not a bug): census ids use the on-disk slug with
-dashes (`riao-ria1`); oracc-parser emits slashes (`riao/ria1`) — normalize `/`→`-`.*
+**Paper section (small).** Tracked results in `results/sensitivity/` (produced against
+the **≥20** frozen corpus, commit `f5af050`; rerunning now writes to
+`results/sensitivity/rerun_r10/` and gives different numbers). NB/LR exactly as §6,
+TRAINING threshold N ∈ {5, 10, 15, 20, 25}, scored on a test set that is the **same for
+every N** (only the training data varies). Class sets fixed to the frozen ≥20 tasks
+(labels without the corpus-dependent rare merges; texts whose label isn't a frozen class
+are left out).
+
+**(a) Frozen ≥25 test set** (`--test-set frozen25`; `real_tokens_*.csv`). Test = the
+frozen ≥20 TEST texts with ≥25 real tokens (genre 1,196 / provenance 1,023 / period
+1,181); training pool at N excludes the task's frozen val+test (N=20 = frozen train,
+asserted). Result: **no effect** — macro-F1 within ~±0.02–0.03 from N=5 to N=25 in
+essentially every task × level × model cell, and the level ranking per task is stable.
+One outlier, period/normalization/LR at N=25 (macro-F1 0.823 → 0.746 at near-constant
+accuracy), is the smallest class (Old Assyrian, 26 → 21 train texts) losing its few test
+hits: macro-F1 on rare classes is noisy at these test sizes.
+
+**(b) Length-banded test set** (`--test-set length-bands`; `length_bands_*.csv`, the
+test ids in `length_bands_test_ids.csv`). Test = 250 texts from each real-token band
+5–9, 10–14, 15–19, 20–24, 25+ (1,250 per task), label-stratified within each band in
+proportion to that band's own class distribution (seed 42), drawn from all labelled
+texts except the frozen val split; training pool at N excludes val + these test texts.
+Each band's majority-class share is reported so length effects aren't read off a
+shifting label mix. Results (LR accuracy, mean over the 4 levels):
+```
+                 trained at N=20                       5-9 band, by training N
+task        5-9   10-14  15-19  20-24   25+     N=5   N=10   N=15   N=20   N=25
+genre      .656   .781   .796   .838   .846    .745   .694   .674   .656   .645
+period     .758   .842   .876   .899   .912    .813   .784   .768   .758   .752
+provenance .615   .691   .769   .753   .751    .661   .646   .624   .615   .599
+```
+- **Short texts are much harder:** −19 (genre), −15 (period), −14 (provenance) accuracy
+  points from 25+ to 5–9 at N=20. Not a label-mix artefact: for period and provenance the
+  short bands are *easier* by majority share (period .64 vs .44; provenance .47 vs .32),
+  for genre about equal (.26 vs .28).
+- **Training on short texts recovers much of it** (genre 5–9 band +9 pts from N=20 to
+  N=5; period +5.5; provenance +4.6) while the 25+ band stays flat. On the full
+  mixed-length test set accuracy and macro-F1 rise monotonically as N drops (e.g. period
+  LR macro-F1 +6–7 pts). NB gains less than LR.
+- **Decision:** threshold lowered to **≥10** (§2).
+
+---
+
+## 7. Upstream `oracc-parser` bugs — FIXED in 0.1.6 (→ `docs/oracc_parser_gaps.md`)
+
+Found while building the study and reported upstream (`docs/oracc_parser_report.md`);
+all fixed in **oracc-parser 0.1.6** (`e37ff59`, Zenodo 24336925), whose 107 tests pass
+in `oracc_bias`. Verified on the rebuild: the 13,447 texts of the old corpus are
+byte-identical at every level; package `genre_class` = our `genre_norm` on every text;
+package period fallbacks = ours; the 3 city-recovery rules are redundant. (Package
+`period_source` in the ≥20 corpus: `period` 12,873, `rule:goal_year` 167, `rule:date`
+108, none 315.)
+1. **`parse_project` crashed on one empty word CSV** → fixed (skips with a warning).
+   `build_dataset.parse_project_robust` kept as a no-op fallback.
+2. **City table missed spelling variants** → fixed (rows + lenient lookup).
+3. **`to_mask` flag always `False`** → fixed.
+4. **Emoji `print` crashed cp1252 stdout** → fixed.
+5. **Label fields blank when a sibling catalogue column has the answer** → fixed
+   (fallbacks + `metadata_rules.csv`; new `genre_source`/`period_source`/`genre_class`).
+6. **`atae/saab0509` missing from Zenodo** → fixed (142 texts; 63 in the ≥10 corpus).
+*Join-key note (not a bug): census ids use the on-disk slug with dashes (`riao-ria1`);
+oracc-parser emits slashes (`riao/ria1`) — normalize `/`→`-` (0.1.6 adds a
+`project_slug` field).*
 
 ---
 
 ## 8. Repository layout & next steps
 
 ```
-C:\Users\user\projects\cuneiform_classification_bias\
-  .gitignore            # ignores oracc_data/, docs/, most of data/ + results/
-  requirements.txt      # core deps + modeling stack
-  README.md
+cuneiform_classification_bias\
+  .gitignore            # ignores oracc_data/, most of data/ + results/ (except results/sensitivity/)
+  requirements.txt      # core deps (oracc-parser>=0.1.6) + modeling stack
+  requirements-models.txt
+  README.md             # setup + full rebuild order
+  MODEL_GRID_GUIDE.md   # how to run the transformer grid locally (§9)
   scripts/
-    download/  download_data.py, project_slugs.json   # regenerate oracc_data/ from Zenodo
+    download/  download_data.py, project_slugs.json   # regenerate oracc_data/ from Zenodo (139 projects)
     census/    validate_data.py                        # per-text coverage census
     corpus/    label_mapping.py    # corpus selector + all label merge rules (§2-3) [shared core]
                build_dataset.py    # build+visualize a corpus (-r real-token, §2)
-               unicode_masked.py   # mask/X-aligned unicode rebuild (§5)
+               unicode_masked.py   # mask/X-aligned unicode rebuild (§5; -r for other thresholds)
                make_splits.py      # per-task 80/10/10 splits (§4)
                freeze_dataset.py   # -> data/dataset/frozen/ (self-contained artifact, §9)
+               chunk_corpus.py     # -> data/dataset/chunked/ (long texts cut at lines, §2b)
     labels/    genre_recovery.py   # DRAFTS genre_mapping.csv (don't overwrite user edits!)
                blank_review.py     # per-project review of still-unrecovered genre/provenance
                unmapped_cities.py  # inspect CITY NOT MAPPED YET -> raw cities
     analysis/  corpus_stats.py     # per-project ID-type + real-length stats
                label_figure.py     # 2x2 normalized-label figure
                baseline_clf.py     # NB/LR difficulty probe (§6)
-    models/    config, data, modeling, tokenizer_audit, train, run_grid   # transformer grid (§9)
+               sensitivity_real_tokens.py  # real-token threshold sensitivity (§6b)
+    models/    config, data, modeling, tokenizer_audit, calibrate_chunk_cap, train, run_grid,
+               score_length_bands, energy   # transformer grid (§9)
   data/                 # mostly gitignored; git-tracked: label_maps/*, dataset/{splits.csv,frozen/}
     census/       data_validation_per_text.csv (+ summary.txt)
-    flat_cache/   flat_break0.5/1.0.parquet, unicode_masked_b0.5.parquet
+    flat_cache/   flat_break0.5.parquet, unicode_masked_b0.5.parquet (+ _r5 for the sensitivity check)
     label_maps/   genre_mapping.csv (USER-EDITED; +.bak, +additions)  [tracked]
-    label_review/ provenance_cities / *_distribution / *_blank_* / *_unmapped_* / unmapped_cities / corpus_metadata_temp
-    dataset/      dataset_b0.5_r20_norm.csv, splits.csv [tracked], frozen/ [TRACKED: corpus_frozen.parquet + DATA_CARD.md]
-  results/              # gitignored; genuine outputs
-    baselines/    summary.csv, perclass/        # NB/LR (§6)
-    models/       summary.csv, tokenizer_audit.csv, <cell>.json  # transformer grid (collaborator writes these)
-    figures/      label_figure_*.png/pdf, labels_b0.5_r20_norm.png
-    corpus_stats_by_project.csv
-  docs/                 # now git-TRACKED (§9): worklog.md, worklog_models.md, fable_suggestions_130726.md, oracc_parser_gaps.md, (PDF)
-  COLLABORATOR_GUIDE.md # handoff instructions for the collaborator running the grid (§9)
-  requirements-models.txt
+    label_review/ provenance_cities / *_distribution / *_blank_* / *_unmapped_* / ...
+    dataset/      dataset_b0.5_r10_norm.csv, splits.csv [tracked], frozen/ [TRACKED: corpus_frozen.parquet + DATA_CARD.md],
+                  chunked/ [TRACKED: corpus_chunked.parquet, CHUNK_CARD.md, chunking_by_*.csv, cap_calibration.csv]
+  results/              # gitignored except sensitivity/
+    baselines/    summary.csv, perclass/, chunked/   # NB/LR (§6)
+    sensitivity/  real_tokens_*.csv, length_bands_*.csv  [TRACKED; ≥20 reference, §6b]
+    models/       summary.csv, tokenizer_audit.csv, <cell>.json  # transformer grid
+    figures/      label_figure_b0.5_r10_norm.png/pdf, labels_b0.5_r10_norm.png
+  docs/                 # git-TRACKED: worklog.md, worklog_models.md, fable_suggestions_130726.md,
+                        #   oracc_parser_gaps.md, oracc_parser_report.md, (PDF)
   oracc_data/           # gitignored; REGENERATE via scripts/download/download_data.py
 ```
 
@@ -291,45 +497,182 @@ cross-folder importers add `scripts/corpus` to `sys.path` for `label_mapping` /
 `unicode_masked`. (`scripts/models/` is self-contained — depends only on the frozen
 parquet + torch/transformers.)
 
-**Next steps.** Done: ~~data~~, ~~census~~, ~~corpus threshold~~, ~~label merges~~,
-~~splits~~, ~~unicode fix~~, ~~baselines~~, ~~freeze~~, ~~transformer-grid code + handoff~~ (§9).
-1. **(Collaborator, in progress)** run the transformer grid on their Mac — see §9.
-2. **(Ours)** CPU-only **mutual-information** stats (paper §5), incl. the leakage angles
-   in §3 — does NOT depend on the grid, can proceed in parallel.
-3. Assemble results (baselines + grid + MI + tokenizer diagnostics) into the paper tables.
+**Next steps.** Done: ~~data~~, ~~census~~, ~~corpus threshold~~ (revised to ≥10),
+~~label merges~~, ~~splits~~, ~~unicode fix~~, ~~baselines~~, ~~sensitivity~~, ~~freeze~~,
+~~oracc-parser 0.1.6 rebuild~~.
+1. Fix the sweep/seed scope from the measured wall-clock (`run_grid.py --plan`), then
+   run the transformer grid locally. Envs, audit, chunking and smoke tests are done
+   (§2b, §9.2).
+2. CPU-only **mutual-information** stats (paper §5), incl. the leakage angles in §3.
+3. Optional: cross-project (held-out project) evaluation — now with a citable
+   precedent (publication-held-out validation in the Deep Past survey, §9).
+4. Assemble results (baselines + grid + MI + tokenizer diagnostics + sensitivity) into
+   the paper tables.
 
 See `fable_suggestions_130726.md` §"Work plan" for ordering and the compute budget.
 
 ---
 
-## 9. Corpus freeze + transformer-grid handoff (Session 5)
+## 9. Corpus freeze + transformer grid
 
 **Freeze.** `scripts/corpus/freeze_dataset.py` → **`data/dataset/frozen/corpus_frozen.parquet`**
-(13,447 × 13; git-TRACKED, ~19 MB) + `DATA_CARD.md`. One self-contained row per text:
-`id, project, umbrella`, the 4 level strings (`unicode_masked` = word-segmented, aligned
-§5), the 3 merged labels, the 3 per-task split columns. Needs nothing else to train on —
-no oracc-parser, no flat cache. Per-task usable: genre 13,344/11cls, provenance
-11,333/25cls, period 13,001/9cls (train/val/test = 80/10/10).
+(16,571 × 13; git-TRACKED) + `DATA_CARD.md` (generated; records the threshold,
+oracc-parser version and Zenodo record). One self-contained row per text: `id, project,
+umbrella`, the 4 level strings (`unicode_masked` = word-segmented, aligned §5), the 3
+merged labels, the 3 per-task split columns. Needs nothing else to train on — no
+oracc-parser, no flat cache.
 
-**Plan change (vs fable §work-plan).** The LLM/transformer grid + tokenizer audit + smoke
-test will **not** be run by us — a **collaborator runs them on a Mac M3 Ultra/M4 (MPS)**,
-Colab as last resort. We wrote the code for them:
-- **`scripts/models/`** — self-contained package (only needs the frozen parquet +
-  torch/transformers): `config.py` (the grid + hyperparameters — the single edit point),
-  `data.py` (loads frozen → per task/level train/val/test; local `unsegment`),
-  `modeling.py` (per-family build; **ByT5 encoder+mean-pool head**; subword **vocab
-  extension**), `tokenizer_audit.py` (fertility/UNK/seq-length/%truncated — run first),
-  `train.py` (one cell via HF Trainer, MPS-safe, early-stop on val macro-F1, TEST metrics),
+**Transformer grid.** The collaborator handoff (Session 5) was cancelled before any runs;
+the grid is run **locally** (RTX 4090, 24 GB, CUDA). `MODEL_GRID_GUIDE.md` (formerly
+`COLLABORATOR_GUIDE.md`) has the run order; keep `docs/worklog_models.md` while running.
+- **`scripts/models/`** — self-contained package: `config.py` (the grid + hyperparameters —
+  the single edit point), `data.py` (loads frozen → per task/level train/val/test; local
+  `unsegment`), `modeling.py` (per-family build; **ByT5 encoder+mean-pool head**; subword
+  **vocab extension**), `tokenizer_audit.py` (fertility/UNK/seq-length/%truncated — run
+  first), `train.py` (one cell via HF Trainer, early-stop on val macro-F1, TEST metrics),
   `run_grid.py` (resumable grid → `results/models/summary.csv`).
-  Grid: **mDeBERTa-v3, CAMeLBERT-mix, CANINE-c, ByT5(-small default)** + XLM-R optional,
-  × 4 levels × 3 tasks. `requirements-models.txt` for deps.
-- **`COLLABORATOR_GUIDE.md`** (repo root) — ordered run steps (setup → audit → smoke-test
-  one cell → grid → collect), device/memory notes, and the request to keep
-  **`docs/worklog_models.md`** (a template) with a highlighted list of what to record for
-  the paper (results grid, tokenizer diagnostics, per-class breakdowns esp. provenance,
-  config deviations, truncation, compute/env, anomalies).
-- **`.gitignore`: `docs/` un-ignored** (so their agent can read the plan/worklogs) and the
-  frozen dataset git-tracked.
-- **NOT run/verified here** (this env has no torch/GPU): the data loader is tested
-  (splits + label ids + unsegment correct); the training scripts are only syntax-checked.
-  The collaborator smoke-tests one cell first (guide step 2).
+  `requirements-models.txt` for deps.
+- The models train on the **chunked** corpus (§2b; `config.DATASET`) and are scored per
+  chunk and per text. Env, audit and smoke-test findings: §9.2.
+
+### 9.1 Grid design — DECIDED 2026-11-18 (supersedes the July plan's lineup)
+
+Reviewed after a 2026-11 check for newer models and a read of our Deep Past competition
+survey (under review). **Implemented in `scripts/models/` (2026-11-18), not yet run**:
+config (lineup, `lrs` per model, `SEEDS`, `SWEEP_SCOPE`/`SWEEP_TASK`, `SEED_CELLS`, bf16,
+grad checkpointing, `LOG_ENERGY`), `train.py` (one run = model × task × level × LR ×
+seed; JSON + per-text test predictions), `run_grid.py` (sweep → VAL selection → seeds;
+`--plan`), `score_length_bands.py`, `energy.py` (NVML energy counter), and a
+`real_tokens` column in the frozen corpus. Bookkeeping tested offline with fake runs;
+energy meter checked at idle on the 4090; no training yet (no torch env). Defaults
+(per-cell sweep, 3 seeds everywhere) = **300 runs**; decide scope after the smoke test.
+
+**Lineup (main grid: 5 models × 4 levels × 3 tasks):**
+
+| slot | model (HF id) | why |
+|---|---|---|
+| multilingual subword | mDeBERTa-v3-base (`microsoft/mdeberta-v3-base`) | the model reviewers expect |
+| multilingual subword | **mmBERT-base** (`jhu-clsp/mmBERT-base`) — *replaces XLM-R* | current SOTA multilingual encoder (ICML 2026; ModernBERT arch., 1,800+ langs, beats XLM-R on XTREME/XNLI, 8k context, MIT). Gemma-2 tokenizer (256k) — check in the tokenizer audit whether cuneiform falls back to bytes rather than UNK (a subword↔byte midpoint) |
+| language-specific subword | CAMeLBERT-mix | Semitic-transfer hypothesis; no clearly better Arabic encoder found (AraModernBERT evidence mixed) |
+| character-level | CANINE-c | no codepoint-level successor exists |
+| byte-level | **ByT5-base** encoder (`google/byt5-base`) — *was small* | ByT5-family dominated the Deep Past challenge; base is the paper-preferred size |
+
+No pretrained Akkadian LM exists to add (confirmed by La Rosa et al. 2026).
+
+**ByT5 size: base only; scaling = future work.** ByT5 puts almost all parameters in
+transformer layers (approx. encoder: small 0.22B / base 0.41B / large 0.86B / XL 2.6B, vs
+~110–300M total for the other models, ~86–110M of them non-embedding for mDeBERTa/mmBERT),
+so a large/XL main cell would confound tokenizer type with model size. Deep Past teams and
+La Rosa et al. (MT: +7.3 pts 300M→580M, +1–2 at 1.2B) suggest size helps for translation;
+whether it does for classification is left for a separate article (mention in Limitations /
+Future work). Note even base is larger than the subword models — state it in the paper.
+
+**Training protocol (decided; exact values to fix at implementation):**
+- **Per-model learning-rate sweep, selected on VAL macro-F1** (val is reserved for this).
+  Motivation: La Rosa et al. (MRL 2026) show a single shared recipe manufactured a 17–21
+  pt byte-vs-subword gap that fell below 2 pts once each family's LR was tuned — our
+  level × model comparisons are exactly this kind. Proposal: 3 values per model
+  (subword/CANINE e.g. {1e-5, 2e-5, 5e-5}; ByT5 e.g. {1e-4, 3e-4, 1e-3}). *To fix:* sweep
+  per (model, level) on one task and reuse, vs per cell.
+- **Multiple seeds (≥3)**; report mean ± sd. Level differences in the baselines are a few
+  points, i.e. seed-variance scale. *To fix:* all main-grid cells vs headline cells only,
+  once per-run wall-clock is known from the smoke test.
+- **Per-length-band test scores:** score every model's saved TEST predictions by
+  real-token band (10–14 / 15–19 / 20–24 / 25+) — no extra training; continues §6b.
+  Needs a `real_tokens` column in the frozen corpus (from the census) — add before the grid.
+  (The §6b length-banded test set itself can't be reused: its texts are in the ≥10 TRAIN split.)
+- **Runtime + energy logging per run** (wall-clock; GPU energy in Wh from `nvidia-smi`
+  power sampling or similar), reported with the results — as the Deep Past survey
+  recommends for humanities-facing systems.
+- Cross-project (held-out project) evaluation stays **optional**.
+- Implementation notes (resolved in §2b/§9.2): mmBERT runs under transformers 5;
+  `max_len` is 512 subword / 2,048 CANINE / 2,048 ByT5, with long texts chunked so that
+  ≤0.4% of units exceed any limit. ByT5-base fits in bf16 **without** gradient
+  checkpointing (batch 2 × accumulation 8).
+
+**Related work picked up in this review** (fresh lit pass for the paper):
+- La Rosa, Choi & Siu (MRL 2026), *What Improves Akkadian Machine Translation, and What
+  Only Seems To?* — controlled ByT5 vs mT5 on Old Assyrian; LR tuning dominates
+  family/preprocessing comparisons; "no pretrained Akkadian LMs exist".
+- Our Deep Past competition survey (under review; 2,674 teams, 254 coded) — ByT5
+  dominance; provenance-aware corpora and publication-held-out evaluation (supports our
+  cross-project split); normalization can erase legitimate editorial variation (our
+  thesis, from the generation side); report hardware/runtime/energy. Masking proper nouns
+  (our levels) means classifiers can't key on archive-specific names — say so in Methods.
+- mmBERT: *A Modern Multilingual Encoder with Annealed Language Learning* (JHU CLSP,
+  arXiv 2509.06888; ICML 2026) — check the author list when citing.
+- "Enheduanna" — a Hugging Face model (`AlexSychovUN/enheduanna`) described as mBERT with
+  an extended sign vocabulary doing restoration + period/genre/provenience attribution —
+  i.e. our task. **Unverified** (page now requires login, no paper found); track down
+  before submission, a reviewer may raise it.
+
+### 9.2 Model env + implementation findings (2026-11-19)
+
+**Two envs.** `oracc_models` (torch 2.11.0+cu128, **transformers 5.23.0**;
+`requirements-models.txt`) runs mmBERT, CAMeLBERT, CANINE and ByT5.
+`oracc_models_t4` (same torch, **transformers 4.57.6**; `requirements-models-t4.txt`)
+runs **mDeBERTa only**. `train.py` refuses a model whose `transformers` requirement
+(config) isn't met, and `run_grid.py` skips it with a message, so each model is run from
+its own env. Disk: each env ≈5 GB; `conda env remove -n oracc_models_t4` deletes only
+that env once mDeBERTa is done.
+
+**mDeBERTa diverges under transformers 5.** In fp32, the forward pass is NaN after one
+optimizer step. This also happens on CPU, without bf16, without vocab extension, at
+every level and with plain AdamW. With torch held constant, the identical loop under
+4.57.6 trains normally (loss 2.28 → 0.7–1.0 over 150 steps, twice). One-epoch smoke run
+(period × unseg_unicode, unchunked): macro-F1 **.377** under v4, vs .07 (diverged)
+under v5. Not reported upstream yet.
+
+**transformers 5 API changes handled** (`train.py`/`modeling.py` work under both v4 and
+v5):
+- `warmup_ratio` was removed; `warmup_steps` takes a float as a ratio. Under v4 a float
+  `warmup_steps` silently means ~0 warmup, hence the version switch in `_version_args`.
+- Gradient checkpointing is now `activation_checkpointing`.
+- Checkpoints are safetensors-only: the ByT5 wrapper's `state_dict` drops the tied
+  embedding alias and makes strided tensors contiguous; `_keys_to_ignore_on_save` and
+  `tie_weights` are needed for the best-model reload.
+
+**Vocab extension fixed** (`modeling.maybe_extend_vocab`), from the tokenizer audit:
+- A word is added if the tokenizer splits it into >1 piece **or maps it to UNK**. Before,
+  CAMeLBERT's single-UNK cuneiform words were never added; with the fix, its unicode UNK
+  rate is 68.6% → 0%.
+- Words are added as **`AddedToken(single_word=True)`**. By default added tokens also
+  matched *inside* longer words and mangled mDeBERTa's segmentation; with the fix,
+  normalization tokens/word are 2.09 → 1.75.
+- New rows are **mean-initialised**. mDeBERTa's embedding matrix has 251,000 rows but its
+  tokenizer 250,102 entries, so new ids landed on untrained padding rows.
+
+**Two length tables, two purposes.**
+- `results/models/tokenizer_audit.csv` (rerun on the chunked corpus) measures the
+  **native** tokenizers: the paper's tokenizer-coverage table. UNK on unicode: mDeBERTa
+  40%, CAMeLBERT 62%. mmBERT has 0% UNK but fertility 3.85, so natively 32% of unicode
+  chunks exceed 512.
+- `data/dataset/chunked/cap_calibration.csv` measures the tokenizers **as trained**
+  (vocab extension fitted on genre train). That is what the models actually truncate:
+  ≤0.39% of chunks in every model × level.
+- The unchunked native audit is not kept in the repo.
+
+**mmBERT** (Gemma-2 tokenizer, no UNK) falls back to raw bytes only on cuneiform
+(73% of unicode tokens natively; 0% after extension) and on `⸣` in transliteration
+(6.3%). Its limit stays 512 like the other subword models; chunking (§2b) makes that
+sufficient.
+
+**ByT5 memory** (worst case: every sequence at full length, bf16, AdamW; RTX 4090 24 GB):
+
+| max_len | batch | grad ckpt | peak | ms/sequence |
+|---:|---:|---|---:|---:|
+| 1,024 | 4 | on | 7.1 GiB | 74 |
+| 1,024 | 4 | off | 15.8 GiB | 57 |
+| 2,048 | 4 | on | 8.1 GiB | 184 |
+| **2,048** | **2** | **off** | **17.2 GiB** | **153** |
+| 2,048 | 4 | off | >24 GiB (spills) | 3,555 |
+
+**Chosen: max_len 2,048, batch 2 × accumulation 8, no gradient checkpointing** (§2b).
+Every model has effective batch 16, and none uses checkpointing. Checkpointing doesn't
+change the computation (activations are recomputed with the same RNG state), only memory
+and runtime/energy, so leaving it off keeps ByT5's reported cost comparable.
+
+**Windows caveat:** past 24 GiB the driver silently spills GPU memory into system RAM
+(no OOM error) and runs 40–100× slower; an oversized batch looks like a hung run. NVIDIA
+Control Panel → "CUDA – Sysmem Fallback Policy" → "Prefer No Sysmem Fallback" turns
+that into a normal OOM.

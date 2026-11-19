@@ -1,11 +1,10 @@
-# Worklog — transformer grid (collaborator run)
+# Worklog — transformer grid
 
-> **For the collaborator + agent running the models.** Keep a running record here so the
-> lead authors can review and write it up. Bullet points are fine — the goal is that
-> nothing paper-relevant is lost. See `COLLABORATOR_GUIDE.md` for the run order and the
-> checklist of what matters for the paper. The main-project state is in `docs/worklog.md`.
+> Running record of the transformer-grid runs, so nothing paper-relevant is lost. Bullet
+> points are fine. See `MODEL_GRID_GUIDE.md` for the run order and the checklist of what
+> matters for the paper. The main-project state is in `docs/worklog.md`.
 
-Owner: <your name> · Machine: <e.g. Mac M3 Ultra, 96 GB> · Started: <date>
+Machine: <e.g. RTX 4090 workstation> · Started: <date>
 
 ---
 
@@ -13,13 +12,20 @@ Owner: <your name> · Machine: <e.g. Mac M3 Ultra, 96 GB> · Started: <date>
 
 - Python: <version> · torch: <version> · transformers: <version> · device: <mps/cuda/cpu>
 - Install: `pip install -r requirements-models.txt` — <anything that had to change>
-- Frozen dataset checked out at `data/dataset/frozen/corpus_frozen.parquet` (13,447 rows).
+- Frozen dataset `data/dataset/frozen/corpus_frozen.parquet` at commit <sha> (<n> rows; see DATA_CARD.md).
 
 ## 0. Config used
 
-- Any changes to `scripts/models/config.py` vs the committed defaults (models, batch
-  sizes, max_len, lr, epochs, `EXTEND_VOCAB`, ByT5 small vs base, `KEEP_CHECKPOINTS`):
+- Lineup per worklog §9.1: mDeBERTa-v3-base, mmBERT-base, CAMeLBERT-mix, CANINE-c,
+  ByT5-base. Any changes to `scripts/models/config.py` vs the committed defaults (batch
+  sizes, max_len, epochs, `EXTEND_VOCAB`, `KEEP_CHECKPOINTS`, bf16 / gradient
+  checkpointing):
   - <list changes + why>
+- **LR sweep:** values tried per model, scope (per model×level on one task, or per cell),
+  and the LR selected on val macro-F1:
+  - <model: values → selected>
+- **Seeds:** which seeds, and whether all cells or only headline cells got them (and why):
+  - <…>
 
 ## 1. Tokenizer audit
 
@@ -35,9 +41,9 @@ Owner: <your name> · Machine: <e.g. Mac M3 Ultra, 96 GB> · Started: <date>
 
 Log each batch of cells: which ran, wall-clock, and anything notable.
 
-| date | models | tasks×levels | wall-clock | notes |
-|---|---|---|---|---|
-| | | | | |
+| date | models | tasks×levels | LR / seeds | wall-clock | GPU energy (Wh) | notes |
+|---|---|---|---|---|---|---|
+| | | | | | | |
 
 - Failures / retries / OOMs and how they were resolved:
   - <…>
@@ -47,12 +53,14 @@ Log each batch of cells: which ran, wall-clock, and anything notable.
 ## 4. Results
 
 - Summary table: `results/models/summary.csv` (test accuracy / macro-F1 / weighted-F1
-  per model × level × task). Paste the headline numbers or a copy here.
+  per model × level × task, mean ± sd over seeds). Paste the headline numbers or a copy here.
+- Per-length-band test scores (real-token bands 10–14 / 15–19 / 20–24 / 25+): <…>
+- Cost vs accuracy (wall-clock + energy per model): <…>
 - Vocab tokens added per cell (`vocab_added` in each JSON): <…>
 - Per-class notes — especially **provenance** small cities and any failing genre/period
   classes (use `results/models/<tag>_preds.npy` for confusion matrices):
   - <…>
 
-## 5. Open questions for the lead authors
+## 5. Open questions
 
 - <…>

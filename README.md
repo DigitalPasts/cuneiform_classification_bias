@@ -5,29 +5,38 @@ Assessing bias in editorial layers of cuneiform texts available in ORACC project
 Paper in preparation for EACL 2027. See `docs/worklog.md` (+ `docs/fable_suggestions_130726.md`)
 for the full plan and running state.
 
-## Setup
+## Using the dataset
 
-Use the conda env `oracc_bias` (Python 3.12) — `oracc-parser` needs Python >=3.10:
+The frozen corpus is committed: `data/dataset/frozen/corpus_frozen.parquet` (see
+`DATA_CARD.md` next to it). Training on it needs only pandas + pyarrow, no ORACC data.
+To run the transformer grid, see `MODEL_GRID_GUIDE.md`.
+
+## Setup (data pipeline)
+
+Use the conda env `oracc_bias` (Python 3.12). `oracc-parser` needs Python >=3.10, and the
+corpus is built with **oracc-parser 0.1.6** (Zenodo record 24336925):
 
 ```bash
+conda create -n oracc_bias python=3.12 -y
 conda activate oracc_bias
-pip install -r requirements.txt   # core deps; modeling stack is optional (see file)
+pip install "oracc-parser==0.1.6" pandas numpy scipy scikit-learn tqdm matplotlib pyarrow
 ```
 
-## Reproduce the dataset
+(`requirements.txt` also lists the modeling stack; the grid uses its own env, see
+`MODEL_GRID_GUIDE.md`.) On Windows, run everything with `PYTHONUTF8=1`.
 
-The ORACC data (`oracc_data/`, ~532 MB, gitignored) is not committed. Regenerate it
-from Zenodo via oracc-parser (~20–40 min, needs internet):
+## Rebuild the frozen dataset from scratch
+
+The ORACC data (`oracc_data/`, gitignored) is not committed. From the repo root:
 
 ```bash
-python scripts/download_data.py
+python scripts/download/download_data.py           # 139 projects from Zenodo (~3-40 min)
+python scripts/census/validate_data.py --fresh     # per-text coverage census
+python scripts/corpus/build_dataset.py -b 0.5 -r 10   # parse (~12 min) + corpus CSV + figure
+python scripts/corpus/unicode_masked.py            # mask/X-aligned unicode level
+python scripts/corpus/make_splits.py               # per-task stratified 80/10/10 (seed 42)
+python scripts/corpus/freeze_dataset.py            # -> data/dataset/frozen/
 ```
 
-## Data-availability census
-
-How many texts have their word levels (esp. normalization + lemmatization) mostly
-intact, swept over break-tolerance thresholds, with numbers/proper-nouns masked:
-
-```bash
-python scripts/validate_data.py
-```
+Then the NB/LR baselines (`scripts/analysis/baseline_clf.py`) and the real-token
+sensitivity check (`scripts/analysis/sensitivity_real_tokens.py`, see `docs/worklog.md`).

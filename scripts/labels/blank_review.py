@@ -23,7 +23,7 @@ The genuinely-uncertain provenances (raw ``Uncertain``/``unknown``) are NOT list
 — they fold into ``Uncertain`` and there is nothing to look up.
 
     PYTHONUTF8=1 python scripts/labels/blank_review.py
-    PYTHONUTF8=1 python scripts/labels/blank_review.py -b 0.5 -r 20
+    PYTHONUTF8=1 python scripts/labels/blank_review.py -b 0.5 -r 10
 """
 from __future__ import annotations
 

@@ -250,3 +250,22 @@ subgenre,Report,1,1,Letter,tcma-rimah_P282813,
 subgenre,Sale?,1,1,Legal,tcma-rimah_P282812,
 genre,School,2,1,Scholarly,cams-gkab_P338686; cams-gkab_P348878,
 subgenre,Treaty?,1,1,Treaty,tcma-laws_X001369,
+genres,Medical,1,1,Scholarly,ccpo_P481113,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: genre,Medical)"
+subgenre,Envelope fragment,1,1,Administrative,tcma-tsh1_P282671,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Envelope)"
+subgenre,Fragment + envelope,1,1,Uncertain,tcma-rimah_P282825,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Fragment)"
+subgenre,Hymn,1,1,Ritual/Incantation,tcma-assur_P282601,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Hymn-Prayer)"
+subgenre,Letter order?,1,1,Letter,tcma-kartn_P416713,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Letter order(?))"
+subgenre,Letter(?) fragment,1,1,Letter,tcma-assur_P522724,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Letter fragment)"
+subgenre,Loan or barley,1,1,Legal,tcma-billa_P282738,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: likely typo of Loan of barley)"
+subgenre,Mixed literary,1,1,Literary,tcma-assur_P282595,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Literary)"
+subgenre,Private(?) letter,1,1,Letter,tcma-bazmusian_P282573,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Private letter)"
+subgenre,Receipt for onions,1,1,Administrative,tcma-rimah_P282805,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Receipt for ...)"
+subgenre,Receipt? for barley,1,1,Administrative,tcma-rimah_P282794,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Receipt for barley)"
+subgenre,Record,1,1,Administrative,tcma-miscellaneous_P273605,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Record of barley allocations)"
+subgenre,School tablet,1,1,Scholarly,tcma-assur_P448010,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: genre,School)"
+subgenre,Scribal exercise,4,1,Scholarly,tcma-assur_P357323; tcma-assur_P357324; tcma-assur_P357325,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: genre,School)"
+subgenre,Testimony(?),1,1,Legal,tcma-rimah_P282858,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Testimony?)"
+subgenre,Unclear,1,1,Uncertain,tcma-assur_P416777,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Uncertain)"
+subgenre,Work Contract,1,1,Legal,tcma-assur_P283347,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Work contract)"
+subgenre,letter order(?),1,1,Letter,tcma-rimah_P282793,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Letter order(?))"
+subgenre,Úlutin = nabnītu,1,1,Lexical,tcma-assur_P282496,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: lexical series)"

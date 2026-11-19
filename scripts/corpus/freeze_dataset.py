@@ -3,12 +3,12 @@ FREEZE the corpus — the single self-contained artifact every model consumes.
 
 Combines, per text, the four word-level strings + the three merged labels + the
 three frozen per-task splits into one file, so downstream training (baselines,
-transformers, LLMs — including a collaborator running them elsewhere) needs NOTHING
+transformers, LLMs, possibly on another machine) needs NOTHING
 but this file: no oracc-parser, no flat cache, no re-parse.
 
 Inputs (all already produced):
-  - label_mapping.load_corpus() + add_normalized_labels()  (break_t=0.5, >=20 real
-    norm tokens -> 13,447 texts; genre/provenance/period_norm)
+  - label_mapping.load_corpus() + add_normalized_labels()  (break_t=0.5, >= 10 real
+    norm tokens = label_mapping.CHOSEN_*; genre/provenance/period_norm)
   - data/flat_cache/unicode_masked_b0.5.parquet            (mask/X-aligned unicode, §5)
   - data/dataset/splits.csv                                (per-task 80/10/10, seed 42)
 
@@ -16,10 +16,10 @@ Output (git-TRACKED so a clone has the data without regenerating):
   - data/dataset/frozen/corpus_frozen.parquet    (~19 MB; read with pandas+pyarrow)
   - data/dataset/frozen/DATA_CARD.md             (row/class/split counts + how to load)
 
-Columns: id, project, umbrella, transliteration, lemmatization, normalization,
+Columns: id, project, umbrella, real_tokens, transliteration, lemmatization, normalization,
 unicode_masked (word-segmented; unsegment for the "unseg_unicode" level),
 genre_norm, provenance_norm, period_norm, split_genre, split_provenance, split_period.
-All 13,447 rows are kept; a text excluded from a task has "" in that split column.
+All corpus rows are kept; a text excluded from a task has "" in that split column.
 
     PYTHONUTF8=1 python scripts/corpus/freeze_dataset.py
 """
@@ -46,7 +46,7 @@ OUT_DIR = REPO_ROOT / "data" / "dataset" / "frozen"
 
 LEVELS = ["transliteration", "lemmatization", "normalization", "unicode_masked"]
 TASKS = {"genre": "genre_norm", "provenance": "provenance_norm", "period": "period_norm"}
-COLS = (["id", "project", "umbrella"] + LEVELS + list(TASKS.values())
+COLS = (["id", "project", "umbrella", "real_tokens"] + LEVELS + list(TASKS.values())
         + [f"split_{t}" for t in TASKS])
 
 
@@ -65,7 +65,23 @@ def build() -> pd.DataFrame:
     df["unicode_masked"] = df["unicode_masked"].fillna("")
     for c in [f"split_{t}" for t in TASKS]:
         df[c] = df[c].fillna("")
+    # real tokens per text (the corpus-filter quantity), for per-length-band scoring
+    real = lm.real_token_counts(pd.read_csv(lm.CENSUS_CSV))
+    df["real_tokens"] = df["id"].map(real)
+    if df["real_tokens"].isna().any():
+        sys.exit(f"{int(df['real_tokens'].isna().sum())} corpus ids missing from the census")
+    df["real_tokens"] = df["real_tokens"].astype(int)
     return df[COLS].reset_index(drop=True)
+
+
+def _oracc_version() -> str:
+    import oracc_parser
+    return getattr(oracc_parser, "__version__", "?")
+
+
+def _zenodo_record() -> str:
+    import oracc_parser.settings as settings
+    return settings.zenodo_url().rstrip("/").split("/")[-1]
 
 
 def data_card(df: pd.DataFrame) -> str:
@@ -73,8 +89,10 @@ def data_card(df: pd.DataFrame) -> str:
         "# Frozen dataset — corpus_frozen",
         "",
         f"**{len(df):,} texts.** Frozen corpus for the cuneiform editorial-bias study.",
-        "Corpus filter: `break_t=0.5`, **≥20 real normalization tokens** (see the main "
-        "worklog §2). Labels merged per `scripts/corpus/label_mapping.py` (§3); splits "
+        f"Corpus filter: `break_t={lm.CHOSEN_BREAK_T}`, "
+        f"**≥{lm.CHOSEN_MIN_REAL_TOKENS} real normalization tokens** (see the main "
+        "worklog §2). Built with oracc-parser "
+        f"{_oracc_version()} (Zenodo record {_zenodo_record()}). Labels merged per `scripts/corpus/label_mapping.py` (§3); splits "
         "are the frozen per-task stratified 80/10/10 (seed 42, §4).",
         "",
         "## Load it",
@@ -85,6 +103,8 @@ def data_card(df: pd.DataFrame) -> str:
         "",
         "## Columns",
         "- `id`, `project`, `umbrella` — text id, ORACC (sub)project, umbrella project.",
+        "- `real_tokens` — number of real (present, unbroken at `break_t`) normalization "
+        "tokens: the corpus-filter quantity, used for per-length-band scoring.",
         "- `transliteration`, `lemmatization`, `normalization` — three word levels "
         "(already carry masks `CN`/`NUM`/… and `X` for broken words).",
         "- `unicode_masked` — the fourth level, **word-segmented** cuneiform with the "

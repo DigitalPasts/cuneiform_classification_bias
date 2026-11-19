@@ -1,17 +1,18 @@
 # Dependencies for the transformer grid (scripts/models/). Separate from the core
-# requirements.txt so the data-prep pipeline stays lightweight.
+# requirements.txt so the data-prep pipeline stays lightweight. See MODEL_GRID_GUIDE.md.
 #
-# Apple Silicon (M3/M4): the default `torch` wheel ships the MPS backend — no CUDA,
-# no extra index needed. Just `pip install -r requirements-models.txt` in a fresh
-# Python 3.10+ venv/conda env.
+# CUDA (RTX 4090): install the CUDA build of torch FIRST (https://pytorch.org/get-started/),
+# then `pip install -r requirements-models.txt`. Apple Silicon: the default torch wheel
+# ships the MPS backend.
 
-torch>=2.2            # MPS (Apple Silicon) / CUDA / CPU
-transformers>=4.44
+torch>=2.2            # CUDA / MPS / CPU
+transformers>=5,<6    # v5 API (warmup_steps as ratio, safetensors-only saves); has ModernBERT (mmBERT)
 datasets>=2.19
 accelerate>=0.30      # required by transformers.Trainer
-sentencepiece>=0.1.99 # mDeBERTa-v3 / XLM-R tokenizers
+sentencepiece>=0.1.99 # mDeBERTa-v3 tokenizer
 protobuf>=3.20        # some SentencePiece tokenizers need it
 scikit-learn>=1.3     # metrics
 pandas>=2.0
 pyarrow>=14           # read the frozen parquet
 numpy>=1.24
+nvidia-ml-py>=12      # GPU energy logging (pynvml); harmless without an NVIDIA GPU

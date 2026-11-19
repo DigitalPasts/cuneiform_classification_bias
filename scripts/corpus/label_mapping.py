@@ -194,7 +194,10 @@ def recover_blank_genre(project: str, designation: str = "") -> str:
 # Cosmetic case fix (oracc-parser emits these two lowercased):
 PERIOD_CASE = {"achaemenid": "Achaemenid", "hellenistic": "Hellenistic"}
 # Merge overlapping late periods: Seleucid ⊂ Hellenistic (user, Session 3).
-PERIOD_MERGE = {"Seleucid": "Hellenistic"}
+# `Unknown` is not a period: fold it into `Uncertain` (a non-target bucket), as
+# provenance does. Needed once the corpus went to >= 10 real tokens, where `Unknown`
+# reaches the 20-text rare cutoff and would otherwise become a target class.
+PERIOD_MERGE = {"Seleucid": "Hellenistic", "Unknown": "Uncertain"}
 # Blank-period rescues (raw `period` is empty for the blanks, so no city-style
 # recovery; these other catalogue columns help):
 #   - raw `date` "7th century BC" -> Neo-Assyrian (108 asbp = Ashurbanipal/Nineveh)
@@ -243,7 +246,11 @@ def apply_period_rare_merge(df: pd.DataFrame, min_texts: int = PERIOD_MIN_TEXTS,
 # Application helpers
 # ===========================================================================
 
-CATALOGUE_FIELDS = ("provenience", "genres", "subgenre", "designation", "date", "goal_year")
+CATALOGUE_FIELDS = ("provenience", "genre", "genres", "subgenre", "designation", "date",
+                    "goal_year")
+# Raw catalogue columns renamed on attach, so they can't collide with (or be
+# confused for) oracc-parser's processed output columns of similar name.
+CATALOGUE_RENAME = {"provenience": "raw_provenience", "genre": "raw_genre"}
 
 
 def attach_catalogue_fields(df: pd.DataFrame,
@@ -251,8 +258,11 @@ def attach_catalogue_fields(df: pd.DataFrame,
     """Attach raw ORACC catalogue columns needed by the recovery rules.
 
     `provenience` is renamed `raw_provenience` (keyed on by the city-recovery
-    rules); `genres`/`subgenre` feed the blank-genre recovery. Joins on
-    (project slug in dash form, text_id).
+    rules); `genre` is renamed `raw_genre` — since oracc-parser 0.1.6 the parser's
+    own `genre` output already applies the genres/subgenre/rule fallbacks, so our
+    (source, raw_value) genre-map lookup must read the RAW catalogue column.
+    `genres`/`subgenre` feed the same lookup. Joins on (project slug in dash
+    form, text_id).
     """
     import oracc_parser.settings as settings
     frames = []
@@ -269,13 +279,15 @@ def attach_catalogue_fields(df: pd.DataFrame,
         if f not in look.columns:
             look[f] = ""
     look = look.drop_duplicates(subset=["_proj", "text_id"], keep="first")
+    look = look.rename(columns=CATALOGUE_RENAME)
 
     df = df.copy()
     df["_proj"] = df["project"].astype(str).str.replace("/", "-", regex=False)
     df = df.merge(look, on=["_proj", "text_id"], how="left").drop(columns="_proj")
     for f in fields:
-        df[f] = df[f].fillna("")
-    return df.rename(columns={"provenience": "raw_provenience"})
+        col = CATALOGUE_RENAME.get(f, f)
+        df[col] = df[col].fillna("")
+    return df
 
 
 def attach_raw_provenience(df: pd.DataFrame) -> pd.DataFrame:
@@ -289,7 +301,7 @@ def add_normalized_labels(df: pd.DataFrame, rare_merge: bool = True) -> pd.DataF
     With `rare_merge` (default), the corpus-count-dependent rare-city cutoff is
     applied after string normalization — so counts reflect the passed corpus.
     """
-    if not {"raw_provenience", "genres", "subgenre", "date", "goal_year",
+    if not {"raw_provenience", "raw_genre", "genres", "subgenre", "date", "goal_year",
             "designation"}.issubset(df.columns):
         df = attach_catalogue_fields(df)
     else:
@@ -300,9 +312,10 @@ def add_normalized_labels(df: pd.DataFrame, rare_merge: bool = True) -> pd.DataF
     ]
     if rare_merge:
         df = apply_provenance_rare_merge(df)
-    genre = df["genre"] if "genre" in df.columns else pd.Series([""] * len(df))
+    # RAW catalogue genre, not oracc-parser's `genre` (which, since 0.1.6, already
+    # holds the genres/subgenre/rule fallback and would miss the source-keyed map).
     df["genre_norm"] = [normalize_genre(g, gs, sg)
-                        for g, gs, sg in zip(genre, df["genres"], df["subgenre"])]
+                        for g, gs, sg in zip(df["raw_genre"], df["genres"], df["subgenre"])]
     # Recover still-blank genres from project / publication (designation).
     desig = df["designation"] if "designation" in df.columns else pd.Series([""] * len(df))
     df["genre_norm"] = [recover_blank_genre(p, d) if gn == "" else gn
@@ -319,20 +332,32 @@ def add_normalized_labels(df: pd.DataFrame, rare_merge: bool = True) -> pd.DataF
 # CLI: review CSV of the current provenance classes
 # ===========================================================================
 
-# --- Chosen corpus (Session 3): break_t=0.5, >= 20 REAL norm tokens ---------
+# --- Chosen corpus: break_t=0.5, >= 10 REAL norm tokens ----------------------
 # "real" = present-and-unbroken norm tokens (non-X, non-UNK; masked count present)
-# = coverage * total. No coverage-ratio cutoff. See worklog §2.6.
+# = coverage * total. No coverage-ratio cutoff. See worklog §2.
+# Lowered 20 -> 10 on 2026-11-18 after the real-token sensitivity check
+# (scripts/analysis/sensitivity_real_tokens.py): models trained on >= 20 lose
+# 14-19 accuracy points on 5-9-token texts, and training on shorter texts recovers
+# much of that while leaving scores on long texts unchanged.
 CHOSEN_BREAK_T = 0.5
-CHOSEN_MIN_REAL_TOKENS = 20
+CHOSEN_MIN_REAL_TOKENS = 10
 
 
 def select_corpus_ids(census: pd.DataFrame, break_t: float = CHOSEN_BREAK_T,
                       min_real_tokens: int = CHOSEN_MIN_REAL_TOKENS,
                       level: str = "norm") -> set[str]:
     """Text ids with >= min_real_tokens real tokens at break_t."""
+    eff = real_token_counts(census, break_t, level)
+    return set(eff.index[eff >= min_real_tokens])
+
+
+def real_token_counts(census: pd.DataFrame, break_t: float = CHOSEN_BREAK_T,
+                      level: str = "norm") -> pd.Series:
+    """id -> number of REAL tokens (present and unbroken at break_t) = coverage × total.
+    The single definition used by the corpus filter and the frozen `real_tokens` column."""
     col = f"{LEVEL_TAG[level]}_cov_{break_t:.1f}"
-    eff = (census[col] * census["n_tokens"]).round()
-    return set(census.loc[eff >= min_real_tokens, "id"])
+    eff = (census[col] * census["n_tokens"]).round().astype(int)
+    return pd.Series(eff.values, index=census["id"].values, name="real_tokens")
 
 
 def load_corpus(break_t: float = CHOSEN_BREAK_T,

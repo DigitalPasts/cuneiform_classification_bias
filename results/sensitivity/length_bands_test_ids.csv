@@ -1,0 +1,3751 @@
+task,id,band,label
+genre,adsd-adart1_X102862,15-19,Astronomical
+genre,adsd-adart1_X103292,25+,Astronomical
+genre,adsd-adart1_X103700,25+,Astronomical
+genre,adsd-adart2_X201650,25+,Astronomical
+genre,adsd-adart2_X201782,25+,Astronomical
+genre,adsd-adart2_X201931,25+,Astronomical
+genre,adsd-adart2_X201982,25+,Astronomical
+genre,adsd-adart2_X201983,25+,Astronomical
+genre,adsd-adart2_X202122,25+,Astronomical
+genre,adsd-adart2_X202300,25+,Astronomical
+genre,adsd-adart3_X301172,25+,Astronomical
+genre,adsd-adart3_X301332,25+,Astronomical
+genre,adsd-adart3_X301440,25+,Astronomical
+genre,adsd-adart5_X500007,25+,Astronomical
+genre,adsd-adart5_X500013,25+,Astronomical
+genre,adsd-adart5_X500070,25+,Astronomical
+genre,adsd-adart6_X600094,20-24,Astronomical
+genre,adsd-adart6_X600099,15-19,Astronomical
+genre,adsd-adart6_X600114,20-24,Astronomical
+genre,adsd-adart6_X600123,5-9,Astronomical
+genre,adsd-adart6_X600144,25+,Astronomical
+genre,adsd-adart6_X600179,20-24,Astronomical
+genre,adsd-adart6_X600180,25+,Astronomical
+genre,aemw-alalakh-idrimi_P500443,25+,Royal Inscription
+genre,aemw-amarna_P270939,25+,Letter
+genre,aemw-amarna_P270966,15-19,Letter
+genre,aemw-amarna_P271017,15-19,Letter
+genre,aemw-amarna_P271079,25+,Letter
+genre,aemw-amarna_P271125,20-24,Letter
+genre,aemw-amarna_P271149,15-19,Letter
+genre,aemw-amarna_P271167,20-24,Letter
+genre,aemw-amarna_P271175,10-14,Letter
+genre,aemw-ugarit_P503253,5-9,Letter
+genre,aemw-ugarit_P503306,25+,Legal
+genre,aemw-ugarit_P503333,5-9,Letter
+genre,aemw-ugarit_P503354,20-24,Legal
+genre,aemw-ugarit_P503357,15-19,Legal
+genre,aemw-ugarit_P503363,20-24,Administrative
+genre,aemw-ugarit_P503364,10-14,Legal
+genre,aemw-ugarit_P503371,5-9,Administrative
+genre,aemw-ugarit_P503424,10-14,Legal
+genre,aemw-ugarit_P503428,5-9,Legal
+genre,aemw-ugarit_P503436,15-19,Legal
+genre,aemw-ugarit_P503439,5-9,Legal
+genre,aemw-ugarit_P503457,15-19,Legal
+genre,aemw-ugarit_P503477,5-9,Legal
+genre,aemw-ugarit_P503487,5-9,Administrative
+genre,aemw-ugarit_P503489,20-24,Administrative
+genre,aemw-ugarit_P503501,5-9,Administrative
+genre,aemw-ugarit_P503502,15-19,Legal
+genre,aemw-ugarit_P503504,15-19,Administrative
+genre,aemw-ugarit_P503505,15-19,Legal
+genre,aemw-ugarit_P503509,20-24,Legal
+genre,aemw-ugarit_P503540,10-14,Legal
+genre,aemw-ugarit_P503570,20-24,Administrative
+genre,aemw-ugarit_P503572,15-19,Administrative
+genre,aemw-ugarit_P503574,25+,Letter
+genre,aemw-ugarit_P503617,10-14,Legal
+genre,aemw-ugarit_P503622,10-14,Legal
+genre,aemw-ugarit_P503623,10-14,Administrative
+genre,aemw-ugarit_P503651,10-14,Legal
+genre,aemw-ugarit_P503699,10-14,Treaty
+genre,aemw-ugarit_P503706,25+,Treaty
+genre,aemw-ugarit_P503735,5-9,Letter
+genre,aemw-ugarit_P503780,25+,Letter
+genre,aemw-ugarit_P503783,5-9,Administrative
+genre,aemw-ugarit_P503809,20-24,Administrative
+genre,aemw-ugarit_P503820,10-14,Administrative
+genre,aemw-ugarit_P503835,10-14,Administrative
+genre,aemw-ugarit_P503838,10-14,Administrative
+genre,aemw-ugarit_P503865,10-14,Letter
+genre,aemw-ugarit_P503886,10-14,Letter
+genre,aemw-ugarit_P503890,5-9,Administrative
+genre,aemw-ugarit_P503912,5-9,Legal
+genre,aemw-ugarit_P503934,10-14,Letter
+genre,aemw-ugarit_P503942,10-14,Administrative
+genre,aemw-ugarit_P504052,15-19,Letter
+genre,aemw-ugarit_P504122,25+,Letter
+genre,aemw-ugarit_P504166,25+,Letter
+genre,aemw-ugarit_P504193,5-9,Letter
+genre,aemw-ugarit_P504213,20-24,Letter
+genre,aemw-ugarit_P520960,5-9,Legal
+genre,aemw-ugarit_P521262,5-9,Administrative
+genre,akklove_P252071,15-19,Literary
+genre,akklove_P274691,20-24,Literary
+genre,akklove_X001007,25+,Literary
+genre,akklove_X001008,10-14,Literary
+genre,ario_Q006655,10-14,Royal Inscription
+genre,ario_Q007178,15-19,Royal Inscription
+genre,ario_Q007220,25+,Royal Inscription
+genre,ario_Q007224,5-9,Royal Inscription
+genre,ario_Q007257,5-9,Royal Inscription
+genre,ario_Q007264,5-9,Royal Inscription
+genre,ario_Q007278,25+,Royal Inscription
+genre,ario_Q007284,20-24,Administrative
+genre,ario_Q009255,20-24,Administrative
+genre,asbp-ninmed_P365744,25+,Scholarly
+genre,asbp-ninmed_P396877,5-9,Scholarly
+genre,asbp-ninmed_P398309,5-9,Scholarly
+genre,asbp-ninmed_P398897,15-19,Scholarly
+genre,asbp-ninmed_P400280,10-14,Scholarly
+genre,asbp-ninmed_P401189,15-19,Scholarly
+genre,asbp-ninmed_P404547,10-14,Scholarly
+genre,asbp-ninmed_P418614,10-14,Scholarly
+genre,asbp-ninmed_P425814,15-19,Scholarly
+genre,atae-assurmisc_P250657,25+,Legal
+genre,atae-assurmisc_P254017,20-24,Legal
+genre,atae-burmarina_P522620,5-9,Legal
+genre,atae-burmarina_P522628,5-9,Legal
+genre,atae-burmarina_P522648,5-9,Legal
+genre,atae-burmarina_P522653,5-9,Legal
+genre,atae-ctn1_P224662,25+,Administrative
+genre,atae-ctn1_P224682,15-19,Administrative
+genre,atae-ctn1_P224688,5-9,Administrative
+genre,atae-ctn2_P224514,25+,Legal
+genre,atae-ctn2_P224524,25+,Legal
+genre,atae-ctn2_P224572,5-9,Administrative
+genre,atae-ctn2_P224595,25+,Legal
+genre,atae-ctn2_P224612,5-9,Legal
+genre,atae-ctn2_P224641,5-9,Legal
+genre,atae-ctn2_P428797,20-24,Legal
+genre,atae-ctn2_P428806,10-14,Legal
+genre,atae-ctn2_P428807,15-19,Legal
+genre,atae-ctn2_P428821,10-14,Legal
+genre,atae-ctn2_P428825,5-9,Legal
+genre,atae-ctn2_P428842,10-14,Administrative
+genre,atae-ctn2_P428849,15-19,Administrative
+genre,atae-ctn2_P428853,10-14,Administrative
+genre,atae-ctn2_P428869,10-14,Administrative
+genre,atae-ctn2_P469193,5-9,Legal
+genre,atae-ctn2_P471617,10-14,Administrative
+genre,atae-ctn2_P471618,5-9,Administrative
+genre,atae-ctn2_P471641,20-24,Administrative
+genre,atae-ctn3_P225153,25+,Legal
+genre,atae-ctn3_P225212,20-24,Legal
+genre,atae-ctn3_P225242,5-9,Royal Inscription
+genre,atae-ctn3_P225260,10-14,Administrative
+genre,atae-ctn3_P370870,5-9,Administrative
+genre,atae-ctn3_P429100,10-14,Administrative
+genre,atae-ctn6_P429003,10-14,Legal
+genre,atae-ctn6_P517168,20-24,Legal
+genre,atae-durkatlimmu_P527182,25+,Legal
+genre,atae-durkatlimmu_P527231,10-14,Legal
+genre,atae-durkatlimmu_P527240,20-24,Legal
+genre,atae-durkatlimmu_P527244,25+,Legal
+genre,atae-durkatlimmu_P527278,15-19,Legal
+genre,atae-durkatlimmu_P527297,5-9,Legal
+genre,atae-durkatlimmu_P527305,15-19,Legal
+genre,atae-durkatlimmu_P527307,20-24,Legal
+genre,atae-durkatlimmu_P527316,10-14,Legal
+genre,atae-durkatlimmu_P527329,10-14,Legal
+genre,atae-edubba10_P522512,25+,Legal
+genre,atae-edubba10_P522516,25+,Legal
+genre,atae-edubba10_P522520,25+,Legal
+genre,atae-guzana_P527348,10-14,Letter
+genre,atae-guzana_P527351,15-19,Letter
+genre,atae-guzana_P527360,10-14,Administrative
+genre,atae-guzana_P527361,15-19,Administrative
+genre,atae-guzana_P527362,5-9,Administrative
+genre,atae-guzana_P527363,20-24,Administrative
+genre,atae-guzana_P527382,15-19,Administrative
+genre,atae-guzana_P527397,10-14,Administrative
+genre,atae-guzana_P527399,5-9,Administrative
+genre,atae-guzana_P527412,5-9,Administrative
+genre,atae-guzana_P527432,20-24,Letter
+genre,atae-guzana_P527943,5-9,Legal
+genre,atae-huzirina_P338361,25+,Laws
+genre,atae-huzirina_P338681,25+,Literary
+genre,atae-marqasu_P522546,25+,Legal
+genre,atae-marqasu_P522550,5-9,Legal
+genre,atae-marqasu_P522587,20-24,Legal
+genre,atae-saab0509_P528228,5-9,Legal
+genre,atae-saab0509_P528233,10-14,Legal
+genre,atae-saab0509_P528241,5-9,Legal
+genre,atae-saab0509_P528246,10-14,Legal
+genre,atae-saab0509_P528247,15-19,Legal
+genre,atae-saab0509_P528270,5-9,Administrative
+genre,atae-saab0509_P528272,20-24,Legal
+genre,atae-saab0509_P528276,5-9,Legal
+genre,atae-saab0509_P528281,5-9,Legal
+genre,atae-saab0509_P528307,5-9,Legal
+genre,atae-saab0509_P528308,5-9,Legal
+genre,atae-saab0509_P528321,5-9,Legal
+genre,atae-saab0509_P528328,5-9,Legal
+genre,atae-saab0509_P528333,10-14,Legal
+genre,atae-saab0509_P528337,5-9,Legal
+genre,atae-saab0509_P528341,5-9,Legal
+genre,atae-saab0509_P528364,5-9,Legal
+genre,atae-stat1_P514495,25+,Administrative
+genre,atae-stat1_P514496,10-14,Administrative
+genre,atae-stat1_P514502,25+,Letter
+genre,atae-stat3_P514238,25+,Legal
+genre,atae-stat3_P514243,25+,Legal
+genre,atae-stat3_P514283,20-24,Legal
+genre,atae-stat3_P514301,5-9,Legal
+genre,atae-stat3_P514312,15-19,Legal
+genre,atae-stat3_P514314,5-9,Administrative
+genre,atae-stat3_P514319,5-9,Legal
+genre,atae-szibaniba_P282768,15-19,Administrative
+genre,atae-tilbarsip_P522592,10-14,Administrative
+genre,atae-tilbarsip_P522594,5-9,Legal
+genre,atae-tilbarsip_P522601,5-9,Legal
+genre,atae-tuszhan_P481185,5-9,Legal
+genre,atae-tuszhan_P481186,15-19,Administrative
+genre,atae-wvdog152_P514158,5-9,Legal
+genre,atae-wvdog152_P514212,20-24,Legal
+genre,atae-wvdog152_P514214,20-24,Legal
+genre,atae-wvdog152_P514215,10-14,Legal
+genre,atae-wvdog152_P514218,5-9,Legal
+genre,babcity_P367225,20-24,Administrative
+genre,babcity_P531049,25+,Legal
+genre,babcity_P531050,25+,Legal
+genre,babcity_P531082,25+,Administrative
+genre,babcity_P531090,25+,Administrative
+genre,balt_P248175,20-24,Administrative
+genre,balt_P248212,20-24,Administrative
+genre,balt_P248226,15-19,Administrative
+genre,balt_P248256,25+,Administrative
+genre,balt_P248259,25+,Administrative
+genre,balt_P248266,15-19,Administrative
+genre,balt_P248274,15-19,Administrative
+genre,balt_P248298,10-14,Administrative
+genre,balt_P248322,10-14,Administrative
+genre,balt_P285904,25+,Legal
+genre,balt_P293908,25+,Administrative
+genre,balt_P293921,25+,Administrative
+genre,balt_P293922,20-24,Administrative
+genre,balt_P293923,20-24,Administrative
+genre,balt_P293938,20-24,Administrative
+genre,balt_P293944,20-24,Administrative
+genre,balt_P293948,20-24,Administrative
+genre,balt_P293954,15-19,Administrative
+genre,balt_P293960,15-19,Administrative
+genre,balt_P293962,10-14,Administrative
+genre,balt_P293972,20-24,Administrative
+genre,balt_P293974,10-14,Administrative
+genre,balt_P293989,15-19,Administrative
+genre,balt_P293994,20-24,Administrative
+genre,balt_P294001,20-24,Administrative
+genre,balt_P294002,20-24,Administrative
+genre,balt_P294004,10-14,Administrative
+genre,balt_P294007,5-9,Administrative
+genre,balt_P294016,15-19,Administrative
+genre,balt_P294040,20-24,Administrative
+genre,balt_P294046,25+,Administrative
+genre,balt_P294071,20-24,Administrative
+genre,balt_P294073,20-24,Administrative
+genre,balt_P294093,20-24,Administrative
+genre,balt_P294099,15-19,Administrative
+genre,balt_P294105,20-24,Administrative
+genre,balt_P294113,20-24,Administrative
+genre,balt_P294116,20-24,Administrative
+genre,balt_P294123,25+,Administrative
+genre,balt_P294125,20-24,Administrative
+genre,balt_P294127,15-19,Administrative
+genre,balt_P294141,20-24,Administrative
+genre,balt_P294149,15-19,Administrative
+genre,balt_P294160,20-24,Administrative
+genre,balt_P294170,20-24,Administrative
+genre,balt_P294171,15-19,Administrative
+genre,balt_P294173,10-14,Administrative
+genre,balt_P294204,15-19,Administrative
+genre,balt_P294205,20-24,Administrative
+genre,balt_P294216,15-19,Administrative
+genre,balt_P294226,20-24,Administrative
+genre,balt_P294240,5-9,Administrative
+genre,balt_P294242,20-24,Administrative
+genre,balt_P294243,15-19,Administrative
+genre,balt_P294258,15-19,Administrative
+genre,balt_P294260,10-14,Administrative
+genre,balt_P294263,20-24,Administrative
+genre,balt_P294271,5-9,Administrative
+genre,balt_P294275,15-19,Administrative
+genre,balt_P294278,10-14,Administrative
+genre,balt_P294279,20-24,Administrative
+genre,balt_P294285,20-24,Administrative
+genre,balt_P294288,20-24,Administrative
+genre,balt_P294301,15-19,Administrative
+genre,balt_P294317,15-19,Administrative
+genre,balt_P294322,25+,Administrative
+genre,balt_P294343,25+,Administrative
+genre,balt_P294369,20-24,Administrative
+genre,balt_P294389,25+,Administrative
+genre,balt_P294401,25+,Administrative
+genre,balt_P294435,20-24,Administrative
+genre,balt_P294443,20-24,Administrative
+genre,balt_P294465,15-19,Administrative
+genre,balt_P294470,25+,Administrative
+genre,balt_P294475,10-14,Administrative
+genre,balt_P294483,10-14,Administrative
+genre,balt_P294487,10-14,Administrative
+genre,balt_P294502,15-19,Administrative
+genre,balt_P294509,15-19,Administrative
+genre,balt_P294510,20-24,Administrative
+genre,balt_P294511,15-19,Administrative
+genre,balt_P294538,10-14,Administrative
+genre,balt_P294554,15-19,Administrative
+genre,balt_P294576,5-9,Administrative
+genre,balt_P294579,20-24,Administrative
+genre,balt_P294588,15-19,Administrative
+genre,balt_P294589,20-24,Administrative
+genre,balt_P294599,10-14,Administrative
+genre,balt_P294600,25+,Administrative
+genre,balt_P294610,15-19,Administrative
+genre,balt_P294617,5-9,Administrative
+genre,balt_P294640,25+,Administrative
+genre,balt_P294650,10-14,Administrative
+genre,balt_P294667,25+,Administrative
+genre,balt_P294722,20-24,Administrative
+genre,balt_P294733,10-14,Administrative
+genre,balt_P294740,15-19,Administrative
+genre,balt_P295339,10-14,Letter
+genre,balt_P297648,15-19,Administrative
+genre,balt_P297652,20-24,Administrative
+genre,balt_P297736,20-24,Administrative
+genre,balt_P297742,20-24,Administrative
+genre,balt_P297923,20-24,Administrative
+genre,balt_P304873,20-24,Administrative
+genre,balt_P307907,10-14,Administrative
+genre,balt_P307930,20-24,Administrative
+genre,balt_P309611,15-19,Administrative
+genre,balt_P309618,5-9,Administrative
+genre,balt_P309620,15-19,Administrative
+genre,balt_P309622,15-19,Administrative
+genre,balt_P309627,15-19,Administrative
+genre,balt_P309639,15-19,Administrative
+genre,balt_P309689,25+,Letter
+genre,balt_P309867,15-19,Administrative
+genre,balt_P310043,20-24,Administrative
+genre,balt_P310058,15-19,Administrative
+genre,balt_P310062,20-24,Administrative
+genre,balt_P310072,20-24,Administrative
+genre,balt_P310081,15-19,Administrative
+genre,balt_P310083,10-14,Administrative
+genre,balt_P310099,15-19,Administrative
+genre,balt_P310103,15-19,Administrative
+genre,balt_P310105,20-24,Administrative
+genre,balt_P310134,20-24,Administrative
+genre,balt_P310148,15-19,Administrative
+genre,balt_P310155,20-24,Administrative
+genre,balt_P310157,15-19,Administrative
+genre,balt_P310165,15-19,Administrative
+genre,balt_P310178,15-19,Administrative
+genre,balt_P310181,15-19,Administrative
+genre,balt_P310184,25+,Administrative
+genre,balt_P310204,5-9,Administrative
+genre,balt_P310282,15-19,Administrative
+genre,balt_P310329,10-14,Administrative
+genre,balt_P310343,20-24,Administrative
+genre,balt_P310348,20-24,Administrative
+genre,balt_P310350,15-19,Administrative
+genre,balt_P311566,25+,Letter
+genre,balt_P365667,20-24,Letter
+genre,balt_P370923,25+,Administrative
+genre,balt_P371320,20-24,Legal
+genre,balt_P371323,20-24,Legal
+genre,balt_P371353,25+,Legal
+genre,balt_P371376,15-19,Administrative
+genre,balt_P371409,25+,Legal
+genre,balt_P371437,15-19,Legal
+genre,balt_P371438,20-24,Legal
+genre,balt_P371468,20-24,Legal
+genre,balt_P371474,25+,Legal
+genre,balt_P371480,25+,Legal
+genre,balt_P371495,15-19,Legal
+genre,balt_P371511,20-24,Legal
+genre,balt_P371518,20-24,Legal
+genre,balt_P386761,25+,Letter
+genre,balt_P386797,25+,Letter
+genre,balt_P386812,25+,Letter
+genre,balt_P470624,25+,Letter
+genre,balt_P479939,15-19,Administrative
+genre,balt_P479958,20-24,Administrative
+genre,balt_P479974,20-24,Administrative
+genre,balt_P479975,20-24,Administrative
+genre,balt_P479989,20-24,Administrative
+genre,balt_P479991,15-19,Administrative
+genre,balt_P479993,10-14,Administrative
+genre,balt_P479996,10-14,Administrative
+genre,balt_P480006,15-19,Administrative
+genre,balt_P480009,20-24,Administrative
+genre,balt_P480011,10-14,Administrative
+genre,balt_P480013,10-14,Administrative
+genre,balt_P480032,25+,Administrative
+genre,balt_P481961,25+,Administrative
+genre,balt_P482008,5-9,Administrative
+genre,balt_P507761,15-19,Legal
+genre,balt_P507775,20-24,Legal
+genre,balt_P550480,25+,Legal
+genre,balt_P550583,25+,Legal
+genre,balt_P550595,25+,Legal
+genre,balt_P550655,25+,Legal
+genre,balt_P550730,25+,Legal
+genre,balt_P550738,25+,Legal
+genre,balt_P550749,20-24,Letter
+genre,balt_P550784,20-24,Legal
+genre,balt_P550817,15-19,Legal
+genre,balt_P550851,25+,Legal
+genre,balt_P550854,25+,Administrative
+genre,balt_P550871,15-19,Legal
+genre,balt_P550889,25+,Legal
+genre,balt_P550890,25+,Legal
+genre,balt_P550925,20-24,Legal
+genre,balt_P550932,10-14,Legal
+genre,balt_P550954,25+,Legal
+genre,balt_P550957,15-19,Legal
+genre,balt_P550979,20-24,Legal
+genre,balt_P550983,20-24,Legal
+genre,balt_P550986,20-24,Legal
+genre,balt_P550987,20-24,Legal
+genre,balt_P550993,20-24,Legal
+genre,balt_P550997,15-19,Legal
+genre,balt_P550998,10-14,Legal
+genre,balt_P551007,20-24,Legal
+genre,balt_P551070,25+,Legal
+genre,balt_P551122,15-19,Legal
+genre,balt_P551123,20-24,Legal
+genre,balt_P551141,15-19,Legal
+genre,balt_P551161,5-9,Legal
+genre,balt_P551179,15-19,Legal
+genre,balt_P551185,25+,Legal
+genre,balt_P551201,25+,Legal
+genre,balt_P551277,25+,Legal
+genre,balt_P551284,25+,Legal
+genre,balt_X101987,25+,Administrative
+genre,blms_P357130,5-9,Literary
+genre,blms_P357175,25+,Literary
+genre,blms_P396331,5-9,Ritual/Incantation
+genre,blms_P414154,20-24,Literary
+genre,blms_P414270,25+,Ritual/Incantation
+genre,blms_P429681,20-24,Ritual/Incantation
+genre,blms_P452169,10-14,Ritual/Incantation
+genre,borsippa_P521523,25+,Legal
+genre,borsippa_P521581,25+,Legal
+genre,borsippa_P521585,25+,Legal
+genre,borsippa_P521656,25+,Legal
+genre,btto_P247829,5-9,Lexical
+genre,btto_P285561,5-9,Lexical
+genre,btto_P461129,25+,Lexical
+genre,btto_P479210,20-24,Lexical
+genre,btto_P479217,20-24,Lexical
+genre,btto_P479231,15-19,Lexical
+genre,btto_Q004805,25+,Lexical
+genre,btto_Q007948,5-9,Lexical
+genre,btto_Q007950,20-24,Lexical
+genre,btto_Q007968,10-14,Lexical
+genre,cams-gkab_P273200,25+,Literary
+genre,cams-gkab_P296523,25+,Ritual/Incantation
+genre,cams-gkab_P338610,5-9,Scholarly
+genre,cams-gkab_P342172,25+,Administrative
+genre,cams-gkab_P342177,5-9,Legal
+genre,cams-gkab_P342179,5-9,Legal
+genre,cams-gkab_P348478,20-24,Scholarly
+genre,cams-gkab_P348549,25+,Legal
+genre,cams-gkab_P348652,25+,Scholarly
+genre,cams-gkab_P348769,25+,Scholarly
+genre,cams-gkab_P348777,10-14,Scholarly
+genre,cams-gkab_P348896,5-9,Legal
+genre,cams-gkab_P363342,5-9,Scholarly
+genre,cams-gkab_P363354,20-24,Scholarly
+genre,cams-gkab_P363394,5-9,Legal
+genre,cams-gkab_P363470,25+,Scholarly
+genre,cams-gkab_P363491,25+,Scholarly
+genre,cams-gkab_P363500,10-14,Scholarly
+genre,cams-gkab_P363508,25+,Ritual/Incantation
+genre,cams-gkab_P363547,15-19,Ritual/Incantation
+genre,cams-gkab_P363580,10-14,Ritual/Incantation
+genre,ccpo_P237395,15-19,Scholarly
+genre,ccpo_P394842,25+,Scholarly
+genre,ccpo_P399560,15-19,Scholarly
+genre,ccpo_P400512,10-14,Scholarly
+genre,ccpo_P401036,5-9,Scholarly
+genre,ccpo_P426248,20-24,Scholarly
+genre,ccpo_P461246,15-19,Scholarly
+genre,ccpo_P461248,10-14,Scholarly
+genre,ccpo_P461265,20-24,Scholarly
+genre,ccpo_P461271,20-24,Scholarly
+genre,ccpo_P461287,10-14,Scholarly
+genre,ccpo_P461290,20-24,Scholarly
+genre,ccpo_P469976,25+,Scholarly
+genre,ccpo_P470051,5-9,Scholarly
+genre,ccpo_P497442,25+,Scholarly
+genre,cmawro-cmawr1_Q004187,5-9,Ritual/Incantation
+genre,cmawro-cmawr2_Q005041,5-9,Ritual/Incantation
+genre,cmawro-cmawr2_Q005042,5-9,Ritual/Incantation
+genre,cmawro-cmawr2_Q005059,5-9,Ritual/Incantation
+genre,cmawro-cmawr2_Q005073,10-14,Ritual/Incantation
+genre,cmawro-cmawr2_Q005083,10-14,Ritual/Incantation
+genre,cmawro-cmawr3_Q007443,10-14,Ritual/Incantation
+genre,cmawro-cmawr3_Q007444,5-9,Ritual/Incantation
+genre,cmawro-cmawr3_Q007457,5-9,Ritual/Incantation
+genre,cmawro-cmawr3_Q007469,5-9,Ritual/Incantation
+genre,cmawro-cmawr3_Q007479,15-19,Ritual/Incantation
+genre,cmawro-cmawr3_Q007687,5-9,Ritual/Incantation
+genre,cmawro-maqlu_Q002708,20-24,Ritual/Incantation
+genre,csik_P476261,10-14,Administrative
+genre,csik_P476262,10-14,Administrative
+genre,csik_P476268,10-14,Administrative
+genre,hbtin_P296678,25+,Legal
+genre,hbtin_P296680,25+,Legal
+genre,hbtin_P296687,25+,Legal
+genre,hbtin_P296720,25+,Legal
+genre,hbtin_P296724,25+,Legal
+genre,hbtin_P296774,25+,Legal
+genre,hbtin_P342153,10-14,Legal
+genre,hbtin_P342162,5-9,Legal
+genre,hbtin_P342324,15-19,Legal
+genre,hbtin_P342336,5-9,Legal
+genre,hbtin_P342340,25+,Legal
+genre,hbtin_P342365,25+,Legal
+genre,hbtin_P342373,25+,Legal
+genre,hbtin_P342430,25+,Legal
+genre,hbtin_P342455,25+,Legal
+genre,obabat-atletters_P386462,25+,Letter
+genre,obabat-atletters_P510562,25+,Letter
+genre,obabat-atletters_P510579,25+,Letter
+genre,obabat-atletters_P510687,25+,Letter
+genre,riao-ria1_Q005637,5-9,Royal Inscription
+genre,riao-ria1_Q005639,20-24,Royal Inscription
+genre,riao-ria1_Q005640,15-19,Royal Inscription
+genre,riao-ria1_Q005641,5-9,Royal Inscription
+genre,riao-ria1_Q005649,25+,Royal Inscription
+genre,riao-ria1_Q005652,15-19,Royal Inscription
+genre,riao-ria1_Q005667,5-9,Royal Inscription
+genre,riao-ria1_Q005686,10-14,Royal Inscription
+genre,riao-ria1_Q005698,5-9,Royal Inscription
+genre,riao-ria1_Q005704,5-9,Royal Inscription
+genre,riao-ria1_Q005707,15-19,Royal Inscription
+genre,riao-ria1_Q005723,5-9,Royal Inscription
+genre,riao-ria1_Q006657,5-9,Royal Inscription
+genre,riao-ria1_Q006658,10-14,Royal Inscription
+genre,riao-ria1_Q007286,10-14,Royal Inscription
+genre,riao-ria1_Q007686,25+,Royal Inscription
+genre,riao-ria2_Q005742,10-14,Royal Inscription
+genre,riao-ria2_Q005761,10-14,Royal Inscription
+genre,riao-ria2_Q005762,15-19,Royal Inscription
+genre,riao-ria2_Q005765,10-14,Royal Inscription
+genre,riao-ria2_Q005766,15-19,Royal Inscription
+genre,riao-ria2_Q005768,15-19,Royal Inscription
+genre,riao-ria2_Q005772,15-19,Royal Inscription
+genre,riao-ria2_Q005774,10-14,Royal Inscription
+genre,riao-ria2_Q005782,5-9,Royal Inscription
+genre,riao-ria2_Q005793,25+,Royal Inscription
+genre,riao-ria2_Q005803,10-14,Royal Inscription
+genre,riao-ria2_Q005809,15-19,Royal Inscription
+genre,riao-ria2_Q005810,20-24,Royal Inscription
+genre,riao-ria2_Q005816,5-9,Royal Inscription
+genre,riao-ria2_Q005839,25+,Royal Inscription
+genre,riao-ria2_Q005887,20-24,Royal Inscription
+genre,riao-ria2_Q005901,15-19,Royal Inscription
+genre,riao-ria2_Q005904,5-9,Royal Inscription
+genre,riao-ria2_Q005905,15-19,Royal Inscription
+genre,riao-ria3_Q005952,10-14,Royal Inscription
+genre,riao-ria3_Q005957,20-24,Royal Inscription
+genre,riao-ria3_Q005991,25+,Royal Inscription
+genre,riao-ria3_Q006001,25+,Royal Inscription
+genre,riao-ria3_Q006029,10-14,Royal Inscription
+genre,riao-ria3_Q006039,20-24,Royal Inscription
+genre,riao-ria4_Q004463,25+,Royal Inscription
+genre,riao-ria4_Q004498,10-14,Royal Inscription
+genre,riao-ria4_Q004502,5-9,Royal Inscription
+genre,riao-ria4_Q004513,10-14,Royal Inscription
+genre,riao-ria4_Q004516,5-9,Royal Inscription
+genre,riao-ria4_Q004539,20-24,Royal Inscription
+genre,riao-ria4_Q004544,5-9,Royal Inscription
+genre,riao-ria4_Q004559,15-19,Royal Inscription
+genre,riao-ria4_Q004571,5-9,Royal Inscription
+genre,riao-ria4_Q004576,15-19,Royal Inscription
+genre,riao-ria4_Q004584,20-24,Royal Inscription
+genre,riao-ria4_Q004590,15-19,Royal Inscription
+genre,riao-ria4_Q004603,5-9,Royal Inscription
+genre,riao-ria5_Q004621,25+,Royal Inscription
+genre,riao-ria5_Q004659,20-24,Royal Inscription
+genre,riao-ria5_Q004667,15-19,Royal Inscription
+genre,riao-ria5_Q004668,10-14,Royal Inscription
+genre,riao-ria5_Q004684,5-9,Royal Inscription
+genre,riao-ria5_Q004690,5-9,Royal Inscription
+genre,riao-ria5_Q004694,15-19,Royal Inscription
+genre,riao-ria5_Q004706,10-14,Royal Inscription
+genre,riao-ria5_Q004709,20-24,Royal Inscription
+genre,riao-ria5_Q004720,10-14,Royal Inscription
+genre,riao-ria5_Q004724,5-9,Royal Inscription
+genre,riao-ria5_Q004725,5-9,Royal Inscription
+genre,riao-ria5_Q004744,10-14,Royal Inscription
+genre,riao-ria5_Q004786,5-9,Royal Inscription
+genre,riao-ria5_Q004790,25+,Royal Inscription
+genre,riao-ria5_Q004796,15-19,Royal Inscription
+genre,ribo-babylon2_Q006240,5-9,Royal Inscription
+genre,ribo-babylon2_Q006244,20-24,Royal Inscription
+genre,ribo-babylon2_Q006253,5-9,Royal Inscription
+genre,ribo-babylon2_Q006256,5-9,Royal Inscription
+genre,ribo-babylon2_Q006258,5-9,Royal Inscription
+genre,ribo-babylon2_Q006273,10-14,Royal Inscription
+genre,ribo-babylon6_Q003340,25+,Royal Inscription
+genre,ribo-babylon6_Q003346,20-24,Royal Inscription
+genre,ribo-babylon6_Q003353,10-14,Royal Inscription
+genre,ribo-babylon6_Q003355,20-24,Royal Inscription
+genre,ribo-babylon6_Q003382,25+,Royal Inscription
+genre,ribo-babylon6_Q003805,15-19,Royal Inscription
+genre,ribo-babylon6_Q003815,15-19,Royal Inscription
+genre,ribo-babylon6_Q003818,15-19,Royal Inscription
+genre,ribo-babylon6_Q003850,10-14,Royal Inscription
+genre,ribo-babylon6_Q003858,25+,Royal Inscription
+genre,ribo-babylon6_Q006300,5-9,Royal Inscription
+genre,ribo-babylon6_Q006304,25+,Royal Inscription
+genre,ribo-babylon6_Q006307,20-24,Royal Inscription
+genre,ribo-babylon6_Q006319,5-9,Royal Inscription
+genre,ribo-babylon7_Q005385,10-14,Royal Inscription
+genre,ribo-babylon7_Q005389,5-9,Royal Inscription
+genre,ribo-babylon7_Q005409,20-24,Royal Inscription
+genre,ribo-babylon7_Q005433,20-24,Royal Inscription
+genre,ribo-babylon7_Q005436,15-19,Royal Inscription
+genre,ribo-babylon7_Q005468,10-14,Royal Inscription
+genre,ribo-babylon7_Q005475,20-24,Royal Inscription
+genre,ribo-babylon7_Q005526,10-14,Royal Inscription
+genre,ribo-babylon7_Q005538,25+,Royal Inscription
+genre,ribo-babylon7_Q005541,5-9,Royal Inscription
+genre,ribo-babylon7_Q005550,20-24,Royal Inscription
+genre,ribo-babylon7_Q005585,5-9,Royal Inscription
+genre,ribo-babylon7_Q009924,15-19,Royal Inscription
+genre,ribo-babylon7_Q009925,20-24,Royal Inscription
+genre,ribo-babylon7_Q009930,15-19,Royal Inscription
+genre,rimanum_P373740,20-24,Administrative
+genre,rimanum_P405128,10-14,Letter
+genre,rimanum_P405134,5-9,Administrative
+genre,rimanum_P405135,5-9,Administrative
+genre,rimanum_P405138,10-14,Administrative
+genre,rimanum_P405145,5-9,Administrative
+genre,rimanum_P405146,10-14,Administrative
+genre,rimanum_P405148,5-9,Administrative
+genre,rimanum_P405150,15-19,Administrative
+genre,rimanum_P405158,10-14,Administrative
+genre,rimanum_P405164,15-19,Administrative
+genre,rimanum_P405168,5-9,Administrative
+genre,rimanum_P405179,5-9,Administrative
+genre,rimanum_P405182,5-9,Administrative
+genre,rimanum_P405186,5-9,Administrative
+genre,rimanum_P405192,15-19,Administrative
+genre,rimanum_P405205,25+,Administrative
+genre,rimanum_P405210,20-24,Administrative
+genre,rimanum_P405218,15-19,Administrative
+genre,rimanum_P405243,25+,Administrative
+genre,rimanum_P405252,15-19,Administrative
+genre,rimanum_P405259,15-19,Administrative
+genre,rimanum_P405269,15-19,Administrative
+genre,rimanum_P405275,15-19,Administrative
+genre,rimanum_P405285,20-24,Administrative
+genre,rimanum_P405367,15-19,Administrative
+genre,rimanum_P405412,25+,Administrative
+genre,rimanum_P405419,20-24,Administrative
+genre,rimanum_P405445,20-24,Administrative
+genre,rimanum_P450688,20-24,Administrative
+genre,rimanum_P450692,20-24,Administrative
+genre,rinap-rinap1_Q003439,20-24,Royal Inscription
+genre,rinap-rinap1_Q003608,10-14,Royal Inscription
+genre,rinap-rinap1_Q003611,5-9,Royal Inscription
+genre,rinap-rinap1_Q003619,25+,Royal Inscription
+genre,rinap-rinap1_Q003621,5-9,Royal Inscription
+genre,rinap-rinap1_Q003622,5-9,Royal Inscription
+genre,rinap-rinap1_Q003635,5-9,Royal Inscription
+genre,rinap-rinap2_Q006515,5-9,Royal Inscription
+genre,rinap-rinap2_Q006525,25+,Royal Inscription
+genre,rinap-rinap2_Q006538,10-14,Royal Inscription
+genre,rinap-rinap2_Q006540,5-9,Royal Inscription
+genre,rinap-rinap2_Q006559,5-9,Royal Inscription
+genre,rinap-rinap2_Q006571,5-9,Royal Inscription
+genre,rinap-rinap2_Q006581,5-9,Royal Inscription
+genre,rinap-rinap2_Q006598,10-14,Royal Inscription
+genre,rinap-rinap2_Q006643,5-9,Royal Inscription
+genre,rinap-rinap2_Q006648,5-9,Royal Inscription
+genre,rinap-rinap3_Q003485,15-19,Royal Inscription
+genre,rinap-rinap3_Q003505,15-19,Royal Inscription
+genre,rinap-rinap3_Q003531,5-9,Royal Inscription
+genre,rinap-rinap3_Q003557,10-14,Royal Inscription
+genre,rinap-rinap3_Q003559,5-9,Royal Inscription
+genre,rinap-rinap3_Q003563,10-14,Royal Inscription
+genre,rinap-rinap3_Q003565,10-14,Royal Inscription
+genre,rinap-rinap3_Q003566,20-24,Royal Inscription
+genre,rinap-rinap3_Q003567,5-9,Royal Inscription
+genre,rinap-rinap3_Q003568,15-19,Royal Inscription
+genre,rinap-rinap3_Q003571,10-14,Royal Inscription
+genre,rinap-rinap3_Q003915,5-9,Royal Inscription
+genre,rinap-rinap3_Q003919,5-9,Royal Inscription
+genre,rinap-rinap3_Q003921,10-14,Royal Inscription
+genre,rinap-rinap3_Q003923,5-9,Royal Inscription
+genre,rinap-rinap3_Q003931,5-9,Royal Inscription
+genre,rinap-rinap3_Q003975,10-14,Royal Inscription
+genre,rinap-rinap3_Q004004,20-24,Royal Inscription
+genre,rinap-rinap3_Q004024,10-14,Royal Inscription
+genre,rinap-rinap3_Q004029,5-9,Royal Inscription
+genre,rinap-rinap3_Q004073,10-14,Royal Inscription
+genre,rinap-rinap3_Q004089,5-9,Royal Inscription
+genre,rinap-rinap4_Q003244,20-24,Royal Inscription
+genre,rinap-rinap4_Q003247,20-24,Royal Inscription
+genre,rinap-rinap4_Q003252,20-24,Royal Inscription
+genre,rinap-rinap4_Q003264,25+,Royal Inscription
+genre,rinap-rinap4_Q003317,15-19,Royal Inscription
+genre,rinap-rinap4_Q003320,5-9,Royal Inscription
+genre,rinap-rinap4_Q003347,20-24,Royal Inscription
+genre,rinap-rinap4_Q003353,10-14,Royal Inscription
+genre,rinap-rinap4_Q003392,5-9,Royal Inscription
+genre,rinap-rinap4_Q003404,5-9,Royal Inscription
+genre,rinap-rinap5_Q003722,25+,Royal Inscription
+genre,rinap-rinap5_Q003723,5-9,Royal Inscription
+genre,rinap-rinap5_Q003750,10-14,Royal Inscription
+genre,rinap-rinap5_Q003763,20-24,Royal Inscription
+genre,rinap-rinap5_Q003766,5-9,Royal Inscription
+genre,rinap-rinap5_Q003767,15-19,Royal Inscription
+genre,rinap-rinap5_Q003791,25+,Royal Inscription
+genre,rinap-rinap5_Q003830,15-19,Royal Inscription
+genre,rinap-rinap5_Q003836,20-24,Royal Inscription
+genre,rinap-rinap5_Q003840,10-14,Royal Inscription
+genre,rinap-rinap5_Q003852,10-14,Royal Inscription
+genre,rinap-rinap5_Q003853,10-14,Royal Inscription
+genre,rinap-rinap5_Q003869,15-19,Royal Inscription
+genre,rinap-rinap5_Q007548,10-14,Royal Inscription
+genre,rinap-rinap5_Q007553,25+,Royal Inscription
+genre,rinap-rinap5_Q007557,10-14,Royal Inscription
+genre,rinap-rinap5_Q007574,10-14,Royal Inscription
+genre,rinap-rinap5_Q007594,25+,Royal Inscription
+genre,rinap-rinap5_Q007639,10-14,Royal Inscription
+genre,rinap-rinap5_Q008324,5-9,Royal Inscription
+genre,rinap-rinap5_Q008335,15-19,Royal Inscription
+genre,rinap-rinap5_Q009283,5-9,Royal Inscription
+genre,rinap-rinap5_Q009290,5-9,Royal Inscription
+genre,rinap-rinap5p1_Q003726,10-14,Royal Inscription
+genre,rinap-rinap5p1_Q003740,10-14,Royal Inscription
+genre,rinap-rinap5p1_Q003742,20-24,Royal Inscription
+genre,rinap-rinap5p1_Q003748,15-19,Royal Inscription
+genre,rinap-rinap5p1_Q003750,10-14,Royal Inscription
+genre,rinap-rinap5p1_Q003847,10-14,Royal Inscription
+genre,rinap-rinap5p1_Q003860,20-24,Royal Inscription
+genre,rinap-rinap5p1_Q003866,10-14,Royal Inscription
+genre,saao-saa01_P313726,20-24,Letter
+genre,saao-saa01_P313815,10-14,Letter
+genre,saao-saa01_P313864,5-9,Letter
+genre,saao-saa01_P313878,15-19,Letter
+genre,saao-saa01_P313879,10-14,Letter
+genre,saao-saa01_P313885,15-19,Letter
+genre,saao-saa01_P313907,5-9,Letter
+genre,saao-saa01_P313974,10-14,Letter
+genre,saao-saa01_P314001,10-14,Letter
+genre,saao-saa01_P314030,10-14,Letter
+genre,saao-saa01_P314054,15-19,Letter
+genre,saao-saa01_P334101,20-24,Letter
+genre,saao-saa01_P334195,25+,Letter
+genre,saao-saa01_P334632,5-9,Letter
+genre,saao-saa01_P334665,20-24,Letter
+genre,saao-saa01_P334794,15-19,Letter
+genre,saao-saa01_P334922,20-24,Letter
+genre,saao-saa01_P336596,5-9,Letter
+genre,saao-saa02_P334814,25+,Treaty
+genre,saao-saa02_P336040,20-24,Treaty
+genre,saao-saa03_P336600,15-19,Literary
+genre,saao-saa04_P236929,10-14,Scholarly
+genre,saao-saa04_P236943,5-9,Scholarly
+genre,saao-saa04_P237119,10-14,Scholarly
+genre,saao-saa04_P237168,15-19,Scholarly
+genre,saao-saa04_P237371,10-14,Scholarly
+genre,saao-saa04_P237413,5-9,Scholarly
+genre,saao-saa04_P237435,5-9,Scholarly
+genre,saao-saa04_P237533,20-24,Scholarly
+genre,saao-saa04_P237550,25+,Scholarly
+genre,saao-saa04_P237641,15-19,Scholarly
+genre,saao-saa04_P237806,10-14,Scholarly
+genre,saao-saa04_P238971,25+,Scholarly
+genre,saao-saa04_P238981,25+,Scholarly
+genre,saao-saa04_P238992,25+,Scholarly
+genre,saao-saa04_P239006,5-9,Scholarly
+genre,saao-saa04_P239091,10-14,Scholarly
+genre,saao-saa04_P239133,20-24,Scholarly
+genre,saao-saa04_P239155,20-24,Scholarly
+genre,saao-saa04_P239471,5-9,Scholarly
+genre,saao-saa04_P240286,5-9,Scholarly
+genre,saao-saa04_P240298,20-24,Scholarly
+genre,saao-saa04_P240326,10-14,Scholarly
+genre,saao-saa04_P240399,15-19,Scholarly
+genre,saao-saa04_P336069,5-9,Scholarly
+genre,saao-saa04_P336099,20-24,Scholarly
+genre,saao-saa04_P336101,25+,Scholarly
+genre,saao-saa04_P336120,5-9,Scholarly
+genre,saao-saa04_P336121,5-9,Scholarly
+genre,saao-saa04_P336621,10-14,Scholarly
+genre,saao-saa04_P336631,10-14,Scholarly
+genre,saao-saa05_P313462,25+,Letter
+genre,saao-saa05_P313478,25+,Letter
+genre,saao-saa05_P313550,10-14,Letter
+genre,saao-saa05_P313655,5-9,Letter
+genre,saao-saa05_P313665,15-19,Letter
+genre,saao-saa05_P313672,10-14,Letter
+genre,saao-saa05_P313833,5-9,Letter
+genre,saao-saa05_P313840,15-19,Letter
+genre,saao-saa05_P313845,10-14,Letter
+genre,saao-saa05_P313858,20-24,Letter
+genre,saao-saa05_P313891,20-24,Letter
+genre,saao-saa05_P313893,15-19,Letter
+genre,saao-saa05_P313926,15-19,Letter
+genre,saao-saa05_P313945,5-9,Letter
+genre,saao-saa05_P313981,5-9,Letter
+genre,saao-saa05_P313998,5-9,Letter
+genre,saao-saa05_P314029,15-19,Letter
+genre,saao-saa05_P314053,5-9,Letter
+genre,saao-saa05_P314199,5-9,Letter
+genre,saao-saa05_P314256,5-9,Letter
+genre,saao-saa05_P334373,25+,Letter
+genre,saao-saa05_P334557,5-9,Letter
+genre,saao-saa05_P334564,25+,Letter
+genre,saao-saa05_P334615,15-19,Letter
+genre,saao-saa05_P334629,15-19,Letter
+genre,saao-saa05_P334921,20-24,Letter
+genre,saao-saa05_P336178,20-24,Letter
+genre,saao-saa06_P335082,20-24,Legal
+genre,saao-saa06_P335112,25+,Legal
+genre,saao-saa06_P335118,25+,Legal
+genre,saao-saa06_P335138,15-19,Legal
+genre,saao-saa06_P335140,15-19,Legal
+genre,saao-saa06_P335173,15-19,Legal
+genre,saao-saa06_P335176,25+,Legal
+genre,saao-saa06_P335213,25+,Legal
+genre,saao-saa06_P335218,25+,Legal
+genre,saao-saa06_P335243,10-14,Legal
+genre,saao-saa06_P335315,20-24,Legal
+genre,saao-saa06_P335351,25+,Legal
+genre,saao-saa06_P335367,25+,Legal
+genre,saao-saa06_P335380,15-19,Legal
+genre,saao-saa06_P335392,15-19,Legal
+genre,saao-saa06_P335397,25+,Legal
+genre,saao-saa06_P335410,25+,Legal
+genre,saao-saa06_P335455,10-14,Legal
+genre,saao-saa06_P335468,10-14,Legal
+genre,saao-saa06_P336198,5-9,Legal
+genre,saao-saa06_P336200,20-24,Legal
+genre,saao-saa07_P335566,15-19,Administrative
+genre,saao-saa07_P335570,20-24,Administrative
+genre,saao-saa07_P335676,15-19,Administrative
+genre,saao-saa07_P335763,25+,Administrative
+genre,saao-saa07_P335776,10-14,Administrative
+genre,saao-saa07_P335794,25+,Administrative
+genre,saao-saa07_P335796,15-19,Administrative
+genre,saao-saa07_P335838,25+,Administrative
+genre,saao-saa07_P335898,5-9,Administrative
+genre,saao-saa07_P336223,5-9,Administrative
+genre,saao-saa07_P336640,10-14,Administrative
+genre,saao-saa07_P336644,25+,Administrative
+genre,saao-saa07_P337171,15-19,Administrative
+genre,saao-saa08_P236919,10-14,Astronomical
+genre,saao-saa08_P236980,10-14,Astronomical
+genre,saao-saa08_P236991,5-9,Astronomical
+genre,saao-saa08_P237019,10-14,Astronomical
+genre,saao-saa08_P237038,5-9,Astronomical
+genre,saao-saa08_P237295,15-19,Astronomical
+genre,saao-saa08_P237301,15-19,Astronomical
+genre,saao-saa08_P237393,10-14,Astronomical
+genre,saao-saa08_P237408,20-24,Astronomical
+genre,saao-saa08_P237667,20-24,Astronomical
+genre,saao-saa08_P237695,25+,Astronomical
+genre,saao-saa08_P237741,5-9,Astronomical
+genre,saao-saa08_P237851,20-24,Astronomical
+genre,saao-saa08_P237854,25+,Astronomical
+genre,saao-saa08_P237908,20-24,Astronomical
+genre,saao-saa08_P237938,20-24,Astronomical
+genre,saao-saa08_P237955,10-14,Astronomical
+genre,saao-saa08_P238040,15-19,Astronomical
+genre,saao-saa08_P238049,15-19,Astronomical
+genre,saao-saa08_P238059,15-19,Astronomical
+genre,saao-saa08_P238066,25+,Astronomical
+genre,saao-saa08_P238070,10-14,Astronomical
+genre,saao-saa08_P238113,15-19,Astronomical
+genre,saao-saa08_P334570,15-19,Astronomical
+genre,saao-saa08_P334577,10-14,Astronomical
+genre,saao-saa08_P334901,20-24,Astronomical
+genre,saao-saa08_P336304,15-19,Astronomical
+genre,saao-saa08_P336370,15-19,Astronomical
+genre,saao-saa08_P336391,5-9,Astronomical
+genre,saao-saa08_P336413,5-9,Astronomical
+genre,saao-saa08_P336475,15-19,Astronomical
+genre,saao-saa08_P336495,20-24,Astronomical
+genre,saao-saa08_P336512,25+,Astronomical
+genre,saao-saa08_P336541,20-24,Astronomical
+genre,saao-saa08_P336561,10-14,Astronomical
+genre,saao-saa08_P336568,20-24,Astronomical
+genre,saao-saa08_P336575,15-19,Astronomical
+genre,saao-saa08_P336589,5-9,Astronomical
+genre,saao-saa08_P336594,5-9,Astronomical
+genre,saao-saa08_P336652,10-14,Astronomical
+genre,saao-saa08_P336658,10-14,Astronomical
+genre,saao-saa08_P336660,10-14,Astronomical
+genre,saao-saa08_P336669,15-19,Astronomical
+genre,saao-saa09_P314355,20-24,Scholarly
+genre,saao-saa10_P314005,20-24,Letter
+genre,saao-saa10_P314306,15-19,Letter
+genre,saao-saa10_P314333,15-19,Letter
+genre,saao-saa10_P314348,10-14,Letter
+genre,saao-saa10_P333968,10-14,Letter
+genre,saao-saa10_P334128,20-24,Letter
+genre,saao-saa10_P334184,5-9,Letter
+genre,saao-saa10_P334228,25+,Letter
+genre,saao-saa10_P334297,20-24,Letter
+genre,saao-saa10_P334406,15-19,Letter
+genre,saao-saa10_P334431,20-24,Letter
+genre,saao-saa10_P334453,25+,Letter
+genre,saao-saa10_P334458,25+,Letter
+genre,saao-saa10_P334467,25+,Letter
+genre,saao-saa10_P334472,10-14,Letter
+genre,saao-saa10_P334479,25+,Letter
+genre,saao-saa10_P334571,20-24,Letter
+genre,saao-saa11_P334948,10-14,Administrative
+genre,saao-saa11_P335629,25+,Administrative
+genre,saao-saa11_P335685,15-19,Administrative
+genre,saao-saa11_P335689,5-9,Administrative
+genre,saao-saa11_P335690,15-19,Administrative
+genre,saao-saa11_P335713,20-24,Administrative
+genre,saao-saa11_P335715,5-9,Administrative
+genre,saao-saa11_P335725,15-19,Administrative
+genre,saao-saa11_P335733,20-24,Administrative
+genre,saao-saa11_P335737,15-19,Administrative
+genre,saao-saa11_P335756,20-24,Administrative
+genre,saao-saa11_P335812,5-9,Administrative
+genre,saao-saa11_P335903,5-9,Administrative
+genre,saao-saa11_P335906,5-9,Administrative
+genre,saao-saa11_P336181,10-14,Administrative
+genre,saao-saa11_P336182,10-14,Administrative
+genre,saao-saa11_P336204,10-14,Administrative
+genre,saao-saa11_P336681,5-9,Administrative
+genre,saao-saa11_P336691,5-9,Administrative
+genre,saao-saa11_P336700,5-9,Administrative
+genre,saao-saa11_P336710,15-19,Administrative
+genre,saao-saa11_P336718,10-14,Administrative
+genre,saao-saa11_P336723,10-14,Administrative
+genre,saao-saa12_P335614,5-9,Laws
+genre,saao-saa12_P335702,10-14,Laws
+genre,saao-saa12_P336249,20-24,Laws
+genre,saao-saa12_P336267,10-14,Laws
+genre,saao-saa12_P336270,5-9,Laws
+genre,saao-saa12_P336272,25+,Laws
+genre,saao-saa12_P336288,15-19,Laws
+genre,saao-saa12_P336289,5-9,Laws
+genre,saao-saa13_P313712,20-24,Letter
+genre,saao-saa13_P313847,20-24,Letter
+genre,saao-saa13_P314047,20-24,Letter
+genre,saao-saa13_P314065,10-14,Letter
+genre,saao-saa13_P314299,10-14,Letter
+genre,saao-saa13_P314315,25+,Letter
+genre,saao-saa13_P314366,15-19,Letter
+genre,saao-saa13_P334438,20-24,Letter
+genre,saao-saa13_P334466,15-19,Letter
+genre,saao-saa13_P334480,25+,Letter
+genre,saao-saa13_P334523,10-14,Letter
+genre,saao-saa13_P334524,20-24,Letter
+genre,saao-saa13_P334647,25+,Letter
+genre,saao-saa13_P334868,25+,Letter
+genre,saao-saa14_P224964,15-19,Legal
+genre,saao-saa14_P224970,10-14,Legal
+genre,saao-saa14_P334998,15-19,Legal
+genre,saao-saa14_P335097,15-19,Legal
+genre,saao-saa14_P335214,25+,Legal
+genre,saao-saa14_P335232,10-14,Legal
+genre,saao-saa14_P335249,10-14,Legal
+genre,saao-saa14_P335285,10-14,Legal
+genre,saao-saa14_P335292,15-19,Legal
+genre,saao-saa14_P335323,20-24,Legal
+genre,saao-saa14_P335344,15-19,Legal
+genre,saao-saa14_P335390,10-14,Legal
+genre,saao-saa14_P335464,15-19,Legal
+genre,saao-saa14_P335478,10-14,Legal
+genre,saao-saa14_P335479,10-14,Legal
+genre,saao-saa14_P335481,10-14,Legal
+genre,saao-saa14_P335486,5-9,Legal
+genre,saao-saa14_P335487,10-14,Legal
+genre,saao-saa14_P335505,10-14,Legal
+genre,saao-saa14_P335506,10-14,Legal
+genre,saao-saa14_P335508,15-19,Legal
+genre,saao-saa14_P335524,15-19,Legal
+genre,saao-saa14_P335975,25+,Legal
+genre,saao-saa14_P335979,15-19,Legal
+genre,saao-saa14_P336007,10-14,Legal
+genre,saao-saa14_P336010,20-24,Legal
+genre,saao-saa14_P336014,10-14,Legal
+genre,saao-saa14_P336016,5-9,Legal
+genre,saao-saa14_P336741,15-19,Legal
+genre,saao-saa14_P336742,10-14,Legal
+genre,saao-saa14_P336746,10-14,Legal
+genre,saao-saa14_P336753,5-9,Legal
+genre,saao-saa14_P336756,5-9,Legal
+genre,saao-saa14_P336757,5-9,Legal
+genre,saao-saa14_P336763,15-19,Legal
+genre,saao-saa14_P451453,25+,Legal
+genre,saao-saa15_P313596,10-14,Letter
+genre,saao-saa15_P313639,10-14,Letter
+genre,saao-saa15_P313667,15-19,Letter
+genre,saao-saa15_P313692,5-9,Letter
+genre,saao-saa15_P313740,5-9,Letter
+genre,saao-saa15_P313753,15-19,Letter
+genre,saao-saa15_P313806,15-19,Letter
+genre,saao-saa15_P313809,10-14,Letter
+genre,saao-saa15_P313829,10-14,Letter
+genre,saao-saa15_P313866,15-19,Letter
+genre,saao-saa15_P313872,15-19,Letter
+genre,saao-saa15_P313889,10-14,Letter
+genre,saao-saa15_P313892,15-19,Letter
+genre,saao-saa15_P313902,20-24,Letter
+genre,saao-saa15_P313920,10-14,Letter
+genre,saao-saa15_P313937,10-14,Letter
+genre,saao-saa15_P313961,5-9,Letter
+genre,saao-saa15_P313969,5-9,Letter
+genre,saao-saa15_P313983,10-14,Letter
+genre,saao-saa15_P314004,5-9,Letter
+genre,saao-saa15_P314023,10-14,Letter
+genre,saao-saa15_P314077,5-9,Letter
+genre,saao-saa15_P314135,5-9,Letter
+genre,saao-saa15_P314143,5-9,Letter
+genre,saao-saa15_P314215,10-14,Letter
+genre,saao-saa15_P314266,10-14,Letter
+genre,saao-saa15_P314290,10-14,Letter
+genre,saao-saa15_P314295,10-14,Letter
+genre,saao-saa15_P314336,15-19,Letter
+genre,saao-saa15_P334020,15-19,Letter
+genre,saao-saa15_P334104,25+,Letter
+genre,saao-saa15_P334206,20-24,Letter
+genre,saao-saa15_P334375,25+,Letter
+genre,saao-saa15_P334507,20-24,Letter
+genre,saao-saa15_P334546,10-14,Letter
+genre,saao-saa15_P334596,20-24,Letter
+genre,saao-saa15_P334668,10-14,Letter
+genre,saao-saa15_P334780,10-14,Letter
+genre,saao-saa15_P334857,25+,Letter
+genre,saao-saa15_P334861,20-24,Letter
+genre,saao-saa15_P334890,20-24,Letter
+genre,saao-saa15_P334907,10-14,Letter
+genre,saao-saa15_P336768,20-24,Letter
+genre,saao-saa16_P313562,15-19,Letter
+genre,saao-saa16_P313577,10-14,Letter
+genre,saao-saa16_P313631,15-19,Letter
+genre,saao-saa16_P313724,10-14,Letter
+genre,saao-saa16_P313790,25+,Letter
+genre,saao-saa16_P313841,20-24,Letter
+genre,saao-saa16_P313901,15-19,Letter
+genre,saao-saa16_P314066,5-9,Letter
+genre,saao-saa16_P314080,5-9,Letter
+genre,saao-saa16_P314104,5-9,Letter
+genre,saao-saa16_P314222,10-14,Letter
+genre,saao-saa16_P334035,25+,Letter
+genre,saao-saa16_P334425,5-9,Letter
+genre,saao-saa16_P334549,25+,Letter
+genre,saao-saa16_P334749,20-24,Letter
+genre,saao-saa16_P334762,10-14,Letter
+genre,saao-saa16_P334884,10-14,Letter
+genre,saao-saa17_P236894,15-19,Letter
+genre,saao-saa17_P237107,25+,Letter
+genre,saao-saa17_P237788,25+,Letter
+genre,saao-saa17_P237836,25+,Letter
+genre,saao-saa17_P238100,25+,Letter
+genre,saao-saa17_P238436,15-19,Letter
+genre,saao-saa17_P238437,25+,Letter
+genre,saao-saa17_P239179,15-19,Letter
+genre,saao-saa17_P239283,5-9,Letter
+genre,saao-saa17_P239415,15-19,Letter
+genre,saao-saa17_P239428,10-14,Letter
+genre,saao-saa17_P239878,10-14,Letter
+genre,saao-saa17_P239973,5-9,Letter
+genre,saao-saa18_P237414,10-14,Letter
+genre,saao-saa18_P237685,20-24,Letter
+genre,saao-saa18_P237972,15-19,Letter
+genre,saao-saa18_P238135,5-9,Letter
+genre,saao-saa18_P238657,15-19,Letter
+genre,saao-saa18_P238661,20-24,Letter
+genre,saao-saa18_P238666,20-24,Letter
+genre,saao-saa18_P238668,15-19,Letter
+genre,saao-saa18_P239186,5-9,Letter
+genre,saao-saa18_P239258,20-24,Letter
+genre,saao-saa18_P239287,5-9,Letter
+genre,saao-saa18_P239357,10-14,Letter
+genre,saao-saa18_P239359,5-9,Letter
+genre,saao-saa18_P239386,5-9,Letter
+genre,saao-saa18_P239455,5-9,Letter
+genre,saao-saa18_P240349,20-24,Letter
+genre,saao-saa18_P336788,5-9,Letter
+genre,saao-saa19_P224385,20-24,Letter
+genre,saao-saa19_P224426,15-19,Letter
+genre,saao-saa19_P224427,25+,Letter
+genre,saao-saa19_P224454,25+,Letter
+genre,saao-saa19_P224456,25+,Letter
+genre,saao-saa19_P224464,25+,Letter
+genre,saao-saa19_P224480,15-19,Letter
+genre,saao-saa19_P224502,10-14,Letter
+genre,saao-saa19_P393611,25+,Letter
+genre,saao-saa19_P393629,20-24,Letter
+genre,saao-saa19_P393643,20-24,Letter
+genre,saao-saa19_P393672,20-24,Letter
+genre,saao-saa19_P393687,25+,Letter
+genre,saao-saa19_P393693,15-19,Letter
+genre,saao-saa19_P393694,20-24,Letter
+genre,saao-saa19_P393696,25+,Letter
+genre,saao-saa19_P393698,20-24,Letter
+genre,saao-saa19_P393700,10-14,Letter
+genre,saao-saa19_P428957,25+,Letter
+genre,saao-saa20_P224589,25+,Ritual/Incantation
+genre,saao-saa20_P336160,10-14,Ritual/Incantation
+genre,saao-saa20_P336315,25+,Ritual/Incantation
+genre,saao-saa21_P236959,15-19,Letter
+genre,saao-saa21_P237044,15-19,Letter
+genre,saao-saa21_P237699,5-9,Letter
+genre,saao-saa21_P239249,5-9,Letter
+genre,saao-saa21_P239391,5-9,Letter
+genre,saao-saa21_P313786,10-14,Letter
+genre,saao-saa21_P313909,10-14,Letter
+genre,saao-saa21_P393867,25+,Letter
+genre,saao-saa21_P452064,25+,Letter
+genre,saao-saa21_X210106,25+,Letter
+genre,tcma-assur_P281744,15-19,Administrative
+genre,tcma-assur_P281746,15-19,Administrative
+genre,tcma-assur_P281767,15-19,Letter
+genre,tcma-assur_P281849,25+,Administrative
+genre,tcma-assur_P281922,5-9,Administrative
+genre,tcma-assur_P281945,25+,Legal
+genre,tcma-assur_P281981,25+,Administrative
+genre,tcma-assur_P281982,25+,Administrative
+genre,tcma-assur_P282000,20-24,Administrative
+genre,tcma-assur_P282004,20-24,Administrative
+genre,tcma-assur_P282005,20-24,Administrative
+genre,tcma-assur_P282019,25+,Legal
+genre,tcma-assur_P282030,20-24,Legal
+genre,tcma-assur_P282139,15-19,Administrative
+genre,tcma-assur_P282173,25+,Legal
+genre,tcma-assur_P282197,15-19,Scholarly
+genre,tcma-assur_P282214,25+,Administrative
+genre,tcma-assur_P282259,20-24,Administrative
+genre,tcma-assur_P282265,15-19,Administrative
+genre,tcma-assur_P282270,15-19,Administrative
+genre,tcma-assur_P282290,20-24,Administrative
+genre,tcma-assur_P282352,20-24,Administrative
+genre,tcma-assur_P282362,15-19,Administrative
+genre,tcma-assur_P282391,10-14,Administrative
+genre,tcma-assur_P282424,25+,Letter
+genre,tcma-assur_P282429,15-19,Scholarly
+genre,tcma-assur_P282444,25+,Scholarly
+genre,tcma-assur_P282450,20-24,Scholarly
+genre,tcma-assur_P282454,5-9,Scholarly
+genre,tcma-assur_P282528,20-24,Administrative
+genre,tcma-assur_P282909,10-14,Administrative
+genre,tcma-assur_P282921,15-19,Administrative
+genre,tcma-assur_P282953,15-19,Legal
+genre,tcma-assur_P282959,25+,Administrative
+genre,tcma-assur_P282972,10-14,Administrative
+genre,tcma-assur_P282975,15-19,Administrative
+genre,tcma-assur_P283096,20-24,Administrative
+genre,tcma-assur_P283221,20-24,Administrative
+genre,tcma-assur_P283237,10-14,Administrative
+genre,tcma-assur_P283240,25+,Administrative
+genre,tcma-assur_P283242,20-24,Administrative
+genre,tcma-assur_P283245,20-24,Administrative
+genre,tcma-assur_P283248,10-14,Administrative
+genre,tcma-assur_P283257,20-24,Administrative
+genre,tcma-assur_P283260,10-14,Administrative
+genre,tcma-assur_P283269,15-19,Administrative
+genre,tcma-assur_P283291,10-14,Administrative
+genre,tcma-assur_P283295,20-24,Administrative
+genre,tcma-assur_P283303,25+,Administrative
+genre,tcma-assur_P283321,20-24,Legal
+genre,tcma-assur_P283351,5-9,Administrative
+genre,tcma-assur_P307406,25+,Administrative
+genre,tcma-assur_P310563,10-14,Administrative
+genre,tcma-assur_P416694,15-19,Legal
+genre,tcma-assur_P416757,25+,Administrative
+genre,tcma-assur_P416761,20-24,Administrative
+genre,tcma-assur_P417546,20-24,Administrative
+genre,tcma-assur_P466623,15-19,Royal Inscription
+genre,tcma-assur_P467303,15-19,Royal Inscription
+genre,tcma-assur_P479246,15-19,Scholarly
+genre,tcma-assur_P499648,5-9,Treaty
+genre,tcma-assur_P522660,20-24,Legal
+genre,tcma-assur_P522686,15-19,Legal
+genre,tcma-assur_P522687,10-14,Administrative
+genre,tcma-assur_P522694,10-14,Administrative
+genre,tcma-assur_P522697,15-19,Administrative
+genre,tcma-assur_P522715,10-14,Administrative
+genre,tcma-assur_P522731,10-14,Legal
+genre,tcma-assur_P522738,25+,Legal
+genre,tcma-assur_P522758,10-14,Administrative
+genre,tcma-assur_P522773,5-9,Letter
+genre,tcma-assur_P522774,15-19,Administrative
+genre,tcma-assur_P522777,15-19,Administrative
+genre,tcma-assur_P522801,20-24,Letter
+genre,tcma-assur_P531210,10-14,Administrative
+genre,tcma-assur_P531211,15-19,Administrative
+genre,tcma-assur_P531212,5-9,Administrative
+genre,tcma-assur_P531225,20-24,Administrative
+genre,tcma-assur_P531226,20-24,Administrative
+genre,tcma-assur_P543028,15-19,Scholarly
+genre,tcma-assur_X000973,25+,Administrative
+genre,tcma-assur_X001354,5-9,Royal Inscription
+genre,tcma-assur_X001358,5-9,Royal Inscription
+genre,tcma-assur_X001390,5-9,Royal Inscription
+genre,tcma-assur_X001400,5-9,Royal Inscription
+genre,tcma-assur_X001402,10-14,Royal Inscription
+genre,tcma-assur_X550402,25+,Letter
+genre,tcma-billa_P282713,15-19,Administrative
+genre,tcma-billa_P282715,10-14,Administrative
+genre,tcma-billa_P282726,15-19,Administrative
+genre,tcma-billa_P282733,5-9,Administrative
+genre,tcma-brak_X000007,15-19,Letter
+genre,tcma-chuera_P430723,15-19,Letter
+genre,tcma-chuera_P430745,25+,Administrative
+genre,tcma-fekheriye_P332992,15-19,Letter
+genre,tcma-hana_P467517,20-24,Royal Inscription
+genre,tcma-hatti_P437518,20-24,Letter
+genre,tcma-hatti_P437524,20-24,Letter
+genre,tcma-hatti_P443805,5-9,Letter
+genre,tcma-hatti_P445847,5-9,Letter
+genre,tcma-kulishinas_P493619,25+,Legal
+genre,tcma-kulishinas_P493685,20-24,Administrative
+genre,tcma-laws_P282443,20-24,Scholarly
+genre,tcma-laws_P282455,10-14,Scholarly
+genre,tcma-rimah_P282803,20-24,Administrative
+genre,tcma-rimah_P282812,20-24,Legal
+genre,tcma-rimah_P282841,10-14,Administrative
+genre,tcma-rimah_P282862,25+,Legal
+genre,tcma-rimah_P282867,25+,Legal
+genre,tcma-tsa1_P532059,20-24,Legal
+genre,tcma-tsa1_P532061,20-24,Administrative
+genre,tcma-tsh1_P417720,25+,Administrative
+genre,tcma-tsh1_P417738,25+,Administrative
+genre,tcma-tsh1_P417746,25+,Administrative
+genre,tcma-tsh1_P417805,20-24,Administrative
+genre,tcma-tsh1_P417813,20-24,Administrative
+genre,tcma-tsh1_P417816,15-19,Administrative
+genre,tcma-tsh1_P531099,10-14,Administrative
+genre,tcma-tsh1_P531107,5-9,Administrative
+genre,tcma-tsh1_P531111,15-19,Administrative
+genre,tcma-tsh1_P531115,5-9,Administrative
+genre,tcma-tsh1_P531154,20-24,Administrative
+genre,tcma-tsh1_P531156,10-14,Administrative
+genre,tcma-tsh1_P531160,25+,Administrative
+genre,tcma-tsh1_P531180,15-19,Administrative
+genre,tcma-tsh1_P531194,5-9,Administrative
+genre,tcma-tsh1_P531195,5-9,Administrative
+genre,tcma-tsh1_P531196,10-14,Administrative
+genre,tcma-tsh1_P531243,15-19,Administrative
+genre,tcma-tsh1_P531245,25+,Administrative
+genre,tcma-tsh1_P531246,25+,Administrative
+genre,urap_P523879,10-14,Administrative
+genre,urap_P523895,20-24,Administrative
+genre,urap_P523902,15-19,Administrative
+genre,urap_P523946,5-9,Administrative
+genre,urap_P523962,10-14,Administrative
+genre,urap_P523964,10-14,Administrative
+genre,urap_P523965,5-9,Administrative
+genre,urap_P523974,5-9,Administrative
+genre,urap_P523980,15-19,Administrative
+genre,urap_P523996,10-14,Administrative
+provenance,adsd-adart1_X102612,25+,Babylon
+provenance,adsd-adart1_X102662,25+,Babylon
+provenance,adsd-adart1_X102862,15-19,Babylon
+provenance,adsd-adart1_X103722,25+,Babylon
+provenance,adsd-adart1_X103724,25+,Babylon
+provenance,adsd-adart1_X103753,25+,Babylon
+provenance,adsd-adart2_X201702,20-24,Babylon
+provenance,adsd-adart2_X201891,25+,Babylon
+provenance,adsd-adart3_X300862,25+,Babylon
+provenance,adsd-adart3_X300964,10-14,Babylon
+provenance,adsd-adart3_X301074,25+,Babylon
+provenance,adsd-adart3_X301302,25+,Babylon
+provenance,aemw-amarna_P271080,25+,Byblos
+provenance,aemw-amarna_P271135,25+,Ugarit
+provenance,aemw-amarna_P271207,25+,Byblos
+provenance,aemw-ugarit_P503272,5-9,Ugarit
+provenance,aemw-ugarit_P503276,10-14,Ugarit
+provenance,aemw-ugarit_P503278,25+,Ugarit
+provenance,aemw-ugarit_P503284,10-14,Ugarit
+provenance,aemw-ugarit_P503296,25+,Ugarit
+provenance,aemw-ugarit_P503303,15-19,Ugarit
+provenance,aemw-ugarit_P503307,10-14,Ugarit
+provenance,aemw-ugarit_P503308,25+,Ugarit
+provenance,aemw-ugarit_P503309,15-19,Ugarit
+provenance,aemw-ugarit_P503320,25+,Ugarit
+provenance,aemw-ugarit_P503323,5-9,Ugarit
+provenance,aemw-ugarit_P503357,15-19,Ugarit
+provenance,aemw-ugarit_P503383,25+,Ugarit
+provenance,aemw-ugarit_P503393,5-9,Ugarit
+provenance,aemw-ugarit_P503408,15-19,Ugarit
+provenance,aemw-ugarit_P503424,10-14,Ugarit
+provenance,aemw-ugarit_P503425,10-14,Ugarit
+provenance,aemw-ugarit_P503453,10-14,Ugarit
+provenance,aemw-ugarit_P503457,15-19,Ugarit
+provenance,aemw-ugarit_P503459,5-9,Ugarit
+provenance,aemw-ugarit_P503493,5-9,Ugarit
+provenance,aemw-ugarit_P503501,5-9,Ugarit
+provenance,aemw-ugarit_P503519,5-9,Ugarit
+provenance,aemw-ugarit_P503535,5-9,Ugarit
+provenance,aemw-ugarit_P503546,25+,Ugarit
+provenance,aemw-ugarit_P503551,25+,Ugarit
+provenance,aemw-ugarit_P503563,5-9,Ugarit
+provenance,aemw-ugarit_P503634,25+,Ugarit
+provenance,aemw-ugarit_P503643,25+,Ugarit
+provenance,aemw-ugarit_P503650,10-14,Ugarit
+provenance,aemw-ugarit_P503676,15-19,Ugarit
+provenance,aemw-ugarit_P503692,10-14,Ugarit
+provenance,aemw-ugarit_P503701,10-14,Ugarit
+provenance,aemw-ugarit_P503718,10-14,Ugarit
+provenance,aemw-ugarit_P503723,15-19,Ugarit
+provenance,aemw-ugarit_P503748,5-9,Ugarit
+provenance,aemw-ugarit_P503756,15-19,Ugarit
+provenance,aemw-ugarit_P503772,25+,Ugarit
+provenance,aemw-ugarit_P503782,20-24,Ugarit
+provenance,aemw-ugarit_P503798,20-24,Ugarit
+provenance,aemw-ugarit_P503802,20-24,Ugarit
+provenance,aemw-ugarit_P503809,20-24,Ugarit
+provenance,aemw-ugarit_P503814,10-14,Ugarit
+provenance,aemw-ugarit_P503818,20-24,Ugarit
+provenance,aemw-ugarit_P503823,10-14,Ugarit
+provenance,aemw-ugarit_P503855,5-9,Ugarit
+provenance,aemw-ugarit_P503863,20-24,Ugarit
+provenance,aemw-ugarit_P503877,15-19,Ugarit
+provenance,aemw-ugarit_P503890,5-9,Ugarit
+provenance,aemw-ugarit_P503898,10-14,Ugarit
+provenance,aemw-ugarit_P503907,15-19,Ugarit
+provenance,aemw-ugarit_P503919,10-14,Ugarit
+provenance,aemw-ugarit_P503930,5-9,Ugarit
+provenance,aemw-ugarit_P504048,25+,Ugarit
+provenance,aemw-ugarit_P504144,20-24,Ugarit
+provenance,aemw-ugarit_P504189,25+,Ugarit
+provenance,aemw-ugarit_P504220,20-24,Ugarit
+provenance,aemw-ugarit_P520960,5-9,Ugarit
+provenance,ario_Q006654,20-24,Ur
+provenance,ario_Q006655,10-14,Uruk
+provenance,atae-assurmisc_P250657,25+,Assur
+provenance,atae-ctn1_P224668,15-19,Nimrud
+provenance,atae-ctn1_P224682,15-19,Nimrud
+provenance,atae-ctn1_P370853,20-24,Nimrud
+provenance,atae-ctn2_P224525,25+,Nimrud
+provenance,atae-ctn2_P224544,10-14,Nimrud
+provenance,atae-ctn2_P224547,15-19,Nimrud
+provenance,atae-ctn2_P224548,25+,Nimrud
+provenance,atae-ctn2_P224558,20-24,Nimrud
+provenance,atae-ctn2_P224601,5-9,Nimrud
+provenance,atae-ctn2_P224603,15-19,Nimrud
+provenance,atae-ctn2_P224607,10-14,Nimrud
+provenance,atae-ctn2_P224613,5-9,Nimrud
+provenance,atae-ctn2_P224621,15-19,Nimrud
+provenance,atae-ctn2_P224631,5-9,Nimrud
+provenance,atae-ctn2_P224634,10-14,Nimrud
+provenance,atae-ctn2_P224638,10-14,Nimrud
+provenance,atae-ctn2_P428788,25+,Nimrud
+provenance,atae-ctn2_P428801,25+,Nimrud
+provenance,atae-ctn2_P428803,5-9,Nimrud
+provenance,atae-ctn2_P428824,20-24,Nimrud
+provenance,atae-ctn2_P428844,20-24,Nimrud
+provenance,atae-ctn2_P469194,10-14,Nimrud
+provenance,atae-ctn2_P469387,25+,Nimrud
+provenance,atae-ctn2_P469388,10-14,Nimrud
+provenance,atae-ctn2_P471613,10-14,Nimrud
+provenance,atae-ctn2_P471629,15-19,Nimrud
+provenance,atae-ctn2_X001001,5-9,Nimrud
+provenance,atae-ctn3_P224664,20-24,Nimrud
+provenance,atae-ctn3_P224667,10-14,Nimrud
+provenance,atae-ctn3_P225238,25+,Nimrud
+provenance,atae-ctn3_P370871,5-9,Nimrud
+provenance,atae-ctn3_P429088,10-14,Nimrud
+provenance,atae-ctn3_P429091,20-24,Nimrud
+provenance,atae-ctn3_P429102,25+,Nimrud
+provenance,atae-ctn3_P429106,15-19,Nimrud
+provenance,atae-ctn6_P469392,15-19,Nimrud
+provenance,atae-ctn6_P496499,25+,Nimrud
+provenance,atae-ctn6_P517174,25+,Nimrud
+provenance,atae-durkatlimmu_P527129,25+,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527228,5-9,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527231,10-14,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527250,15-19,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527263,5-9,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527267,10-14,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527268,20-24,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527273,10-14,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527287,5-9,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527299,15-19,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527305,15-19,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527309,5-9,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527325,10-14,Dur-Katlimmu
+provenance,atae-durkatlimmu_P527327,15-19,Dur-Katlimmu
+provenance,atae-edubba10_P522522,25+,Nimrud
+provenance,atae-guzana_P527351,15-19,Guzana
+provenance,atae-guzana_P527353,10-14,Guzana
+provenance,atae-guzana_P527355,5-9,Guzana
+provenance,atae-guzana_P527359,15-19,Guzana
+provenance,atae-guzana_P527362,5-9,Guzana
+provenance,atae-guzana_P527370,5-9,Guzana
+provenance,atae-guzana_P527379,20-24,Guzana
+provenance,atae-guzana_P527384,10-14,Guzana
+provenance,atae-guzana_P527390,25+,Guzana
+provenance,atae-guzana_P527397,10-14,Guzana
+provenance,atae-guzana_P527412,5-9,Guzana
+provenance,atae-guzana_P527432,20-24,Guzana
+provenance,atae-imgurenlil_P522824,25+,Balāwāt
+provenance,atae-mallanate_P522861,25+,Ma'allanate
+provenance,atae-mallanate_P522880,10-14,Ma'allanate
+provenance,atae-marqasu_P522558,5-9,Marqasu
+provenance,atae-marqasu_P522584,20-24,Marqasu
+provenance,atae-marqasu_P522586,25+,Marqasu
+provenance,atae-marqasu_P522588,15-19,Marqasu
+provenance,atae-saab0509_P528231,5-9,Assur
+provenance,atae-saab0509_P528237,10-14,Assur
+provenance,atae-saab0509_P528240,15-19,Assur
+provenance,atae-saab0509_P528248,5-9,Assur
+provenance,atae-saab0509_P528262,10-14,Assur
+provenance,atae-saab0509_P528264,10-14,Assur
+provenance,atae-saab0509_P528270,5-9,Assur
+provenance,atae-saab0509_P528281,5-9,Assur
+provenance,atae-saab0509_P528287,10-14,Assur
+provenance,atae-saab0509_P528288,5-9,Assur
+provenance,atae-saab0509_P528289,5-9,Assur
+provenance,atae-saab0509_P528311,10-14,Assur
+provenance,atae-saab0509_P528317,10-14,Assur
+provenance,atae-saab0509_P528321,5-9,Assur
+provenance,atae-saab0509_P528334,5-9,Assur
+provenance,atae-saab0509_P528335,5-9,Assur
+provenance,atae-saab0509_P528355,10-14,Assur
+provenance,atae-stat1_P514474,5-9,Assur
+provenance,atae-stat1_P514493,5-9,Assur
+provenance,atae-stat1_P514498,25+,Assur
+provenance,atae-stat1_P514510,20-24,Assur
+provenance,atae-stat3_P514244,20-24,Assur
+provenance,atae-stat3_P514262,10-14,Assur
+provenance,atae-stat3_P514264,20-24,Assur
+provenance,atae-stat3_P514269,5-9,Assur
+provenance,atae-stat3_P514290,25+,Assur
+provenance,atae-stat3_P514312,15-19,Assur
+provenance,atae-stat3_P514318,5-9,Assur
+provenance,atae-stat3_P514319,5-9,Assur
+provenance,atae-stat3_P514322,25+,Assur
+provenance,atae-stat3_P514333,20-24,Assur
+provenance,atae-wvdog152_P514138,25+,Assur
+provenance,atae-wvdog152_P514162,10-14,Assur
+provenance,atae-wvdog152_P514210,20-24,Assur
+provenance,atae-wvdog152_P514214,20-24,Assur
+provenance,babcity_P521873,25+,Uruk
+provenance,babcity_P522427,25+,Kutha
+provenance,babcity_P531010,20-24,Sippar
+provenance,babcity_P531030,25+,Uruk
+provenance,babcity_P531072,20-24,Sippar
+provenance,babcity_P531089,25+,Sippar
+provenance,balt_P248172,20-24,Uruk
+provenance,balt_P248174,20-24,Uruk
+provenance,balt_P248186,25+,Uruk
+provenance,balt_P248187,25+,Uruk
+provenance,balt_P248197,20-24,Uruk
+provenance,balt_P248202,20-24,Uruk
+provenance,balt_P248208,25+,Uruk
+provenance,balt_P248211,15-19,Uruk
+provenance,balt_P248226,15-19,Uruk
+provenance,balt_P248231,25+,Uruk
+provenance,balt_P248253,5-9,Uruk
+provenance,balt_P248273,15-19,Uruk
+provenance,balt_P248289,20-24,Uruk
+provenance,balt_P248297,15-19,Uruk
+provenance,balt_P248307,10-14,Uruk
+provenance,balt_P248314,15-19,Uruk
+provenance,balt_P248326,25+,Uruk
+provenance,balt_P291456,25+,Uruk
+provenance,balt_P291484,25+,Uruk
+provenance,balt_P293927,20-24,Uruk
+provenance,balt_P293938,20-24,Uruk
+provenance,balt_P293944,20-24,Uruk
+provenance,balt_P293947,20-24,Uruk
+provenance,balt_P293955,15-19,Uruk
+provenance,balt_P293957,20-24,Uruk
+provenance,balt_P293971,20-24,Uruk
+provenance,balt_P293977,15-19,Uruk
+provenance,balt_P293998,20-24,Uruk
+provenance,balt_P294002,20-24,Uruk
+provenance,balt_P294003,25+,Uruk
+provenance,balt_P294007,5-9,Uruk
+provenance,balt_P294020,15-19,Uruk
+provenance,balt_P294029,20-24,Uruk
+provenance,balt_P294030,15-19,Uruk
+provenance,balt_P294053,20-24,Uruk
+provenance,balt_P294069,15-19,Uruk
+provenance,balt_P294077,15-19,Uruk
+provenance,balt_P294095,20-24,Uruk
+provenance,balt_P294098,15-19,Uruk
+provenance,balt_P294115,20-24,Uruk
+provenance,balt_P294120,15-19,Uruk
+provenance,balt_P294125,20-24,Uruk
+provenance,balt_P294127,15-19,Uruk
+provenance,balt_P294131,25+,Uruk
+provenance,balt_P294134,15-19,Uruk
+provenance,balt_P294143,25+,Babylon
+provenance,balt_P294154,20-24,Uruk
+provenance,balt_P294167,20-24,Uruk
+provenance,balt_P294180,15-19,Uruk
+provenance,balt_P294185,20-24,Uruk
+provenance,balt_P294202,15-19,Uruk
+provenance,balt_P294212,20-24,Uruk
+provenance,balt_P294220,5-9,Uruk
+provenance,balt_P294242,20-24,Uruk
+provenance,balt_P294249,10-14,Uruk
+provenance,balt_P294250,5-9,Uruk
+provenance,balt_P294258,15-19,Uruk
+provenance,balt_P294259,10-14,Uruk
+provenance,balt_P294261,15-19,Uruk
+provenance,balt_P294268,15-19,Uruk
+provenance,balt_P294269,10-14,Uruk
+provenance,balt_P294277,20-24,Uruk
+provenance,balt_P294283,5-9,Uruk
+provenance,balt_P294301,15-19,Uruk
+provenance,balt_P294312,25+,Uruk
+provenance,balt_P294317,15-19,Uruk
+provenance,balt_P294365,15-19,Uruk
+provenance,balt_P294369,20-24,Uruk
+provenance,balt_P294374,25+,Uruk
+provenance,balt_P294397,20-24,Uruk
+provenance,balt_P294421,20-24,Uruk
+provenance,balt_P294435,20-24,Uruk
+provenance,balt_P294472,15-19,Uruk
+provenance,balt_P294492,15-19,Uruk
+provenance,balt_P294506,10-14,Uruk
+provenance,balt_P294508,10-14,Uruk
+provenance,balt_P294509,15-19,Uruk
+provenance,balt_P294513,15-19,Uruk
+provenance,balt_P294531,15-19,Uruk
+provenance,balt_P294536,10-14,Uruk
+provenance,balt_P294538,10-14,Uruk
+provenance,balt_P294548,15-19,Uruk
+provenance,balt_P294550,20-24,Uruk
+provenance,balt_P294560,5-9,Uruk
+provenance,balt_P294584,15-19,Uruk
+provenance,balt_P294585,15-19,Uruk
+provenance,balt_P294588,15-19,Uruk
+provenance,balt_P294592,20-24,Uruk
+provenance,balt_P294594,15-19,Uruk
+provenance,balt_P294596,15-19,Uruk
+provenance,balt_P294610,15-19,Uruk
+provenance,balt_P294621,15-19,Uruk
+provenance,balt_P294632,20-24,Uruk
+provenance,balt_P294633,20-24,Uruk
+provenance,balt_P294646,20-24,Uruk
+provenance,balt_P294656,10-14,Uruk
+provenance,balt_P294716,15-19,Uruk
+provenance,balt_P297690,10-14,Uruk
+provenance,balt_P297720,10-14,Uruk
+provenance,balt_P297728,20-24,Uruk
+provenance,balt_P297767,25+,Uruk
+provenance,balt_P305018,20-24,Uruk
+provenance,balt_P307890,15-19,Uruk
+provenance,balt_P307907,10-14,Uruk
+provenance,balt_P307909,15-19,Uruk
+provenance,balt_P307912,15-19,Uruk
+provenance,balt_P307914,15-19,Uruk
+provenance,balt_P309617,10-14,Uruk
+provenance,balt_P309630,15-19,Babylon
+provenance,balt_P309724,25+,Uruk
+provenance,balt_P310001,25+,Uruk
+provenance,balt_P310043,20-24,Uruk
+provenance,balt_P310056,20-24,Uruk
+provenance,balt_P310089,20-24,Uruk
+provenance,balt_P310091,25+,Uruk
+provenance,balt_P310104,15-19,Uruk
+provenance,balt_P310138,20-24,Uruk
+provenance,balt_P310144,20-24,Uruk
+provenance,balt_P310148,15-19,Uruk
+provenance,balt_P310152,10-14,Uruk
+provenance,balt_P310155,20-24,Uruk
+provenance,balt_P310161,20-24,Uruk
+provenance,balt_P310176,15-19,Uruk
+provenance,balt_P310185,20-24,Uruk
+provenance,balt_P310195,15-19,Uruk
+provenance,balt_P310196,25+,Uruk
+provenance,balt_P310204,5-9,Uruk
+provenance,balt_P310207,15-19,Uruk
+provenance,balt_P310240,20-24,Uruk
+provenance,balt_P310250,15-19,Uruk
+provenance,balt_P310254,20-24,Uruk
+provenance,balt_P310276,10-14,Uruk
+provenance,balt_P310325,15-19,Uruk
+provenance,balt_P310338,10-14,Uruk
+provenance,balt_P310345,15-19,Uruk
+provenance,balt_P310376,10-14,Uruk
+provenance,balt_P311491,10-14,Uruk
+provenance,balt_P311669,10-14,Uruk
+provenance,balt_P311683,20-24,Uruk
+provenance,balt_P365541,25+,Sippar
+provenance,balt_P365683,20-24,Sippar
+provenance,balt_P371416,25+,Babylon
+provenance,balt_P371464,25+,Babylon
+provenance,balt_P371505,10-14,Babylon
+provenance,balt_P386752,25+,Uruk
+provenance,balt_P386812,25+,Uruk
+provenance,balt_P512065,20-24,Babylon
+provenance,balt_P550779,25+,Sippar
+provenance,balt_P550799,25+,Babylon
+provenance,balt_P550820,10-14,Sippar
+provenance,balt_P550832,10-14,Sippar
+provenance,balt_P550849,25+,Larsa
+provenance,balt_P550865,15-19,Sippar
+provenance,balt_P550881,15-19,Sippar
+provenance,balt_P550897,20-24,Sippar
+provenance,balt_P550906,25+,Babylon
+provenance,balt_P550926,25+,Sippar
+provenance,balt_P550935,15-19,Sippar
+provenance,balt_P550940,15-19,Sippar
+provenance,balt_P550944,20-24,Sippar
+provenance,balt_P550965,25+,Babylon
+provenance,balt_P550987,20-24,Sippar
+provenance,balt_P550988,15-19,Sippar
+provenance,balt_P550998,10-14,Sippar
+provenance,balt_P550999,25+,Babylon
+provenance,balt_P551008,10-14,Sippar
+provenance,balt_P551009,25+,Babylon
+provenance,balt_P551012,15-19,Sippar
+provenance,balt_P551014,20-24,Sippar
+provenance,balt_P551030,20-24,Sippar
+provenance,balt_P551040,20-24,Sippar
+provenance,balt_P551057,20-24,Sippar
+provenance,balt_P551062,20-24,Sippar
+provenance,balt_P551112,15-19,Sippar
+provenance,balt_P551122,15-19,Sippar
+provenance,balt_P551160,10-14,Sippar
+provenance,balt_P551161,5-9,Sippar
+provenance,blms_P274262,25+,Sippar
+provenance,blms_P338674,10-14,Huzirina
+provenance,blms_P414282,25+,Babylon
+provenance,blms_P414315,25+,Babylon
+provenance,blms_P452402,25+,Nineveh
+provenance,borsippa_P404838,25+,Borsippa
+provenance,borsippa_P404856,25+,Borsippa
+provenance,borsippa_P521530,25+,Borsippa
+provenance,borsippa_P521531,25+,Borsippa
+provenance,borsippa_P521559,25+,Borsippa
+provenance,borsippa_P521576,25+,Borsippa
+provenance,borsippa_P521592,25+,Borsippa
+provenance,btto_P479203,25+,Babylon
+provenance,btto_P479228,20-24,Sippar
+provenance,btto_P479231,15-19,Babylon
+provenance,cams-gkab_P254387,5-9,Uruk
+provenance,cams-gkab_P338331,5-9,Huzirina
+provenance,cams-gkab_P338385,25+,Huzirina
+provenance,cams-gkab_P338601,20-24,Huzirina
+provenance,cams-gkab_P338607,5-9,Huzirina
+provenance,cams-gkab_P338611,15-19,Huzirina
+provenance,cams-gkab_P338651,10-14,Huzirina
+provenance,cams-gkab_P342170,15-19,Uruk
+provenance,cams-gkab_P342177,5-9,Uruk
+provenance,cams-gkab_P342427,25+,Uruk
+provenance,cams-gkab_P348439,10-14,Uruk
+provenance,cams-gkab_P348498,5-9,Uruk
+provenance,cams-gkab_P348499,15-19,Uruk
+provenance,cams-gkab_P348609,25+,Uruk
+provenance,cams-gkab_P348619,25+,Uruk
+provenance,cams-gkab_P348626,5-9,Uruk
+provenance,cams-gkab_P348768,25+,Uruk
+provenance,cams-gkab_P348810,25+,Uruk
+provenance,cams-gkab_P348838,10-14,Uruk
+provenance,cams-gkab_P348858,10-14,Uruk
+provenance,cams-gkab_P348869,25+,Uruk
+provenance,cams-gkab_P348897,5-9,Uruk
+provenance,cams-gkab_P363272,5-9,Uruk
+provenance,cams-gkab_P363274,25+,Uruk
+provenance,cams-gkab_P363277,15-19,Uruk
+provenance,cams-gkab_P363278,10-14,Uruk
+provenance,cams-gkab_P363491,25+,Nimrud
+provenance,cams-gkab_P363500,10-14,Nimrud
+provenance,cams-gkab_P363547,15-19,Nimrud
+provenance,cams-gkab_P363580,10-14,Nimrud
+provenance,cams-tlab_X800007,15-19,Sippar
+provenance,ccpo_P239214,20-24,Nineveh
+provenance,ccpo_P347133,15-19,Babylon
+provenance,ccpo_P348705,25+,Uruk
+provenance,ccpo_P348842,5-9,Uruk
+provenance,ccpo_P369075,25+,Assur
+provenance,ccpo_P461293,10-14,Sippar
+provenance,csik_P259388,10-14,Nippur
+provenance,csik_P259426,5-9,Nippur
+provenance,glass_P398181,20-24,Nineveh
+provenance,glass_P399221,5-9,Nineveh
+provenance,hbtin_P296739,25+,Uruk
+provenance,hbtin_P296766,25+,Uruk
+provenance,hbtin_P296768,25+,Uruk
+provenance,hbtin_P297042,25+,Uruk
+provenance,hbtin_P305851,25+,Uruk
+provenance,hbtin_P342141,10-14,Uruk
+provenance,hbtin_P342149,20-24,Uruk
+provenance,hbtin_P342162,5-9,Uruk
+provenance,hbtin_P342220,25+,Uruk
+provenance,hbtin_P342225,25+,Uruk
+provenance,hbtin_P342291,25+,Uruk
+provenance,hbtin_P342308,20-24,Uruk
+provenance,hbtin_P342322,15-19,Uruk
+provenance,hbtin_P342381,25+,Uruk
+provenance,hbtin_P342405,25+,Uruk
+provenance,hbtin_P342458,25+,Uruk
+provenance,hbtin_P342461,25+,Uruk
+provenance,hbtin_P342468,25+,Uruk
+provenance,riao-ria1_Q005631,20-24,Assur
+provenance,riao-ria1_Q005635,15-19,Assur
+provenance,riao-ria1_Q005641,5-9,Assur
+provenance,riao-ria1_Q005685,5-9,Assur
+provenance,riao-ria1_Q005689,10-14,Assur
+provenance,riao-ria1_Q005704,5-9,Assur
+provenance,riao-ria1_Q005723,5-9,Assur
+provenance,riao-ria1_Q005724,5-9,Assur
+provenance,riao-ria1_Q005726,10-14,Nineveh
+provenance,riao-ria1_Q007688,25+,Assur
+provenance,riao-ria2_Q005742,10-14,Assur
+provenance,riao-ria2_Q005747,25+,Assur
+provenance,riao-ria2_Q005770,15-19,Assur
+provenance,riao-ria2_Q005772,15-19,Assur
+provenance,riao-ria2_Q005773,15-19,Assur
+provenance,riao-ria2_Q005776,15-19,Assur
+provenance,riao-ria2_Q005782,5-9,Assur
+provenance,riao-ria2_Q005803,10-14,Assur
+provenance,riao-ria2_Q005815,5-9,Assur
+provenance,riao-ria2_Q005820,5-9,Assur
+provenance,riao-ria2_Q005824,5-9,Assur
+provenance,riao-ria2_Q005865,15-19,Assur
+provenance,riao-ria2_Q005872,15-19,Kār-Tukultī-Ninurta
+provenance,riao-ria2_Q005874,5-9,Kār-Tukultī-Ninurta
+provenance,riao-ria2_Q005876,5-9,Assur
+provenance,riao-ria2_Q005885,10-14,Assur
+provenance,riao-ria2_Q005887,20-24,Assur
+provenance,riao-ria2_Q005892,10-14,Assur
+provenance,riao-ria2_Q005897,15-19,Nineveh
+provenance,riao-ria2_Q005904,5-9,Nineveh
+provenance,riao-ria2_Q005905,15-19,Assur
+provenance,riao-ria2_Q005909,10-14,Assur
+provenance,riao-ria2_Q005911,10-14,Assur
+provenance,riao-ria2_Q005914,5-9,Nineveh
+provenance,riao-ria3_Q005932,5-9,Assur
+provenance,riao-ria3_Q005934,15-19,Assur
+provenance,riao-ria3_Q005947,10-14,Assur
+provenance,riao-ria3_Q005950,15-19,Nineveh
+provenance,riao-ria3_Q005951,5-9,Nineveh
+provenance,riao-ria3_Q005962,10-14,Assur
+provenance,riao-ria3_Q005999,10-14,Nineveh
+provenance,riao-ria3_Q006003,15-19,Nineveh
+provenance,riao-ria3_Q006007,5-9,Assur
+provenance,riao-ria3_Q006026,20-24,Nineveh
+provenance,riao-ria3_Q006047,5-9,Nineveh
+provenance,riao-ria3_Q006049,5-9,Nineveh
+provenance,riao-ria4_Q004517,5-9,Nineveh
+provenance,riao-ria4_Q004528,5-9,Nimrud
+provenance,riao-ria4_Q004529,5-9,Nimrud
+provenance,riao-ria4_Q004531,10-14,Nimrud
+provenance,riao-ria4_Q004536,20-24,Balāwāt
+provenance,riao-ria4_Q004544,5-9,Balāwāt
+provenance,riao-ria4_Q004549,15-19,Balāwāt
+provenance,riao-ria4_Q004553,20-24,Nimrud
+provenance,riao-ria4_Q004584,20-24,Nimrud
+provenance,riao-ria5_Q004669,5-9,Balāwāt
+provenance,riao-ria5_Q004689,10-14,Balāwāt
+provenance,riao-ria5_Q004690,5-9,Balāwāt
+provenance,riao-ria5_Q004706,10-14,Assur
+provenance,riao-ria5_Q004711,20-24,Assur
+provenance,riao-ria5_Q004713,10-14,Assur
+provenance,riao-ria5_Q004744,10-14,Assur
+provenance,riao-ria5_Q004748,10-14,Byblos
+provenance,riao-ria5_Q004764,15-19,Nimrud
+provenance,riao-ria5_Q004769,20-24,Assur
+provenance,riao-ria5_Q004783,15-19,Nimrud
+provenance,riao-ria5_Q006691,15-19,Assur
+provenance,ribo-babylon2_Q006251,25+,Sippar
+provenance,ribo-babylon2_Q006271,10-14,Larsa
+provenance,ribo-babylon6_Q003347,20-24,Babylon
+provenance,ribo-babylon6_Q003355,20-24,Babylon
+provenance,ribo-babylon6_Q003357,25+,Nippur
+provenance,ribo-babylon6_Q003843,10-14,Ur
+provenance,ribo-babylon6_Q003844,10-14,Ur
+provenance,ribo-babylon6_Q006300,5-9,Nimrud
+provenance,ribo-babylon6_Q006324,15-19,Babylon
+provenance,ribo-babylon7_Q005409,20-24,Babylon
+provenance,ribo-babylon7_Q005434,15-19,Ur
+provenance,ribo-babylon7_Q005435,10-14,Ur
+provenance,ribo-babylon7_Q005479,5-9,Babylon
+provenance,ribo-babylon7_Q005497,25+,Babylon
+provenance,ribo-babylon7_Q005523,5-9,Babylon
+provenance,ribo-babylon7_Q005525,10-14,Babylon
+provenance,ribo-babylon7_Q005552,20-24,Borsippa
+provenance,ribo-babylon7_Q005586,10-14,Babylon
+provenance,ribo-babylon7_Q005587,5-9,Babylon
+provenance,ribo-babylon7_Q005588,10-14,Borsippa
+provenance,ribo-babylon7_Q009924,15-19,Babylon
+provenance,ribo-babylon8_Q006654,20-24,Ur
+provenance,rimanum_P311964,10-14,Uruk
+provenance,rimanum_P368396,20-24,Uruk
+provenance,rimanum_P372789,20-24,Uruk
+provenance,rimanum_P372793,25+,Uruk
+provenance,rimanum_P387786,20-24,Uruk
+provenance,rimanum_P405125,20-24,Uruk
+provenance,rimanum_P405128,10-14,Uruk
+provenance,rimanum_P405129,5-9,Uruk
+provenance,rimanum_P405140,10-14,Uruk
+provenance,rimanum_P405142,15-19,Uruk
+provenance,rimanum_P405143,15-19,Uruk
+provenance,rimanum_P405151,10-14,Uruk
+provenance,rimanum_P405153,5-9,Uruk
+provenance,rimanum_P405154,5-9,Uruk
+provenance,rimanum_P405155,5-9,Uruk
+provenance,rimanum_P405166,5-9,Uruk
+provenance,rimanum_P405172,5-9,Uruk
+provenance,rimanum_P405177,20-24,Uruk
+provenance,rimanum_P405188,10-14,Uruk
+provenance,rimanum_P405189,15-19,Uruk
+provenance,rimanum_P405194,10-14,Uruk
+provenance,rimanum_P405196,5-9,Uruk
+provenance,rimanum_P405197,10-14,Uruk
+provenance,rimanum_P405223,15-19,Uruk
+provenance,rimanum_P405224,15-19,Uruk
+provenance,rimanum_P405234,15-19,Uruk
+provenance,rimanum_P405258,25+,Uruk
+provenance,rimanum_P405264,20-24,Uruk
+provenance,rimanum_P405273,20-24,Uruk
+provenance,rimanum_P405354,20-24,Uruk
+provenance,rimanum_P405375,20-24,Uruk
+provenance,rimanum_P405396,10-14,Uruk
+provenance,rimanum_P405419,20-24,Uruk
+provenance,rimanum_P405435,20-24,Uruk
+provenance,rimanum_P405439,20-24,Uruk
+provenance,rimanum_P405445,20-24,Uruk
+provenance,rimanum_P450690,20-24,Uruk
+provenance,rimanum_P450696,15-19,Uruk
+provenance,rinap-rinap1_Q003417,25+,Nimrud
+provenance,rinap-rinap1_Q003437,25+,Nimrud
+provenance,rinap-rinap1_Q003471,15-19,Assur
+provenance,rinap-rinap1_Q003612,5-9,Assur
+provenance,rinap-rinap1_Q003623,5-9,Nimrud
+provenance,rinap-rinap1_Q003624,5-9,Nimrud
+provenance,rinap-rinap1_Q003626,5-9,Nimrud
+provenance,rinap-rinap1_Q003628,5-9,Nimrud
+provenance,rinap-rinap1_Q003629,5-9,Nimrud
+provenance,rinap-rinap2_Q006486,15-19,Dur-Sharrukin
+provenance,rinap-rinap2_Q006533,25+,Dur-Sharrukin
+provenance,rinap-rinap2_Q006534,10-14,Dur-Sharrukin
+provenance,rinap-rinap2_Q006535,20-24,Dur-Sharrukin
+provenance,rinap-rinap2_Q006537,5-9,Dur-Sharrukin
+provenance,rinap-rinap2_Q006547,15-19,Assur
+provenance,rinap-rinap2_Q006578,5-9,Nineveh
+provenance,rinap-rinap2_Q006645,10-14,Dur-Sharrukin
+provenance,rinap-rinap2_Q006648,5-9,Nimrud
+provenance,rinap-rinap3_Q003494,15-19,Nineveh
+provenance,rinap-rinap3_Q003521,5-9,Nineveh
+provenance,rinap-rinap3_Q003526,15-19,Nineveh
+provenance,rinap-rinap3_Q003531,5-9,Nineveh
+provenance,rinap-rinap3_Q003535,10-14,Nineveh
+provenance,rinap-rinap3_Q003536,5-9,Nineveh
+provenance,rinap-rinap3_Q003540,10-14,Nineveh
+provenance,rinap-rinap3_Q003558,5-9,Nineveh
+provenance,rinap-rinap3_Q003561,10-14,Nineveh
+provenance,rinap-rinap3_Q003564,5-9,Nineveh
+provenance,rinap-rinap3_Q003567,5-9,Nineveh
+provenance,rinap-rinap3_Q003569,15-19,Nineveh
+provenance,rinap-rinap3_Q003570,10-14,Nineveh
+provenance,rinap-rinap3_Q003912,5-9,Nineveh
+provenance,rinap-rinap3_Q003913,5-9,Nineveh
+provenance,rinap-rinap3_Q003923,5-9,Nineveh
+provenance,rinap-rinap3_Q003933,5-9,Nineveh
+provenance,rinap-rinap3_Q003943,25+,Nineveh
+provenance,rinap-rinap3_Q003946,20-24,Nineveh
+provenance,rinap-rinap3_Q003955,20-24,Nineveh
+provenance,rinap-rinap3_Q003969,25+,Assur
+provenance,rinap-rinap3_Q003979,20-24,Assur
+provenance,rinap-rinap3_Q004014,25+,Assur
+provenance,rinap-rinap3_Q004015,10-14,Nimrud
+provenance,rinap-rinap3_Q004016,5-9,Nimrud
+provenance,rinap-rinap3_Q004038,5-9,Sippar
+provenance,rinap-rinap3_Q004081,5-9,Nineveh
+provenance,rinap-rinap3_Q004088,5-9,Assur
+provenance,rinap-rinap4_Q003234,25+,Nineveh
+provenance,rinap-rinap4_Q003245,10-14,Nineveh
+provenance,rinap-rinap4_Q003249,25+,Nineveh
+provenance,rinap-rinap4_Q003252,20-24,Nineveh
+provenance,rinap-rinap4_Q003261,15-19,Nineveh
+provenance,rinap-rinap4_Q003268,5-9,Nineveh
+provenance,rinap-rinap4_Q003270,20-24,Nineveh
+provenance,rinap-rinap4_Q003284,10-14,Nineveh
+provenance,rinap-rinap4_Q003285,5-9,Nineveh
+provenance,rinap-rinap4_Q003287,25+,Assur
+provenance,rinap-rinap4_Q003351,10-14,Babylon
+provenance,rinap-rinap4_Q003376,15-19,Nineveh
+provenance,rinap-rinap5_Q003744,5-9,Nineveh
+provenance,rinap-rinap5_Q003751,25+,Nineveh
+provenance,rinap-rinap5_Q003766,5-9,Nineveh
+provenance,rinap-rinap5_Q003781,10-14,Nineveh
+provenance,rinap-rinap5_Q003809,15-19,Nineveh
+provenance,rinap-rinap5_Q003824,10-14,Nineveh
+provenance,rinap-rinap5_Q003835,20-24,Nineveh
+provenance,rinap-rinap5_Q003837,5-9,Nineveh
+provenance,rinap-rinap5_Q003838,5-9,Nineveh
+provenance,rinap-rinap5_Q003848,10-14,Ur
+provenance,rinap-rinap5_Q003863,25+,Nineveh
+provenance,rinap-rinap5_Q003875,20-24,Assur
+provenance,rinap-rinap5_Q007546,10-14,Nineveh
+provenance,rinap-rinap5_Q007556,10-14,Nineveh
+provenance,rinap-rinap5_Q007561,10-14,Nineveh
+provenance,rinap-rinap5_Q007586,25+,Nineveh
+provenance,rinap-rinap5_Q007588,25+,Nineveh
+provenance,rinap-rinap5_Q007604,25+,Nineveh
+provenance,rinap-rinap5_Q007611,25+,Nineveh
+provenance,rinap-rinap5_Q007626,5-9,Nineveh
+provenance,rinap-rinap5_Q007638,5-9,Nineveh
+provenance,rinap-rinap5_Q008323,5-9,Nineveh
+provenance,rinap-rinap5_Q008324,5-9,Nineveh
+provenance,rinap-rinap5_Q008330,25+,Babylon
+provenance,rinap-rinap5_Q008332,25+,Babylon
+provenance,rinap-rinap5_Q008348,15-19,Nippur
+provenance,rinap-rinap5_Q009284,10-14,Nineveh
+provenance,rinap-rinap5_Q009289,5-9,Nineveh
+provenance,rinap-rinap5_Q009296,5-9,Nineveh
+provenance,rinap-rinap5p1_Q003726,10-14,Nineveh
+provenance,rinap-rinap5p1_Q003742,20-24,Nineveh
+provenance,rinap-rinap5p1_Q003751,25+,Nineveh
+provenance,rinap-rinap5p1_Q003841,20-24,Ur
+provenance,rinap-rinap5p1_Q003850,10-14,Ur
+provenance,rinap-rinap5p1_Q003851,10-14,Ur
+provenance,rinap-rinap5p1_Q003860,20-24,Nippur
+provenance,rinap-rinap5p1_Q003875,20-24,Assur
+provenance,rinap-rinap5p1_Q008336,20-24,Babylon
+provenance,rinap-rinap5p1_Q008338,20-24,Babylon
+provenance,saao-saa01_P313726,20-24,Nineveh
+provenance,saao-saa01_P313904,10-14,Nineveh
+provenance,saao-saa01_P313907,5-9,Nineveh
+provenance,saao-saa01_P313947,5-9,Nineveh
+provenance,saao-saa01_P314030,10-14,Nineveh
+provenance,saao-saa01_P314144,10-14,Nineveh
+provenance,saao-saa01_P314287,20-24,Nineveh
+provenance,saao-saa01_P314297,25+,Nineveh
+provenance,saao-saa01_P334082,10-14,Nineveh
+provenance,saao-saa01_P334083,25+,Nineveh
+provenance,saao-saa01_P334101,20-24,Nineveh
+provenance,saao-saa01_P334118,25+,Nineveh
+provenance,saao-saa01_P334160,25+,Nineveh
+provenance,saao-saa01_P334329,10-14,Nineveh
+provenance,saao-saa01_P334432,25+,Nineveh
+provenance,saao-saa01_P334631,15-19,Nineveh
+provenance,saao-saa01_P334689,15-19,Nineveh
+provenance,saao-saa01_P334715,25+,Nineveh
+provenance,saao-saa01_P336595,10-14,Nineveh
+provenance,saao-saa03_P336234,25+,Assur
+provenance,saao-saa03_P336600,15-19,Nineveh
+provenance,saao-saa04_P237030,10-14,Nineveh
+provenance,saao-saa04_P237127,20-24,Nineveh
+provenance,saao-saa04_P237173,20-24,Nineveh
+provenance,saao-saa04_P237191,20-24,Nineveh
+provenance,saao-saa04_P237208,5-9,Nineveh
+provenance,saao-saa04_P237210,15-19,Nineveh
+provenance,saao-saa04_P237361,15-19,Nineveh
+provenance,saao-saa04_P237387,15-19,Nineveh
+provenance,saao-saa04_P238601,5-9,Nineveh
+provenance,saao-saa04_P238755,25+,Nineveh
+provenance,saao-saa04_P238941,15-19,Nineveh
+provenance,saao-saa04_P238961,10-14,Nineveh
+provenance,saao-saa04_P239003,20-24,Nineveh
+provenance,saao-saa04_P240258,20-24,Nineveh
+provenance,saao-saa04_P240300,10-14,Nineveh
+provenance,saao-saa04_P240352,15-19,Nineveh
+provenance,saao-saa04_P240378,10-14,Nineveh
+provenance,saao-saa04_P240399,15-19,Nineveh
+provenance,saao-saa04_P240405,5-9,Nineveh
+provenance,saao-saa04_P336069,5-9,Nineveh
+provenance,saao-saa04_P336108,15-19,Nineveh
+provenance,saao-saa04_P336341,25+,Nineveh
+provenance,saao-saa04_P336344,25+,Nineveh
+provenance,saao-saa04_P336346,25+,Nineveh
+provenance,saao-saa04_P336361,25+,Nineveh
+provenance,saao-saa04_P336618,20-24,Nineveh
+provenance,saao-saa04_P336623,5-9,Nineveh
+provenance,saao-saa04_P336624,10-14,Nineveh
+provenance,saao-saa04_P336625,5-9,Nineveh
+provenance,saao-saa04_P336633,15-19,Nineveh
+provenance,saao-saa05_P313513,15-19,Nineveh
+provenance,saao-saa05_P313615,5-9,Nineveh
+provenance,saao-saa05_P313750,20-24,Nineveh
+provenance,saao-saa05_P313833,5-9,Nineveh
+provenance,saao-saa05_P313905,5-9,Nineveh
+provenance,saao-saa05_P313930,15-19,Nineveh
+provenance,saao-saa05_P313932,5-9,Nineveh
+provenance,saao-saa05_P313985,15-19,Nineveh
+provenance,saao-saa05_P314029,15-19,Nineveh
+provenance,saao-saa05_P314063,10-14,Nineveh
+provenance,saao-saa05_P314068,15-19,Nineveh
+provenance,saao-saa05_P314236,15-19,Nineveh
+provenance,saao-saa05_P314256,5-9,Nineveh
+provenance,saao-saa05_P334291,25+,Nineveh
+provenance,saao-saa05_P334401,25+,Nineveh
+provenance,saao-saa05_P334618,5-9,Nineveh
+provenance,saao-saa05_P334842,10-14,Nineveh
+provenance,saao-saa05_P334892,20-24,Nineveh
+provenance,saao-saa06_P240189,15-19,Nineveh
+provenance,saao-saa06_P334961,25+,Nineveh
+provenance,saao-saa06_P334983,25+,Nineveh
+provenance,saao-saa06_P334989,25+,Nineveh
+provenance,saao-saa06_P335021,25+,Nineveh
+provenance,saao-saa06_P335070,25+,Nineveh
+provenance,saao-saa06_P335092,15-19,Nineveh
+provenance,saao-saa06_P335096,5-9,Nineveh
+provenance,saao-saa06_P335109,10-14,Nineveh
+provenance,saao-saa06_P335115,25+,Nineveh
+provenance,saao-saa06_P335119,25+,Nineveh
+provenance,saao-saa06_P335138,15-19,Nineveh
+provenance,saao-saa06_P335173,15-19,Nineveh
+provenance,saao-saa06_P335192,25+,Nineveh
+provenance,saao-saa06_P335203,25+,Nineveh
+provenance,saao-saa06_P335246,20-24,Nineveh
+provenance,saao-saa06_P335276,25+,Nineveh
+provenance,saao-saa06_P335392,15-19,Nineveh
+provenance,saao-saa06_P335413,25+,Nineveh
+provenance,saao-saa06_P335430,25+,Nineveh
+provenance,saao-saa06_P335435,10-14,Nineveh
+provenance,saao-saa06_P335442,20-24,Nineveh
+provenance,saao-saa06_P335468,10-14,Nineveh
+provenance,saao-saa06_P335510,5-9,Nineveh
+provenance,saao-saa06_P335516,20-24,Nineveh
+provenance,saao-saa06_P335531,10-14,Nineveh
+provenance,saao-saa06_P336012,20-24,Nineveh
+provenance,saao-saa06_P336198,5-9,Nineveh
+provenance,saao-saa07_P240273,10-14,Nineveh
+provenance,saao-saa07_P335566,15-19,Nineveh
+provenance,saao-saa07_P335567,5-9,Nineveh
+provenance,saao-saa07_P335569,15-19,Nineveh
+provenance,saao-saa07_P335573,20-24,Nineveh
+provenance,saao-saa07_P335585,5-9,Nineveh
+provenance,saao-saa07_P335622,25+,Nineveh
+provenance,saao-saa07_P335626,10-14,Nineveh
+provenance,saao-saa07_P335665,5-9,Nineveh
+provenance,saao-saa07_P335680,20-24,Nineveh
+provenance,saao-saa07_P335682,5-9,Nineveh
+provenance,saao-saa07_P335758,15-19,Nineveh
+provenance,saao-saa07_P335822,15-19,Nineveh
+provenance,saao-saa07_P335846,10-14,Nineveh
+provenance,saao-saa07_P335848,15-19,Nineveh
+provenance,saao-saa07_P335854,15-19,Nineveh
+provenance,saao-saa07_P335887,15-19,Nineveh
+provenance,saao-saa07_P335900,5-9,Nineveh
+provenance,saao-saa07_P335920,10-14,Nineveh
+provenance,saao-saa07_P336208,10-14,Nineveh
+provenance,saao-saa07_P336214,5-9,Nineveh
+provenance,saao-saa07_P336221,15-19,Nineveh
+provenance,saao-saa08_P236980,10-14,Nineveh
+provenance,saao-saa08_P237007,25+,Nineveh
+provenance,saao-saa08_P237195,10-14,Nineveh
+provenance,saao-saa08_P237293,20-24,Nineveh
+provenance,saao-saa08_P237295,15-19,Nineveh
+provenance,saao-saa08_P237298,10-14,Nineveh
+provenance,saao-saa08_P237305,10-14,Nineveh
+provenance,saao-saa08_P237311,20-24,Nineveh
+provenance,saao-saa08_P237317,20-24,Nineveh
+provenance,saao-saa08_P237344,15-19,Nineveh
+provenance,saao-saa08_P237345,10-14,Nineveh
+provenance,saao-saa08_P237407,5-9,Nineveh
+provenance,saao-saa08_P237444,5-9,Nineveh
+provenance,saao-saa08_P237447,10-14,Nineveh
+provenance,saao-saa08_P237636,25+,Nineveh
+provenance,saao-saa08_P237640,15-19,Nineveh
+provenance,saao-saa08_P237849,20-24,Nineveh
+provenance,saao-saa08_P237856,15-19,Nineveh
+provenance,saao-saa08_P237897,25+,Nineveh
+provenance,saao-saa08_P237928,20-24,Nineveh
+provenance,saao-saa08_P237961,10-14,Nineveh
+provenance,saao-saa08_P238009,10-14,Nineveh
+provenance,saao-saa08_P238023,20-24,Nineveh
+provenance,saao-saa08_P238082,10-14,Nineveh
+provenance,saao-saa08_P238332,25+,Nineveh
+provenance,saao-saa08_P240359,25+,Nineveh
+provenance,saao-saa08_P334573,15-19,Nineveh
+provenance,saao-saa08_P334578,15-19,Nineveh
+provenance,saao-saa08_P334901,20-24,Nineveh
+provenance,saao-saa08_P336143,15-19,Nineveh
+provenance,saao-saa08_P336241,15-19,Nineveh
+provenance,saao-saa08_P336304,15-19,Nineveh
+provenance,saao-saa08_P336373,15-19,Nineveh
+provenance,saao-saa08_P336385,20-24,Nineveh
+provenance,saao-saa08_P336389,5-9,Nineveh
+provenance,saao-saa08_P336391,5-9,Nineveh
+provenance,saao-saa08_P336397,10-14,Nineveh
+provenance,saao-saa08_P336408,15-19,Nineveh
+provenance,saao-saa08_P336422,15-19,Nineveh
+provenance,saao-saa08_P336428,25+,Nineveh
+provenance,saao-saa08_P336442,20-24,Nineveh
+provenance,saao-saa08_P336446,25+,Nineveh
+provenance,saao-saa08_P336482,25+,Nineveh
+provenance,saao-saa08_P336490,15-19,Nineveh
+provenance,saao-saa08_P336513,5-9,Nineveh
+provenance,saao-saa08_P336530,10-14,Nineveh
+provenance,saao-saa08_P336539,20-24,Nineveh
+provenance,saao-saa08_P336541,20-24,Nineveh
+provenance,saao-saa08_P336557,20-24,Nineveh
+provenance,saao-saa08_P336563,5-9,Nineveh
+provenance,saao-saa08_P336565,15-19,Nineveh
+provenance,saao-saa08_P336575,15-19,Nineveh
+provenance,saao-saa08_P336582,10-14,Nineveh
+provenance,saao-saa08_P336590,5-9,Nineveh
+provenance,saao-saa08_P336591,5-9,Nineveh
+provenance,saao-saa08_P336670,10-14,Nineveh
+provenance,saao-saa10_P237827,25+,Nineveh
+provenance,saao-saa10_P313467,25+,Nineveh
+provenance,saao-saa10_P313536,10-14,Nineveh
+provenance,saao-saa10_P313649,20-24,Nineveh
+provenance,saao-saa10_P313908,20-24,Nineveh
+provenance,saao-saa10_P314015,10-14,Nineveh
+provenance,saao-saa10_P314335,15-19,Nineveh
+provenance,saao-saa10_P314348,10-14,Nineveh
+provenance,saao-saa10_P333968,10-14,Nineveh
+provenance,saao-saa10_P333983,25+,Nineveh
+provenance,saao-saa10_P334059,25+,Nineveh
+provenance,saao-saa10_P334123,25+,Nineveh
+provenance,saao-saa10_P334230,25+,Nineveh
+provenance,saao-saa10_P334526,20-24,Nineveh
+provenance,saao-saa10_P334571,20-24,Nineveh
+provenance,saao-saa10_P334619,10-14,Nineveh
+provenance,saao-saa10_P334908,20-24,Nineveh
+provenance,saao-saa11_P314083,5-9,Nineveh
+provenance,saao-saa11_P334947,10-14,Nineveh
+provenance,saao-saa11_P334949,20-24,Nineveh
+provenance,saao-saa11_P334952,10-14,Nineveh
+provenance,saao-saa11_P335560,20-24,Nineveh
+provenance,saao-saa11_P335592,5-9,Nineveh
+provenance,saao-saa11_P335673,10-14,Nineveh
+provenance,saao-saa11_P335714,10-14,Nineveh
+provenance,saao-saa11_P335732,10-14,Nineveh
+provenance,saao-saa11_P335741,10-14,Nineveh
+provenance,saao-saa11_P335746,15-19,Nineveh
+provenance,saao-saa11_P335778,5-9,Nineveh
+provenance,saao-saa11_P335881,5-9,Nineveh
+provenance,saao-saa11_P335882,10-14,Nineveh
+provenance,saao-saa11_P335917,10-14,Nineveh
+provenance,saao-saa11_P335919,10-14,Nineveh
+provenance,saao-saa11_P336183,5-9,Nineveh
+provenance,saao-saa11_P336185,5-9,Nineveh
+provenance,saao-saa11_P336205,15-19,Nineveh
+provenance,saao-saa11_P336687,10-14,Nineveh
+provenance,saao-saa11_P336688,5-9,Nineveh
+provenance,saao-saa11_P336692,5-9,Nineveh
+provenance,saao-saa11_P336702,5-9,Nineveh
+provenance,saao-saa11_P336717,5-9,Nineveh
+provenance,saao-saa11_P336720,10-14,Nineveh
+provenance,saao-saa12_P335554,25+,Nineveh
+provenance,saao-saa12_P335726,20-24,Nineveh
+provenance,saao-saa12_P336224,15-19,Assur
+provenance,saao-saa12_P336267,10-14,Nineveh
+provenance,saao-saa12_P336286,5-9,Assur
+provenance,saao-saa12_P336728,20-24,Nineveh
+provenance,saao-saa12_P336731,5-9,Nineveh
+provenance,saao-saa12_P338361,25+,Huzirina
+provenance,saao-saa12_P363670,25+,Nimrud
+provenance,saao-saa13_P313731,10-14,Nineveh
+provenance,saao-saa13_P313763,10-14,Nineveh
+provenance,saao-saa13_P313831,5-9,Nineveh
+provenance,saao-saa13_P313847,20-24,Nineveh
+provenance,saao-saa13_P314013,10-14,Nineveh
+provenance,saao-saa13_P314065,10-14,Nineveh
+provenance,saao-saa13_P314220,5-9,Nineveh
+provenance,saao-saa13_P314334,10-14,Nineveh
+provenance,saao-saa13_P314368,20-24,Nineveh
+provenance,saao-saa13_P334019,20-24,Nineveh
+provenance,saao-saa13_P334022,5-9,Nineveh
+provenance,saao-saa13_P334248,25+,Nineveh
+provenance,saao-saa13_P334466,15-19,Nineveh
+provenance,saao-saa13_P334637,15-19,Nineveh
+provenance,saao-saa13_P334657,20-24,Nineveh
+provenance,saao-saa13_P334755,15-19,Nineveh
+provenance,saao-saa13_P334809,20-24,Nineveh
+provenance,saao-saa13_P334817,25+,Nineveh
+provenance,saao-saa13_P336736,10-14,Nineveh
+provenance,saao-saa14_P224952,25+,Nineveh
+provenance,saao-saa14_P224977,20-24,Nineveh
+provenance,saao-saa14_P334954,25+,Nineveh
+provenance,saao-saa14_P335034,15-19,Nineveh
+provenance,saao-saa14_P335048,20-24,Nineveh
+provenance,saao-saa14_P335097,15-19,Nineveh
+provenance,saao-saa14_P335120,15-19,Nineveh
+provenance,saao-saa14_P335167,15-19,Nineveh
+provenance,saao-saa14_P335182,25+,Nineveh
+provenance,saao-saa14_P335232,10-14,Nineveh
+provenance,saao-saa14_P335235,15-19,Nineveh
+provenance,saao-saa14_P335250,10-14,Nineveh
+provenance,saao-saa14_P335345,20-24,Nineveh
+provenance,saao-saa14_P335387,25+,Nineveh
+provenance,saao-saa14_P335418,20-24,Nineveh
+provenance,saao-saa14_P335461,20-24,Nineveh
+provenance,saao-saa14_P335476,10-14,Nineveh
+provenance,saao-saa14_P335488,20-24,Nineveh
+provenance,saao-saa14_P335490,10-14,Nineveh
+provenance,saao-saa14_P335507,15-19,Nineveh
+provenance,saao-saa14_P335508,15-19,Nineveh
+provenance,saao-saa14_P335511,15-19,Nineveh
+provenance,saao-saa14_P335513,5-9,Nineveh
+provenance,saao-saa14_P335519,20-24,Nineveh
+provenance,saao-saa14_P335523,10-14,Nineveh
+provenance,saao-saa14_P335527,25+,Nineveh
+provenance,saao-saa14_P335599,15-19,Nineveh
+provenance,saao-saa14_P335600,5-9,Nineveh
+provenance,saao-saa14_P335601,10-14,Nineveh
+provenance,saao-saa14_P335602,5-9,Nineveh
+provenance,saao-saa14_P335642,10-14,Nineveh
+provenance,saao-saa14_P335645,5-9,Nineveh
+provenance,saao-saa14_P335953,15-19,Nineveh
+provenance,saao-saa14_P335955,5-9,Nineveh
+provenance,saao-saa14_P335982,15-19,Nineveh
+provenance,saao-saa14_P336006,10-14,Nineveh
+provenance,saao-saa14_P336010,20-24,Nineveh
+provenance,saao-saa14_P336018,10-14,Nineveh
+provenance,saao-saa14_P336024,5-9,Nineveh
+provenance,saao-saa14_P336025,10-14,Nineveh
+provenance,saao-saa14_P336033,5-9,Nineveh
+provenance,saao-saa14_P336034,10-14,Nineveh
+provenance,saao-saa14_P336760,5-9,Nineveh
+provenance,saao-saa14_X140172,10-14,Nineveh
+provenance,saao-saa15_P238649,20-24,Nineveh
+provenance,saao-saa15_P313479,20-24,Nineveh
+provenance,saao-saa15_P313581,15-19,Nineveh
+provenance,saao-saa15_P313594,5-9,Nineveh
+provenance,saao-saa15_P313618,10-14,Nineveh
+provenance,saao-saa15_P313635,20-24,Nineveh
+provenance,saao-saa15_P313667,15-19,Nineveh
+provenance,saao-saa15_P313692,5-9,Nineveh
+provenance,saao-saa15_P313770,5-9,Nineveh
+provenance,saao-saa15_P313772,10-14,Nineveh
+provenance,saao-saa15_P313798,5-9,Nineveh
+provenance,saao-saa15_P313835,15-19,Nineveh
+provenance,saao-saa15_P313852,25+,Nineveh
+provenance,saao-saa15_P313856,10-14,Nineveh
+provenance,saao-saa15_P313895,15-19,Nineveh
+provenance,saao-saa15_P313916,10-14,Nineveh
+provenance,saao-saa15_P313939,5-9,Nineveh
+provenance,saao-saa15_P313949,5-9,Nineveh
+provenance,saao-saa15_P313958,5-9,Nineveh
+provenance,saao-saa15_P313978,5-9,Nineveh
+provenance,saao-saa15_P313980,10-14,Nineveh
+provenance,saao-saa15_P313983,10-14,Nineveh
+provenance,saao-saa15_P313986,5-9,Nineveh
+provenance,saao-saa15_P314011,15-19,Nineveh
+provenance,saao-saa15_P314019,10-14,Nineveh
+provenance,saao-saa15_P314042,15-19,Nineveh
+provenance,saao-saa15_P314111,5-9,Nineveh
+provenance,saao-saa15_P314149,5-9,Nineveh
+provenance,saao-saa15_P314175,15-19,Nineveh
+provenance,saao-saa15_P314215,10-14,Nineveh
+provenance,saao-saa15_P314286,25+,Nineveh
+provenance,saao-saa15_P314384,10-14,Nineveh
+provenance,saao-saa15_P334107,20-24,Nineveh
+provenance,saao-saa15_P334109,20-24,Nineveh
+provenance,saao-saa15_P334204,15-19,Nineveh
+provenance,saao-saa15_P334411,25+,Nineveh
+provenance,saao-saa15_P334501,20-24,Nineveh
+provenance,saao-saa15_P334704,10-14,Nineveh
+provenance,saao-saa15_P334806,20-24,Nineveh
+provenance,saao-saa15_P334841,15-19,Nineveh
+provenance,saao-saa15_P334890,20-24,Nineveh
+provenance,saao-saa15_P336775,5-9,Nineveh
+provenance,saao-saa16_P313524,20-24,Nineveh
+provenance,saao-saa16_P313597,10-14,Nineveh
+provenance,saao-saa16_P313604,10-14,Nineveh
+provenance,saao-saa16_P313685,5-9,Nineveh
+provenance,saao-saa16_P313693,5-9,Nineveh
+provenance,saao-saa16_P313724,10-14,Nineveh
+provenance,saao-saa16_P313950,5-9,Nineveh
+provenance,saao-saa16_P313951,5-9,Nineveh
+provenance,saao-saa16_P314080,5-9,Nineveh
+provenance,saao-saa16_P314094,5-9,Nineveh
+provenance,saao-saa16_P314104,5-9,Nineveh
+provenance,saao-saa16_P314161,10-14,Nineveh
+provenance,saao-saa16_P314165,5-9,Nineveh
+provenance,saao-saa16_P314182,5-9,Nineveh
+provenance,saao-saa16_P314359,20-24,Nineveh
+provenance,saao-saa16_P314370,10-14,Nineveh
+provenance,saao-saa16_P334914,25+,Nineveh
+provenance,saao-saa16_P336777,20-24,Nineveh
+provenance,saao-saa16_P336779,20-24,Nineveh
+provenance,saao-saa16_P336785,5-9,Nineveh
+provenance,saao-saa16_P336786,5-9,Nineveh
+provenance,saao-saa17_P237090,20-24,Nineveh
+provenance,saao-saa17_P237554,20-24,Nineveh
+provenance,saao-saa17_P237730,10-14,Nineveh
+provenance,saao-saa17_P237946,25+,Nineveh
+provenance,saao-saa17_P238365,25+,Nineveh
+provenance,saao-saa17_P238427,20-24,Nineveh
+provenance,saao-saa17_P238449,15-19,Nineveh
+provenance,saao-saa17_P238519,15-19,Nineveh
+provenance,saao-saa17_P238599,20-24,Nineveh
+provenance,saao-saa17_P238669,5-9,Nineveh
+provenance,saao-saa17_P238677,20-24,Nineveh
+provenance,saao-saa17_P238683,25+,Nineveh
+provenance,saao-saa17_P239191,20-24,Nineveh
+provenance,saao-saa17_P239283,5-9,Nineveh
+provenance,saao-saa17_P239306,20-24,Nineveh
+provenance,saao-saa17_P239392,5-9,Nineveh
+provenance,saao-saa17_P239403,15-19,Nineveh
+provenance,saao-saa17_P240133,25+,Nineveh
+provenance,saao-saa17_P240308,20-24,Nineveh
+provenance,saao-saa18_P236985,25+,Nineveh
+provenance,saao-saa18_P237109,25+,Nineveh
+provenance,saao-saa18_P237245,25+,Nineveh
+provenance,saao-saa18_P237324,25+,Nineveh
+provenance,saao-saa18_P237528,25+,Nineveh
+provenance,saao-saa18_P237685,20-24,Nineveh
+provenance,saao-saa18_P238135,5-9,Nineveh
+provenance,saao-saa18_P238425,25+,Nineveh
+provenance,saao-saa18_P238535,10-14,Nineveh
+provenance,saao-saa18_P238661,20-24,Nineveh
+provenance,saao-saa18_P239219,5-9,Nineveh
+provenance,saao-saa18_P239284,15-19,Nineveh
+provenance,saao-saa18_P239328,15-19,Nineveh
+provenance,saao-saa18_P239357,10-14,Nineveh
+provenance,saao-saa18_P239359,5-9,Nineveh
+provenance,saao-saa18_P239447,5-9,Nineveh
+provenance,saao-saa18_P239452,5-9,Nineveh
+provenance,saao-saa18_P239455,5-9,Nineveh
+provenance,saao-saa18_P240445,15-19,Nineveh
+provenance,saao-saa19_P224380,20-24,Nimrud
+provenance,saao-saa19_P224408,20-24,Nimrud
+provenance,saao-saa19_P224432,25+,Nimrud
+provenance,saao-saa19_P224444,15-19,Nimrud
+provenance,saao-saa19_P224448,25+,Nimrud
+provenance,saao-saa19_P224451,20-24,Nimrud
+provenance,saao-saa19_P224482,20-24,Nimrud
+provenance,saao-saa19_P224496,25+,Nimrud
+provenance,saao-saa19_P224499,20-24,Nimrud
+provenance,saao-saa19_P393625,15-19,Nimrud
+provenance,saao-saa19_P393637,25+,Nimrud
+provenance,saao-saa19_P393651,25+,Nimrud
+provenance,saao-saa19_P393655,20-24,Nimrud
+provenance,saao-saa19_P393659,15-19,Nimrud
+provenance,saao-saa19_P393692,5-9,Nimrud
+provenance,saao-saa19_P393694,20-24,Nimrud
+provenance,saao-saa20_P285533,5-9,Assur
+provenance,saao-saa20_P336321,25+,Assur
+provenance,saao-saa20_P424987,20-24,Nineveh
+provenance,saao-saa20_P426302,15-19,Nineveh
+provenance,saao-saa21_P236935,15-19,Nineveh
+provenance,saao-saa21_P237974,15-19,Nineveh
+provenance,saao-saa21_P239216,20-24,Nineveh
+provenance,saao-saa21_P425722,25+,Nineveh
+provenance,saao-saa21_P452585,25+,Nineveh
+provenance,saao-saa21_P452805,25+,Nineveh
+provenance,saao-saa21_X210106,25+,Nineveh
+provenance,saao-saas2_P395523,25+,Nineveh
+provenance,saao-saas2_P400732,5-9,Nineveh
+provenance,tcma-ali1_P543043,15-19,Tell 'Ali
+provenance,tcma-ali1_P543050,20-24,Tell 'Ali
+provenance,tcma-ali1_P543052,25+,Tell 'Ali
+provenance,tcma-assur_P281744,15-19,Assur
+provenance,tcma-assur_P281766,20-24,Assur
+provenance,tcma-assur_P281778,20-24,Assur
+provenance,tcma-assur_P281839,25+,Assur
+provenance,tcma-assur_P281850,10-14,Assur
+provenance,tcma-assur_P281859,5-9,Assur
+provenance,tcma-assur_P281860,15-19,Assur
+provenance,tcma-assur_P281861,25+,Assur
+provenance,tcma-assur_P281872,20-24,Assur
+provenance,tcma-assur_P281954,25+,Assur
+provenance,tcma-assur_P281957,25+,Assur
+provenance,tcma-assur_P282011,5-9,Assur
+provenance,tcma-assur_P282069,25+,Assur
+provenance,tcma-assur_P282090,25+,Assur
+provenance,tcma-assur_P282106,20-24,Assur
+provenance,tcma-assur_P282121,20-24,Assur
+provenance,tcma-assur_P282157,25+,Assur
+provenance,tcma-assur_P282211,20-24,Assur
+provenance,tcma-assur_P282226,25+,Assur
+provenance,tcma-assur_P282233,10-14,Assur
+provenance,tcma-assur_P282241,15-19,Assur
+provenance,tcma-assur_P282250,20-24,Assur
+provenance,tcma-assur_P282267,25+,Assur
+provenance,tcma-assur_P282277,20-24,Assur
+provenance,tcma-assur_P282280,25+,Assur
+provenance,tcma-assur_P282291,10-14,Assur
+provenance,tcma-assur_P282296,15-19,Assur
+provenance,tcma-assur_P282298,25+,Assur
+provenance,tcma-assur_P282302,15-19,Assur
+provenance,tcma-assur_P282327,20-24,Assur
+provenance,tcma-assur_P282359,20-24,Assur
+provenance,tcma-assur_P282366,15-19,Assur
+provenance,tcma-assur_P282442,10-14,Assur
+provenance,tcma-assur_P282443,20-24,Assur
+provenance,tcma-assur_P282466,15-19,Assur
+provenance,tcma-assur_P282467,15-19,Assur
+provenance,tcma-assur_P282601,10-14,Assur
+provenance,tcma-assur_P282905,20-24,Assur
+provenance,tcma-assur_P282921,15-19,Assur
+provenance,tcma-assur_P282961,15-19,Assur
+provenance,tcma-assur_P282992,20-24,Assur
+provenance,tcma-assur_P283025,15-19,Assur
+provenance,tcma-assur_P283192,15-19,Assur
+provenance,tcma-assur_P283222,20-24,Assur
+provenance,tcma-assur_P283230,25+,Assur
+provenance,tcma-assur_P283237,10-14,Assur
+provenance,tcma-assur_P283244,25+,Assur
+provenance,tcma-assur_P283268,5-9,Assur
+provenance,tcma-assur_P283269,15-19,Assur
+provenance,tcma-assur_P283270,25+,Assur
+provenance,tcma-assur_P283295,20-24,Assur
+provenance,tcma-assur_P283298,10-14,Assur
+provenance,tcma-assur_P283309,10-14,Assur
+provenance,tcma-assur_P283310,20-24,Assur
+provenance,tcma-assur_P283311,10-14,Assur
+provenance,tcma-assur_P283325,15-19,Assur
+provenance,tcma-assur_P283326,20-24,Assur
+provenance,tcma-assur_P283338,10-14,Assur
+provenance,tcma-assur_P288770,25+,Assur
+provenance,tcma-assur_P288801,15-19,Assur
+provenance,tcma-assur_P288833,25+,Assur
+provenance,tcma-assur_P311690,10-14,Assur
+provenance,tcma-assur_P312942,25+,Assur
+provenance,tcma-assur_P312954,5-9,Assur
+provenance,tcma-assur_P357327,5-9,Assur
+provenance,tcma-assur_P399467,10-14,Assur
+provenance,tcma-assur_P414356,15-19,Assur
+provenance,tcma-assur_P416698,20-24,Assur
+provenance,tcma-assur_P416761,20-24,Assur
+provenance,tcma-assur_P416796,10-14,Assur
+provenance,tcma-assur_P417566,5-9,Assur
+provenance,tcma-assur_P448010,15-19,Assur
+provenance,tcma-assur_P467508,5-9,Assur
+provenance,tcma-assur_P467528,15-19,Assur
+provenance,tcma-assur_P467530,25+,Assur
+provenance,tcma-assur_P499643,5-9,Assur
+provenance,tcma-assur_P522675,15-19,Assur
+provenance,tcma-assur_P522686,15-19,Assur
+provenance,tcma-assur_P522694,10-14,Assur
+provenance,tcma-assur_P522695,15-19,Assur
+provenance,tcma-assur_P522714,15-19,Assur
+provenance,tcma-assur_P522715,10-14,Assur
+provenance,tcma-assur_P522730,20-24,Assur
+provenance,tcma-assur_P522742,25+,Assur
+provenance,tcma-assur_P522744,20-24,Assur
+provenance,tcma-assur_P522746,15-19,Assur
+provenance,tcma-assur_P522761,10-14,Assur
+provenance,tcma-assur_P522772,15-19,Assur
+provenance,tcma-assur_P522781,5-9,Assur
+provenance,tcma-assur_P522791,5-9,Assur
+provenance,tcma-assur_P522802,20-24,Assur
+provenance,tcma-assur_P522805,20-24,Assur
+provenance,tcma-assur_P531212,5-9,Assur
+provenance,tcma-assur_P531228,10-14,Assur
+provenance,tcma-assur_P531238,20-24,Assur
+provenance,tcma-assur_P531239,10-14,Assur
+provenance,tcma-assur_X000972,20-24,Assur
+provenance,tcma-assur_X001382,5-9,Assur
+provenance,tcma-assur_X557077,5-9,Assur
+provenance,tcma-assur_X557643,5-9,Assur
+provenance,tcma-billa_P282682,25+,Šibaniba
+provenance,tcma-billa_P282698,5-9,Šibaniba
+provenance,tcma-billa_P282704,20-24,Šibaniba
+provenance,tcma-billa_P282715,10-14,Šibaniba
+provenance,tcma-billa_P282721,20-24,Šibaniba
+provenance,tcma-billa_P282726,15-19,Šibaniba
+provenance,tcma-billa_P282730,10-14,Šibaniba
+provenance,tcma-chuera_P430723,15-19,Tell Chuera
+provenance,tcma-chuera_P430735,5-9,Tell Chuera
+provenance,tcma-chuera_P430744,25+,Tell Chuera
+provenance,tcma-chuera_P430758,20-24,Tell Chuera
+provenance,tcma-chuera_P430791,5-9,Tell Chuera
+provenance,tcma-chuera_P430796,20-24,Tell Chuera
+provenance,tcma-chuera_P430797,10-14,Tell Chuera
+provenance,tcma-kartn_P283378,25+,Kār-Tukultī-Ninurta
+provenance,tcma-kartn_P416713,10-14,Kār-Tukultī-Ninurta
+provenance,tcma-laws_P281774,10-14,Assur
+provenance,tcma-laws_P282410,25+,Assur
+provenance,tcma-laws_P282442,10-14,Assur
+provenance,tcma-laws_P282443,20-24,Assur
+provenance,tcma-laws_P282454,5-9,Assur
+provenance,tcma-nineveh_P238889,25+,Nineveh
+provenance,tcma-nineveh_P452137,25+,Nineveh
+provenance,tcma-rimah_P282772,20-24,Tell Rimah
+provenance,tcma-rimah_P282789,5-9,Tell Rimah
+provenance,tcma-rimah_P282805,10-14,Tell Rimah
+provenance,tcma-rimah_P282822,15-19,Tell Rimah
+provenance,tcma-rimah_P282824,15-19,Tell Rimah
+provenance,tcma-rimah_P282826,20-24,Tell Rimah
+provenance,tcma-rimah_P282857,5-9,Tell Rimah
+provenance,tcma-rimah_P282860,10-14,Tell Rimah
+provenance,tcma-rimah_P282865,5-9,Tell Rimah
+provenance,tcma-rimah_P282877,15-19,Tell Rimah
+provenance,tcma-rimah_P282880,25+,Tell Rimah
+provenance,tcma-rimah_P282882,10-14,Tell Rimah
+provenance,tcma-rimah_P543060,20-24,Tell Rimah
+provenance,tcma-tsh1_P282640,25+,Dur-Katlimmu
+provenance,tcma-tsh1_P282645,25+,Dur-Katlimmu
+provenance,tcma-tsh1_P282654,5-9,Dur-Katlimmu
+provenance,tcma-tsh1_P417759,25+,Dur-Katlimmu
+provenance,tcma-tsh1_P417767,25+,Dur-Katlimmu
+provenance,tcma-tsh1_P417805,20-24,Dur-Katlimmu
+provenance,tcma-tsh1_P417813,20-24,Dur-Katlimmu
+provenance,tcma-tsh1_P417817,15-19,Dur-Katlimmu
+provenance,tcma-tsh1_P531100,15-19,Dur-Katlimmu
+provenance,tcma-tsh1_P531107,5-9,Dur-Katlimmu
+provenance,tcma-tsh1_P531108,25+,Dur-Katlimmu
+provenance,tcma-tsh1_P531117,15-19,Dur-Katlimmu
+provenance,tcma-tsh1_P531125,10-14,Dur-Katlimmu
+provenance,tcma-tsh1_P531146,25+,Dur-Katlimmu
+provenance,tcma-tsh1_P531154,20-24,Dur-Katlimmu
+provenance,tcma-tsh1_P531158,5-9,Dur-Katlimmu
+provenance,urap_P523871,25+,Ur
+provenance,urap_P523876,25+,Ur
+provenance,urap_P523883,15-19,Ur
+provenance,urap_P523891,5-9,Ur
+provenance,urap_P523899,5-9,Ur
+provenance,urap_P523933,5-9,Ur
+provenance,urap_P523955,15-19,Ur
+provenance,urap_P523959,10-14,Ur
+provenance,urap_P523962,10-14,Ur
+provenance,urap_P523975,5-9,Ur
+provenance,urap_P523977,10-14,Ur
+provenance,urap_P523981,10-14,Ur
+period,adsd-adart1_X103690,25+,Achaemenid
+period,adsd-adart2_X201702,20-24,Hellenistic
+period,adsd-adart2_X201715,25+,Hellenistic
+period,adsd-adart2_X201851,25+,Hellenistic
+period,adsd-adart2_X201955,25+,Hellenistic
+period,adsd-adart3_X300951,25+,Parthian
+period,adsd-adart3_X300992,25+,Parthian
+period,adsd-adart6_X600018,25+,Hellenistic
+period,adsd-adart6_X600053,25+,Hellenistic
+period,adsd-adart6_X600087,25+,Hellenistic
+period,adsd-adart6_X600111,15-19,Hellenistic
+period,adsd-adart6_X600120,15-19,Hellenistic
+period,adsd-adart6_X600123,5-9,Hellenistic
+period,adsd-adart6_X600138,25+,Hellenistic
+period,aemw-alalakh-idrimi_X000001,10-14,Middle Babylonian
+period,aemw-amarna_P270968,25+,Middle Babylonian
+period,aemw-amarna_P271002,25+,Middle Babylonian
+period,aemw-amarna_P271050,25+,Middle Babylonian
+period,aemw-amarna_P271066,25+,Middle Babylonian
+period,aemw-amarna_P271069,25+,Middle Babylonian
+period,aemw-amarna_P271142,10-14,Middle Babylonian
+period,aemw-amarna_P271156,15-19,Middle Babylonian
+period,aemw-amarna_P271174,10-14,Middle Babylonian
+period,aemw-amarna_P271175,10-14,Middle Babylonian
+period,aemw-amarna_P271180,10-14,Middle Babylonian
+period,aemw-amarna_P271207,25+,Middle Babylonian
+period,aemw-ugarit_P347862,20-24,Middle Babylonian
+period,aemw-ugarit_P503253,5-9,Middle Babylonian
+period,aemw-ugarit_P503260,25+,Middle Babylonian
+period,aemw-ugarit_P503261,10-14,Middle Babylonian
+period,aemw-ugarit_P503272,5-9,Middle Babylonian
+period,aemw-ugarit_P503295,10-14,Middle Babylonian
+period,aemw-ugarit_P503309,15-19,Middle Babylonian
+period,aemw-ugarit_P503368,15-19,Middle Babylonian
+period,aemw-ugarit_P503393,5-9,Middle Babylonian
+period,aemw-ugarit_P503425,10-14,Middle Babylonian
+period,aemw-ugarit_P503444,25+,Middle Babylonian
+period,aemw-ugarit_P503459,5-9,Middle Babylonian
+period,aemw-ugarit_P503462,5-9,Middle Babylonian
+period,aemw-ugarit_P503477,5-9,Middle Babylonian
+period,aemw-ugarit_P503488,20-24,Middle Babylonian
+period,aemw-ugarit_P503520,10-14,Middle Babylonian
+period,aemw-ugarit_P503540,10-14,Middle Babylonian
+period,aemw-ugarit_P503559,25+,Middle Babylonian
+period,aemw-ugarit_P503570,20-24,Middle Babylonian
+period,aemw-ugarit_P503572,15-19,Middle Babylonian
+period,aemw-ugarit_P503577,25+,Middle Babylonian
+period,aemw-ugarit_P503583,10-14,Middle Babylonian
+period,aemw-ugarit_P503586,25+,Middle Babylonian
+period,aemw-ugarit_P503617,10-14,Middle Babylonian
+period,aemw-ugarit_P503619,5-9,Middle Babylonian
+period,aemw-ugarit_P503693,5-9,Middle Babylonian
+period,aemw-ugarit_P503716,20-24,Middle Babylonian
+period,aemw-ugarit_P503726,5-9,Middle Babylonian
+period,aemw-ugarit_P503729,5-9,Middle Babylonian
+period,aemw-ugarit_P503732,10-14,Middle Babylonian
+period,aemw-ugarit_P503734,10-14,Middle Babylonian
+period,aemw-ugarit_P503744,15-19,Middle Babylonian
+period,aemw-ugarit_P503747,25+,Middle Babylonian
+period,aemw-ugarit_P503766,25+,Middle Babylonian
+period,aemw-ugarit_P503796,10-14,Middle Babylonian
+period,aemw-ugarit_P503803,15-19,Middle Babylonian
+period,aemw-ugarit_P503809,20-24,Middle Babylonian
+period,aemw-ugarit_P503828,15-19,Middle Babylonian
+period,aemw-ugarit_P503829,5-9,Middle Babylonian
+period,aemw-ugarit_P503870,25+,Middle Babylonian
+period,aemw-ugarit_P503939,5-9,Middle Babylonian
+period,aemw-ugarit_P504046,25+,Middle Babylonian
+period,aemw-ugarit_P504097,25+,Middle Babylonian
+period,aemw-ugarit_P504108,15-19,Middle Babylonian
+period,aemw-ugarit_P504172,15-19,Middle Babylonian
+period,aemw-ugarit_P504193,5-9,Middle Babylonian
+period,aemw-ugarit_P504206,25+,Middle Babylonian
+period,aemw-ugarit_P504214,20-24,Middle Babylonian
+period,aemw-ugarit_P504218,20-24,Middle Babylonian
+period,aemw-ugarit_P504220,20-24,Middle Babylonian
+period,aemw-ugarit_P504247,15-19,Middle Babylonian
+period,akklove_P274691,20-24,Old Babylonian
+period,akklove_P429343,20-24,Old Babylonian
+period,akklove_X001013,25+,Old Babylonian
+period,ario_Q007143,15-19,Achaemenid
+period,ario_Q007170,20-24,Achaemenid
+period,ario_Q007177,10-14,Achaemenid
+period,ario_Q007178,15-19,Achaemenid
+period,ario_Q007190,5-9,Achaemenid
+period,ario_Q007213,5-9,Achaemenid
+period,ario_Q007225,5-9,Achaemenid
+period,ario_Q007226,5-9,Achaemenid
+period,ario_Q007261,5-9,Achaemenid
+period,ario_Q007274,10-14,Achaemenid
+period,ario_Q009261,5-9,Achaemenid
+period,asbp-ninmed_P365747,25+,Neo-Assyrian
+period,asbp-ninmed_P394523,25+,Neo-Assyrian
+period,asbp-ninmed_P396872,10-14,Neo-Assyrian
+period,asbp-ninmed_P399857,15-19,Neo-Assyrian
+period,asbp-ninmed_P400515,10-14,Neo-Assyrian
+period,asbp-ninmed_P400827,5-9,Neo-Assyrian
+period,asbp-ninmed_P401238,20-24,Neo-Assyrian
+period,asbp-ninmed_P401255,15-19,Neo-Assyrian
+period,asbp-ninmed_P401722,15-19,Neo-Assyrian
+period,asbp-ninmed_P404600,20-24,Neo-Assyrian
+period,asbp-ninmed_P419937,10-14,Neo-Assyrian
+period,atae-assurmisc_P250905,25+,Neo-Assyrian
+period,atae-assurmisc_P254025,25+,Neo-Assyrian
+period,atae-assurmisc_P342656,10-14,Neo-Assyrian
+period,atae-burmarina_P522629,5-9,Neo-Assyrian
+period,atae-burmarina_P522651,5-9,Neo-Assyrian
+period,atae-ctn1_P224666,15-19,Neo-Assyrian
+period,atae-ctn2_P224532,25+,Neo-Assyrian
+period,atae-ctn2_P224547,15-19,Neo-Assyrian
+period,atae-ctn2_P224549,25+,Neo-Assyrian
+period,atae-ctn2_P224554,10-14,Neo-Assyrian
+period,atae-ctn2_P224555,20-24,Neo-Assyrian
+period,atae-ctn2_P224575,10-14,Neo-Assyrian
+period,atae-ctn2_P224601,5-9,Neo-Assyrian
+period,atae-ctn2_P224607,10-14,Neo-Assyrian
+period,atae-ctn2_P224612,5-9,Neo-Assyrian
+period,atae-ctn2_P224629,25+,Neo-Assyrian
+period,atae-ctn2_P224641,5-9,Neo-Assyrian
+period,atae-ctn2_P224649,5-9,Neo-Assyrian
+period,atae-ctn2_P428797,20-24,Neo-Assyrian
+period,atae-ctn2_P428800,25+,Neo-Assyrian
+period,atae-ctn2_P428804,20-24,Neo-Assyrian
+period,atae-ctn2_P428819,5-9,Neo-Assyrian
+period,atae-ctn2_P428825,5-9,Neo-Assyrian
+period,atae-ctn2_P428826,5-9,Neo-Assyrian
+period,atae-ctn2_P428843,25+,Neo-Assyrian
+period,atae-ctn2_P428861,20-24,Neo-Assyrian
+period,atae-ctn2_P428865,15-19,Neo-Assyrian
+period,atae-ctn2_P469194,10-14,Neo-Assyrian
+period,atae-ctn2_P471615,10-14,Neo-Assyrian
+period,atae-ctn2_P471616,5-9,Neo-Assyrian
+period,atae-ctn2_P471617,10-14,Neo-Assyrian
+period,atae-ctn3_P224664,20-24,Neo-Assyrian
+period,atae-ctn3_P225148,20-24,Neo-Assyrian
+period,atae-ctn3_P225150,25+,Neo-Assyrian
+period,atae-ctn3_P225163,25+,Neo-Assyrian
+period,atae-ctn3_P225170,20-24,Neo-Assyrian
+period,atae-ctn3_P225199,25+,Neo-Assyrian
+period,atae-ctn3_P225216,25+,Neo-Assyrian
+period,atae-ctn3_P225222,10-14,Neo-Assyrian
+period,atae-ctn3_P429093,10-14,Neo-Assyrian
+period,atae-ctn3_X001004,25+,Neo-Assyrian
+period,atae-ctn6_P336278,25+,Neo-Assyrian
+period,atae-ctn6_P496507,25+,Neo-Assyrian
+period,atae-ctn6_P517154,20-24,Neo-Assyrian
+period,atae-ctn6_P517162,20-24,Neo-Assyrian
+period,atae-durkatlimmu_P527142,25+,Neo-Assyrian
+period,atae-durkatlimmu_P527158,15-19,Neo-Assyrian
+period,atae-durkatlimmu_P527161,5-9,Neo-Assyrian
+period,atae-durkatlimmu_P527207,5-9,Neo-Assyrian
+period,atae-durkatlimmu_P527227,5-9,Neo-Assyrian
+period,atae-durkatlimmu_P527230,20-24,Neo-Assyrian
+period,atae-durkatlimmu_P527238,25+,Neo-Assyrian
+period,atae-durkatlimmu_P527250,15-19,Neo-Assyrian
+period,atae-durkatlimmu_P527261,5-9,Neo-Assyrian
+period,atae-durkatlimmu_P527265,5-9,Neo-Assyrian
+period,atae-durkatlimmu_P527268,20-24,Neo-Assyrian
+period,atae-durkatlimmu_P527277,25+,Neo-Assyrian
+period,atae-durkatlimmu_P527286,5-9,Neo-Assyrian
+period,atae-durkatlimmu_P527305,15-19,Neo-Assyrian
+period,atae-durkatlimmu_P527307,20-24,Neo-Assyrian
+period,atae-durkatlimmu_P527309,5-9,Neo-Assyrian
+period,atae-durkatlimmu_P527329,10-14,Neo-Assyrian
+period,atae-edubba10_P522521,25+,Neo-Assyrian
+period,atae-guzana_P527342,15-19,Neo-Assyrian
+period,atae-guzana_P527349,20-24,Neo-Assyrian
+period,atae-guzana_P527365,5-9,Neo-Assyrian
+period,atae-guzana_P527371,20-24,Neo-Assyrian
+period,atae-guzana_P527378,15-19,Neo-Assyrian
+period,atae-guzana_P527393,20-24,Neo-Assyrian
+period,atae-mallanate_P522860,25+,Neo-Assyrian
+period,atae-mallanate_P522890,20-24,Neo-Assyrian
+period,atae-marqasu_P522558,5-9,Neo-Assyrian
+period,atae-marqasu_P522587,20-24,Neo-Assyrian
+period,atae-marqasu_P522590,15-19,Neo-Assyrian
+period,atae-saab0509_P528233,10-14,Neo-Assyrian
+period,atae-saab0509_P528234,5-9,Neo-Assyrian
+period,atae-saab0509_P528238,5-9,Neo-Assyrian
+period,atae-saab0509_P528239,10-14,Neo-Assyrian
+period,atae-saab0509_P528240,15-19,Neo-Assyrian
+period,atae-saab0509_P528266,10-14,Neo-Assyrian
+period,atae-saab0509_P528269,10-14,Neo-Assyrian
+period,atae-saab0509_P528275,20-24,Neo-Assyrian
+period,atae-saab0509_P528279,10-14,Neo-Assyrian
+period,atae-saab0509_P528283,5-9,Neo-Assyrian
+period,atae-saab0509_P528301,15-19,Neo-Assyrian
+period,atae-saab0509_P528304,5-9,Neo-Assyrian
+period,atae-saab0509_P528305,5-9,Neo-Assyrian
+period,atae-saab0509_P528310,10-14,Neo-Assyrian
+period,atae-saab0509_P528312,10-14,Neo-Assyrian
+period,atae-saab0509_P528318,5-9,Neo-Assyrian
+period,atae-saab0509_P528319,10-14,Neo-Assyrian
+period,atae-saab0509_P528320,10-14,Neo-Assyrian
+period,atae-saab0509_P528321,5-9,Neo-Assyrian
+period,atae-saab0509_P528329,5-9,Neo-Assyrian
+period,atae-saab0509_P528341,5-9,Neo-Assyrian
+period,atae-saab0509_P528347,15-19,Neo-Assyrian
+period,atae-saab0509_P528357,5-9,Neo-Assyrian
+period,atae-stat1_P413295,25+,Neo-Assyrian
+period,atae-stat1_P514470,25+,Neo-Assyrian
+period,atae-stat1_P514489,25+,Neo-Assyrian
+period,atae-stat1_P514490,5-9,Neo-Assyrian
+period,atae-stat1_P514509,15-19,Neo-Assyrian
+period,atae-stat3_P514239,15-19,Neo-Assyrian
+period,atae-stat3_P514249,25+,Neo-Assyrian
+period,atae-stat3_P514269,5-9,Neo-Assyrian
+period,atae-stat3_P514283,20-24,Neo-Assyrian
+period,atae-stat3_P514298,15-19,Neo-Assyrian
+period,atae-stat3_P514300,15-19,Neo-Assyrian
+period,atae-stat3_P514307,20-24,Neo-Assyrian
+period,atae-stat3_P514312,15-19,Neo-Assyrian
+period,atae-tilbarsip_P522592,10-14,Neo-Assyrian
+period,atae-tilbarsip_P522594,5-9,Neo-Assyrian
+period,atae-tilbarsip_P522612,20-24,Neo-Assyrian
+period,atae-tuszhan_P481172,15-19,Neo-Assyrian
+period,atae-tuszhan_P509067,5-9,Neo-Assyrian
+period,atae-wvdog152_P514144,25+,Neo-Assyrian
+period,atae-wvdog152_P514152,15-19,Neo-Assyrian
+period,atae-wvdog152_P514158,5-9,Neo-Assyrian
+period,atae-wvdog152_P514177,20-24,Neo-Assyrian
+period,atae-wvdog152_P514196,10-14,Neo-Assyrian
+period,atae-wvdog152_P514213,15-19,Neo-Assyrian
+period,atae-wvdog152_P514214,20-24,Neo-Assyrian
+period,atae-wvdog152_P514215,10-14,Neo-Assyrian
+period,babcity_P387077,25+,Neo-Assyrian
+period,babcity_P522439,25+,Achaemenid
+period,babcity_P531010,20-24,Neo-Babylonian
+period,babcity_P531026,25+,Neo-Babylonian
+period,babcity_P531082,25+,Neo-Babylonian
+period,babcity_X000054,25+,Achaemenid
+period,balt_P248169,15-19,Neo-Babylonian
+period,balt_P248175,20-24,Neo-Babylonian
+period,balt_P248191,20-24,Neo-Babylonian
+period,balt_P248194,15-19,Neo-Babylonian
+period,balt_P248197,20-24,Neo-Babylonian
+period,balt_P248224,25+,Neo-Babylonian
+period,balt_P248240,10-14,Neo-Babylonian
+period,balt_P248272,25+,Neo-Babylonian
+period,balt_P248285,5-9,Middle Assyrian
+period,balt_P248314,15-19,Neo-Babylonian
+period,balt_P293904,25+,Neo-Babylonian
+period,balt_P293923,20-24,Neo-Babylonian
+period,balt_P293928,15-19,Neo-Babylonian
+period,balt_P293929,20-24,Neo-Babylonian
+period,balt_P293939,10-14,Neo-Babylonian
+period,balt_P293942,10-14,Neo-Babylonian
+period,balt_P293957,20-24,Neo-Babylonian
+period,balt_P293958,20-24,Neo-Babylonian
+period,balt_P293966,15-19,Neo-Babylonian
+period,balt_P293968,20-24,Neo-Babylonian
+period,balt_P293969,20-24,Neo-Babylonian
+period,balt_P293988,20-24,Neo-Babylonian
+period,balt_P293991,20-24,Neo-Babylonian
+period,balt_P294005,15-19,Neo-Babylonian
+period,balt_P294012,20-24,Neo-Babylonian
+period,balt_P294016,15-19,Neo-Babylonian
+period,balt_P294018,15-19,Neo-Babylonian
+period,balt_P294058,15-19,Neo-Babylonian
+period,balt_P294059,15-19,Neo-Babylonian
+period,balt_P294082,15-19,Neo-Babylonian
+period,balt_P294083,15-19,Neo-Babylonian
+period,balt_P294097,25+,Neo-Babylonian
+period,balt_P294107,20-24,Neo-Babylonian
+period,balt_P294108,15-19,Neo-Babylonian
+period,balt_P294111,15-19,Neo-Babylonian
+period,balt_P294115,20-24,Neo-Babylonian
+period,balt_P294133,20-24,Neo-Babylonian
+period,balt_P294153,15-19,Neo-Babylonian
+period,balt_P294158,15-19,Neo-Babylonian
+period,balt_P294163,25+,Neo-Babylonian
+period,balt_P294167,20-24,Neo-Babylonian
+period,balt_P294190,15-19,Neo-Babylonian
+period,balt_P294201,10-14,Neo-Babylonian
+period,balt_P294214,15-19,Neo-Babylonian
+period,balt_P294220,5-9,Neo-Babylonian
+period,balt_P294221,20-24,Neo-Babylonian
+period,balt_P294224,20-24,Neo-Babylonian
+period,balt_P294229,15-19,Neo-Babylonian
+period,balt_P294244,15-19,Neo-Babylonian
+period,balt_P294250,5-9,Neo-Babylonian
+period,balt_P294259,10-14,Neo-Babylonian
+period,balt_P294260,10-14,Neo-Babylonian
+period,balt_P294288,20-24,Neo-Babylonian
+period,balt_P294305,20-24,Neo-Babylonian
+period,balt_P294317,15-19,Neo-Babylonian
+period,balt_P294354,20-24,Neo-Babylonian
+period,balt_P294365,15-19,Neo-Babylonian
+period,balt_P294393,20-24,Neo-Babylonian
+period,balt_P294397,20-24,Neo-Babylonian
+period,balt_P294405,20-24,Neo-Babylonian
+period,balt_P294413,10-14,Neo-Babylonian
+period,balt_P294415,15-19,Neo-Babylonian
+period,balt_P294432,20-24,Neo-Babylonian
+period,balt_P294460,25+,Achaemenid
+period,balt_P294465,15-19,Achaemenid
+period,balt_P294473,10-14,Neo-Babylonian
+period,balt_P294483,10-14,Neo-Babylonian
+period,balt_P294489,10-14,Neo-Babylonian
+period,balt_P294495,10-14,Neo-Babylonian
+period,balt_P294500,15-19,Neo-Babylonian
+period,balt_P294508,10-14,Neo-Babylonian
+period,balt_P294509,15-19,Neo-Babylonian
+period,balt_P294514,10-14,Neo-Babylonian
+period,balt_P294519,20-24,Neo-Babylonian
+period,balt_P294530,5-9,Neo-Babylonian
+period,balt_P294541,20-24,Neo-Babylonian
+period,balt_P294543,15-19,Neo-Babylonian
+period,balt_P294550,20-24,Neo-Babylonian
+period,balt_P294558,15-19,Neo-Babylonian
+period,balt_P294560,5-9,Neo-Babylonian
+period,balt_P294561,10-14,Neo-Babylonian
+period,balt_P294574,15-19,Neo-Babylonian
+period,balt_P294576,5-9,Neo-Babylonian
+period,balt_P294577,20-24,Neo-Babylonian
+period,balt_P294579,20-24,Neo-Babylonian
+period,balt_P294589,20-24,Neo-Babylonian
+period,balt_P294592,20-24,Neo-Babylonian
+period,balt_P294599,10-14,Neo-Babylonian
+period,balt_P294610,15-19,Neo-Babylonian
+period,balt_P294619,20-24,Neo-Babylonian
+period,balt_P294624,10-14,Neo-Babylonian
+period,balt_P294651,10-14,Neo-Babylonian
+period,balt_P294664,25+,Achaemenid
+period,balt_P294688,20-24,Neo-Babylonian
+period,balt_P294709,10-14,Neo-Babylonian
+period,balt_P294717,15-19,Neo-Babylonian
+period,balt_P294749,25+,Achaemenid
+period,balt_P297706,20-24,Neo-Babylonian
+period,balt_P297720,10-14,Neo-Babylonian
+period,balt_P297728,20-24,Neo-Babylonian
+period,balt_P297969,20-24,Neo-Babylonian
+period,balt_P303164,10-14,Neo-Babylonian
+period,balt_P304873,20-24,Neo-Babylonian
+period,balt_P305018,20-24,Neo-Babylonian
+period,balt_P307890,15-19,Neo-Babylonian
+period,balt_P307906,25+,Neo-Babylonian
+period,balt_P307912,15-19,Neo-Babylonian
+period,balt_P307914,15-19,Neo-Babylonian
+period,balt_P307915,15-19,Neo-Babylonian
+period,balt_P307920,20-24,Neo-Babylonian
+period,balt_P307950,25+,Neo-Babylonian
+period,balt_P308353,15-19,Neo-Babylonian
+period,balt_P309616,15-19,Neo-Babylonian
+period,balt_P309620,15-19,Neo-Babylonian
+period,balt_P309627,15-19,Neo-Babylonian
+period,balt_P310097,10-14,Neo-Babylonian
+period,balt_P310141,15-19,Neo-Babylonian
+period,balt_P310148,15-19,Neo-Babylonian
+period,balt_P310161,20-24,Neo-Babylonian
+period,balt_P310180,25+,Neo-Babylonian
+period,balt_P310203,20-24,Neo-Babylonian
+period,balt_P310250,15-19,Neo-Babylonian
+period,balt_P310271,25+,Neo-Babylonian
+period,balt_P310309,15-19,Neo-Babylonian
+period,balt_P310328,10-14,Neo-Babylonian
+period,balt_P310329,10-14,Neo-Babylonian
+period,balt_P310342,20-24,Neo-Babylonian
+period,balt_P310348,20-24,Neo-Babylonian
+period,balt_P311827,10-14,Neo-Babylonian
+period,balt_P371292,15-19,Neo-Babylonian
+period,balt_P371311,25+,Neo-Babylonian
+period,balt_P371312,25+,Neo-Babylonian
+period,balt_P371348,25+,Neo-Babylonian
+period,balt_P371380,25+,Neo-Babylonian
+period,balt_P371395,25+,Neo-Babylonian
+period,balt_P371437,15-19,Neo-Babylonian
+period,balt_P371444,25+,Neo-Babylonian
+period,balt_P371505,10-14,Achaemenid
+period,balt_P371507,25+,Achaemenid
+period,balt_P433080,25+,Neo-Babylonian
+period,balt_P472695,20-24,Hellenistic
+period,balt_P479945,10-14,Hellenistic
+period,balt_P479967,25+,Hellenistic
+period,balt_P479971,5-9,Hellenistic
+period,balt_P479976,20-24,Hellenistic
+period,balt_P479987,15-19,Hellenistic
+period,balt_P479992,15-19,Hellenistic
+period,balt_P479998,10-14,Hellenistic
+period,balt_P480003,15-19,Hellenistic
+period,balt_P480004,15-19,Hellenistic
+period,balt_P480010,10-14,Hellenistic
+period,balt_P480013,10-14,Hellenistic
+period,balt_P480015,20-24,Hellenistic
+period,balt_P480021,25+,Hellenistic
+period,balt_P480023,25+,Hellenistic
+period,balt_P481997,15-19,Hellenistic
+period,balt_P482021,15-19,Hellenistic
+period,balt_P507750,25+,Neo-Babylonian
+period,balt_P507760,25+,Neo-Babylonian
+period,balt_P512065,20-24,Achaemenid
+period,balt_P550518,25+,Achaemenid
+period,balt_P550553,25+,Achaemenid
+period,balt_P550644,25+,Achaemenid
+period,balt_P550664,25+,Achaemenid
+period,balt_P550741,15-19,Achaemenid
+period,balt_P550750,20-24,Achaemenid
+period,balt_P550763,25+,Achaemenid
+period,balt_P550766,20-24,Neo-Babylonian
+period,balt_P550770,20-24,Neo-Babylonian
+period,balt_P550820,10-14,Neo-Babylonian
+period,balt_P550839,25+,Neo-Babylonian
+period,balt_P550853,10-14,Neo-Babylonian
+period,balt_P550866,15-19,Neo-Babylonian
+period,balt_P550874,10-14,Neo-Babylonian
+period,balt_P550878,15-19,Neo-Babylonian
+period,balt_P550880,15-19,Neo-Babylonian
+period,balt_P550881,15-19,Neo-Babylonian
+period,balt_P550882,10-14,Neo-Babylonian
+period,balt_P550927,15-19,Neo-Babylonian
+period,balt_P550969,20-24,Neo-Babylonian
+period,balt_P550987,20-24,Neo-Babylonian
+period,balt_P550988,15-19,Neo-Babylonian
+period,balt_P550993,20-24,Neo-Babylonian
+period,balt_P551006,15-19,Neo-Babylonian
+period,balt_P551012,15-19,Neo-Babylonian
+period,balt_P551030,20-24,Neo-Babylonian
+period,balt_P551051,25+,Neo-Babylonian
+period,balt_P551082,25+,Neo-Babylonian
+period,balt_P551100,20-24,Neo-Babylonian
+period,balt_P551103,20-24,Neo-Babylonian
+period,balt_P551153,5-9,Neo-Babylonian
+period,balt_P551161,5-9,Neo-Babylonian
+period,balt_P551165,25+,Neo-Babylonian
+period,balt_P551180,25+,Achaemenid
+period,balt_P551205,25+,Neo-Babylonian
+period,balt_P551280,25+,Achaemenid
+period,balt_P551319,25+,Neo-Babylonian
+period,balt_P551357,25+,Neo-Babylonian
+period,balt_P551359,25+,Neo-Babylonian
+period,blms_P313112,20-24,Neo-Babylonian
+period,blms_P338516,25+,Neo-Assyrian
+period,blms_P347088,20-24,Neo-Babylonian
+period,blms_P357121,5-9,Neo-Assyrian
+period,blms_P357125,20-24,Neo-Assyrian
+period,blms_P412175,25+,Hellenistic
+period,blms_P414301,25+,Hellenistic
+period,blms_P414314,25+,Hellenistic
+period,blms_P429681,20-24,Neo-Babylonian
+period,blms_X000003,25+,Neo-Babylonian
+period,borsippa_P404859,25+,Neo-Babylonian
+period,borsippa_P521571,20-24,Achaemenid
+period,borsippa_P521644,25+,Achaemenid
+period,cams-gkab_P342177,5-9,Hellenistic
+period,cams-gkab_P348455,25+,Achaemenid
+period,cams-gkab_P348875,25+,Achaemenid
+period,cams-gkab_P348880,10-14,Achaemenid
+period,cams-gkab_P363271,20-24,Hellenistic
+period,cams-gkab_P363328,25+,Hellenistic
+period,cams-gkab_P363450,10-14,Neo-Assyrian
+period,cams-gkab_P363488,25+,Neo-Assyrian
+period,cams-gkab_P363580,10-14,Neo-Assyrian
+period,cams-gkab_P363614,20-24,Neo-Assyrian
+period,cams-gkab_X900002,5-9,Hellenistic
+period,ccpo_P293114,15-19,Neo-Babylonian
+period,ccpo_P296515,25+,Neo-Babylonian
+period,ccpo_P299300,25+,Neo-Babylonian
+period,ccpo_P348502,20-24,Hellenistic
+period,ccpo_P348560,5-9,Hellenistic
+period,ccpo_P399217,15-19,Neo-Assyrian
+period,ccpo_P447968,5-9,Neo-Assyrian
+period,ccpo_P469990,5-9,Neo-Assyrian
+period,ccpo_P469999,20-24,Neo-Assyrian
+period,ccpo_P470051,5-9,Neo-Assyrian
+period,ccpo_P481113,10-14,Achaemenid
+period,csik_P473239,5-9,Middle Babylonian
+period,csik_P476271,5-9,Middle Babylonian
+period,csik_P511729,5-9,Middle Babylonian
+period,glass_P400231,15-19,Neo-Assyrian
+period,hbtin_P296774,25+,Hellenistic
+period,hbtin_P303998,25+,Hellenistic
+period,hbtin_P342141,10-14,Hellenistic
+period,hbtin_P342147,5-9,Hellenistic
+period,hbtin_P342152,20-24,Hellenistic
+period,hbtin_P342162,5-9,Hellenistic
+period,hbtin_P342209,15-19,Hellenistic
+period,hbtin_P342218,25+,Hellenistic
+period,hbtin_P342241,25+,Hellenistic
+period,hbtin_P342254,25+,Hellenistic
+period,hbtin_P342262,25+,Hellenistic
+period,hbtin_P342307,20-24,Hellenistic
+period,hbtin_P342310,15-19,Hellenistic
+period,hbtin_P342314,5-9,Hellenistic
+period,hbtin_P342372,25+,Hellenistic
+period,hbtin_P342389,25+,Hellenistic
+period,hbtin_P342484,25+,Hellenistic
+period,hbtin_P342499,25+,Hellenistic
+period,obabat-atletters_P313298,25+,Old Babylonian
+period,obabat-atletters_P365950,25+,Old Babylonian
+period,obabat-atletters_P510543,25+,Old Babylonian
+period,riao-ria1_Q005627,15-19,Old Assyrian
+period,riao-ria1_Q005637,5-9,Old Assyrian
+period,riao-ria1_Q005644,20-24,Old Assyrian
+period,riao-ria1_Q005646,25+,Old Assyrian
+period,riao-ria1_Q005659,5-9,Old Assyrian
+period,riao-ria1_Q005668,5-9,Old Assyrian
+period,riao-ria1_Q005670,5-9,Old Assyrian
+period,riao-ria1_Q005705,10-14,Old Assyrian
+period,riao-ria1_Q005709,10-14,Old Assyrian
+period,riao-ria1_Q005717,5-9,Old Assyrian
+period,riao-ria1_Q005718,5-9,Old Assyrian
+period,riao-ria1_Q005727,5-9,Middle Assyrian
+period,riao-ria1_Q005733,10-14,Middle Assyrian
+period,riao-ria1_Q007286,10-14,Old Assyrian
+period,riao-ria2_Q005743,10-14,Middle Assyrian
+period,riao-ria2_Q005771,10-14,Middle Assyrian
+period,riao-ria2_Q005774,10-14,Middle Assyrian
+period,riao-ria2_Q005776,15-19,Middle Assyrian
+period,riao-ria2_Q005788,15-19,Middle Assyrian
+period,riao-ria2_Q005800,15-19,Middle Assyrian
+period,riao-ria2_Q005811,5-9,Middle Assyrian
+period,riao-ria2_Q005814,5-9,Middle Assyrian
+period,riao-ria2_Q005822,10-14,Middle Assyrian
+period,riao-ria2_Q005824,5-9,Middle Assyrian
+period,riao-ria2_Q005841,25+,Middle Assyrian
+period,riao-ria2_Q005868,5-9,Middle Assyrian
+period,riao-ria2_Q005872,15-19,Middle Assyrian
+period,riao-ria2_Q005875,5-9,Middle Assyrian
+period,riao-ria2_Q005878,5-9,Middle Assyrian
+period,riao-ria2_Q005912,10-14,Middle Assyrian
+period,riao-ria2_Q005913,15-19,Middle Assyrian
+period,riao-ria3_Q005932,5-9,Middle Assyrian
+period,riao-ria3_Q005941,20-24,Middle Assyrian
+period,riao-ria3_Q005981,10-14,Middle Assyrian
+period,riao-ria3_Q005988,25+,Middle Assyrian
+period,riao-ria3_Q005996,20-24,Middle Assyrian
+period,riao-ria3_Q005999,10-14,Middle Assyrian
+period,riao-ria3_Q006007,5-9,Middle Assyrian
+period,riao-ria3_Q006009,5-9,Middle Assyrian
+period,riao-ria3_Q006018,15-19,Neo-Assyrian
+period,riao-ria3_Q006029,10-14,Neo-Assyrian
+period,riao-ria3_Q006044,15-19,Neo-Assyrian
+period,riao-ria4_Q004455,25+,Neo-Assyrian
+period,riao-ria4_Q004463,25+,Neo-Assyrian
+period,riao-ria4_Q004518,10-14,Neo-Assyrian
+period,riao-ria4_Q004528,5-9,Neo-Assyrian
+period,riao-ria4_Q004531,10-14,Neo-Assyrian
+period,riao-ria4_Q004535,5-9,Neo-Assyrian
+period,riao-ria4_Q004536,20-24,Neo-Assyrian
+period,riao-ria4_Q004562,15-19,Neo-Assyrian
+period,riao-ria4_Q004569,20-24,Neo-Assyrian
+period,riao-ria4_Q004573,10-14,Neo-Assyrian
+period,riao-ria4_Q004576,15-19,Neo-Assyrian
+period,riao-ria4_Q004581,15-19,Neo-Assyrian
+period,riao-ria4_Q004584,20-24,Neo-Assyrian
+period,riao-ria5_Q004630,25+,Neo-Assyrian
+period,riao-ria5_Q004668,10-14,Neo-Assyrian
+period,riao-ria5_Q004686,5-9,Neo-Assyrian
+period,riao-ria5_Q004687,10-14,Neo-Assyrian
+period,riao-ria5_Q004696,15-19,Neo-Assyrian
+period,riao-ria5_Q004712,10-14,Neo-Assyrian
+period,riao-ria5_Q004721,10-14,Neo-Assyrian
+period,riao-ria5_Q004723,25+,Neo-Assyrian
+period,riao-ria5_Q004726,10-14,Neo-Assyrian
+period,riao-ria5_Q004736,15-19,Neo-Assyrian
+period,riao-ria5_Q004742,15-19,Neo-Assyrian
+period,riao-ria5_Q004745,5-9,Neo-Assyrian
+period,riao-ria5_Q004752,20-24,Neo-Assyrian
+period,riao-ria5_Q004760,20-24,Neo-Assyrian
+period,riao-ria5_Q004769,20-24,Neo-Assyrian
+period,riao-ria5_Q004785,5-9,Neo-Assyrian
+period,riao-ria5_Q004797,5-9,Neo-Assyrian
+period,ribo-babylon2_Q006244,20-24,Middle Babylonian
+period,ribo-babylon2_Q006265,10-14,Middle Babylonian
+period,ribo-babylon2_Q006272,10-14,Middle Babylonian
+period,ribo-babylon6_Q003351,10-14,Neo-Assyrian
+period,ribo-babylon6_Q003360,25+,Neo-Assyrian
+period,ribo-babylon6_Q003367,15-19,Neo-Assyrian
+period,ribo-babylon6_Q003376,20-24,Neo-Assyrian
+period,ribo-babylon6_Q003805,15-19,Neo-Assyrian
+period,ribo-babylon6_Q003809,10-14,Neo-Assyrian
+period,ribo-babylon6_Q003852,10-14,Neo-Assyrian
+period,ribo-babylon6_Q003860,20-24,Neo-Assyrian
+period,ribo-babylon6_Q006299,5-9,Neo-Babylonian
+period,ribo-babylon6_Q006319,5-9,Neo-Babylonian
+period,ribo-babylon7_Q005369,20-24,Neo-Babylonian
+period,ribo-babylon7_Q005370,15-19,Neo-Babylonian
+period,ribo-babylon7_Q005399,25+,Neo-Babylonian
+period,ribo-babylon7_Q005405,10-14,Neo-Babylonian
+period,ribo-babylon7_Q005466,10-14,Neo-Babylonian
+period,ribo-babylon7_Q005468,10-14,Neo-Babylonian
+period,ribo-babylon7_Q005469,15-19,Neo-Babylonian
+period,ribo-babylon7_Q005475,20-24,Neo-Babylonian
+period,ribo-babylon7_Q005479,5-9,Neo-Babylonian
+period,ribo-babylon7_Q005483,25+,Neo-Babylonian
+period,ribo-babylon7_Q005521,25+,Neo-Babylonian
+period,ribo-babylon7_Q005528,10-14,Neo-Babylonian
+period,ribo-babylon7_Q005536,15-19,Neo-Babylonian
+period,ribo-babylon7_Q005540,15-19,Neo-Babylonian
+period,ribo-babylon7_Q005541,5-9,Neo-Babylonian
+period,ribo-babylon7_Q005574,25+,Neo-Babylonian
+period,ribo-babylon7_Q005576,20-24,Neo-Babylonian
+period,ribo-babylon7_Q005595,5-9,Neo-Babylonian
+period,ribo-babylon7_Q009927,25+,Neo-Babylonian
+period,ribo-babylon8_Q006653,25+,Achaemenid
+period,rimanum_P372788,15-19,Old Babylonian
+period,rimanum_P373740,20-24,Old Babylonian
+period,rimanum_P405124,15-19,Old Babylonian
+period,rimanum_P405138,10-14,Old Babylonian
+period,rimanum_P405142,15-19,Old Babylonian
+period,rimanum_P405152,5-9,Old Babylonian
+period,rimanum_P405154,5-9,Old Babylonian
+period,rimanum_P405168,5-9,Old Babylonian
+period,rimanum_P405208,5-9,Old Babylonian
+period,rimanum_P405211,20-24,Old Babylonian
+period,rimanum_P405220,10-14,Old Babylonian
+period,rimanum_P405223,15-19,Old Babylonian
+period,rimanum_P405262,20-24,Old Babylonian
+period,rimanum_P405269,15-19,Old Babylonian
+period,rimanum_P405285,20-24,Old Babylonian
+period,rimanum_P405312,25+,Old Babylonian
+period,rimanum_P405325,25+,Old Babylonian
+period,rimanum_P405343,25+,Old Babylonian
+period,rimanum_P405354,20-24,Old Babylonian
+period,rimanum_P405373,20-24,Old Babylonian
+period,rimanum_P405375,20-24,Old Babylonian
+period,rimanum_P405397,20-24,Old Babylonian
+period,rimanum_P405402,15-19,Old Babylonian
+period,rimanum_P405410,25+,Old Babylonian
+period,rimanum_P405445,20-24,Old Babylonian
+period,rimanum_P405448,10-14,Old Babylonian
+period,rimanum_P450685,15-19,Old Babylonian
+period,rimanum_P450686,15-19,Old Babylonian
+period,rimanum_P450693,10-14,Old Babylonian
+period,rimanum_P450702,10-14,Old Babylonian
+period,rinap-rinap1_Q003416,5-9,Neo-Assyrian
+period,rinap-rinap1_Q003432,20-24,Neo-Assyrian
+period,rinap-rinap1_Q003472,15-19,Neo-Assyrian
+period,rinap-rinap1_Q003621,5-9,Neo-Assyrian
+period,rinap-rinap1_Q003622,5-9,Neo-Assyrian
+period,rinap-rinap2_Q006488,25+,Neo-Assyrian
+period,rinap-rinap2_Q006495,25+,Neo-Assyrian
+period,rinap-rinap2_Q006532,15-19,Neo-Assyrian
+period,rinap-rinap2_Q006534,10-14,Neo-Assyrian
+period,rinap-rinap2_Q006540,5-9,Neo-Assyrian
+period,rinap-rinap2_Q006559,5-9,Neo-Assyrian
+period,rinap-rinap2_Q006561,20-24,Neo-Assyrian
+period,rinap-rinap2_Q006571,5-9,Neo-Assyrian
+period,rinap-rinap2_Q006578,5-9,Neo-Assyrian
+period,rinap-rinap2_Q006581,5-9,Neo-Assyrian
+period,rinap-rinap2_Q006585,10-14,Neo-Assyrian
+period,rinap-rinap2_Q006588,20-24,Neo-Assyrian
+period,rinap-rinap2_Q006608,15-19,Neo-Assyrian
+period,rinap-rinap2_Q006610,10-14,Neo-Assyrian
+period,rinap-rinap2_Q006648,5-9,Neo-Assyrian
+period,rinap-rinap2_Q006649,10-14,Neo-Assyrian
+period,rinap-rinap3_Q003479,5-9,Neo-Assyrian
+period,rinap-rinap3_Q003517,25+,Neo-Assyrian
+period,rinap-rinap3_Q003531,5-9,Neo-Assyrian
+period,rinap-rinap3_Q003542,5-9,Neo-Assyrian
+period,rinap-rinap3_Q003572,10-14,Neo-Assyrian
+period,rinap-rinap3_Q003576,10-14,Neo-Assyrian
+period,rinap-rinap3_Q003577,15-19,Neo-Assyrian
+period,rinap-rinap3_Q003922,15-19,Neo-Assyrian
+period,rinap-rinap3_Q003934,5-9,Neo-Assyrian
+period,rinap-rinap3_Q003942,10-14,Neo-Assyrian
+period,rinap-rinap3_Q003970,25+,Neo-Assyrian
+period,rinap-rinap3_Q003975,10-14,Neo-Assyrian
+period,rinap-rinap3_Q003982,5-9,Neo-Assyrian
+period,rinap-rinap3_Q003999,10-14,Neo-Assyrian
+period,rinap-rinap3_Q004007,20-24,Neo-Assyrian
+period,rinap-rinap3_Q004008,15-19,Neo-Assyrian
+period,rinap-rinap4_Q003233,25+,Neo-Assyrian
+period,rinap-rinap4_Q003237,25+,Neo-Assyrian
+period,rinap-rinap4_Q003243,10-14,Neo-Assyrian
+period,rinap-rinap4_Q003244,20-24,Neo-Assyrian
+period,rinap-rinap4_Q003245,10-14,Neo-Assyrian
+period,rinap-rinap4_Q003271,5-9,Neo-Assyrian
+period,rinap-rinap4_Q003275,10-14,Neo-Assyrian
+period,rinap-rinap4_Q003311,25+,Neo-Assyrian
+period,rinap-rinap4_Q003317,15-19,Neo-Assyrian
+period,rinap-rinap4_Q003320,5-9,Neo-Assyrian
+period,rinap-rinap4_Q003330,25+,Neo-Assyrian
+period,rinap-rinap4_Q003351,10-14,Neo-Assyrian
+period,rinap-rinap4_Q003360,25+,Neo-Assyrian
+period,rinap-rinap4_Q003377,15-19,Neo-Assyrian
+period,rinap-rinap4_Q003392,5-9,Neo-Assyrian
+period,rinap-rinap5_Q003716,15-19,Neo-Assyrian
+period,rinap-rinap5_Q003720,25+,Neo-Assyrian
+period,rinap-rinap5_Q003726,10-14,Neo-Assyrian
+period,rinap-rinap5_Q003728,20-24,Neo-Assyrian
+period,rinap-rinap5_Q003735,10-14,Neo-Assyrian
+period,rinap-rinap5_Q003739,5-9,Neo-Assyrian
+period,rinap-rinap5_Q003748,15-19,Neo-Assyrian
+period,rinap-rinap5_Q003830,15-19,Neo-Assyrian
+period,rinap-rinap5_Q003840,10-14,Neo-Assyrian
+period,rinap-rinap5_Q003852,10-14,Neo-Assyrian
+period,rinap-rinap5_Q003853,10-14,Neo-Assyrian
+period,rinap-rinap5_Q003864,25+,Neo-Assyrian
+period,rinap-rinap5_Q003873,25+,Neo-Assyrian
+period,rinap-rinap5_Q007556,10-14,Neo-Assyrian
+period,rinap-rinap5_Q007561,10-14,Neo-Assyrian
+period,rinap-rinap5_Q008327,10-14,Neo-Assyrian
+period,rinap-rinap5_Q008344,10-14,Neo-Assyrian
+period,rinap-rinap5_Q008345,10-14,Neo-Assyrian
+period,rinap-rinap5p1_Q003732,20-24,Neo-Assyrian
+period,rinap-rinap5p1_Q003740,10-14,Neo-Assyrian
+period,rinap-rinap5p1_Q003744,5-9,Neo-Assyrian
+period,rinap-rinap5p1_Q003848,10-14,Neo-Assyrian
+period,rinap-rinap5p1_Q003869,15-19,Neo-Assyrian
+period,rinap-rinap5p1_Q007639,10-14,Neo-Assyrian
+period,rinap-rinap5p1_Q008331,25+,Neo-Assyrian
+period,rinap-rinap5p1_Q008350,10-14,Neo-Assyrian
+period,saao-saa01_P224587,20-24,Neo-Assyrian
+period,saao-saa01_P313497,10-14,Neo-Assyrian
+period,saao-saa01_P313502,25+,Neo-Assyrian
+period,saao-saa01_P313755,20-24,Neo-Assyrian
+period,saao-saa01_P313947,5-9,Neo-Assyrian
+period,saao-saa01_P314003,10-14,Neo-Assyrian
+period,saao-saa01_P314157,15-19,Neo-Assyrian
+period,saao-saa01_P314248,10-14,Neo-Assyrian
+period,saao-saa01_P334045,15-19,Neo-Assyrian
+period,saao-saa01_P334175,10-14,Neo-Assyrian
+period,saao-saa01_P334396,25+,Neo-Assyrian
+period,saao-saa01_P334512,5-9,Neo-Assyrian
+period,saao-saa01_P334658,25+,Neo-Assyrian
+period,saao-saa03_P238321,25+,Neo-Assyrian
+period,saao-saa03_P336144,25+,Neo-Assyrian
+period,saao-saa03_P336796,25+,Neo-Assyrian
+period,saao-saa04_P236943,5-9,Neo-Assyrian
+period,saao-saa04_P237081,10-14,Neo-Assyrian
+period,saao-saa04_P237128,15-19,Neo-Assyrian
+period,saao-saa04_P237365,20-24,Neo-Assyrian
+period,saao-saa04_P237377,15-19,Neo-Assyrian
+period,saao-saa04_P237410,5-9,Neo-Assyrian
+period,saao-saa04_P237416,5-9,Neo-Assyrian
+period,saao-saa04_P237435,5-9,Neo-Assyrian
+period,saao-saa04_P237559,20-24,Neo-Assyrian
+period,saao-saa04_P237646,10-14,Neo-Assyrian
+period,saao-saa04_P237649,5-9,Neo-Assyrian
+period,saao-saa04_P238323,10-14,Neo-Assyrian
+period,saao-saa04_P238939,15-19,Neo-Assyrian
+period,saao-saa04_P238995,10-14,Neo-Assyrian
+period,saao-saa04_P238999,25+,Neo-Assyrian
+period,saao-saa04_P239004,5-9,Neo-Assyrian
+period,saao-saa04_P239144,10-14,Neo-Assyrian
+period,saao-saa04_P239471,5-9,Neo-Assyrian
+period,saao-saa04_P240161,10-14,Neo-Assyrian
+period,saao-saa04_P240298,20-24,Neo-Assyrian
+period,saao-saa04_P240344,5-9,Neo-Assyrian
+period,saao-saa04_P240365,10-14,Neo-Assyrian
+period,saao-saa04_P240378,10-14,Neo-Assyrian
+period,saao-saa04_P336060,10-14,Neo-Assyrian
+period,saao-saa04_P336103,20-24,Neo-Assyrian
+period,saao-saa04_P336108,15-19,Neo-Assyrian
+period,saao-saa04_P336121,5-9,Neo-Assyrian
+period,saao-saa04_P336340,20-24,Neo-Assyrian
+period,saao-saa04_P336353,10-14,Neo-Assyrian
+period,saao-saa04_P336617,15-19,Neo-Assyrian
+period,saao-saa04_P336622,10-14,Neo-Assyrian
+period,saao-saa04_P336624,10-14,Neo-Assyrian
+period,saao-saa05_P313537,10-14,Neo-Assyrian
+period,saao-saa05_P313585,10-14,Neo-Assyrian
+period,saao-saa05_P313609,10-14,Neo-Assyrian
+period,saao-saa05_P313803,15-19,Neo-Assyrian
+period,saao-saa05_P313820,10-14,Neo-Assyrian
+period,saao-saa05_P313828,5-9,Neo-Assyrian
+period,saao-saa05_P313867,10-14,Neo-Assyrian
+period,saao-saa05_P313932,5-9,Neo-Assyrian
+period,saao-saa05_P313970,5-9,Neo-Assyrian
+period,saao-saa05_P313981,5-9,Neo-Assyrian
+period,saao-saa05_P313985,15-19,Neo-Assyrian
+period,saao-saa05_P313995,5-9,Neo-Assyrian
+period,saao-saa05_P314028,5-9,Neo-Assyrian
+period,saao-saa05_P314033,5-9,Neo-Assyrian
+period,saao-saa05_P314208,5-9,Neo-Assyrian
+period,saao-saa05_P334070,25+,Neo-Assyrian
+period,saao-saa05_P334072,20-24,Neo-Assyrian
+period,saao-saa05_P334140,5-9,Neo-Assyrian
+period,saao-saa05_P334179,25+,Neo-Assyrian
+period,saao-saa05_P334208,10-14,Neo-Assyrian
+period,saao-saa05_P334357,25+,Neo-Assyrian
+period,saao-saa05_P334535,25+,Neo-Assyrian
+period,saao-saa05_P334538,10-14,Neo-Assyrian
+period,saao-saa05_P334629,15-19,Neo-Assyrian
+period,saao-saa05_P334821,5-9,Neo-Assyrian
+period,saao-saa05_P334888,5-9,Neo-Assyrian
+period,saao-saa05_P334921,20-24,Neo-Assyrian
+period,saao-saa06_P335056,15-19,Neo-Assyrian
+period,saao-saa06_P335070,25+,Neo-Assyrian
+period,saao-saa06_P335084,20-24,Neo-Assyrian
+period,saao-saa06_P335085,20-24,Neo-Assyrian
+period,saao-saa06_P335087,20-24,Neo-Assyrian
+period,saao-saa06_P335092,15-19,Neo-Assyrian
+period,saao-saa06_P335096,5-9,Neo-Assyrian
+period,saao-saa06_P335113,20-24,Neo-Assyrian
+period,saao-saa06_P335150,25+,Neo-Assyrian
+period,saao-saa06_P335172,25+,Neo-Assyrian
+period,saao-saa06_P335173,15-19,Neo-Assyrian
+period,saao-saa06_P335297,20-24,Neo-Assyrian
+period,saao-saa06_P335315,20-24,Neo-Assyrian
+period,saao-saa06_P335375,15-19,Neo-Assyrian
+period,saao-saa06_P335380,15-19,Neo-Assyrian
+period,saao-saa06_P335408,25+,Neo-Assyrian
+period,saao-saa06_P335468,10-14,Neo-Assyrian
+period,saao-saa06_P335516,20-24,Neo-Assyrian
+period,saao-saa06_P335521,15-19,Neo-Assyrian
+period,saao-saa06_P335533,25+,Neo-Assyrian
+period,saao-saa06_P335544,25+,Neo-Assyrian
+period,saao-saa06_P335651,15-19,Neo-Assyrian
+period,saao-saa06_P335652,25+,Neo-Assyrian
+period,saao-saa06_P336012,20-24,Neo-Assyrian
+period,saao-saa07_P335567,5-9,Neo-Assyrian
+period,saao-saa07_P335569,15-19,Neo-Assyrian
+period,saao-saa07_P335571,20-24,Neo-Assyrian
+period,saao-saa07_P335665,5-9,Neo-Assyrian
+period,saao-saa07_P335692,20-24,Neo-Assyrian
+period,saao-saa07_P335740,5-9,Neo-Assyrian
+period,saao-saa07_P335761,10-14,Neo-Assyrian
+period,saao-saa07_P335802,20-24,Neo-Assyrian
+period,saao-saa07_P335820,20-24,Neo-Assyrian
+period,saao-saa07_P335862,10-14,Neo-Assyrian
+period,saao-saa07_P335866,5-9,Neo-Assyrian
+period,saao-saa07_P335920,10-14,Neo-Assyrian
+period,saao-saa07_P336165,15-19,Neo-Assyrian
+period,saao-saa07_P336222,20-24,Neo-Assyrian
+period,saao-saa07_P336645,5-9,Neo-Assyrian
+period,saao-saa07_P336650,15-19,Neo-Assyrian
+period,saao-saa07_P336651,10-14,Neo-Assyrian
+period,saao-saa08_P236919,10-14,Neo-Assyrian
+period,saao-saa08_P236922,5-9,Neo-Assyrian
+period,saao-saa08_P236942,20-24,Neo-Assyrian
+period,saao-saa08_P236976,25+,Neo-Assyrian
+period,saao-saa08_P236993,25+,Neo-Assyrian
+period,saao-saa08_P237038,5-9,Neo-Assyrian
+period,saao-saa08_P237206,20-24,Neo-Assyrian
+period,saao-saa08_P237301,15-19,Neo-Assyrian
+period,saao-saa08_P237311,20-24,Neo-Assyrian
+period,saao-saa08_P237407,5-9,Neo-Assyrian
+period,saao-saa08_P237408,20-24,Neo-Assyrian
+period,saao-saa08_P237447,10-14,Neo-Assyrian
+period,saao-saa08_P237640,15-19,Neo-Assyrian
+period,saao-saa08_P237857,25+,Neo-Assyrian
+period,saao-saa08_P237877,25+,Neo-Assyrian
+period,saao-saa08_P237928,20-24,Neo-Assyrian
+period,saao-saa08_P237938,20-24,Neo-Assyrian
+period,saao-saa08_P237961,10-14,Neo-Assyrian
+period,saao-saa08_P238024,15-19,Neo-Assyrian
+period,saao-saa08_P238027,15-19,Neo-Assyrian
+period,saao-saa08_P238029,20-24,Neo-Assyrian
+period,saao-saa08_P238037,5-9,Neo-Assyrian
+period,saao-saa08_P238048,15-19,Neo-Assyrian
+period,saao-saa08_P238059,15-19,Neo-Assyrian
+period,saao-saa08_P238113,15-19,Neo-Assyrian
+period,saao-saa08_P238123,15-19,Neo-Assyrian
+period,saao-saa08_P238124,10-14,Neo-Assyrian
+period,saao-saa08_P314325,20-24,Neo-Assyrian
+period,saao-saa08_P334901,20-24,Neo-Assyrian
+period,saao-saa08_P336369,20-24,Neo-Assyrian
+period,saao-saa08_P336371,15-19,Neo-Assyrian
+period,saao-saa08_P336379,5-9,Neo-Assyrian
+period,saao-saa08_P336381,15-19,Neo-Assyrian
+period,saao-saa08_P336389,5-9,Neo-Assyrian
+period,saao-saa08_P336408,15-19,Neo-Assyrian
+period,saao-saa08_P336411,5-9,Neo-Assyrian
+period,saao-saa08_P336433,25+,Neo-Assyrian
+period,saao-saa08_P336455,10-14,Neo-Assyrian
+period,saao-saa08_P336462,25+,Neo-Assyrian
+period,saao-saa08_P336495,20-24,Neo-Assyrian
+period,saao-saa08_P336497,15-19,Neo-Assyrian
+period,saao-saa08_P336501,5-9,Neo-Assyrian
+period,saao-saa08_P336510,25+,Neo-Assyrian
+period,saao-saa08_P336534,10-14,Neo-Assyrian
+period,saao-saa08_P336539,20-24,Neo-Assyrian
+period,saao-saa08_P336546,25+,Neo-Assyrian
+period,saao-saa08_P336565,15-19,Neo-Assyrian
+period,saao-saa08_P336568,20-24,Neo-Assyrian
+period,saao-saa08_P336571,15-19,Neo-Assyrian
+period,saao-saa08_P336574,10-14,Neo-Assyrian
+period,saao-saa08_P336653,15-19,Neo-Assyrian
+period,saao-saa08_P336666,15-19,Neo-Assyrian
+period,saao-saa10_P313460,10-14,Neo-Assyrian
+period,saao-saa10_P313536,10-14,Neo-Assyrian
+period,saao-saa10_P313554,25+,Neo-Assyrian
+period,saao-saa10_P313752,20-24,Neo-Assyrian
+period,saao-saa10_P314341,20-24,Neo-Assyrian
+period,saao-saa10_P314373,10-14,Neo-Assyrian
+period,saao-saa10_P333976,25+,Neo-Assyrian
+period,saao-saa10_P334027,25+,Neo-Assyrian
+period,saao-saa10_P334184,5-9,Neo-Assyrian
+period,saao-saa10_P334236,25+,Neo-Assyrian
+period,saao-saa10_P334404,25+,Neo-Assyrian
+period,saao-saa10_P334406,15-19,Neo-Assyrian
+period,saao-saa10_P334470,10-14,Neo-Assyrian
+period,saao-saa10_P334472,10-14,Neo-Assyrian
+period,saao-saa10_P334488,15-19,Neo-Assyrian
+period,saao-saa10_P334525,25+,Neo-Assyrian
+period,saao-saa10_P334736,20-24,Neo-Assyrian
+period,saao-saa10_P334744,25+,Neo-Assyrian
+period,saao-saa11_P334437,15-19,Neo-Assyrian
+period,saao-saa11_P334943,25+,Neo-Assyrian
+period,saao-saa11_P334946,5-9,Neo-Assyrian
+period,saao-saa11_P334947,10-14,Neo-Assyrian
+period,saao-saa11_P334952,10-14,Neo-Assyrian
+period,saao-saa11_P335560,20-24,Neo-Assyrian
+period,saao-saa11_P335583,5-9,Neo-Assyrian
+period,saao-saa11_P335592,5-9,Neo-Assyrian
+period,saao-saa11_P335656,20-24,Neo-Assyrian
+period,saao-saa11_P335713,20-24,Neo-Assyrian
+period,saao-saa11_P335714,10-14,Neo-Assyrian
+period,saao-saa11_P335727,5-9,Neo-Assyrian
+period,saao-saa11_P335743,10-14,Neo-Assyrian
+period,saao-saa11_P335754,20-24,Neo-Assyrian
+period,saao-saa11_P335808,15-19,Neo-Assyrian
+period,saao-saa11_P335879,5-9,Neo-Assyrian
+period,saao-saa11_P335906,5-9,Neo-Assyrian
+period,saao-saa11_P336183,5-9,Neo-Assyrian
+period,saao-saa11_P336692,5-9,Neo-Assyrian
+period,saao-saa11_P336710,15-19,Neo-Assyrian
+period,saao-saa11_P336718,10-14,Neo-Assyrian
+period,saao-saa11_P336720,10-14,Neo-Assyrian
+period,saao-saa11_P336804,20-24,Neo-Assyrian
+period,saao-saa12_P335598,5-9,Neo-Assyrian
+period,saao-saa12_P335702,10-14,Neo-Assyrian
+period,saao-saa12_P336224,15-19,Neo-Assyrian
+period,saao-saa12_P336262,10-14,Neo-Assyrian
+period,saao-saa12_P336267,10-14,Neo-Assyrian
+period,saao-saa12_P336274,5-9,Neo-Assyrian
+period,saao-saa12_P336286,5-9,Neo-Assyrian
+period,saao-saa12_P336289,5-9,Neo-Assyrian
+period,saao-saa12_P336725,5-9,Neo-Assyrian
+period,saao-saa12_P336797,25+,Neo-Assyrian
+period,saao-saa13_P313650,20-24,Neo-Assyrian
+period,saao-saa13_P313696,20-24,Neo-Assyrian
+period,saao-saa13_P313826,5-9,Neo-Assyrian
+period,saao-saa13_P313831,5-9,Neo-Assyrian
+period,saao-saa13_P314255,15-19,Neo-Assyrian
+period,saao-saa13_P314334,10-14,Neo-Assyrian
+period,saao-saa13_P334247,25+,Neo-Assyrian
+period,saao-saa13_P334304,25+,Neo-Assyrian
+period,saao-saa13_P334637,15-19,Neo-Assyrian
+period,saao-saa13_P334763,15-19,Neo-Assyrian
+period,saao-saa13_P334787,20-24,Neo-Assyrian
+period,saao-saa14_P224948,25+,Neo-Assyrian
+period,saao-saa14_P224952,25+,Neo-Assyrian
+period,saao-saa14_P224967,15-19,Neo-Assyrian
+period,saao-saa14_P224972,5-9,Neo-Assyrian
+period,saao-saa14_P334959,20-24,Neo-Assyrian
+period,saao-saa14_P334979,5-9,Neo-Assyrian
+period,saao-saa14_P335006,15-19,Neo-Assyrian
+period,saao-saa14_P335039,25+,Neo-Assyrian
+period,saao-saa14_P335043,20-24,Neo-Assyrian
+period,saao-saa14_P335048,20-24,Neo-Assyrian
+period,saao-saa14_P335171,15-19,Neo-Assyrian
+period,saao-saa14_P335250,10-14,Neo-Assyrian
+period,saao-saa14_P335263,25+,Neo-Assyrian
+period,saao-saa14_P335288,20-24,Neo-Assyrian
+period,saao-saa14_P335291,10-14,Neo-Assyrian
+period,saao-saa14_P335302,25+,Neo-Assyrian
+period,saao-saa14_P335313,5-9,Neo-Assyrian
+period,saao-saa14_P335428,10-14,Neo-Assyrian
+period,saao-saa14_P335458,15-19,Neo-Assyrian
+period,saao-saa14_P335463,20-24,Neo-Assyrian
+period,saao-saa14_P335476,10-14,Neo-Assyrian
+period,saao-saa14_P335490,10-14,Neo-Assyrian
+period,saao-saa14_P335494,10-14,Neo-Assyrian
+period,saao-saa14_P335500,5-9,Neo-Assyrian
+period,saao-saa14_P335522,5-9,Neo-Assyrian
+period,saao-saa14_P335552,5-9,Neo-Assyrian
+period,saao-saa14_P335640,5-9,Neo-Assyrian
+period,saao-saa14_P335942,25+,Neo-Assyrian
+period,saao-saa14_P335951,25+,Neo-Assyrian
+period,saao-saa14_P335955,5-9,Neo-Assyrian
+period,saao-saa14_P335979,15-19,Neo-Assyrian
+period,saao-saa14_P336006,10-14,Neo-Assyrian
+period,saao-saa14_P336010,20-24,Neo-Assyrian
+period,saao-saa14_P336026,10-14,Neo-Assyrian
+period,saao-saa14_P336027,5-9,Neo-Assyrian
+period,saao-saa14_P336032,5-9,Neo-Assyrian
+period,saao-saa14_P336738,5-9,Neo-Assyrian
+period,saao-saa14_P336743,5-9,Neo-Assyrian
+period,saao-saa14_P336754,10-14,Neo-Assyrian
+period,saao-saa14_P336761,5-9,Neo-Assyrian
+period,saao-saa14_P336766,5-9,Neo-Assyrian
+period,saao-saa15_P224449,25+,Neo-Assyrian
+period,saao-saa15_P237089,20-24,Neo-Assyrian
+period,saao-saa15_P313581,15-19,Neo-Assyrian
+period,saao-saa15_P313617,20-24,Neo-Assyrian
+period,saao-saa15_P313643,20-24,Neo-Assyrian
+period,saao-saa15_P313729,10-14,Neo-Assyrian
+period,saao-saa15_P313730,15-19,Neo-Assyrian
+period,saao-saa15_P313737,15-19,Neo-Assyrian
+period,saao-saa15_P313783,10-14,Neo-Assyrian
+period,saao-saa15_P313844,20-24,Neo-Assyrian
+period,saao-saa15_P313856,10-14,Neo-Assyrian
+period,saao-saa15_P313887,20-24,Neo-Assyrian
+period,saao-saa15_P313939,5-9,Neo-Assyrian
+period,saao-saa15_P313942,5-9,Neo-Assyrian
+period,saao-saa15_P313988,5-9,Neo-Assyrian
+period,saao-saa15_P314018,15-19,Neo-Assyrian
+period,saao-saa15_P314061,10-14,Neo-Assyrian
+period,saao-saa15_P314071,5-9,Neo-Assyrian
+period,saao-saa15_P314095,5-9,Neo-Assyrian
+period,saao-saa15_P314100,5-9,Neo-Assyrian
+period,saao-saa15_P314135,5-9,Neo-Assyrian
+period,saao-saa15_P314153,10-14,Neo-Assyrian
+period,saao-saa15_P314167,5-9,Neo-Assyrian
+period,saao-saa15_P314196,5-9,Neo-Assyrian
+period,saao-saa15_P314212,5-9,Neo-Assyrian
+period,saao-saa15_P314215,10-14,Neo-Assyrian
+period,saao-saa15_P314295,10-14,Neo-Assyrian
+period,saao-saa15_P314301,20-24,Neo-Assyrian
+period,saao-saa15_P334115,25+,Neo-Assyrian
+period,saao-saa15_P334117,15-19,Neo-Assyrian
+period,saao-saa15_P334697,25+,Neo-Assyrian
+period,saao-saa15_P334824,10-14,Neo-Assyrian
+period,saao-saa15_P336770,5-9,Neo-Assyrian
+period,saao-saa16_P238494,20-24,Neo-Assyrian
+period,saao-saa16_P313524,20-24,Neo-Assyrian
+period,saao-saa16_P313549,20-24,Neo-Assyrian
+period,saao-saa16_P313562,15-19,Neo-Assyrian
+period,saao-saa16_P313633,5-9,Neo-Assyrian
+period,saao-saa16_P313690,5-9,Neo-Assyrian
+period,saao-saa16_P313724,10-14,Neo-Assyrian
+period,saao-saa16_P313811,25+,Neo-Assyrian
+period,saao-saa16_P313982,5-9,Neo-Assyrian
+period,saao-saa16_P314101,10-14,Neo-Assyrian
+period,saao-saa16_P314154,5-9,Neo-Assyrian
+period,saao-saa16_P314202,5-9,Neo-Assyrian
+period,saao-saa16_P314359,20-24,Neo-Assyrian
+period,saao-saa16_P314361,5-9,Neo-Assyrian
+period,saao-saa16_P314367,25+,Neo-Assyrian
+period,saao-saa16_P314369,15-19,Neo-Assyrian
+period,saao-saa16_P334161,25+,Neo-Assyrian
+period,saao-saa16_P334408,20-24,Neo-Assyrian
+period,saao-saa16_P334425,5-9,Neo-Assyrian
+period,saao-saa16_P334590,25+,Neo-Assyrian
+period,saao-saa16_P334662,20-24,Neo-Assyrian
+period,saao-saa16_P334753,20-24,Neo-Assyrian
+period,saao-saa16_P334860,20-24,Neo-Assyrian
+period,saao-saa16_P334884,10-14,Neo-Assyrian
+period,saao-saa16_P336778,25+,Neo-Assyrian
+period,saao-saa16_P336780,10-14,Neo-Assyrian
+period,saao-saa16_P336782,15-19,Neo-Assyrian
+period,saao-saa16_P336783,10-14,Neo-Assyrian
+period,saao-saa17_P237251,25+,Neo-Assyrian
+period,saao-saa17_P238436,15-19,Neo-Assyrian
+period,saao-saa17_P238439,5-9,Neo-Assyrian
+period,saao-saa17_P238449,15-19,Neo-Assyrian
+period,saao-saa17_P238468,5-9,Neo-Assyrian
+period,saao-saa17_P238482,20-24,Neo-Assyrian
+period,saao-saa17_P238483,25+,Neo-Assyrian
+period,saao-saa17_P238509,15-19,Neo-Assyrian
+period,saao-saa17_P239182,15-19,Neo-Assyrian
+period,saao-saa17_P239190,5-9,Neo-Assyrian
+period,saao-saa17_P239191,20-24,Neo-Assyrian
+period,saao-saa17_P239417,5-9,Neo-Assyrian
+period,saao-saa17_P239878,10-14,Neo-Assyrian
+period,saao-saa17_P240426,10-14,Neo-Assyrian
+period,saao-saa18_P236914,25+,Neo-Assyrian
+period,saao-saa18_P237205,10-14,Neo-Assyrian
+period,saao-saa18_P237268,10-14,Neo-Assyrian
+period,saao-saa18_P237414,10-14,Neo-Assyrian
+period,saao-saa18_P237692,15-19,Neo-Assyrian
+period,saao-saa18_P237824,25+,Neo-Assyrian
+period,saao-saa18_P237972,15-19,Neo-Assyrian
+period,saao-saa18_P238335,15-19,Neo-Assyrian
+period,saao-saa18_P239287,5-9,Neo-Assyrian
+period,saao-saa18_P239293,10-14,Neo-Assyrian
+period,saao-saa18_P239328,15-19,Neo-Assyrian
+period,saao-saa18_P239402,5-9,Neo-Assyrian
+period,saao-saa18_P239799,5-9,Neo-Assyrian
+period,saao-saa18_P240245,15-19,Neo-Assyrian
+period,saao-saa19_P224425,15-19,Neo-Assyrian
+period,saao-saa19_P224442,25+,Neo-Assyrian
+period,saao-saa19_P224451,20-24,Neo-Assyrian
+period,saao-saa19_P224459,25+,Neo-Assyrian
+period,saao-saa19_P224502,10-14,Neo-Assyrian
+period,saao-saa19_P393626,15-19,Neo-Assyrian
+period,saao-saa19_P393628,20-24,Neo-Assyrian
+period,saao-saa19_P393695,15-19,Neo-Assyrian
+period,saao-saa20_P285533,5-9,Neo-Assyrian
+period,saao-saa20_P314350,5-9,Neo-Assyrian
+period,saao-saa21_P236959,15-19,Neo-Assyrian
+period,saao-saa21_P237175,25+,Neo-Assyrian
+period,saao-saa21_P237577,20-24,Neo-Assyrian
+period,saao-saa21_P237647,15-19,Neo-Assyrian
+period,saao-saa21_P237690,25+,Neo-Assyrian
+period,saao-saa21_P237974,15-19,Neo-Assyrian
+period,saao-saa21_P238003,25+,Neo-Assyrian
+period,saao-saa21_P239164,5-9,Neo-Assyrian
+period,saao-saa21_P239175,5-9,Neo-Assyrian
+period,saao-saa21_P239216,20-24,Neo-Assyrian
+period,saao-saa21_P239249,5-9,Neo-Assyrian
+period,saao-saa21_P313786,10-14,Neo-Assyrian
+period,saao-saa21_P314076,5-9,Neo-Assyrian
+period,saao-saa21_P393904,20-24,Neo-Assyrian
+period,saao-saa21_P396041,25+,Neo-Assyrian
+period,saao-saas2_P394868,15-19,Neo-Assyrian
+period,saao-saas2_P394989,25+,Neo-Assyrian
+period,suhu_Q006214,25+,Neo-Babylonian
+period,tcma-ali1_P543043,15-19,Middle Assyrian
+period,tcma-ali1_P543050,20-24,Middle Assyrian
+period,tcma-ali1_P543051,15-19,Middle Assyrian
+period,tcma-assur_P248285,5-9,Middle Assyrian
+period,tcma-assur_P281744,15-19,Middle Assyrian
+period,tcma-assur_P281745,10-14,Middle Assyrian
+period,tcma-assur_P281747,10-14,Middle Assyrian
+period,tcma-assur_P281853,10-14,Middle Assyrian
+period,tcma-assur_P281858,20-24,Middle Assyrian
+period,tcma-assur_P281860,15-19,Middle Assyrian
+period,tcma-assur_P281891,25+,Middle Assyrian
+period,tcma-assur_P281984,25+,Middle Assyrian
+period,tcma-assur_P282000,20-24,Middle Assyrian
+period,tcma-assur_P282008,20-24,Middle Assyrian
+period,tcma-assur_P282096,20-24,Middle Assyrian
+period,tcma-assur_P282121,20-24,Middle Assyrian
+period,tcma-assur_P282146,25+,Middle Assyrian
+period,tcma-assur_P282151,20-24,Middle Assyrian
+period,tcma-assur_P282154,15-19,Middle Assyrian
+period,tcma-assur_P282171,25+,Middle Assyrian
+period,tcma-assur_P282180,25+,Middle Assyrian
+period,tcma-assur_P282196,20-24,Middle Assyrian
+period,tcma-assur_P282213,15-19,Middle Assyrian
+period,tcma-assur_P282238,25+,Middle Assyrian
+period,tcma-assur_P282243,20-24,Middle Assyrian
+period,tcma-assur_P282279,25+,Middle Assyrian
+period,tcma-assur_P282285,20-24,Middle Assyrian
+period,tcma-assur_P282288,15-19,Middle Assyrian
+period,tcma-assur_P282302,15-19,Middle Assyrian
+period,tcma-assur_P282305,5-9,Middle Assyrian
+period,tcma-assur_P282349,20-24,Middle Assyrian
+period,tcma-assur_P282355,15-19,Middle Assyrian
+period,tcma-assur_P282357,20-24,Middle Assyrian
+period,tcma-assur_P282361,20-24,Middle Assyrian
+period,tcma-assur_P282366,15-19,Middle Assyrian
+period,tcma-assur_P282392,20-24,Middle Assyrian
+period,tcma-assur_P282417,15-19,Middle Assyrian
+period,tcma-assur_P282430,5-9,Middle Assyrian
+period,tcma-assur_P282495,20-24,Middle Assyrian
+period,tcma-assur_P282633,10-14,Middle Assyrian
+period,tcma-assur_P282953,15-19,Middle Assyrian
+period,tcma-assur_P282954,25+,Middle Assyrian
+period,tcma-assur_P282967,20-24,Middle Assyrian
+period,tcma-assur_P283096,20-24,Middle Assyrian
+period,tcma-assur_P283248,10-14,Middle Assyrian
+period,tcma-assur_P283255,20-24,Middle Assyrian
+period,tcma-assur_P283260,10-14,Middle Assyrian
+period,tcma-assur_P283268,5-9,Middle Assyrian
+period,tcma-assur_P283278,10-14,Middle Assyrian
+period,tcma-assur_P283295,20-24,Middle Assyrian
+period,tcma-assur_P283313,25+,Middle Assyrian
+period,tcma-assur_P283321,20-24,Middle Assyrian
+period,tcma-assur_P283338,10-14,Middle Assyrian
+period,tcma-assur_P283358,20-24,Middle Assyrian
+period,tcma-assur_P283423,25+,Middle Assyrian
+period,tcma-assur_P283510,20-24,Middle Assyrian
+period,tcma-assur_P283564,25+,Middle Assyrian
+period,tcma-assur_P288610,25+,Middle Assyrian
+period,tcma-assur_P288797,25+,Middle Assyrian
+period,tcma-assur_P296060,25+,Middle Assyrian
+period,tcma-assur_P305247,10-14,Middle Assyrian
+period,tcma-assur_P312942,25+,Middle Assyrian
+period,tcma-assur_P357326,15-19,Old Assyrian
+period,tcma-assur_P357327,5-9,Old Assyrian
+period,tcma-assur_P416698,20-24,Middle Assyrian
+period,tcma-assur_P416784,20-24,Middle Assyrian
+period,tcma-assur_P416796,10-14,Middle Assyrian
+period,tcma-assur_P466452,15-19,Middle Assyrian
+period,tcma-assur_P467303,15-19,Middle Assyrian
+period,tcma-assur_P522678,20-24,Middle Assyrian
+period,tcma-assur_P522699,15-19,Middle Assyrian
+period,tcma-assur_P522715,10-14,Middle Assyrian
+period,tcma-assur_P522719,25+,Middle Assyrian
+period,tcma-assur_P522731,10-14,Middle Assyrian
+period,tcma-assur_P522747,5-9,Middle Assyrian
+period,tcma-assur_P522757,25+,Middle Assyrian
+period,tcma-assur_P522763,20-24,Middle Assyrian
+period,tcma-assur_P522780,15-19,Middle Assyrian
+period,tcma-assur_P522788,10-14,Middle Assyrian
+period,tcma-assur_P522801,20-24,Middle Assyrian
+period,tcma-assur_P522806,20-24,Middle Assyrian
+period,tcma-assur_P522814,25+,Middle Assyrian
+period,tcma-assur_P522816,10-14,Middle Assyrian
+period,tcma-assur_P531221,15-19,Middle Assyrian
+period,tcma-assur_P532078,20-24,Middle Assyrian
+period,tcma-assur_X000977,15-19,Middle Assyrian
+period,tcma-assur_X001354,5-9,Middle Assyrian
+period,tcma-assur_X001355,10-14,Middle Assyrian
+period,tcma-assur_X001358,5-9,Middle Assyrian
+period,tcma-assur_X001360,5-9,Middle Assyrian
+period,tcma-assur_X001371,10-14,Middle Assyrian
+period,tcma-assur_X557077,5-9,Middle Assyrian
+period,tcma-billa_P282685,10-14,Middle Assyrian
+period,tcma-billa_P282705,10-14,Middle Assyrian
+period,tcma-billa_P282708,20-24,Middle Assyrian
+period,tcma-billa_P282721,20-24,Middle Assyrian
+period,tcma-billa_P282726,15-19,Middle Assyrian
+period,tcma-billa_P282733,5-9,Middle Assyrian
+period,tcma-billa_P282741,20-24,Middle Assyrian
+period,tcma-chuera_P430711,5-9,Middle Assyrian
+period,tcma-chuera_P430723,15-19,Middle Assyrian
+period,tcma-chuera_P430749,20-24,Middle Assyrian
+period,tcma-chuera_P430753,20-24,Middle Assyrian
+period,tcma-chuera_P430757,25+,Middle Assyrian
+period,tcma-chuera_P430762,5-9,Middle Assyrian
+period,tcma-chuera_P430791,5-9,Middle Assyrian
+period,tcma-fekheriye_P333393,15-19,Middle Assyrian
+period,tcma-kartn_P313070,15-19,Middle Assyrian
+period,tcma-kartn_P417558,5-9,Middle Assyrian
+period,tcma-laws_P281780,25+,Middle Assyrian
+period,tcma-laws_P281783,25+,Middle Assyrian
+period,tcma-laws_P282450,20-24,Middle Assyrian
+period,tcma-laws_P282454,5-9,Middle Assyrian
+period,tcma-laws_P282455,10-14,Middle Assyrian
+period,tcma-miscellaneous_P250809,25+,Middle Assyrian
+period,tcma-miscellaneous_P413279,15-19,Middle Assyrian
+period,tcma-rimah_P282781,5-9,Middle Assyrian
+period,tcma-rimah_P282792,15-19,Middle Assyrian
+period,tcma-rimah_P282793,10-14,Middle Assyrian
+period,tcma-rimah_P282800,5-9,Middle Assyrian
+period,tcma-rimah_P282803,20-24,Middle Assyrian
+period,tcma-rimah_P282812,20-24,Middle Assyrian
+period,tcma-rimah_P282858,15-19,Middle Assyrian
+period,tcma-rimah_P282865,5-9,Middle Assyrian
+period,tcma-rimah_P282875,10-14,Middle Assyrian
+period,tcma-rimah_P282885,10-14,Middle Assyrian
+period,tcma-rimah_P282891,15-19,Middle Assyrian
+period,tcma-rimah_P282892,5-9,Middle Assyrian
+period,tcma-rimah_P282893,5-9,Middle Assyrian
+period,tcma-suri_P543065,25+,Middle Assyrian
+period,tcma-tsa1_P532059,20-24,Middle Assyrian
+period,tcma-tsh1_P282650,25+,Middle Assyrian
+period,tcma-tsh1_P282658,15-19,Middle Assyrian
+period,tcma-tsh1_P282659,15-19,Middle Assyrian
+period,tcma-tsh1_P417728,25+,Middle Assyrian
+period,tcma-tsh1_P417753,25+,Middle Assyrian
+period,tcma-tsh1_P417773,10-14,Middle Assyrian
+period,tcma-tsh1_P417776,25+,Middle Assyrian
+period,tcma-tsh1_P531098,15-19,Middle Assyrian
+period,tcma-tsh1_P531102,10-14,Middle Assyrian
+period,tcma-tsh1_P531111,15-19,Middle Assyrian
+period,tcma-tsh1_P531156,10-14,Middle Assyrian
+period,tcma-tsh1_P531159,25+,Middle Assyrian
+period,tcma-tsh1_P531176,25+,Middle Assyrian
+period,tcma-tsh1_P531180,15-19,Middle Assyrian
+period,tcma-tsh1_P531191,25+,Middle Assyrian
+period,tcma-tsh1_P531243,15-19,Middle Assyrian
+period,urap_P523864,10-14,Old Babylonian
+period,urap_P523866,20-24,Old Babylonian
+period,urap_P523868,5-9,Old Babylonian
+period,urap_P523879,10-14,Old Babylonian
+period,urap_P523890,5-9,Old Babylonian
+period,urap_P523899,5-9,Old Babylonian
+period,urap_P523922,20-24,Old Babylonian
+period,urap_P523932,5-9,Old Babylonian
+period,urap_P523945,15-19,Old Babylonian
+period,urap_P523957,10-14,Old Babylonian
+period,urap_P523993,10-14,Old Babylonian
+period,urap_P524005,5-9,Old Babylonian
