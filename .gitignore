@@ -3,6 +3,10 @@
 oracc_data/
 # NOTE: docs/ is intentionally TRACKED (worklogs, plan, package-gaps) so a collaborator
 # + their agent can read the project. (Un-ignored 2026-07-15 for the model-run handoff.)
+# EXCEPT the paper draft + its bibliography: kept locally / on Overleaf, not in git.
+# docs/figures/ (paper figures, regenerable from scripts/analysis/*_figure.py) IS tracked.
+docs/ACL_article.tex
+docs/NLP.bib
 
 # --- Datasets / models / experiment artifacts ---
 # Ignore all of data/ (large regenerable caches, the census, dataset exports) EXCEPT
@@ -25,6 +29,9 @@ outputs/
 results/**
 !results/sensitivity/
 !results/sensitivity/**
+# information analyses (paper §3.1.1-3.1.2 / §4.1-4.2; small CSVs, ~15 min to regenerate)
+!results/information/
+!results/information/**
 runs/
 checkpoints/
 wandb/

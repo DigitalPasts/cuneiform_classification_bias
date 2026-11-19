@@ -8,7 +8,8 @@
 > current — superseded decisions are removed, not archived.
 
 Last updated: **2026-11-19** (Session 7: model envs, tokenizer audit, smoke tests,
-chunking of long texts, chunked baselines).
+chunking of long texts, chunked baselines, eval-memory fix, information analyses,
+paper draft).
 
 ---
 
@@ -33,10 +34,20 @@ the full rebuild order is in the README.
   5,671 texts split (§2b).
 - NB/LR baselines run on both the whole-text and the chunked corpus (§6).
 - **Transformer grid** (§9.1) implemented, both model envs built (mDeBERTa needs
-  transformers 4), tokenizer audit + smoke tests done (§9.2).
+  transformers 4), tokenizer audit + smoke tests done (§9.2). ByT5 eval-memory spill
+  fixed (§9.2). **mDeBERTa smoke run on the chunked corpus still to redo**: it crashed at
+  step 1,074/1,476 because another project's Blender render jobs (SynthCuneiform3D,
+  `cusynth` env) were using the GPU at the same time (§11). Check `nvidia-smi` is
+  free first.
+- **Information analyses done** (§10): mutual information among word levels and
+  class–project overlap.
+- **Paper draft** started (§11): `docs/ACL_article.tex` + `docs/NLP.bib` (gitignored,
+  local / Overleaf only). Intro, related work, methods, information results, and one
+  discussion paragraph written; grid results, rest of discussion, conclusion empty.
 - **Open:** the sweep/seed budget (`SWEEP_SCOPE`, `SEED_CELLS`).
 
-**Next:** fix the budget, run the grid (`MODEL_GRID_GUIDE.md`), then MI stats (§8).
+**Next:** redo the mDeBERTa chunked smoke run (`oracc_models_t4`), fix the budget, run
+the grid (`MODEL_GRID_GUIDE.md`), then fill Results/Discussion in the paper.
 
 Everything is loaded in code via `label_mapping.load_corpus()` +
 `add_normalized_labels()` (instant once the flat cache exists). Rebuild the materialized
@@ -473,6 +484,10 @@ cuneiform_classification_bias\
                label_figure.py     # 2x2 normalized-label figure
                baseline_clf.py     # NB/LR difficulty probe (§6)
                sensitivity_real_tokens.py  # real-token threshold sensitivity (§6b)
+               level_information.py   # MI among word levels + label information (§10)
+               project_overlap.py     # class-project dependence, project probes, I(P;W|Y) (§10)
+               chunking_figure.py     # paper figure: class shares before/after chunking (§2b)
+               word_levels_figure.py  # paper Table 1 image, cuneiform in Assurbanipal (§11)
     models/    config, data, modeling, tokenizer_audit, calibrate_chunk_cap, train, run_grid,
                score_length_bands, energy   # transformer grid (§9)
   data/                 # mostly gitignored; git-tracked: label_maps/*, dataset/{splits.csv,frozen/}
@@ -485,10 +500,13 @@ cuneiform_classification_bias\
   results/              # gitignored except sensitivity/
     baselines/    summary.csv, perclass/, chunked/   # NB/LR (§6)
     sensitivity/  real_tokens_*.csv, length_bands_*.csv  [TRACKED; ≥20 reference, §6b]
+    information/  level_pairs, label_information, project_* CSVs  [TRACKED; §10]
     models/       summary.csv, tokenizer_audit.csv, <cell>.json  # transformer grid
     figures/      label_figure_b0.5_r10_norm.png/pdf, labels_b0.5_r10_norm.png
   docs/                 # git-TRACKED: worklog.md, worklog_models.md, fable_suggestions_130726.md,
-                        #   oracc_parser_gaps.md, oracc_parser_report.md, (PDF)
+                        #   oracc_parser_gaps.md, oracc_parser_report.md, (PDF),
+                        #   figures/ (paper figures). NOT tracked: ACL_article.tex,
+                        #   NLP.bib (the paper draft; local + Overleaf, §11)
   oracc_data/           # gitignored; REGENERATE via scripts/download/download_data.py
 ```
 
@@ -697,3 +715,118 @@ normal (237 s). Watch its first grid run.
 (no OOM error) and runs 40–100× slower; an oversized batch looks like a hung run. NVIDIA
 Control Panel → "CUDA – Sysmem Fallback Policy" → "Prefer No Sysmem Fallback" turns
 that into a normal OOM.
+
+---
+
+## 10. Information analyses (2026-11-19) — paper §3.1.1–3.1.2
+
+Scripts: `scripts/analysis/level_information.py`, `scripts/analysis/project_overlap.py`
+(CPU, ~15 min; outputs in `results/information/`, not tracked). Frozen (unchunked)
+corpus. Plug-in entropies in bits; label quantities compared with 20 permutations
+(labels shuffled across texts; for I(P;W|Y), projects shuffled within classes) and
+reported as **excess** = observed − permutation mean (permutation sd ≤ 0.02 bits).
+
+**Alignment.** The levels align word by word within lines: 97.7% of lines (97.2% of
+words); the rest are mostly inline `{{ }}` glosses in transliteration. Positions where
+any level is a tag (X / UNK / mask) are excluded: 1.05M of 2.14M aligned positions,
+leaving 1.09M real word positions.
+
+**Level vs level** (`level_pairs.csv`; H(B|A) = what B says that A doesn't determine):
+- H(uni|tr) = 0.02 (unicode is derived from transliteration), but **H(tr|uni) = 1.03**:
+  the editor's choice among a sign's readings, about 1 bit per word.
+- **H(norm|tr) = 0.54** (the reconstruction), H(tr|norm) = 1.66 (spelling variation
+  that normalization removes).
+- H(lem|norm) = 0.05: the lemma is almost determined by the normalization.
+
+**Label information** (`label_information.csv`, excess bits per token; genre / period /
+provenance):
+```
+I(Y;tr)        1.133  0.712  0.769      I(Y;norm|tr)   0.112  0.111  0.109
+I(Y;lem)       0.918  0.500  0.548      I(Y;tr|norm)   0.043  0.074  0.079
+I(Y;norm)      1.202  0.749  0.798      I(Y;tr|uni)    0.019 -0.011  0.007
+I(Y;uni)       1.118  0.725  0.768      I(Y;norm|uni)  0.188  0.163  0.163
+                                        I(Y;norm|lem)  0.298  0.260  0.260
+```
+- Normalization carries the most label information per token; lemmatization the least.
+- **Normalization adds ~0.11 bits beyond transliteration in every task**: label
+  information introduced by the editor's reconstruction (RQ1).
+- Transliteration adds ~0 beyond unicode: sign-reading choices don't carry label signal.
+- Transliteration adds 0.07–0.08 beyond normalization for period/provenance (0.04 for
+  genre): spelling variation, erased by normalization, marks time and place.
+
+**Class–project dependence** (`project_label_dependence.csv`, `project_label_by_class.csv`):
+I(P;Y)/H(Y) with sub-projects = **0.76 genre, 0.84 provenance, 0.87 period** (umbrellas:
+0.51 / 0.65 / 0.83). Provenance: 7 of 29 cities come from a single project and 13 have
+≥ 90% of their texts from one project (Ugarit 98.5% `aemw-ugarit`); period: Parthian is
+single-project (`adsd-adart3`); genre: no class has ≥ 90% from one project.
+
+**Project identification** (`project_probe.csv`; LR, 77 projects with ≥ 20 texts, genre
+split, majority 0.172): accuracy / macro-F1 translit .665/.467, lemma .668/.451,
+norm .685/.473, **unicode .694/.509**. Within classes (`project_probe_within_class.csv`,
+pooled): genre .69–.71 vs majority .28; period .68–.70 vs .38; provenance .72–.74 vs .37;
+unicode highest, then normalization, in every task. So the editorial unit is highly
+identifiable from every level, even among texts with the same label.
+
+**I(P;W|Y)** (`project_information.csv`, excess bits per token; genre / provenance /
+period): translit .63 / .79 / .79; lemma .50 / .68 / .74; **norm .68 / .85 / .89**;
+unicode .65 / .81 / .83. Per token, normalization carries the most project information
+beyond the label (≈21–28% of H(P|Y)); the text-level probe favours unicode n-grams.
+
+---
+
+## 11. Paper draft + session notes (2026-11-19)
+
+**Files.** `docs/ACL_article.tex` (ACL LuaLaTeX template, review mode) and `docs/NLP.bib`
+are **gitignored**: they live locally and on Overleaf only (back them up there).
+Figures in `docs/figures/` are tracked:
+- `word_levels.pdf/.png` (Table 1: one phrase at the four levels, shown unmasked;
+  real line from `riao-ria2_Q005841`, Middle Assyrian royal inscription from Assur,
+  "king of the land of Assur, king of the four quarters"). Made by
+  `scripts/analysis/word_levels_figure.py --cuneiform-font <Assurbanipal.ttf>`. The
+  Assurbanipal font (Sylvie Vanséveren, Hethitologie Portal) is in the user's
+  Downloads folder, not in the repo; its terms ask for credit (in the caption).
+- `chunking_class_shift.pdf` (appendix figure; `scripts/analysis/chunking_figure.py`).
+For Overleaf: compiler LuaLaTeX; upload the `.tex`, `NLP.bib`, `figures/`, ACL style.
+
+**Writing conventions (user preferences).** One line per paragraph in the `.tex` (no
+hard wraps). Superseded text is commented out, not deleted (the 2023 introduction and
+the first abstract are kept as comments). The paper is framed for a general ACL /
+low-resource-NLP audience, not Assyriologists (introduction rewritten on that basis).
+
+**Structure.** 1 Introduction (annotation layers as input-side annotation artifacts;
+Akkadian as a controlled testbed; RQ1 information added by a layer, RQ2 language vs
+annotators, RQ3 tokenization × representation). 2 Related work (2023 paragraphs nearly
+verbatim + newer work + model-choice paragraph). 3 Materials and Methods: 3.1 ORACC,
+oracc-parser, word levels, corpus, labels, with 3.1.1 information among word levels
+and 3.1.2 class–project overlap; 3.2 experimental setup (splits, chunking, models,
+vocabulary extension, baselines, LR sweep + seeds, chunk/text scoring, length bands,
+energy). 4 Results: 4.1–4.2 information analyses written (Table 3 = label information
+as bits and % of H(Y)); grid results to come. 5 Discussion: one draft paragraph
+("Editorial fingerprints are not only in the interpretive layers"). 6 Conclusion,
+Limitations (notes only). Appendices: corpus details, threshold sensitivity, chunking,
+tokenizer statistics (TODO table), hyperparameters/environment.
+
+**Citations.** 21 entries added to `NLP.bib`, each checked against the ACL Anthology,
+arXiv, or the publisher (La Rosa et al. MRL 2026, mmBERT, ModernBERT, DeBERTaV3,
+CANINE, ByT5, EvaCun 2025, ByT5 lemmatization ALP 2025, CuneiML, Kapon et al. 2024,
+LogogramNLP, Gururangan 2018, Geva 2019, Rust 2021, Wang 2020, Strubell 2019,
+Dodge 2020, Cover & Thomas, ORACC). Anonymized for review: `Anonymous2026parser`
+(real citation in a comment in the bib) and `Anonymous2026survey` (the Deep Past
+survey, cited only as under review; its content must not be quoted). No text-based
+genre/period/provenience classification of cuneiform was found in 2024–2026; image-based
+work exists (CuneiML, Kapon et al.).
+
+**Interpreting bits** (written into §3.1.1): report label information also as a share
+of H(Y); 2^H = effective number of classes (genre H(Y) = 2.92 bits ≈ 7.6 classes; one
+normalized word (1.20 bits) → 3.3). Normalization's extra 0.11 bits/word = 3.5–4.7% of
+H(Y), ≈ 8% fewer remaining classes per word; per-word, not additive over a text.
+
+**mDeBERTa chunked smoke crash.** `CUDA error: unspecified launch failure` at step
+1,074/1,476 (loss 2.08 → 0.86, healthy until then). Cause: two `make_sign_crops.py`
+jobs from the SynthCuneiform3D project started Blender GPU renders at 14:52, the
+minute the run died. Not a code bug. Rerun when the GPU is free:
+`python scripts/models/train.py --model mdeberta --task period --level unseg_unicode
+--lr 2e-5 --epochs 1 --out-dir results/models/smoke_chunked` in `oracc_models_t4`.
+
+**Commits this session (master).** `184ff10` ByT5 eval-memory fix (not yet pushed when
+written); then the information analyses, figure script, figures and these notes.
