@@ -14,11 +14,12 @@ superseded by worklog §9.1), `data/dataset/frozen/DATA_CARD.md` (the dataset) a
 `data/dataset/chunked/CHUNK_CARD.md` (the chunking, worklog §2b). Env and implementation
 findings: worklog §9.2.
 
-> **Status (2026-11-19): envs built, smoke-tested, grid not yet run.** Both envs exist
-> (step 0); the tokenizer audit and one-epoch smoke runs of every model are done
-> (worklog §9.2). Long texts are now chunked (worklog §2b). The bookkeeping (chunked
-> loader, text-level aggregation, LR selection, seed aggregation, length bands) is tested
-> offline. **Open:** the sweep/seed budget (`SWEEP_SCOPE`, `SEED_CELLS`).
+> **Status (2026-11-27): ready to run; grid not yet run.** Corpus refrozen (ctij added,
+> NFC, cross-project duplicates removed; worklog §2c). Pre-grid audit done (worklog §9.3):
+> data checks, tokenizer fixes, one-epoch smoke runs of all five models on the chunked
+> corpus, a multi-epoch checkpoint/early-stopping/best-reload test, and a dry run of
+> `run_grid.py`. **Budget fixed: option B** (`SWEEP_SCOPE="per_level"`, 3 seeds on every
+> cell): 220 runs, ~5.6 GPU-days at 7 epochs.
 
 ## The data
 
@@ -28,7 +29,7 @@ derived from the frozen corpus `data/dataset/frozen/corpus_frozen.parquet` by
 line boundaries into near-equal chunks, so nothing is truncated by the models (≤0.4% of
 chunks exceed any model's limit). Each chunk is one unit with its parent's labels and
 **frozen per-task 80/10/10 split**, so all chunks of a text are in the same split.
-16,571 texts → 30,712 units; 5,671 texts split. Details and per-class distributions:
+16,316 texts → 29,838 units; 5,603 texts split. Details and per-class distributions:
 `CHUNK_CARD.md` and worklog §2b.
 
 Every run is scored twice: per **chunk**, and per **text** (the chunk class
@@ -116,10 +117,19 @@ Confirm it prints `device=cuda`, a GPU energy figure, and writes the JSON + both
 prediction CSVs. Run ByT5 on `unseg_unicode` (the longest inputs) to check memory.
 
 **3. Budget, then run the grid.** `--plan` counts the runs (no training). With the
-defaults (`SWEEP_SCOPE="per_cell"`, 3 LRs, 3 seeds on every cell) the full grid is
-**300 runs**: 180 sweep + 120 extra-seed runs. Multiply by the smoke-test wall-clock
-(× ~`EPOCHS`) before committing; the cheaper switches are `SWEEP_SCOPE="per_level"`
-(sweep on `SWEEP_TASK` only) and `SEED_CELLS` (extra seeds on headline cells only).
+chosen config (`SWEEP_SCOPE="per_level"` on genre, 3 LRs, 3 seeds on every cell) the full
+grid is **220 runs**: 60 sweep + 160 seed runs (the seed-42 run of provenance/period at
+the genre-selected LR, plus seeds 43/44 everywhere). Measured cost ≈ 1,560 s per epoch
+summed over the five models (ByT5 71%), i.e. ~5.6 days at 7 epochs (worklog §9.3).
+`SEED_CELLS = []` first gives the 100-run "1 seed per cell" grid (~2.5 days); setting it
+back to `None` then adds the extra seeds (finished runs are skipped). The per-cell sweep
+(`SWEEP_SCOPE="per_cell"`) would be 300 runs.
+
+**Before a multi-day run:** check `nvidia-smi` is free (no SynthCuneiform3D Blender
+jobs: the energy counter measures the whole GPU, and a concurrent job crashed a run
+before); pause Windows Update and disable sleep, so the machine does not reboot or
+suspend mid-grid; NVIDIA Control Panel → "CUDA – Sysmem Fallback Policy" → "Prefer No
+Sysmem Fallback" (worklog §9.2), so an oversized batch fails fast instead of crawling.
 ```bash
 python scripts/models/run_grid.py --plan
 python scripts/models/run_grid.py --models mmbert camelbert           # oracc_models

@@ -360,9 +360,72 @@ def real_token_counts(census: pd.DataFrame, break_t: float = CHOSEN_BREAK_T,
     return pd.Series(eff.values, index=census["id"].values, name="real_tokens")
 
 
+# --- Unicode normalization + duplicates (decided 2026-11-27, worklog §2c) -------------
+# NFC: ORACC mixes precomposed and combining diacritics (two byte-different but identical
+# "qīpu"); NFC makes identical words identical bytes for every model.
+NFC_LEVELS = ("transliteration", "lemmatization", "normalization")
+# Duplicates: the same tablet is edited in more than one ORACC project (RINAP 5 vs 5p1,
+# RIBo vs RINAP, ...), and some distinct ids carry identical text. Copies in different
+# splits leak test texts into training, so the corpus keeps ONE row per group, where a
+# group links rows sharing a tablet id (P/Q/X number) OR an identical string at any of
+# DEDUP_LEVELS (transitively).
+DEDUP_LEVELS = NFC_LEVELS
+
+
+def nfc(s):
+    import unicodedata
+    return unicodedata.normalize("NFC", s) if isinstance(s, str) else s
+
+
+def duplicate_groups(df: pd.DataFrame, real: pd.Series) -> pd.DataFrame:
+    """Rows of `df` that belong to a duplicate group, with the one kept per group.
+
+    Kept = most real tokens, then most total tokens, then the alphabetically first id.
+    Returns columns id, project, text_id, real_tokens, kept (bool), kept_id, reason
+    ("same tablet" if any other group member shares the text_id, else "identical text").
+    """
+    n = len(df)
+    parent = list(range(n))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for key in [df["text_id"].astype(str)] + [df[c] for c in DEDUP_LEVELS]:
+        first: dict = {}
+        for i, k in enumerate(key.tolist()):
+            if not isinstance(k, str) or not k.strip():
+                continue
+            if k in first:
+                ra, rb = find(first[k]), find(i)
+                if ra != rb:
+                    parent[rb] = ra
+            else:
+                first[k] = i
+    out = pd.DataFrame({
+        "id": df["id"].values, "project": df["project"].values,
+        "text_id": df["text_id"].astype(str).values,
+        "real_tokens": df["id"].map(real).fillna(0).astype(int).values,
+        "total_tokens": df["total_tokens"].values if "total_tokens" in df else 0,
+        "group": [find(i) for i in range(n)],
+    })
+    out = out[out.groupby("group")["id"].transform("size") > 1]
+    out = out.sort_values(["group", "real_tokens", "total_tokens", "id"],
+                          ascending=[True, False, False, True])
+    out["kept"] = ~out["group"].duplicated()
+    out["kept_id"] = out.groupby("group")["id"].transform("first")
+    shared_tablet = out.groupby(["group", "text_id"])["id"].transform("size") > 1
+    out["reason"] = shared_tablet.map({True: "same tablet", False: "identical text"})
+    return out.drop(columns=["group", "total_tokens"]).reset_index(drop=True)
+
+
 def load_corpus(break_t: float = CHOSEN_BREAK_T,
                 min_real_tokens: int = CHOSEN_MIN_REAL_TOKENS,
-                level: str = "norm") -> pd.DataFrame:
+                level: str = "norm", dedupe: bool = True) -> pd.DataFrame:
+    """The corpus at (break_t, min_real_tokens): NFC-normalized word levels, and (by
+    default) one row per duplicate group (`duplicate_groups`)."""
     cache = DATA / "flat_cache" / f"flat_break{break_t:.1f}.parquet"
     if not cache.exists():
         sys.exit(f"Flat cache not found: {cache}. Run build_dataset.py at break_t={break_t}.")
@@ -371,7 +434,33 @@ def load_corpus(break_t: float = CHOSEN_BREAK_T,
     flat = pd.read_parquet(cache).copy()
     flat["id"] = flat["id"].astype(str).str.replace("/", "-", regex=False)
     flat["project"] = flat["project"].astype(str).str.replace("/", "-", regex=False)
-    return flat[flat["id"].isin(keep)].reset_index(drop=True)
+    corp = flat[flat["id"].isin(keep)].reset_index(drop=True)
+    for c in NFC_LEVELS:
+        corp[c] = corp[c].map(nfc)
+    if dedupe:
+        corp = _dedupe_nested(corp, real_token_counts(census, break_t, level))
+    return corp
+
+
+def _dedupe_nested(corp: pd.DataFrame, real: pd.Series) -> pd.DataFrame:
+    """Drop duplicates so that the >= CHOSEN_MIN_REAL_TOKENS part of the corpus is the
+    same at every lower threshold (the sensitivity analysis relies on it): groups are
+    formed among texts with >= CHOSEN tokens first; shorter texts (present only when
+    min_real_tokens < CHOSEN) are then dropped if they duplicate a kept text, and
+    deduplicated among themselves otherwise. Without this, a short text can link two
+    groups transitively and change which long copy is kept (1 text at N=5)."""
+    r = corp["id"].map(real).fillna(0)
+    hi, lo = corp[r >= CHOSEN_MIN_REAL_TOKENS], corp[r < CHOSEN_MIN_REAL_TOKENS]
+    dup = duplicate_groups(hi, real)
+    hi = hi[~hi["id"].isin(dup.loc[~dup["kept"], "id"])]
+    if lo.empty:
+        return hi.reset_index(drop=True)
+    both = pd.concat([hi, lo], ignore_index=True)
+    g = duplicate_groups(both, real)
+    hi_ids = set(hi["id"])
+    g["has_hi"] = g["id"].isin(hi_ids).groupby(g["kept_id"]).transform("any")
+    drop = g.loc[~g["id"].isin(hi_ids) & (g["has_hi"] | ~g["kept"]), "id"]
+    return both[~both["id"].isin(drop)].reset_index(drop=True)
 
 
 # back-compat alias

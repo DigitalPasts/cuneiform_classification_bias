@@ -1,7 +1,7 @@
 # Frozen dataset — corpus_frozen
 
-**16,571 texts.** Frozen corpus for the cuneiform editorial-bias study.
-Corpus filter: `break_t=0.5`, **≥10 real normalization tokens** (see the main worklog §2). Built with oracc-parser 0.1.6 (Zenodo record 24336925). Labels merged per `scripts/corpus/label_mapping.py` (§3); splits are the frozen per-task stratified 80/10/10 (seed 42, §4).
+**16,316 texts.** Frozen corpus for the cuneiform editorial-bias study.
+Corpus filter: `break_t=0.5`, **≥10 real normalization tokens** (see the main worklog §2). Built with oracc-parser 0.1.7 (Zenodo record 24462772). Labels merged per `scripts/corpus/label_mapping.py` (§3); splits are the frozen per-task stratified 80/10/10 (seed 42, §4). Word levels are Unicode-NFC; duplicates (one tablet in several projects, or identical text) are reduced to one row each, listed in `duplicates.csv` (§2c).
 
 ## Load it
 ```python
@@ -18,9 +18,9 @@ df = pd.read_parquet('data/dataset/frozen/corpus_frozen.parquet')
 - `split_genre`, `split_provenance`, `split_period` — `train`/`val`/`test`, or `""` if the text is excluded from that task.
 
 ## Tasks (train on TRAIN, model-select on VAL, report on TEST)
-- **genre** — 16,378 texts, 11 classes (train 13,102 / val 1,638 / test 1,638). Classes: Legal 4078, Administrative 3956, Letter 3503, Royal Inscription 1839, Astronomical 1235, Scholarly 941, Ritual/Incantation 321, Literary 212, Laws 101, Lexical 101, Treaty 91
-- **provenance** — 14,172 texts, 29 classes (train 11,337 / val 1,417 / test 1,418). Classes: Nineveh 4795, Uruk 2549, Assur 1979, Babylon 1016, Nimrud 978, Ugarit 680, Sippar 403, Dur-Katlimmu 377, Borsippa 271, Ur 155, Huzirina 104, Tell Rimah 99, Guzana 74, Byblos 72, Kār-Tukultī-Ninurta 69, Tell Chuera 65, Šibaniba 59, Ma'allanate 50, Nippur 48, Larsa 47, Balāwāt 45, Dur-Sharrukin 45, Marqasu 41, Kutha 36, Susa 24, Tell Billa 24, Tell 'Ali 24, Kish 23, Persepolis 20
-- **period** — 15,990 texts, 9 classes (train 12,792 / val 1,599 / test 1,599). Classes: Neo-Assyrian 7346, Neo-Babylonian 2635, Middle Assyrian 2127, Hellenistic 1254, Middle Babylonian 995, Achaemenid 901, Old Babylonian 561, Parthian 110, Old Assyrian 61
+- **genre** — 16,131 texts, 11 classes (train 12,904 / val 1,613 / test 1,614). Classes: Legal 4192, Administrative 3946, Letter 3499, Royal Inscription 1587, Astronomical 1234, Scholarly 885, Ritual/Incantation 310, Literary 204, Lexical 100, Treaty 90, Laws 84
+- **provenance** — 13,915 texts, 28 classes (train 11,132 / val 1,391 / test 1,392). Classes: Nineveh 4704, Uruk 2522, Assur 1907, Babylon 978, Nimrud 963, Ugarit 677, Sippar 411, Dur-Katlimmu 378, Borsippa 268, Nippur 119, Ur 106, Tell Rimah 99, Huzirina 83, Guzana 75, Byblos 72, Kār-Tukultī-Ninurta 69, Tell Chuera 65, Šibaniba 59, Ma'allanate 50, Larsa 46, Balāwāt 45, Dur-Sharrukin 45, Marqasu 41, Kutha 36, Susa 26, Tell Billa 24, Tell 'Ali 24, Kish 23
+- **period** — 15,743 texts, 9 classes (train 12,594 / val 1,574 / test 1,575). Classes: Neo-Assyrian 7068, Neo-Babylonian 2642, Middle Assyrian 2068, Hellenistic 1246, Achaemenid 999, Middle Babylonian 994, Old Babylonian 556, Parthian 110, Old Assyrian 60
 
 ## Regenerate
 `PYTHONUTF8=1 python scripts/corpus/freeze_dataset.py` (needs the flat cache and splits; a plain clone already has this frozen file, so regeneration is only for when the corpus/label rules change).

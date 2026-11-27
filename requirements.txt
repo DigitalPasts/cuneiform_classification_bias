@@ -1,6 +1,6 @@
 # Core data handling & analysis (needed now, for dataset build + validation + stats)
 # NOTE: oracc-parser requires Python >=3.10; use the conda env `oracc_bias` (3.12).
-oracc-parser>=0.1.6    # downloads + parses ORACC texts (the study's data source); 0.1.6 = Zenodo 24336925
+oracc-parser>=0.1.7    # downloads + parses ORACC texts (the study's data source); corpus = Zenodo record 24462772 (pinned in scripts/download/project_slugs.json)
 pandas>=2.0
 numpy>=1.24
 scipy>=1.10

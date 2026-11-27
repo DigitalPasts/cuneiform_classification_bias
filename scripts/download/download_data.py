@@ -7,9 +7,11 @@ downloaded copy. It:
   2. extract_project_csvs()  -> lazily downloads each project's per-word CSVs
                                 (by umbrella zip) -> oracc_data/oracc_csvs/<slug>/
 
-The canonical project list (138 slugs, 31 umbrella zips) is pinned in
-``scripts/project_slugs.json`` so re-downloads reproduce exactly the same corpus.
-If that file is absent, it falls back to every catalogue fetch_data() provides.
+The canonical project list (140 slugs, 32 umbrella zips) AND the Zenodo record
+(dataset version) are pinned in ``scripts/download/project_slugs.json`` so
+re-downloads reproduce exactly the same corpus. Pinning the record matters since
+oracc-parser 0.1.7, which otherwise downloads the NEWEST dataset version. If the
+file is absent, it falls back to every catalogue fetch_data() provides.
 
 Run from the repo root with the `oracc_bias` conda env (Python 3.12):
 
@@ -41,6 +43,18 @@ def pinned_slugs() -> list[str] | None:
         data = json.loads(SLUGS_JSON.read_text(encoding="utf-8"))
         return sorted(data.get("slugs", []))
     return None
+
+
+def pinned_record() -> str | None:
+    """Zenodo record id of the dataset version the corpus was built from."""
+    if SLUGS_JSON.exists():
+        return json.loads(SLUGS_JSON.read_text(encoding="utf-8")).get("zenodo_record")
+    return None
+
+
+# Pin the dataset version before any download call (oracc-parser >= 0.1.7 reads this).
+if pinned_record():
+    settings.ZENODO_RECORD_URL = f"https://zenodo.org/records/{pinned_record()}"
 
 
 def present_report() -> None:

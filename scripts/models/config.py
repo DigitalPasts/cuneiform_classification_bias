@@ -83,7 +83,7 @@ SEEDS = [42, 43, 44]       # SEEDS[0] is the sweep seed; the others run at the s
 #                 tuned on its own, as La Rosa et al. recommend; len(lrs)× the runs)
 #   "per_level" - sweep (model, level) on SWEEP_TASK only, reuse that LR for the other
 #                 tasks (cheaper: the sweep costs len(lrs)× on one task instead of three)
-SWEEP_SCOPE = "per_cell"
+SWEEP_SCOPE = "per_level"  # chosen 2026-11-27 (budget option B: 220 runs, ~7 days at 7 epochs)
 SWEEP_TASK = "genre"       # used only when SWEEP_SCOPE == "per_level"
 # Run the extra seeds (SEEDS[1:]) on every cell, or only on cells listed here
 # (as (model, task, level) tuples). None = every cell.

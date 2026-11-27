@@ -108,6 +108,9 @@ def maybe_extend_vocab(model_key: str, model, tokenizer, train_texts: list[str])
     embeddings start at the mean of the pretrained vocabulary's embeddings.
     Returns the number of tokens added. No-op for char/byte families or when disabled.
 
+    Also adds the single characters the tokenizer maps to UNK, and strips the space
+    before each added word (`lstrip`); both in `extend_tokenizer`, measured 2026-11-27.
+
     Two details matter (both measured, worklog §9.2):
       - `single_word=True`: by default an added token also matches INSIDE longer words
         (an added "ša" would cut "šarru" into "ša"+"rru"), which mangled mDeBERTa's
@@ -117,6 +120,20 @@ def maybe_extend_vocab(model_key: str, model, tokenizer, train_texts: list[str])
         `resize_token_embeddings` shrinks instead of mean-initialising them."""
     if not C.EXTEND_VOCAB or C.MODELS[model_key]["family"] != "subword":
         return 0
+    old_len = len(tokenizer)
+    if not extend_tokenizer(tokenizer, train_texts):
+        return 0
+    model.resize_token_embeddings(len(tokenizer))
+    emb = model.get_input_embeddings().weight
+    with torch.no_grad():
+        emb[old_len:len(tokenizer)] = emb[:old_len].mean(0, keepdim=True)
+    return len(tokenizer) - old_len
+
+
+def extend_tokenizer(tokenizer, train_texts: list[str]) -> int:
+    """The tokenizer half of `maybe_extend_vocab` (also used by calibrate_chunk_cap.py,
+    so the chunk cap is measured on exactly the trained tokenization). Adds the
+    extension tokens to `tokenizer` in place; returns how many were added."""
     from transformers import AddedToken
     cnt: Counter[str] = Counter()
     for t in train_texts:
@@ -134,11 +151,27 @@ def maybe_extend_vocab(model_key: str, model, tokenizer, train_texts: list[str])
             new.append(tok)
             if len(new) >= C.MAX_NEW_TOKENS:
                 break
+    # Characters the tokenizer cannot represent at all (WordPiece/CAMeLBERT: ṣ, ḫ, ŋ,
+    # subscript digits, ⸢⸣ ...) turn every rare word that contains one into a single
+    # [UNK]. Adding them as plain (not single_word) tokens splits such words around the
+    # character instead (CAMeLBERT transliteration UNK 5.3% -> 0.4%, worklog §9.2).
+    # (Next to nothing for mmBERT, which has byte fallback, or mDeBERTa.)
+    # Tested word-initially AND word-internally ("a"+ch): WordPiece may know "ē" but not
+    # "##ē", which still turns "nēpešu" into one [UNK].
+    chars = sorted({ch for t in train_texts for ch in t if not ch.isspace()})
+    unk = tokenizer.unk_token
+    unk_chars = [ch for ch in chars if unk is not None
+                 and (unk in tokenizer.tokenize(ch) or unk in tokenizer.tokenize("a" + ch))]
+    # A one-character WORD (Akkadian "ē") must not also be added as a single_word token:
+    # that version would win and never match inside "nēpešu". The plain character token
+    # covers the standalone word too.
+    new = [w for w in new if w not in set(unk_chars)]
+    old_len = len(tokenizer)
+    # lstrip: the added word absorbs the space before it. Without it, SentencePiece
+    # (mDeBERTa) emits a lone "▁" piece before every added word: unicode 1.78 -> 1.00
+    # tokens per sign, no information lost (each added token is a whole word).
     if new:
-        old_len = len(tokenizer)
-        tokenizer.add_tokens([AddedToken(w, single_word=True) for w in new])
-        model.resize_token_embeddings(len(tokenizer))
-        emb = model.get_input_embeddings().weight
-        with torch.no_grad():
-            emb[old_len:len(tokenizer)] = emb[:old_len].mean(0, keepdim=True)
-    return len(new)
+        tokenizer.add_tokens([AddedToken(w, single_word=True, lstrip=True) for w in new])
+    if unk_chars:
+        tokenizer.add_tokens([AddedToken(ch) for ch in unk_chars])
+    return len(tokenizer) - old_len

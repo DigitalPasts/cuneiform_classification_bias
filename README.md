@@ -14,12 +14,12 @@ To run the transformer grid, see `MODEL_GRID_GUIDE.md`.
 ## Setup (data pipeline)
 
 Use the conda env `oracc_bias` (Python 3.12). `oracc-parser` needs Python >=3.10, and the
-corpus is built with **oracc-parser 0.1.6** (Zenodo record 24336925):
+corpus is built with **oracc-parser 0.1.7** (Zenodo record 24462772, pinned in `scripts/download/project_slugs.json`):
 
 ```bash
 conda create -n oracc_bias python=3.12 -y
 conda activate oracc_bias
-pip install "oracc-parser==0.1.6" pandas numpy scipy scikit-learn tqdm matplotlib pyarrow
+pip install "oracc-parser==0.1.7" pandas numpy scipy scikit-learn tqdm matplotlib pyarrow
 ```
 
 (`requirements.txt` also lists the modeling stack; the grid uses its own env, see
@@ -30,12 +30,13 @@ pip install "oracc-parser==0.1.6" pandas numpy scipy scikit-learn tqdm matplotli
 The ORACC data (`oracc_data/`, gitignored) is not committed. From the repo root:
 
 ```bash
-python scripts/download/download_data.py           # 139 projects from Zenodo (~3-40 min)
+python scripts/download/download_data.py           # 140 projects from Zenodo (~3-40 min)
 python scripts/census/validate_data.py --fresh     # per-text coverage census
 python scripts/corpus/build_dataset.py -b 0.5 -r 10   # parse (~12 min) + corpus CSV + figure
 python scripts/corpus/unicode_masked.py            # mask/X-aligned unicode level
 python scripts/corpus/make_splits.py               # per-task stratified 80/10/10 (seed 42)
-python scripts/corpus/freeze_dataset.py            # -> data/dataset/frozen/
+python scripts/corpus/freeze_dataset.py            # -> data/dataset/frozen/ (NFC + dedup, §2c)
+python scripts/corpus/chunk_corpus.py              # -> data/dataset/chunked/ (what the models train on)
 ```
 
 Then the NB/LR baselines (`scripts/analysis/baseline_clf.py`) and the real-token

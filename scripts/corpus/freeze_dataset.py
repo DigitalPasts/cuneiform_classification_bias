@@ -62,7 +62,7 @@ def build() -> pd.DataFrame:
     splits = pd.read_csv(SPLITS_CSV, dtype=str, keep_default_na=False)
 
     df = corp.merge(uni, on="id", how="left").merge(splits, on="id", how="left")
-    df["unicode_masked"] = df["unicode_masked"].fillna("")
+    df["unicode_masked"] = df["unicode_masked"].fillna("").map(lm.nfc)
     for c in [f"split_{t}" for t in TASKS]:
         df[c] = df[c].fillna("")
     # real tokens per text (the corpus-filter quantity), for per-length-band scoring
@@ -80,8 +80,11 @@ def _oracc_version() -> str:
 
 
 def _zenodo_record() -> str:
-    import oracc_parser.settings as settings
-    return settings.zenodo_url().rstrip("/").split("/")[-1]
+    """The pinned dataset version (oracc-parser >= 0.1.7 defaults to the newest one,
+    so its settings no longer name the version the corpus was built from)."""
+    import json
+    slugs = REPO_ROOT / "scripts" / "download" / "project_slugs.json"
+    return json.loads(slugs.read_text(encoding="utf-8")).get("zenodo_record", "?")
 
 
 def data_card(df: pd.DataFrame) -> str:
@@ -93,7 +96,9 @@ def data_card(df: pd.DataFrame) -> str:
         f"**≥{lm.CHOSEN_MIN_REAL_TOKENS} real normalization tokens** (see the main "
         "worklog §2). Built with oracc-parser "
         f"{_oracc_version()} (Zenodo record {_zenodo_record()}). Labels merged per `scripts/corpus/label_mapping.py` (§3); splits "
-        "are the frozen per-task stratified 80/10/10 (seed 42, §4).",
+        "are the frozen per-task stratified 80/10/10 (seed 42, §4). Word levels are "
+        "Unicode-NFC; duplicates (one tablet in several projects, or identical text) are "
+        "reduced to one row each, listed in `duplicates.csv` (§2c).",
         "",
         "## Load it",
         "```python",
@@ -142,6 +147,13 @@ def main() -> None:
     df = build()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     df.to_parquet(OUT_DIR / "corpus_frozen.parquet", index=False)
+    # duplicate groups removed by label_mapping.load_corpus (worklog §2c)
+    census = pd.read_csv(lm.CENSUS_CSV)
+    dup = lm.duplicate_groups(lm.load_corpus(dedupe=False), lm.real_token_counts(census))
+    dup.to_csv(OUT_DIR / "duplicates.csv", index=False, encoding="utf-8")
+    dropped = dup[~dup["kept"]]
+    print(f"Duplicates: {dup['kept'].sum()} groups, {len(dropped)} rows dropped "
+          f"({dropped['reason'].value_counts().to_dict()}) -> duplicates.csv")
     (OUT_DIR / "DATA_CARD.md").write_text(data_card(df), encoding="utf-8")
 
     print(f"Froze {len(df):,} texts -> {OUT_DIR}")

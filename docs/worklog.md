@@ -7,47 +7,46 @@
 > numbers for the paper's Methods / Dataset sections. Kept pruned to what's
 > current — superseded decisions are removed, not archived.
 
-Last updated: **2026-11-19** (Session 7: model envs, tokenizer audit, smoke tests,
-chunking of long texts, chunked baselines, eval-memory fix, information analyses,
-paper draft).
+Last updated: **2026-11-27** (Session 8: ctij added with oracc-parser 0.1.7, Unicode NFC,
+cross-project duplicates removed, pre-grid data/tokenizer audit + tokenizer fixes, all
+smoke runs, grid budget fixed; baselines + information analyses rerun).
 
 ---
 
 ## 0. RESUME HERE (for a new session)
 
 Local repo: `C:\Users\aromach\Documents\GitHub\cuneiform_classification_bias`. The ORACC
-data is **not** committed — regenerate it from Zenodo (`scripts/download/download_data.py`);
-the full rebuild order is in the README.
+data is **not** committed — regenerate it from Zenodo (`scripts/download/download_data.py`,
+record pinned in `scripts/download/project_slugs.json`); the full rebuild order is in the
+README.
 
-- **Env:** `conda activate oracc_bias` (Python 3.12; **`oracc-parser` 0.1.6** from PyPI,
-  byte-identical to the upstream repo at `e37ff59`; + pandas, scikit-learn, pyarrow,
-  matplotlib, tabulate). Interpreter: `C:/Users/aromach/anaconda3/envs/oracc_bias/python.exe`.
-  The transformer grid uses its own env (`MODEL_GRID_GUIDE.md`).
-- Run scripts with `PYTHONUTF8=1` on Windows (cuneiform in stdout). 0.1.6 removed the
-  package's emoji prints, so this is no longer strictly required for oracc-parser itself.
+- **Env:** `conda activate oracc_bias` (Python 3.12; **`oracc-parser` 0.1.7** from PyPI;
+  + pandas, scikit-learn, pyarrow, matplotlib, tabulate). Interpreter:
+  `C:/Users/aromach/anaconda3/envs/oracc_bias/python.exe`. The transformer grid uses its
+  own envs (`MODEL_GRID_GUIDE.md`; mDeBERTa in `oracc_models_t4`).
+- Run scripts with `PYTHONUTF8=1` on Windows (cuneiform in stdout).
 
 **State.**
-- Corpus rebuilt with oracc-parser 0.1.6 (§2); threshold **lowered to ≥10 real norm
-  tokens → 16,571 texts** after the sensitivity check (§6b).
-- Labels merged (§3); per-task **splits frozen** (§4); **corpus FROZEN** (§9).
-- **Long texts chunked** at line boundaries into ≤100-word units: **30,712 units**,
-  5,671 texts split (§2b).
-- NB/LR baselines run on both the whole-text and the chunked corpus (§6).
-- **Transformer grid** (§9.1) implemented, both model envs built (mDeBERTa needs
-  transformers 4), tokenizer audit + smoke tests done (§9.2). ByT5 eval-memory spill
-  fixed (§9.2). **mDeBERTa smoke run on the chunked corpus still to redo**: it crashed at
-  step 1,074/1,476 because another project's Blender render jobs (SynthCuneiform3D,
-  `cusynth` env) were using the GPU at the same time (§11). Check `nvidia-smi` is
-  free first.
-- **Information analyses done** (§10): mutual information among word levels and
-  class–project overlap.
-- **Paper draft** started (§11): `docs/ACL_article.tex` + `docs/NLP.bib` (gitignored,
-  local / Overleaf only). Intro, related work, methods, information results, and one
-  discussion paragraph written; grid results, rest of discussion, conclusion empty.
-- **Open:** the sweep/seed budget (`SWEEP_SCOPE`, `SEED_CELLS`).
+- Corpus: 140 projects (ctij added, §2c), ≥10 real norm tokens, NFC, **duplicates
+  removed → 16,316 texts** (§2, §2c); labels merged (§3); per-task splits + corpus
+  **FROZEN** (§4, §9); chunked into **29,838 units** (§2b).
+- Everything CPU-side **rerun on this corpus 2026-11-27**: NB/LR baselines (§6),
+  sensitivity (§6b c), information analyses (§10), chunk-cap calibration (§2b),
+  tokenizer audit, figures. All numbers in this worklog are the current corpus's unless
+  marked as pre-dedup / 16,571 texts.
+- **Pre-grid audit done** (§9.3): data checks pass; tokenizer fixes (mDeBERTa `lstrip`,
+  CAMeLBERT unknown characters); all five models smoke-tested on the chunked corpus;
+  multi-epoch save/early-stop/best-reload, `run_grid` orchestration (dry run) and
+  GPU memory across consecutive runs tested.
+- **Grid budget fixed: option B** (§9.3): LR per model × level on genre, 3 seeds on every
+  cell, 220 runs, ~5.6 GPU-days at 7 epochs.
+- **Paper draft** (§11): `docs/ACL_article.tex` + `docs/NLP.bib` (gitignored, local /
+  Overleaf only). Corpus numbers updated to this corpus 2026-11-27 (old lines kept as
+  `% [superseded 2026-11-27 …]` comments) — **re-upload the `.tex` and
+  `figures/chunking_class_shift.pdf` to Overleaf.**
 
-**Next:** redo the mDeBERTa chunked smoke run (`oracc_models_t4`), fix the budget, run
-the grid (`MODEL_GRID_GUIDE.md`), then fill Results/Discussion in the paper.
+**Next:** run the grid (`MODEL_GRID_GUIDE.md`; check `nvidia-smi` is free first: the
+SynthCuneiform3D Blender jobs share the card), then fill Results/Discussion in the paper.
 
 Everything is loaded in code via `label_mapping.load_corpus()` +
 `add_normalized_labels()` (instant once the flat cache exists). Rebuild the materialized
@@ -80,41 +79,44 @@ reasoning, model lineup, statistics plan and calendar are in
 
 ## 2. Corpus definition — DECIDED
 
-**Data.** oracc-parser 0.1.6, Zenodo record **24336925** (2026-11-18): **139 projects,
-43,512 per-text word CSVs** (31 umbrella zips). vs the previous record (20625379): adds
-`atae/saab0509` (142 texts; it was dropped by a trailing slash in the package metadata)
-and drops the empty `balt/P365637.csv`; every other word CSV is unchanged.
+**Data.** oracc-parser **0.1.7**, Zenodo record **24462772** (2026-11-23): **140 projects,
+43,654 per-text word CSVs** (32 umbrella zips). vs record 24336925 (0.1.6, 2026-11-18):
+adds `ctij` (142 texts, §2c); every other word CSV is unchanged. (24336925 itself vs
+20625379 added `atae/saab0509`, 142 texts dropped by a trailing slash in the package
+metadata, and dropped the empty `balt/P365637.csv`.)
 `scripts/download/download_data.py [--check]` regenerates + verifies them against the
-pinned list `scripts/download/project_slugs.json`. The on-disk CSVs are already
-`oracc-parser` output (schema = `record_to_word_dataframe`); no re-parsing of raw ORACC
-JSON is needed.
+pinned list and record in `scripts/download/project_slugs.json`. The on-disk CSVs are
+already `oracc-parser` output (schema = `record_to_word_dataframe`); no re-parsing of
+raw ORACC JSON is needed.
 
 **Census** (`scripts/census/validate_data.py` → `data/census/data_validation_per_text.csv`):
 one row per text with per-break-threshold coverage `nm_cov_{t}/lm_cov_{t}/tl_cov_{t}`
 at `t = 0.1…1.0`. Numbers & proper nouns are masked (counted present), matching the
-experiments. Parsed corpus = **43,512 texts**.
+experiments. Parsed corpus = **43,654 texts**.
 
 **Sparsity — a headline dataset fact (paper material):** median normalization
-coverage is **0.000 at every break threshold**; mean only ~0.27–0.36. More than half
+coverage is **0.000 at every break threshold**; mean only ~0.25–0.34. More than half
 of all texts (even ≥10 tokens) carry essentially no normalization. The annotation
 layer is sparse.
 
 **Corpus filter (DECIDED, revised 2026-11-18):** keep texts with **≥ 10 REAL norm tokens
-at `break_t=0.5`** → **16,571 texts**. A *real* token = present-and-unbroken norm token
+at `break_t=0.5`** → **16,705 texts**, **16,316 after removing duplicates** (§2c). A
+*real* token = present-and-unbroken norm token
 (non-`X`, non-`UNK`; masked numbers/PNs count present) = `coverage(break_t) ×
 total_tokens`. `break_t=0.5` is the *definition of a real token* — a token counts only
 if ≤50% of its signs survive. An absolute count gives a clean guarantee (every text has
 ≥10 usable tokens) with no coverage-ratio knob.
 
-Sweep (real tokens ≥ N, no coverage cutoff; census on the 0.1.6 data):
+Sweep (real tokens ≥ N, no coverage cutoff; census on the 0.1.7 data, before
+deduplication):
 ```
    N   break_t=0.5   break_t=1.0
-   5     18,092        18,797
-  10     16,571        17,553
-  15     14,966        16,214
-  20     13,463        14,800
-  25     12,080        13,399
-  30     10,853        12,201
+   5     18,230        18,935
+  10     16,705        17,687
+  15     15,090        16,342
+  20     13,580        14,919
+  25     12,182        13,503
+  30     10,936        12,291
 ```
 
 **Why 10 (was 20).** The threshold was 20 through Session 5 (chosen from the sweep as a
@@ -127,7 +129,7 @@ the threshold was lowered to 10, which captures most of that gain. The ≥20 cor
 
 **Builder** (`scripts/corpus/build_dataset.py`, flags `-b break_t -r min_real_tokens`,
 default `-r 10`; `-c/-m` is a legacy coverage-mode path kept only for exploration).
-`break_t` changes the parse, so each break level is parsed once (~12 min for all 139
+`break_t` changes the parse, so each break level is parsed once (~12 min for all 140
 projects on this machine) into `data/flat_cache/flat_break{t}.parquet`; the real-token
 filter is then an instant row-select. Writes `data/dataset/dataset_{tag}.csv` (metadata +
 `umbrella` column + the four level strings) and `results/figures/labels_{tag}.png`.
@@ -137,7 +139,8 @@ filter is then an instant row-select. Writes `data/dataset/dataset_{tag}.csv` (m
 ## 2b. Chunking long texts — DECIDED 2026-11-19 (`scripts/corpus/chunk_corpus.py`)
 
 **Why.** Every model has a fixed input limit: 512 subword tokens, 2,048 CANINE codepoints,
-ByT5 bytes. The tokenizer audit showed 9–22% of texts over 512 subword tokens, and the
+ByT5 bytes. The tokenizer audit showed 9–22% of texts over 512 subword tokens (4–16% with
+the 2026-11-27 corpus and tokenizer fixes, §9.3), and the
 models would silently keep only the beginning. Instead, long texts are **cut in advance**
 into pieces that fit, and each piece is its own unit carrying its parent's labels. This
 is also a realistic task: fragmentary tablets still need attribution.
@@ -161,34 +164,38 @@ extension; `scripts/models/calibrate_chunk_cap.py` →
 `data/dataset/chunked/cap_calibration.csv`). Criterion: ≤1% of chunks over any model's
 limit at any level. The binding cell is **ByT5 on unsegmented unicode** (4 UTF-8 bytes
 per sign); the subword models on transliteration/unicode come next. Lemmatization,
-normalization, CANINE and CAMeLBERT never bind. Worst cell per option:
+normalization, CANINE and CAMeLBERT never bind. Worst cell per option (decided on the
+2026-11-19 corpus; **re-measured 2026-11-27** on the current corpus with the current
+tokenization, §9.3 — numbers below; `cap_calibration.csv` holds all three caps):
 
 | option | texts split | units | chunks dropped | worst cell over limit |
 |---|---:|---:|---:|---|
-| cap 80, ByT5 1,024 | 7,190 (43%) | 35,957 | 1,340 | 0.54% (0.20% of tokens lost) |
-| **cap 100, ByT5 2,048 (chosen)** | 5,671 (34%) | 30,712 | 760 | ≤0.4% (subword unicode/translit.); ByT5 0.02% |
-| cap 120, ByT5 2,048 | 4,546 (27%) | 27,355 | 471 | 2.8% (0.7% of tokens lost) |
+| cap 80, ByT5 1,024 | 7,122 (44%) | 34,891 | 1,334 | 0.50% (ByT5 unicode at 1,024) |
+| **cap 100, ByT5 2,048 (chosen)** | 5,603 (34%) | 29,838 | 746 | 0.35% (mmBERT unicode); ByT5 0.02% |
+| cap 120, ByT5 2,048 | 4,485 (27%) | 26,610 | 459 | 2.4% (mmBERT unicode; 0.6% of tokens lost) |
 
-ByT5 at 1,024 with cap 100 would truncate 3.9% of unicode chunks, hence 2,048 (batch
-2 × accumulation 8, no gradient checkpointing; §9.2).
+ByT5 at 1,024 with cap 100 would truncate 3.5% of unicode chunks (3.9% on the old
+corpus), hence 2,048 (batch 2 × accumulation 8, no gradient checkpointing; §9.2). At cap
+100, at most 0.26% of tokens are lost to truncation in any cell.
 
 **Result** (`data/dataset/chunked/`: `corpus_chunked.parquet` [git-tracked],
 `CHUNK_CARD.md`, `chunking_by_label.csv`, `chunking_by_split.csv`):
-16,571 texts → **30,712 units**; **5,671 texts split (34.2%)** into 19,812 chunks
-(median 2, mean 3.5, max 73 per text; 3,024 into 2, 995 into 3, 1,364 into 4+).
+16,316 texts → **29,838 units**; **5,603 texts split (34.3%)** into 19,125 chunks
+(median 2, mean 3.4, max 73 per text; 3,029 into 2, 977 into 3, 1,307 into 4+);
+746 chunks dropped (<10 real tokens), 79 texts kept whole, 5 over-long lines split.
 
 **Which texts were split (paper material).** Splitting is very uneven across classes,
 because text length is:
-- **period:** Parthian 95.5% of texts split, Hellenistic 70.3%, Achaemenid 46.7%,
-  Neo-Assyrian 38.0%, vs Neo-Babylonian 16.8%, Old Babylonian 14.4%, Old Assyrian 11.5%.
-- **genre:** Ritual/Incantation 69.8%, Literary 67.0%, Laws 60.4%, Scholarly 56.6%, vs
-  Administrative 15.2%; Legal 33.8%, Letter 36.4%.
-- **provenance:** Kutha 86.1%, Byblos 81.9%, Huzirina 65.4%, Babylon 57.3%, vs Tell
-  Rimah 4.0%, Guzana 4.1%, Šibaniba 5.1%.
+- **period:** Parthian 95.5% of texts split, Hellenistic 70.5%, Achaemenid 49.4%,
+  Neo-Assyrian 38.0%, vs Neo-Babylonian 16.8%, Old Babylonian 14.6%, Old Assyrian 11.7%.
+- **genre:** Ritual/Incantation 69.7%, Literary 67.2%, Laws 59.5%, Scholarly 56.8%, vs
+  Administrative 15.2%; Legal 34.7%, Letter 36.4%.
+- **provenance:** Kutha 86.1%, Byblos 81.9%, Nippur 64.7%, Huzirina 61.4%, Babylon 57.6%,
+  vs Guzana 4.0%, Tell Rimah 4.0%, Tell 'Ali 4.2%, Šibaniba 5.1%.
 
 Consequence: **unit-level class balance shifts toward long-text classes.** For example,
-Hellenistic is 7.8% of period texts but 14.2% of units, Parthian 0.7% → 2.9%, and
-Administrative 24.2% of genre texts → 16.2% of units. Training therefore sees long-text
+Hellenistic is 7.9% of period texts but 14.6% of units, Parthian 0.7% → 3.0%, and
+Administrative 24.5% of genre texts → 16.6% of units. Training therefore sees long-text
 classes more often than the text counts suggest, and chunk-level test scores weight
 them more. **Not rebalanced** (decided 2026-11-19): the chunked baselines show no cost at
 the text level (§6), so chunks are not loss-weighted by 1/n_chunks.
@@ -208,6 +215,51 @@ whole-text real tokens.
 
 ---
 
+## 2c. ctij, Unicode NFC, duplicates — DECIDED 2026-11-27 (`label_mapping.load_corpus`)
+
+**ctij added.** oracc-parser **0.1.7** + Zenodo record **24462772** (2026-11-23) add the
+project `ctij` (Cuneiform Texts mentioning Israelites, Judeans and related groups): **142
+texts**, mostly Legal / Achaemenid / Nippur (Murašû-type archives) + some Neo-Assyrian
+from Nineveh/Kalhu. Between the two Zenodo versions only `ctij.zip` (new),
+`catalogues.zip` (+`ctij.csv`; the other 139 catalogues byte-identical) and the JSON bundle
+changed; 0.1.7 changes no parsing code, only the download logic and the enrichment tables
+(10 new city→Pleiades rows, used by no other project's catalogue). **Verified after the
+rebuild:** all 43,512 old rows of the flat cache and the census are identical; only the
+142 ctij rows are new. 134 ctij texts pass the ≥10 filter, 129 after dedup (Legal 120 /
+Administrative 9; Achaemenid 107 / Neo-Assyrian 13 / Neo-Babylonian 9; Nippur 87, Sippar
+14, …). 0.1.7 downloads the *newest* dataset version by default, so the record is now
+pinned in `scripts/download/project_slugs.json` (`zenodo_record`), read by
+`download_data.py` and the data card.
+
+**NFC.** ORACC mixes precomposed and combining diacritics (two byte-different `qīpu`).
+All word levels are NFC-normalized in `load_corpus` (and the unicode level in
+`freeze_dataset`), so identical words are identical bytes for every model. Affected
+≤0.04% of tokens; it mattered mainly for CANINE / ByT5 / mmBERT, which have no
+normalizer (mDeBERTa's NFKC already merged them).
+
+**Duplicates (leakage).** The audit found **286 tablets in more than one project**
+(RINAP 5 vs 5p1, RIBo Babylon 6 vs RINAP 4/5, tcma-assur vs tcma-laws, cams-gkab vs
+ccpo, …) plus distinct ids with identical text. Per task, 86–107 such groups had copies
+in different splits: **2.7–3.8% of each task's test texts had a copy in train/val**, and
+15–33 groups per task even had conflicting labels. Rule (`duplicate_groups`): rows are
+linked if they share a tablet id (P/Q/X number) OR an identical string at any of
+transliteration / lemmatization / normalization (transitively); **one row per group is
+kept** = most real tokens, then most total tokens, then the alphabetically first id.
+Result: **285 groups, 389 rows dropped** (358 same tablet, 31 identical text), most from
+rinap-rinap5p1 110, ribo-babylon6 65, rinap-rinap5 57, tcma-laws 42. Logged per row in
+`data/dataset/frozen/duplicates.csv`. Biggest class losses: Royal Inscription −252
+(1,839 → 1,587), Neo-Assyrian −295, Nineveh −94, Assur −75, Ur −49, Laws −17 (101 → 84).
+**Persepolis** (exactly 20 texts) lost one identical-text dedicatory formula and fell
+below the 20-text cutoff → `Other`: provenance now **28 classes**. After dedup: no tablet
+id and no identical text-level string is shared; identical *chunks* across different
+texts remain in ≤0.1% of test chunks (formulaic passages; legitimate).
+
+**Corpus now:** 16,705 texts pass the filter → **16,316 after dedup** → **29,838
+chunked units** (5,603 texts split). Tasks: genre 16,131 / 11 classes; provenance 13,915
+/ 28; period 15,743 / 9.
+
+---
+
 ## 3. Label merging — all rules in `scripts/corpus/label_mapping.py`
 
 `add_normalized_labels(df)` adds `provenance_norm / genre_norm / period_norm`. Run the
@@ -220,16 +272,19 @@ applies the same fallbacks itself (verified identical on every corpus text, §7)
 `genres`/`subgenre`/rules, so `label_mapping` reads the **raw catalogue `genre`**
 (attached as `raw_genre`) for the `(source, raw_value)` genre-map lookup.
 
-**Provenance — 29 classes** (+ `Other` 486 + `Uncertain` 1,913, both non-target):
+Class counts below are for the current corpus (16,316 texts, §2c).
+
+**Provenance — 28 classes** (+ `Other` 503 + `Uncertain` 1,898, both non-target):
 1. *City recovery* (keyed on raw `provenience`): `Babylon (mod. Bābil)→Babylon`,
    `Upi (mod. Opis)→Opis`, `Kish (mod. Tell Ingharra)→Kish`. Now redundant: the 0.1.6
    city table maps all three itself.
 2. *Uncertain collapse:* `{CITY NOT MAPPED YET, Uncertain, unknown} → Uncertain`.
 3. *Rare-city cutoff:* a city needs **≥20 texts** to be its own class; smaller → `Other`.
    `Other` + `Uncertain` are excluded from the provenance target.
-Top: Nineveh 4,795, Uruk 2,549, Assur 1,979, Babylon 1,016, Nimrud 978, Ugarit 680…
-New classes vs the ≥20 corpus (crossed the 20-text cutoff): Susa 24, Tell Billa 24,
-Kish 23, Persepolis 20. The parser's remaining `CITY NOT MAPPED YET` are nearly all
+Top: Nineveh 4,704, Uruk 2,522, Assur 1,907, Babylon 978, Nimrud 963, Ugarit 677…
+smallest: Susa 26, Tell Billa 24, Tell 'Ali 24, Kish 23. Persepolis (20 before dedup)
+fell to 19 and is now `Other` (§2c). Nippur grew from 48 to 119: +87 from ctij, −16
+royal-inscription duplicates. The parser's remaining `CITY NOT MAPPED YET` are nearly all
 **regions** (Babylonia, Egypt, Assyria, Persia, Various).
 
 **Genre — 11 target classes.** Effective raw value (`genre → genres → subgenre`) looked
@@ -238,9 +293,10 @@ plus blank recovery (`recover_blank_genre`) from other catalogue fields: whole-p
 `asbp-ninmed`+`ccpo` → **Scholarly**; `balt` by publication (exact leading `designation`
 token — note `UCP 9/1`≠`UCP 9/12`, `GCCI 1`≠`GCCI 2`) `VS 3`+`AnOr 08` → **Legal**,
 `YOS 17`+`GCCI 1`+`UCP 9/1` → **Administrative**.
-Classes: Legal 4,078, Administrative 3,956, Letter 3,503, Royal Inscription 1,839,
-Astronomical 1,235, Scholarly 941, Ritual/Incantation 321, Literary 212, Laws 101,
-Lexical 101, Treaty 91. Non-target: `Uncertain` 77 + blank 116. 0 unmapped.
+Classes: Legal 4,192, Administrative 3,946, Letter 3,499, Royal Inscription 1,587,
+Astronomical 1,234, Scholarly 885, Ritual/Incantation 310, Literary 204, Lexical 100,
+Treaty 90, Laws 84. Non-target: `Uncertain` 70 + blank 115. 0 unmapped (ctij's raw values
+Legal/Administrative/Letter were already in the map).
 The ≥10 corpus brought 19 raw values (22 texts, mostly `tcma` subgenres) not in the map;
 they were added by analogy to existing rows and reviewed by the user (2026-11-18; the
 rows' `Comments` say so) — 20 texts joined target classes, 2 went to `Uncertain`.
@@ -251,9 +307,9 @@ fold **`Unknown`→`Uncertain`** (added 2026-11-18: at ≥10, `Unknown` reaches 
 cutoff and would otherwise become a target class); blank rescues — `date` "7th century
 BC" → Neo-Assyrian (asbp), `goal_year` present → Hellenistic (adsd-adart6, coarse: goal
 year ≈ predicted not composition year); rare **≥20 cutoff** → `Other`.
-Classes: Neo-Assyrian 7,346, Neo-Babylonian 2,635, Middle Assyrian 2,127, Hellenistic
-1,254, Middle Babylonian 995, Achaemenid 901, Old Babylonian 561, Parthian 110, Old
-Assyrian 61. Non-target: `Other` 18 + `Uncertain` 93 + `First Millennium` 88 + blank 382.
+Classes: Neo-Assyrian 7,068, Neo-Babylonian 2,642, Middle Assyrian 2,068, Hellenistic
+1,246, Achaemenid 999, Middle Babylonian 994, Old Babylonian 556, Parthian 110, Old
+Assyrian 60. Non-target: `Other` 14 + `Uncertain` 91 + `First Millennium` 86 + blank 382.
 
 **Per-task drop-sets (what's excluded from each classification target):** genre → drop
 blank/`Uncertain`/unmapped; provenance → drop `Other`/`Uncertain`; period → drop
@@ -280,9 +336,10 @@ can't drift.)
 A **separate stratified 80/10/10 split per task** (each stratified on its own label,
 seed 42), reused by the baselines *and* the transformers so their numbers are
 comparable. Columns `split_genre / split_provenance / split_period`, each
-`train|val|test` or `""` (excluded from that task). Sizes: genre **16,378 / 11 cls**
-(train 13,102 / val 1,638 / test 1,638), provenance **14,172 / 29 cls** (11,337 / 1,417
-/ 1,418), period **15,990 / 9 cls** (12,792 / 1,599 / 1,599). Baselines train on TRAIN,
+`train|val|test` or `""` (excluded from that task). Sizes: genre **16,131 / 11 cls**
+(train 12,904 / val 1,613 / test 1,614), provenance **13,915 / 28 cls** (11,132 / 1,391
+/ 1,392), period **15,743 / 9 cls** (12,594 / 1,574 / 1,575). Splits are drawn after
+deduplication (§2c), so no tablet has copies in two splits. Baselines train on TRAIN,
 evaluate on TEST; **val is reserved for transformer model selection**.
 
 ---
@@ -320,74 +377,78 @@ TRAIN only** (the 2023 code leaked vocab/IDF across CV folds), sparse. **NB → 
 COUNTS, LR → TF-IDF.** Damage/mask tokens (`X`/`UNK`/`CN`/`NUM`/…) are **kept** (honest;
 = what the transformers will see).
 
-**Results** (≥10 corpus, TEST accuracy / macro-F1; `results/baselines/summary.csv` +
-per-class in `results/baselines/perclass/`):
+**Results** (current corpus, 16,316 texts, rerun 2026-11-27; TEST accuracy / macro-F1;
+`results/baselines/summary.csv` + per-class in `results/baselines/perclass/`):
 ```
 task        level            cls  maj    NB acc/f1M     LR acc/f1M
-genre       transliteration   11  0.249  0.786/0.635    0.863/0.614
-genre       lemmatization     11  0.249  0.816/0.679    0.876/0.598
-genre       normalization     11  0.249  0.802/0.656    0.869/0.588
-genre       unseg_unicode     11  0.249  0.827/0.679    0.895/0.651
-provenance  transliteration   29  0.339  0.603/0.395    0.768/0.391
-provenance  lemmatization     29  0.339  0.604/0.398    0.752/0.367
-provenance  normalization     29  0.339  0.589/0.411    0.774/0.393
-provenance  unseg_unicode     29  0.339  0.662/0.426    0.782/0.367
-period      transliteration    9  0.460  0.856/0.701    0.889/0.754
-period      lemmatization      9  0.460  0.813/0.666    0.892/0.771
-period      normalization      9  0.460  0.846/0.684    0.898/0.784
-period      unseg_unicode      9  0.460  0.846/0.720    0.904/0.775
+genre       transliteration   11  0.260  0.785/0.617    0.853/0.616
+genre       lemmatization     11  0.260  0.814/0.660    0.868/0.648
+genre       normalization     11  0.260  0.804/0.635    0.869/0.647
+genre       unseg_unicode     11  0.260  0.831/0.681    0.884/0.654
+provenance  transliteration   28  0.338  0.611/0.335    0.775/0.369
+provenance  lemmatization     28  0.338  0.601/0.354    0.774/0.392
+provenance  normalization     28  0.338  0.601/0.324    0.784/0.385
+provenance  unseg_unicode     28  0.338  0.666/0.413    0.791/0.390
+period      transliteration    9  0.449  0.847/0.705    0.892/0.801
+period      lemmatization      9  0.449  0.805/0.665    0.890/0.792
+period      normalization      9  0.449  0.837/0.679    0.893/0.812
+period      unseg_unicode      9  0.449  0.850/0.743    0.903/0.797
 ```
-**Reading:** genre & period are **easy** (LR acc .86–.90, far above majority .25/.46);
-**provenance is the hard task** (29 classes, LR acc ~.77 but macro-F1 only ~.37–.39 —
+**Reading:** genre & period are **easy** (LR acc .85–.90, far above majority .26/.45);
+**provenance is the hard task** (28 classes, LR acc ~.78 but macro-F1 only ~.37–.39 —
 small cities barely learned). Levels sit within a few points of each other for these
-bag-of-ngram models; unseg-unicode has the best accuracy in most task × model cells,
-but the macro-F1 ranking is mixed. The
+bag-of-ngram models; unseg-unicode has the best accuracy in every task × model cell,
+but the macro-F1 ranking is mixed. Versus the pre-dedup corpus (16,571 texts) accuracy
+moved by −.011 to +.021 per cell; macro-F1 by −.09 to +.06 (NB provenance −.01 to −.09:
+small cities, see §2c). The
 **transformer × level grid is where the editorial-bias signal should show**. Numbers are
 not directly comparable with the earlier ≥20 baselines (different test sets: the ≥10
 test split includes 10–19-token texts).
 
 **Chunked rerun** (`baseline_clf.py --chunked` → `results/baselines/chunked/`; §2b). Train
-and test on the 30,712 chunks; score per chunk, and per text (chunk `predict_proba`
-averaged per parent). Same vectorizers and splits. TEST accuracy / macro-F1:
+and test on the 29,838 chunks; score per chunk, and per text (chunk `predict_proba`
+averaged per parent). Same vectorizers and splits. TEST accuracy / macro-F1 (current
+corpus, rerun 2026-11-27):
 ```
 task        level            unit   maj    NB acc/f1M     LR acc/f1M
-genre       transliteration  chunk  0.198  0.798/0.663    0.873/0.669
-genre       transliteration  text   0.249  0.797/0.650    0.877/0.652
-genre       lemmatization    chunk  0.198  0.820/0.689    0.881/0.674
-genre       lemmatization    text   0.249  0.827/0.673    0.886/0.653
-genre       normalization    chunk  0.198  0.814/0.682    0.879/0.669
-genre       normalization    text   0.249  0.812/0.662    0.882/0.636
-genre       unseg_unicode    chunk  0.198  0.835/0.713    0.893/0.694
-genre       unseg_unicode    text   0.249  0.833/0.686    0.900/0.717
-provenance  transliteration  chunk  0.322  0.626/0.360    0.774/0.385
-provenance  transliteration  text   0.339  0.614/0.368    0.770/0.393
-provenance  lemmatization    chunk  0.322  0.608/0.369    0.752/0.356
-provenance  lemmatization    text   0.339  0.613/0.379    0.755/0.368
-provenance  normalization    chunk  0.322  0.612/0.389    0.766/0.423
-provenance  normalization    text   0.339  0.608/0.391    0.781/0.443
-provenance  unseg_unicode    chunk  0.322  0.667/0.401    0.783/0.377
-provenance  unseg_unicode    text   0.339  0.671/0.394    0.781/0.383
-period      transliteration  chunk  0.448  0.802/0.666    0.872/0.748
-period      transliteration  text   0.460  0.857/0.705    0.892/0.777
-period      lemmatization    chunk  0.448  0.770/0.642    0.861/0.751
-period      lemmatization    text   0.460  0.818/0.670    0.894/0.781
-period      normalization    chunk  0.448  0.806/0.672    0.877/0.771
-period      normalization    text   0.460  0.852/0.695    0.903/0.791
-period      unseg_unicode    chunk  0.448  0.805/0.709    0.885/0.771
-period      unseg_unicode    text   0.460  0.848/0.721    0.907/0.796
+genre       transliteration  chunk  0.214  0.787/0.618    0.850/0.627
+genre       transliteration  text   0.260  0.795/0.620    0.871/0.642
+genre       lemmatization    chunk  0.214  0.813/0.664    0.865/0.642
+genre       lemmatization    text   0.260  0.822/0.659    0.883/0.660
+genre       normalization    chunk  0.214  0.811/0.655    0.862/0.632
+genre       normalization    text   0.260  0.825/0.662    0.884/0.639
+genre       unseg_unicode    chunk  0.214  0.828/0.692    0.871/0.650
+genre       unseg_unicode    text   0.260  0.832/0.680    0.890/0.677
+provenance  transliteration  chunk  0.320  0.682/0.379    0.801/0.389
+provenance  transliteration  text   0.338  0.622/0.367    0.781/0.382
+provenance  lemmatization    chunk  0.320  0.659/0.367    0.803/0.425
+provenance  lemmatization    text   0.338  0.621/0.363    0.788/0.418
+provenance  normalization    chunk  0.320  0.669/0.382    0.806/0.435
+provenance  normalization    text   0.338  0.624/0.364    0.793/0.426
+provenance  unseg_unicode    chunk  0.320  0.706/0.430    0.809/0.438
+provenance  unseg_unicode    text   0.338  0.675/0.415    0.802/0.430
+period      transliteration  chunk  0.471  0.806/0.669    0.871/0.791
+period      transliteration  text   0.449  0.850/0.713    0.893/0.830
+period      lemmatization    chunk  0.471  0.772/0.646    0.861/0.742
+period      lemmatization    text   0.449  0.805/0.668    0.893/0.803
+period      normalization    chunk  0.471  0.807/0.669    0.872/0.802
+period      normalization    text   0.449  0.839/0.691    0.897/0.847
+period      unseg_unicode    chunk  0.471  0.816/0.743    0.888/0.796
+period      unseg_unicode    text   0.449  0.851/0.747    0.909/0.838
 ```
-**Reading:** text-level scores vs the unchunked baselines above (same 1,638 / 1,418 / 1,599
+**Reading:** text-level scores vs the unchunked baselines above (same 1,614 / 1,392 / 1,575
 test texts):
-- **Accuracy** is up slightly in 23 of 24 cells (+.001 to +.019; LR
-  provenance/unicode −.001).
-- **LR macro-F1** is up in all 12 cells (+.001 to +.067, mean +.028; e.g.
-  genre/transliteration .614 → .652, provenance/normalization .393 → .443).
-- **NB macro-F1** is mixed: it is **down .019–.032 on provenance at every level**
-  (smaller cities lose recall), and within −.006 to +.015 elsewhere.
+- **Accuracy** is up in 23 of 24 cells (+.001 to +.024; NB period/lemmatization ±.000).
+- **LR macro-F1** is up in 11 of 12 cells (−.007 to +.041, mean +.024; e.g.
+  period/unicode .797 → .838, provenance/normalization .385 → .426).
+- **NB macro-F1** is up in 10 of 12 (−.001 to +.041, mean +.011). (On the pre-dedup
+  corpus NB provenance macro-F1 *dropped* with chunking; it no longer does.)
 
 So chunking costs nothing at the text level, and helps LR. At the chunk level, scores
-are lower than at the text level for period (NB −.04 to −.05 accuracy) and similar for
-genre and provenance. The transformer grid reports both units the same way.
+are lower than at the text level for period (accuracy NB −.03 to −.04, LR −.02 to −.03)
+and genre (−.004 to −.022), but **higher for provenance** (NB +.03 to +.06, LR +.01 to
++.02): chunk scores weight long texts, and long provenance texts (Nineveh, Babylon) are
+easier. The transformer grid reports both units the same way.
 
 ---
 
@@ -434,6 +495,19 @@ provenance .615   .691   .769   .753   .751    .661   .646   .624   .615   .599
   LR macro-F1 +6–7 pts). NB gains less than LR.
 - **Decision:** threshold lowered to **≥10** (§2).
 
+**(c) Rerun on the current corpus (2026-11-27)** → `results/sensitivity/rerun_r10/`
+(tracked; the ≥20 files above stay as the decision record). Here the frozen reference is
+the ≥10 corpus (16,316 texts, dedup + ctij), so N=10 = frozen train (asserted). This
+needed dedup to be **nested** (`label_mapping._dedupe_nested`): groups are formed among
+≥10-token texts first, and shorter texts only drop out against them, so the ≥10 part of
+the N=5 corpus is exactly the frozen corpus (before, one short text bridged two groups
+and swapped which copy was kept). Results confirm (a) and (b):
+- frozen25: macro-F1 range over N per cell median 0.012, max 0.043.
+- length bands, LR accuracy (mean over levels), trained at N=20: 5–9 band vs 25+ =
+  genre .635 vs .848 (−21), period .766 vs .910 (−14), provenance .600 vs .748 (−15).
+  5–9 band from N=20 to N=5: genre +7.8, period +6.3, provenance +5.5; N=10 gets
+  +3.7 / +2.7 / +3.5 of that. 25+ band flat (±.01).
+
 ---
 
 ## 7. Upstream `oracc-parser` bugs — FIXED in 0.1.6 (→ `docs/oracc_parser_gaps.md`)
@@ -464,12 +538,12 @@ oracc-parser emits slashes (`riao/ria1`) — normalize `/`→`-` (0.1.6 adds a
 ```
 cuneiform_classification_bias\
   .gitignore            # ignores oracc_data/, most of data/ + results/ (except results/sensitivity/)
-  requirements.txt      # core deps (oracc-parser>=0.1.6) + modeling stack
+  requirements.txt      # core deps (oracc-parser>=0.1.7) + modeling stack
   requirements-models.txt
   README.md             # setup + full rebuild order
   MODEL_GRID_GUIDE.md   # how to run the transformer grid locally (§9)
   scripts/
-    download/  download_data.py, project_slugs.json   # regenerate oracc_data/ from Zenodo (139 projects)
+    download/  download_data.py, project_slugs.json   # regenerate oracc_data/ from Zenodo (140 projects; record pinned)
     census/    validate_data.py                        # per-text coverage census
     corpus/    label_mapping.py    # corpus selector + all label merge rules (§2-3) [shared core]
                build_dataset.py    # build+visualize a corpus (-r real-token, §2)
@@ -495,7 +569,7 @@ cuneiform_classification_bias\
     flat_cache/   flat_break0.5.parquet, unicode_masked_b0.5.parquet (+ _r5 for the sensitivity check)
     label_maps/   genre_mapping.csv (USER-EDITED; +.bak, +additions)  [tracked]
     label_review/ provenance_cities / *_distribution / *_blank_* / *_unmapped_* / ...
-    dataset/      dataset_b0.5_r10_norm.csv, splits.csv [tracked], frozen/ [TRACKED: corpus_frozen.parquet + DATA_CARD.md],
+    dataset/      dataset_b0.5_r10_norm.csv, splits.csv [tracked], frozen/ [TRACKED: corpus_frozen.parquet + DATA_CARD.md + duplicates.csv],
                   chunked/ [TRACKED: corpus_chunked.parquet, CHUNK_CARD.md, chunking_by_*.csv, cap_calibration.csv]
   results/              # gitignored except sensitivity/
     baselines/    summary.csv, perclass/, chunked/   # NB/LR (§6)
@@ -534,7 +608,7 @@ See `fable_suggestions_130726.md` §"Work plan" for ordering and the compute bud
 ## 9. Corpus freeze + transformer grid
 
 **Freeze.** `scripts/corpus/freeze_dataset.py` → **`data/dataset/frozen/corpus_frozen.parquet`**
-(16,571 × 13; git-TRACKED) + `DATA_CARD.md` (generated; records the threshold,
+(16,316 × 14; git-TRACKED; + `duplicates.csv`, §2c) + `DATA_CARD.md` (generated; records the threshold,
 oracc-parser version and Zenodo record). One self-contained row per text: `id, project,
 umbrella`, the 4 level strings (`unicode_masked` = word-segmented, aligned §5), the 3
 merged labels, the 3 per-task split columns. Needs nothing else to train on — no
@@ -716,20 +790,101 @@ normal (237 s). Watch its first grid run.
 Control Panel → "CUDA – Sysmem Fallback Policy" → "Prefer No Sysmem Fallback" turns
 that into a normal OOM.
 
+### 9.3 Pre-grid audit + budget (2026-11-27)
+
+Before committing the GPU for days, the data and tokenizers were audited (scripts kept
+out of the repo; the checks are described here).
+
+**Data (frozen + chunked).** Passed: unique ids; every frozen text has chunks; chunks
+carry their parent's labels/splits/project; each chunk is a contiguous run of its
+parent's words at all four levels; identical line counts across levels (word counts
+differ in 22% of texts, known); every unit ≥10 real tokens; no non-target label inside a
+split; every class in val and test. Found and fixed: cross-project **duplicate tablets
+leaking across splits** (§2c) and mixed NFC/NFD (§2c). Odd characters are legitimate
+editorial notation (`TA@v` = SAAo sign variant, `<PI>` editorial insertion, `$x$`, `[ ]`,
+`⸢⸣`); the unicode level keeps a few unmapped sign names (`15` = Ištar, `aš@k`) in 150
+texts. No P/Q/X numbers or other metadata in any level.
+
+**Tokenizers (as trained, with vocab extension).** No lowercasing or accent stripping
+anywhere (CAMeLBERT's BertNormalizer has `lowercase=False`, `strip_accents=None`).
+mDeBERTa applies NFKC (`du₃` → `du3`), which merges no distinct word types in the corpus
+except one (`GU₄{meš}`/`GU4{meš}`). Two fixes in `modeling.extend_tokenizer` (shared with
+`calibrate_chunk_cap.py`, so the cap is measured on the trained tokenization):
+- **`lstrip=True` on added words.** SentencePiece emitted a lone `▁` before every added
+  word. mDeBERTa tokens/word: unicode 1.78 → 1.00, normalization 1.78 → 1.22,
+  lemmatization 1.66 → 1.04, transliteration 2.34 → 1.81. No effect on mmBERT, whose
+  normalizer turns spaces into `▁` before added-token matching and whose base tokenizer
+  emits `▁` before unknown characters anyway (0.3–0.7 stray `▁`/word stays: a property of
+  mmBERT's tokenizer, not of our code).
+- **Unknown characters as tokens.** CAMeLBERT's WordPiece turns every word containing an
+  out-of-vocab character (`ṣ`, `ē`, `ḫ`, subscript digits, `⸢⸣`) into one `[UNK]`, and the
+  3,000-word cap left 5.3% UNK on transliteration. Characters that are UNK word-initially
+  or word-internally are now added as plain tokens (a one-character word such as `ē` only
+  as the plain token, else the whole-word version blocks it inside `nēpešu`). CAMeLBERT
+  UNK: transliteration 5.3% → 0.39%, lemmatization 0.17% → 0.03%, normalization 0.85% →
+  0.31%, unicode 0.02% → 0. Residual: HF's added-token matcher takes the longest match
+  first, and when a whole-word token (`ṣāb`) fails its word-boundary check inside a
+  longer word (`ṣābu`) it does not fall back to the shorter character token, so the word
+  goes to WordPiece and becomes `[UNK]`. Fixing that needs a rebuilt WordPiece vocab; left
+  as is.
+- Cap 100 re-checked on the new corpus with the new tokenization: worst cell 0.35% of
+  chunks over the limit (mmBERT unicode), all others ≤0.15%. Whole texts as trained
+  would exceed 512 subword tokens in 4–16% of cases (mmBERT unicode 15.5%).
+
+**Pipeline tests (no grid code had run past one epoch or one cell before).**
+- **Multi-epoch path** (all five models, genre, highest LR, 4 epochs, patience 1, random
+  2,000/400/400 subsample): checkpoint save per epoch, early stopping and best-model
+  reload work. ByT5 (the custom `nn.Module` with its own `state_dict`) peaked at epoch 2
+  (val macro-F1 .177 → .269 → .247), early-stopped, and the reloaded model reproduced
+  .2693 exactly; the other four improved every epoch and their reloaded checkpoints
+  (incl. resized embeddings) reproduced the best score exactly. (A first attempt used the
+  first N rows: they are ordered by project, so one class only — inconclusive.)
+- **`run_grid.py` dry run** with a fake trainer (no GPU): 44 runs per model, LR selected
+  on genre VAL only and reused for provenance/period (no second sweep), 3 seeds per
+  cell, a crashed run doesn't stop the grid and is redone on restart, a second restart
+  runs nothing, mDeBERTa skipped in the transformers-5 env. Console LR display fixed
+  (`0.000` → `2e-05`).
+- **GPU memory across runs in one process** (as `run_grid` does): 5 consecutive runs
+  (CAMeLBERT, ByT5): 17 MiB allocated after each, no growth.
+
+**Chunked smoke runs, 1 epoch, period, seed 42, new corpus** (`results/models/smoke_chunked_v2/`;
+mid LR of each sweep; test chunks, texts in brackets):
+
+| model | level | acc | macro-F1 | wall-clock | GPU energy |
+|---|---|---|---|---|---|
+| mmBERT (+396) | unseg_unicode | 0.834 (0.865) | 0.691 (0.703) | 149 s | 15.4 Wh |
+| CANINE | unseg_unicode | 0.792 (0.827) | 0.523 (0.562) | 132 s | 6.8 Wh |
+| CAMeLBERT (+3,023) | transliteration | 0.807 (0.832) | 0.539 (0.560) | 73 s | 7.2 Wh |
+| mDeBERTa (+397, lstrip) | unseg_unicode | 0.746 (0.759) | 0.446 (0.464) | 106 s | 9.4 Wh |
+| ByT5 (old corpus, §11) | unseg_unicode | 0.823 (0.851) | 0.582 (0.607) | 1,102 s | 110.9 Wh |
+
+mDeBERTa before the `lstrip` fix (old corpus): 272 s, macro-F1 0.400; the shorter
+sequences cut its epoch time by 61%. CANINE is 2.4× faster than the whole-text
+extrapolation assumed.
+
+**Budget — option B chosen (2026-11-27):** `SWEEP_SCOPE = "per_level"` (LR swept on
+genre per model × level, reused for provenance/period) + 3 seeds on every cell:
+**220 runs** (44 per model). From the measured per-epoch wall-clock (sum over models
+1,562 s/epoch; ByT5 is 71% of it): **~5.6 days at 7 epochs** (4.0 d at 5, 8.0 d at 10),
+**~46 kWh** GPU energy at 7 epochs. To get the 100-run "sweep + 1 seed per cell" result
+first (~2.5 days), run with `SEED_CELLS = []` (the seeds phase then only adds the seed-42
+run of provenance/period at the chosen LR), then set it back to `None` and rerun: finished
+runs are skipped.
+
 ---
 
 ## 10. Information analyses (2026-11-19) — paper §3.1.1–3.1.2
 
 Scripts: `scripts/analysis/level_information.py`, `scripts/analysis/project_overlap.py`
-(CPU, ~15 min; outputs in `results/information/`, not tracked). Frozen (unchunked)
-corpus. Plug-in entropies in bits; label quantities compared with 20 permutations
+(CPU, ~15 min; outputs in `results/information/`, git-tracked). Frozen (unchunked)
+corpus; numbers below rerun 2026-11-27 on the current corpus (16,316 texts). Plug-in entropies in bits; label quantities compared with 20 permutations
 (labels shuffled across texts; for I(P;W|Y), projects shuffled within classes) and
 reported as **excess** = observed − permutation mean (permutation sd ≤ 0.02 bits).
 
-**Alignment.** The levels align word by word within lines: 97.7% of lines (97.2% of
+**Alignment.** The levels align word by word within lines: 97.7% of lines (97.1% of
 words); the rest are mostly inline `{{ }}` glosses in transliteration. Positions where
-any level is a tag (X / UNK / mask) are excluded: 1.05M of 2.14M aligned positions,
-leaving 1.09M real word positions.
+any level is a tag (X / UNK / mask) are excluded: 1.04M of 2.07M aligned positions,
+leaving 1.04M real word positions.
 
 **Level vs level** (`level_pairs.csv`; H(B|A) = what B says that A doesn't determine):
 - H(uni|tr) = 0.02 (unicode is derived from transliteration), but **H(tr|uni) = 1.03**:
@@ -741,36 +896,37 @@ leaving 1.09M real word positions.
 **Label information** (`label_information.csv`, excess bits per token; genre / period /
 provenance):
 ```
-I(Y;tr)        1.133  0.712  0.769      I(Y;norm|tr)   0.112  0.111  0.109
-I(Y;lem)       0.918  0.500  0.548      I(Y;tr|norm)   0.043  0.074  0.079
-I(Y;norm)      1.202  0.749  0.798      I(Y;tr|uni)    0.019 -0.011  0.007
-I(Y;uni)       1.118  0.725  0.768      I(Y;norm|uni)  0.188  0.163  0.163
-                                        I(Y;norm|lem)  0.298  0.260  0.260
+I(Y;tr)        1.120  0.727  0.773      I(Y;norm|tr)   0.110  0.114  0.112
+I(Y;lem)       0.923  0.518  0.565      I(Y;tr|norm)   0.042  0.075  0.079
+I(Y;norm)      1.188  0.766  0.806      I(Y;tr|uni)    0.021 -0.009  0.007
+I(Y;uni)       1.105  0.739  0.773      I(Y;norm|uni)  0.186  0.168  0.167
+                                        I(Y;norm|lem)  0.278  0.260  0.251
 ```
 - Normalization carries the most label information per token; lemmatization the least.
 - **Normalization adds ~0.11 bits beyond transliteration in every task**: label
   information introduced by the editor's reconstruction (RQ1).
 - Transliteration adds ~0 beyond unicode: sign-reading choices don't carry label signal.
-- Transliteration adds 0.07–0.08 beyond normalization for period/provenance (0.04 for
+- Transliteration adds 0.075–0.079 beyond normalization for period/provenance (0.04 for
   genre): spelling variation, erased by normalization, marks time and place.
 
 **Class–project dependence** (`project_label_dependence.csv`, `project_label_by_class.csv`):
-I(P;Y)/H(Y) with sub-projects = **0.76 genre, 0.84 provenance, 0.87 period** (umbrellas:
-0.51 / 0.65 / 0.83). Provenance: 7 of 29 cities come from a single project and 13 have
-≥ 90% of their texts from one project (Ugarit 98.5% `aemw-ugarit`); period: Parthian is
+I(P;Y)/H(Y) with sub-projects = **0.76 genre, 0.85 provenance, 0.87 period** (umbrellas:
+0.51 / 0.66 / 0.83). Provenance: 6 of 28 cities come from a single project and 11 have
+≥ 90% of their texts from one project (Ugarit 98.8% `aemw-ugarit`); period: Parthian is
 single-project (`adsd-adart3`); genre: no class has ≥ 90% from one project.
 
 **Project identification** (`project_probe.csv`; LR, 77 projects with ≥ 20 texts, genre
-split, majority 0.172): accuracy / macro-F1 translit .665/.467, lemma .668/.451,
-norm .685/.473, **unicode .694/.509**. Within classes (`project_probe_within_class.csv`,
-pooled): genre .69–.71 vs majority .28; period .68–.70 vs .38; provenance .72–.74 vs .37;
-unicode highest, then normalization, in every task. So the editorial unit is highly
+split, majority 0.194): accuracy / macro-F1 translit .684/.457, lemma .682/.459,
+norm .703/.486, **unicode .715/.508**. Within classes (`project_probe_within_class.csv`,
+pooled): genre .70–.73 vs majority .30; period .69–.70 vs .39; provenance .73–.75 vs .38;
+normalization and unicode top in every task (normalization first for genre and period,
+unicode for provenance; on the pre-dedup corpus unicode led everywhere). So the editorial unit is highly
 identifiable from every level, even among texts with the same label.
 
 **I(P;W|Y)** (`project_information.csv`, excess bits per token; genre / provenance /
-period): translit .63 / .79 / .79; lemma .50 / .68 / .74; **norm .68 / .85 / .89**;
-unicode .65 / .81 / .83. Per token, normalization carries the most project information
-beyond the label (≈21–28% of H(P|Y)); the text-level probe favours unicode n-grams.
+period): translit .62 / .80 / .80; lemma .51 / .70 / .75; **norm .68 / .86 / .89**;
+unicode .65 / .81 / .84. Per token, normalization carries the most project information
+beyond the label (≈22–29% of H(P|Y)); the text-level probe favours unicode n-grams.
 
 ---
 
@@ -817,9 +973,11 @@ genre/period/provenience classification of cuneiform was found in 2024–2026; i
 work exists (CuneiML, Kapon et al.).
 
 **Interpreting bits** (written into §3.1.1): report label information also as a share
-of H(Y); 2^H = effective number of classes (genre H(Y) = 2.92 bits ≈ 7.6 classes; one
-normalized word (1.20 bits) → 3.3). Normalization's extra 0.11 bits/word = 3.5–4.7% of
-H(Y), ≈ 8% fewer remaining classes per word; per-word, not additive over a text.
+of H(Y); 2^H = effective number of classes (genre H(Y) = 2.91 bits ≈ 7.5 classes; one
+normalized word (1.19 bits) → 3.3). Normalization's extra 0.11 bits/word = 3.6–4.7% of
+H(Y), ≈ 7–8% fewer remaining classes per word; per-word, not additive over a text.
+(Numbers updated to the 2026-11-27 corpus; the draft `.tex` still has 2.92 / 7.6 / 1.20 /
+3.5–4.7%.)
 
 **mDeBERTa chunked smoke crash.** `CUDA error: unspecified launch failure` at step
 1,074/1,476 (loss 2.08 → 0.86, healthy until then). Cause: two `make_sign_crops.py`
@@ -827,6 +985,19 @@ jobs from the SynthCuneiform3D project started Blender GPU renders at 14:52, the
 minute the run died. Not a code bug. Rerun when the GPU is free:
 `python scripts/models/train.py --model mdeberta --task period --level unseg_unicode
 --lr 2e-5 --epochs 1 --out-dir results/models/smoke_chunked` in `oracc_models_t4`.
+**Rerun 2026-11-27, GPU idle: completed** (1,476/1,476 steps). Chunked smoke results on
+the PRE-dedup corpus with the old tokenization (superseded by §9.3), period /
+unseg_unicode, 1 epoch, seed 42 (test chunks; test texts in brackets):
+
+| model | LR | acc | macro-F1 | wall-clock | GPU energy |
+|---|---|---|---|---|---|
+| mDeBERTa (+416 vocab) | 2e-5 | 0.705 (0.719) | 0.400 (0.416) | 272 s | 23.8 Wh |
+| ByT5-base | 3e-4 | 0.823 (0.851) | 0.582 (0.607) | 1,102 s | 110.9 Wh |
+| LR baseline (chunked, same corpus) | – | 0.885 (0.907) | 0.771 (0.796) | – | – |
+
+Smoke runs only check that the pipeline works (one epoch, no LR sweep), so these are not
+results. One epoch of mDeBERTa at 2e-5 is clearly undertrained on unicode, where most
+signs are newly added embeddings. ByT5 costs ~4× the time and ~4.6× the energy per epoch.
 
 **Commits this session (master).** `184ff10` ByT5 eval-memory fix (pushed); `5e6a07b`
 information analyses, figure script, figures and these notes.

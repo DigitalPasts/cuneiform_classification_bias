@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -33,20 +32,11 @@ LIMIT_SHARE = 0.01
 
 def extended_tokenizer(model_key: str, train_texts: list[str]):
     """The tokenizer as train.py sees it (same rule as modeling.maybe_extend_vocab)."""
-    from transformers import AddedToken, AutoTokenizer
+    from transformers import AutoTokenizer
+    import modeling as M
     tok = AutoTokenizer.from_pretrained(C.MODELS[model_key]["hf"])
     if C.EXTEND_VOCAB and C.MODELS[model_key]["family"] == "subword":
-        cnt = Counter(w for t in train_texts for w in t.split())
-        new = []
-        for w, f in cnt.most_common():
-            if f < C.MIN_TOKEN_FREQ:
-                break
-            p = tok.tokenize(w)
-            if len(p) > 1 or (tok.unk_token is not None and tok.unk_token in p):
-                new.append(w)
-                if len(new) >= C.MAX_NEW_TOKENS:
-                    break
-        tok.add_tokens([AddedToken(w, single_word=True) for w in new])
+        M.extend_tokenizer(tok, train_texts)
     return tok
 
 

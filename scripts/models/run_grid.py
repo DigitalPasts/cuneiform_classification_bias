@@ -176,8 +176,10 @@ def write_summary() -> None:
         show = ["model", "task", "level", "lr", "n_seeds",
                 "test_accuracy_mean", "test_f1_macro_mean", "test_f1_macro_sd",
                 "test_text_accuracy_mean", "test_text_f1_macro_mean"]
+        view = summ[[c for c in show if c in summ]].copy()
+        view["lr"] = view["lr"].map("{:.0e}".format)   # 2e-05, not 0.000
         with pd.option_context("display.width", 200, "display.float_format", "{:.3f}".format):
-            print(summ[[c for c in show if c in summ]].to_string(index=False))
+            print(view.to_string(index=False))
     print(f"\nWrote runs.csv ({len(runs)} runs), selected_lr.csv, summary.csv "
           f"({len(summ)} cells) in {C.OUT_DIR}")
 
