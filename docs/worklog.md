@@ -871,6 +871,48 @@ first (~2.5 days), run with `SEED_CELLS = []` (the seeds phase then only adds th
 run of provenance/period at the chosen LR), then set it back to `None` and rerun: finished
 runs are skipped.
 
+### 9.4 Grid run log (started 2026-11-27 15:44)
+
+Detached runner `results/models/grid_runner.ps1`, one model after another (mmBERT,
+CAMeLBERT, mDeBERTa, CANINE, ByT5); model start/end lines in
+`results/models/logs/grid_status.log`, full output in `logs/<model>.log`. All results so far,
+baselines included: **`results/RESULTS.md`** (`scripts/analysis/results_table.py`,
+regenerated at every progress check).
+
+| model | runs | wall-clock | GPU energy | mean epochs |
+|---|---|---|---|---|
+| mmBERT | 44 | 12.0 h (11-27 15:44 – 11-28 03:44) | 4.4 kWh | 9.1 |
+| CAMeLBERT | 44 | 6.3 h | 2.1 kWh | 9.7 |
+| mDeBERTa | 44 | 12.7 h | 3.9 kWh | 9.8 |
+
+**CANINE GPU-memory spill — FIXED 2026-11-29.** CANINE's first grid run was normal (24 min,
+eval 7 s/epoch). The second started on top of the first's leftover GPU memory and spilled
+past 24 GB into system RAM (Windows sysmem fallback, no error): eval 83–92 s/epoch,
+training ~10× slower, epoch 3 after 81 min. `grid_progress.py`'s slow-run check only sees
+finished runs, so it showed at the 00:31 check as full GPU memory (24.1 GB) at 112 W.
+Fixes, neither affects scores:
+- CANINE `eval_batch` 32 → 8 (`config.py`; eval at 32 peaks at 17.7 GiB, §9.2), as for ByT5.
+- `run_grid._run` frees memory after every run (`gc.collect()` + `torch.cuda.empty_cache()`).
+
+The runner was stopped, the partial checkpoint deleted and the runner relaunched (resumable;
+133 finished runs kept). The run restarted 00:33. Afterwards: eval 5–6 s, 13 GB, ~22 min/run.
+
+**To decide after the grid** (seen while it ran; nothing changed in the grid):
+1. *10-epoch cap.* Most runs use all 10 epochs (mean 9.1–9.9 per model), so VAL macro-F1 is
+   often still rising at the end. Every level gets the same budget, so within-model level
+   comparisons stay fair; absolute scores are probably a little low.
+2. *Selected LR at the top of the sweep* (marked † in `RESULTS.md`). Clearest cases, where
+   VAL rises steadily with LR: CAMeLBERT unseg_unicode (.705 → .719 → .747), mDeBERTa
+   transliteration / lemmatization / unseg_unicode, CANINE normalization (.799 → .809 →
+   .840). Option: add 1e-4 for those cells.
+3. *mDeBERTa provenance: the LR chosen on genre does not transfer* (the cost of
+   `per_level`). unseg_unicode at 5e-5: seed 43 diverged (val .145 at epoch 2, loss back up
+   1.43 → 2.15, val .04, early stop at epoch 5; test .176); seed 44 stuck (val .07–.17 for
+   10 epochs). Transliteration seed 43 stayed at val ≈ .11 for 3 epochs, then climbed to .26
+   (others .44). No NaN, no errors. Its period cells train normally. Option: a per-cell
+   sweep for mDeBERTa provenance (4 levels × 3 LRs + seeds, ~18 runs, ~6 h), maybe with a
+   longer cap; report as such in the paper.
+
 ---
 
 ## 10. Information analyses (2026-11-19) — paper §3.1.1–3.1.2

@@ -196,6 +196,14 @@ def _run(model, task, level, lr, seed) -> None:
         train_one(model, task, level, lr, seed)
     except Exception:
         print(f"!! FAILED {tag}:\n{traceback.format_exc()}", flush=True)
+    finally:
+        # Release this run's GPU memory before the next one: CANINE's second grid run
+        # started on top of the first's leftovers and spilled past 24 GB (2026-11-29).
+        import gc
+        import torch
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
 
 def main() -> None:

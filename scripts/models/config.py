@@ -65,7 +65,8 @@ MODELS = {
     "camelbert": dict(hf="CAMeL-Lab/bert-base-arabic-camelbert-mix", family="subword", max_len=512,
                       lrs=[1e-5, 2e-5, 5e-5], batch=16, grad_accum=1),
     "canine":    dict(hf="google/canine-c",                         family="char",    max_len=2048,
-                      lrs=[1e-5, 2e-5, 5e-5], batch=8, grad_accum=2),
+                      lrs=[1e-5, 2e-5, 5e-5], batch=8, grad_accum=2,
+                      eval_batch=8),   # 32 (17.7 GiB peak) spilled from the 2nd grid run on (2026-11-29)
     # ByT5-base in the main grid; size scaling is future work (worklog §9.1).
     # 2,048 bytes: cuneiform is 4 UTF-8 bytes/sign, so the 100-word chunks need it at the
     # unicode level (calibrate_chunk_cap.py). Batch 2 x accum 8 = effective 16 like every
