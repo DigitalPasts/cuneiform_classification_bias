@@ -871,19 +871,40 @@ first (~2.5 days), run with `SEED_CELLS = []` (the seeds phase then only adds th
 run of provenance/period at the chosen LR), then set it back to `None` and rerun: finished
 runs are skipped.
 
-### 9.4 Grid run log (started 2026-11-27 15:44)
+### 9.4 Grid run log (2026-11-27 15:44 – 2026-12-03 09:29, DONE)
 
 Detached runner `results/models/grid_runner.ps1`, one model after another (mmBERT,
 CAMeLBERT, mDeBERTa, CANINE, ByT5); model start/end lines in
-`results/models/logs/grid_status.log`, full output in `logs/<model>.log`. All results so far,
-baselines included: **`results/RESULTS.md`** (`scripts/analysis/results_table.py`,
-regenerated at every progress check).
+`results/models/logs/grid_status.log`, full output in `logs/<model>.log`. All results,
+baselines included: **`results/RESULTS.md`** (`scripts/analysis/results_table.py`;
+long format in `results/results_all.csv`).
+
+**Finished 2026-12-03 09:29: 220 / 220 runs, no failures, no slow runs.** Total 5.7 days
+wall-clock and 44.8 kWh of GPU energy.
 
 | model | runs | wall-clock | GPU energy | mean epochs |
 |---|---|---|---|---|
 | mmBERT | 44 | 12.0 h (11-27 15:44 – 11-28 03:44) | 4.4 kWh | 9.1 |
 | CAMeLBERT | 44 | 6.3 h | 2.1 kWh | 9.7 |
 | mDeBERTa | 44 | 12.7 h | 3.9 kWh | 9.8 |
+| CANINE | 44 | 17.0 h (incl. ~1.5 h lost to the spill below) | 3.1 kWh | 9.8 |
+| ByT5 | 44 | 89.7 h (11-29 15:46 – 12-03 09:29; ~122 min/run) | 31.2 kWh | 9.7 |
+
+ByT5 ran at 12–20 GB and ~350 W with no spill. Every ByT5 level selected 1e-4, the
+smallest LR swept: 1e-3 was 20–35 points worse on VAL.
+
+**Headline results** (test macro-F1 per chunk, 3-seed means; full tables in `RESULTS.md`):
+- mmBERT and ByT5 are the top two. mmBERT is best on every provenance level and on period
+  transliteration / lemmatization. ByT5 is best on genre transliteration / normalization /
+  unseg_unicode and period normalization / unseg_unicode.
+- Genre is best on normalization and worst on unseg_unicode in every model. Provenance is
+  best on transliteration in every model except mDeBERTa (normalization). Period is best on
+  transliteration or normalization, within ~.01 of each other (ByT5 .846 / .857, CANINE
+  .835 / .838). Lemmatization is the weakest period level for every model except mmBERT.
+- Every transformer beats NB / LR, except period unseg_unicode, where mmBERT (.788) and
+  mDeBERTa (.759) fall below LR (.796).
+- Per text (chunk probabilities averaged), mmBERT leads more cells (e.g. genre normalization
+  and unseg_unicode).
 
 **CANINE GPU-memory spill — FIXED 2026-11-29.** CANINE's first grid run was normal (24 min,
 eval 7 s/epoch). The second started on top of the first's leftover GPU memory and spilled
