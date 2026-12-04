@@ -918,6 +918,19 @@ Fixes, neither affects scores:
 The runner was stopped, the partial checkpoint deleted and the runner relaunched (resumable;
 133 finished runs kept). The run restarted 00:33. Afterwards: eval 5–6 s, 13 GB, ~22 min/run.
 
+**Follow-up 1, started 2026-12-03 12:45: mDeBERTa provenance per-cell LR sweep** (decision 3
+below). `run_grid.py --models mdeberta --tasks provenance --sweep-scope per_cell` (new
+flag: overrides `SWEEP_SCOPE` for one invocation; existing runs with the same tag are
+reused). That means 8 new sweep runs at seed 42, then seeds 43/44 wherever the
+provenance-selected LR differs from the genre one. Runner `results/models/followup_runner.ps1`;
+status `logs/followup_status.log`, output `logs/mdeberta_prov_sweep.log`.
+`RESULTS.md` and the paper tables still use the per_level selection.
+
+**Paper results** (2026-12-03): `results_table.py` also writes `results/results_tables.tex`
+(main table per text, per chunk, accuracy). `results_figure.py` draws the accuracy/F1
+figure into `docs/figures/`. Both are pasted into `ACL_article.tex` §Results
+(`sec:res-clf`) and §Additional results.
+
 **To decide after the grid** (seen while it ran; nothing changed in the grid):
 1. *10-epoch cap.* Most runs use all 10 epochs (mean 9.1–9.9 per model), so VAL macro-F1 is
    often still rising at the end. Every level gets the same budget, so within-model level
@@ -933,6 +946,70 @@ The runner was stopped, the partial checkpoint deleted and the runner relaunched
    (others .44). No NaN, no errors. Its period cells train normally. Option: a per-cell
    sweep for mDeBERTa provenance (4 levels × 3 LRs + seeds, ~18 runs, ~6 h), maybe with a
    longer cap; report as such in the paper.
+
+### 9.5 Epoch-budget experiment (started 2026-12-04)
+
+**Question.** Many runs were still improving at epoch 10. How much do the non-ByT5
+transformers gain from a longer budget, relative to NB/LR and to ByT5 at 10 epochs (on
+score and on energy)? And does the best LR change with the budget (lower LRs should
+become viable)? ByT5 is left out (≈700 Wh/run at 10 epochs; not clearly better).
+
+**Evidence from the 10-epoch grid** (VAL curves parsed from the grid logs, 180 final runs):
+share of runs whose best VAL epoch was the last one: mDeBERTa 56%, ByT5 44%, CAMeLBERT
+33%, CANINE 31%, mmBERT 17%; median VAL gain epoch 8 → 10: mDeBERTa +.021, the rest ≤ .008.
+By task, provenance peaks at epoch 10 most often (42–58%, except mmBERT 8%). Caveat: the LR
+decays linearly to 0 at the cap, so a late peak is partly annealing; a longer cap stretches
+the whole schedule (and the 6% warmup), so these are new runs, not continuations.
+
+**Design (user decision 2026-12-04).**
+1. *Pilot*: provenance, seed 42, cap 30 epochs, patience 5 (3 is too short for noisy
+   28-class macro-F1), 4 models × 4 levels = 16 runs, at the 10-epoch grid's LRs; mDeBERTa at
+   its per-cell provenance LRs (2026-12-03 follow-up: 2e-5 / 5e-5 / 2e-5 / 5e-5).
+   `results/models/e30_pilot_runner.ps1` → `results/models/e30_p5/`; ≤ 12 h if nothing
+   stops early. Purpose: pick the cap (20 vs 30) from the best-epoch distribution.
+2. *Full run*: re-sweep the LRs at the new budget (same per_level protocol), then seeds;
+   compare the selected LRs with the 10-epoch ones (a result in itself), and the scores
+   with the 10-epoch grid, NB/LR and ByT5 at 10 epochs.
+
+**Code.** `run_grid.py --epochs N --patience P` keeps all outputs in
+`results/models/e<N>_p<P>/` (runs, CSVs, checkpoints); `--fixed-lrs CSV [--seeds …]` trains
+given cells at given LRs without a sweep. `train.py` now also records `best_epoch`,
+`val_curve` (VAL macro-F1 per epoch) and `early_stop_patience` in every run JSON.
+
+**Pilot result (2026-12-04 11:05 – 19:59, 16/16 runs, 8.9 h, 2.5 kWh, no failures).** Test
+macro-F1 per text, seed 42, 30 epochs vs the 10-epoch run at the same LR:
+
+| model | translit. | lemma. | normal. | unicode | mean Δ (text) | best epochs |
+|---|---|---|---|---|---|---|
+| mmBERT | .621 (−.013) | .526 (+.002) | .584 (+.008) | .525 (−.039) | −.010 | 8, 10, 11, 18 |
+| CAMeLBERT | .565 (+.063) | .503 (+.024) | .551 (+.070) | .429 (+.006) | +.041 | 10, 14, 17, 26 |
+| CANINE | .571 (+.061) | .509 (+.109) | .527 (+.038) | .459 (+.041) | +.062 | 20, 20, 22, 23 |
+| mDeBERTa | .550 (+.129) | .462 (+.134) | .517 (+.040) | .437 (+.083) | +.097 | 16, 19, 21, 26 |
+
+- 10 epochs was the bottleneck for CAMeLBERT, CANINE and mDeBERTa, not for mmBERT (converged by
+  epoch 8–11; its differences are seed noise). Much of mDeBERTa's provenance failure was
+  under-training (unicode at 5e-5: .354 → .437 for seed 42; seed stability still untested).
+- Best epochs: median 18.5; 5/16 after epoch 20, 2 runs used all 30. VAL still rose .04–.06
+  after epoch 20 in CANINE normalization and mDeBERTa transliteration / normalization.
+- Single seed: indicative only. At 30 epochs CAMeLBERT / CANINE / mDeBERTa transliteration
+  (.55–.57) reach ByT5's 10-epoch mean (.552) at 60–330 Wh/run vs ≈700 Wh.
+
+**Decided 2026-12-04 (user):** full re-sweep at **30 epochs, patience 5**, LR range widened
+**downward** by 5e-6 for all four models (`--extra-lrs 5e-6`, stored in
+`results/models/e30_p5/budget.json`; the 10-epoch grid's LR lists are unchanged). Same
+per_level protocol (sweep on genre, seed 42; then the other tasks and seeds 43/44): 64 sweep +
+128 seed runs = 192, minus pilot runs whose LR is reselected; ~4 days, ~30 kWh.
+Runner `results/models/e30_runner.ps1`, status `logs/e30_full_status.log`.
+
+**The 10-epoch results are kept as they are**, for the paper if we go back to them:
+`results/models/runs/` and its CSVs are never written by a budget run (all budget outputs go to
+`e30_p5/`), and a read-only copy of runs, logs and CSVs (plus the pilot) is in
+`results/models/archive/grid_e10_p3_2026-12-04.zip`.
+
+*Bug fixed:* a `--sweep-scope` override (the 2026-12-03 per-cell follow-up) also changed the
+scope used in `write_summary`, so `summary.csv` / `selected_lr.csv` held only the 4 mDeBERTa
+provenance cells. Summaries now always use config's scope; both files were rebuilt (60 cells,
+identical to `results_all.csv`). `results_all.csv`, `RESULTS.md` and the paper were never affected.
 
 ---
 

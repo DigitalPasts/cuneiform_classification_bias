@@ -19,6 +19,14 @@ given; subword first is fastest and validates the pipeline.
     python scripts/models/run_grid.py --models byt5 --phase sweep  # sweep only
     python scripts/models/run_grid.py --summary-only               # rebuild the CSVs
 
+Epoch budget (worklog §9.5): `--epochs N --patience P` trains with a different epoch cap /
+early-stopping patience and keeps everything (runs/, runs.csv, selected_lr.csv,
+summary.csv, checkpoints) in results/models/e<N>_p<P>/, apart from the 10-epoch grid.
+`--fixed-lrs CSV` (columns model, task, level, lr) skips the sweep and trains exactly
+those cells at those LRs, for `--seeds` (default SEEDS[0]) - e.g. the epoch-budget pilot:
+
+    python scripts/models/run_grid.py --epochs 30 --patience 5         --fixed-lrs results/models/e30_p5/pilot_lrs.csv --models mmbert
+
 Outputs in results/models/: runs.csv (every run), selected_lr.csv, summary.csv.
 """
 from __future__ import annotations
@@ -34,6 +42,11 @@ import pandas as pd
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 import config as C
+
+# config.SWEEP_SCOPE as written in config.py; summaries always use it, even when
+# --sweep-scope overrides the scope for planning a run (a per_cell override used to leak
+# into summary.csv / selected_lr.csv and drop every cell without a per-cell sweep).
+CONFIG_SCOPE = C.SWEEP_SCOPE
 
 
 # ---------------------------------------------------------------------------
@@ -163,6 +176,14 @@ def summarize(runs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def write_summary() -> None:
+    planning_scope, C.SWEEP_SCOPE = C.SWEEP_SCOPE, CONFIG_SCOPE
+    try:
+        _write_summary()
+    finally:
+        C.SWEEP_SCOPE = planning_scope
+
+
+def _write_summary() -> None:
     runs = load_runs()
     if runs.empty:
         print("No runs yet.")
@@ -206,6 +227,48 @@ def _run(model, task, level, lr, seed) -> None:
             torch.cuda.empty_cache()
 
 
+def set_budget(epochs: int | None, patience: int | None,
+               extra_lrs: list[float] | None = None) -> None:
+    """Override the epoch cap / patience and move all outputs to their own folder
+    (results/models/e<N>_p<P>/), so the 10-epoch grid's files are never touched.
+    `extra_lrs` widen every model's sweep for this budget only; they are stored in the
+    folder's budget.json, so later calls (--summary-only, resumes) select over the same
+    LRs without repeating the flag."""
+    if epochs is None and patience is None:
+        if extra_lrs:
+            sys.exit("--extra-lrs needs --epochs/--patience: it would change the LR "
+                     "selection of the 10-epoch grid in results/models/")
+        return
+    base = C.OUT_DIR
+    C.EPOCHS = epochs if epochs is not None else C.EPOCHS
+    C.EARLY_STOP_PATIENCE = patience if patience is not None else C.EARLY_STOP_PATIENCE
+    C.OUT_DIR = base / f"e{C.EPOCHS}_p{C.EARLY_STOP_PATIENCE}"
+    C.RUNS_DIR = C.OUT_DIR / "runs"
+    assert C.OUT_DIR != base and C.RUNS_DIR.parent != base
+    C.RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    meta_path = C.OUT_DIR / "budget.json"
+    meta = (json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists()
+            else {"epochs": C.EPOCHS, "patience": C.EARLY_STOP_PATIENCE, "extra_lrs": []})
+    if extra_lrs:
+        meta["extra_lrs"] = sorted(set(meta["extra_lrs"]) | set(extra_lrs))
+    meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    for spec in C.MODELS.values():   # ascending, so ties still go to the lower LR
+        spec["lrs"] = sorted(set(spec["lrs"]) | set(meta["extra_lrs"]))
+
+
+def fixed_lr_runs(csv: Path, models, tasks, levels, seeds) -> list[tuple]:
+    """Runs still to do for a fixed (model, task, level) -> LR list (no sweep)."""
+    want = pd.read_csv(csv)
+    runs = load_runs()
+    todo = []
+    for _, r in want.iterrows():
+        if r["model"] in models and r["task"] in tasks and r["level"] in levels:
+            for s in seeds:
+                if not done(runs, r["model"], r["task"], r["level"], float(r["lr"]), s):
+                    todo.append((r["model"], r["task"], r["level"], float(r["lr"]), s))
+    return todo
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -216,7 +279,26 @@ def main() -> None:
     ap.add_argument("--include-optional", action="store_true")
     ap.add_argument("--plan", action="store_true", help="print what would run; no training")
     ap.add_argument("--summary-only", action="store_true")
+    ap.add_argument("--sweep-scope", choices=["per_cell", "per_level"], default=None,
+                    help="override config.SWEEP_SCOPE for this invocation, e.g. a per-cell "
+                         "follow-up sweep on one model/task after a per_level grid "
+                         "(existing runs are reused; summaries always use config.SWEEP_SCOPE)")
+    ap.add_argument("--epochs", type=int, default=None,
+                    help=f"epoch cap (default config.EPOCHS={C.EPOCHS}); with --patience, "
+                         "outputs go to results/models/e<N>_p<P>/")
+    ap.add_argument("--patience", type=int, default=None,
+                    help=f"early-stopping patience (default {C.EARLY_STOP_PATIENCE})")
+    ap.add_argument("--fixed-lrs", type=Path, default=None,
+                    help="CSV model,task,level,lr: train exactly these cells, no sweep")
+    ap.add_argument("--seeds", nargs="*", type=int, default=None,
+                    help="seeds for --fixed-lrs (default: SEEDS[0] only)")
+    ap.add_argument("--extra-lrs", nargs="*", type=float, default=None,
+                    help="add these LRs to every model's sweep, for the --epochs/--patience "
+                         "budget only (remembered in its budget.json)")
     args = ap.parse_args()
+    if args.sweep_scope:
+        C.SWEEP_SCOPE = args.sweep_scope
+    set_budget(args.epochs, args.patience, args.extra_lrs)
 
     if args.summary_only:
         write_summary()
@@ -227,6 +309,19 @@ def main() -> None:
     unknown = [m for m in models if m not in C.MODELS]
     if unknown:
         sys.exit(f"Unknown model(s) {unknown}; choose from {list(C.MODELS)}")
+
+    if args.fixed_lrs is not None:
+        todo = fixed_lr_runs(args.fixed_lrs, models, args.tasks, args.levels,
+                             args.seeds or [C.SEEDS[0]])
+        print(f"Fixed-LR runs from {args.fixed_lrs}: {len(todo)} to do; epochs {C.EPOCHS}, "
+              f"patience {C.EARLY_STOP_PATIENCE}; out {C.OUT_DIR}", flush=True)
+        if args.plan:
+            print("\n".join(C.run_tag(*t) for t in todo))
+            return
+        for run in todo:
+            _run(*run)
+            write_summary()
+        return
 
     if args.plan:
         size = full_grid_size(models, args.tasks, args.levels)
@@ -245,7 +340,8 @@ def main() -> None:
         return
 
     print(f"Models {models} × tasks {args.tasks} × levels {args.levels}; "
-          f"device {C.get_device()}; phase {args.phase}\n", flush=True)
+          f"device {C.get_device()}; phase {args.phase}; epochs {C.EPOCHS}, "
+          f"patience {C.EARLY_STOP_PATIENCE}; out {C.OUT_DIR}\n", flush=True)
     from importlib.metadata import version as _pkg_version
     from train import _version_ok
     tf_version = _pkg_version("transformers")

@@ -162,6 +162,12 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
         test_out = trainer.predict(ds["test"])
         val_out = trainer.predict(ds["val"], metric_key_prefix="val")
     cost = meter.result()
+    # per-epoch VAL macro-F1 (what early stopping / best-epoch reload use), for the
+    # epoch-budget analysis (worklog §9.5): where each run peaked and whether it was still rising
+    val_curve = [round(float(h["eval_f1_macro"]), 4) for h in trainer.state.log_history
+                 if "eval_f1_macro" in h]
+    best_epoch = (1 + max(range(len(val_curve)), key=lambda i: (val_curve[i], -i))
+                  if val_curve else None)
 
     test_metrics = {k.replace("test_", ""): float(v)
                     for k, v in test_out.metrics.items() if k.startswith("test_")}
@@ -194,6 +200,9 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
         "n_train": len(splits["train"][0]), "n_test": len(splits["test"][0]),
         "epochs_max": epochs or C.EPOCHS,
         "epochs_run": float(trainer.state.epoch or 0),
+        "early_stop_patience": C.EARLY_STOP_PATIENCE,
+        "best_epoch": best_epoch,
+        "val_curve": val_curve,
         "best_val_f1_macro_during_training": trainer.state.best_metric,
         **{f"test_{k}": v for k, v in test_metrics.items()},
         **val_metrics,

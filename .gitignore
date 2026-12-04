@@ -35,6 +35,7 @@ results/**
 # the combined results table (scripts/analysis/results_table.py; worklog §9.4)
 !results/RESULTS.md
 !results/results_all.csv
+!results/results_tables.tex
 runs/
 checkpoints/
 wandb/

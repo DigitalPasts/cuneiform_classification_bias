@@ -1,0 +1,94 @@
+% Generated 2026-12-03 12:48 by scripts/analysis/results_table.py -- paste into docs/ACL_article.tex; do not edit by hand.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Level & NB & LR & mmBERT & CAMeLBERT & mDeBERTa & CANINE & ByT5 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Genre}} \\
+Transliteration & .620 & .642 & .806{\scriptsize$\pm$.012} & .776{\scriptsize$\pm$.008} & .779{\scriptsize$\pm$.008} & .802{\scriptsize$\pm$.024} & \textbf{.836}{\scriptsize$\pm$.020} \\
+Lemmatization & .659 & .660 & \textbf{.828}{\scriptsize$\pm$.010} & .772{\scriptsize$\pm$.015} & .761{\scriptsize$\pm$.012} & .780{\scriptsize$\pm$.019} & .778{\scriptsize$\pm$.018} \\
+Normalization & .662 & .639 & \textbf{.851}{\scriptsize$\pm$.014} & .816{\scriptsize$\pm$.018} & .812{\scriptsize$\pm$.015} & .811{\scriptsize$\pm$.006} & .846{\scriptsize$\pm$.010} \\
+Unicode & .680 & .677 & \textbf{.774}{\scriptsize$\pm$.014} & .722{\scriptsize$\pm$.017} & .671{\scriptsize$\pm$.036} & .702{\scriptsize$\pm$.020} & .748{\scriptsize$\pm$.035} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Provenience}} \\
+Transliteration & .367 & .382 & \textbf{.611}{\scriptsize$\pm$.024} & .520{\scriptsize$\pm$.030} & .384{\scriptsize$\pm$.104} & .498{\scriptsize$\pm$.024} & .552{\scriptsize$\pm$.007} \\
+Lemmatization & .363 & .418 & \textbf{.521}{\scriptsize$\pm$.003} & .478{\scriptsize$\pm$.017} & .394{\scriptsize$\pm$.058} & .417{\scriptsize$\pm$.022} & \textbf{.521}{\scriptsize$\pm$.016} \\
+Normalization & .364 & .426 & \textbf{.578}{\scriptsize$\pm$.013} & .506{\scriptsize$\pm$.031} & .457{\scriptsize$\pm$.017} & .478{\scriptsize$\pm$.011} & .535{\scriptsize$\pm$.012} \\
+Unicode & .415 & .430 & \textbf{.524}{\scriptsize$\pm$.035} & .436{\scriptsize$\pm$.019} & .232{\scriptsize$\pm$.106} & .433{\scriptsize$\pm$.023} & .517{\scriptsize$\pm$.010} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Period}} \\
+Transliteration & .713 & .830 & \textbf{.891}{\scriptsize$\pm$.025} & .848{\scriptsize$\pm$.022} & .838{\scriptsize$\pm$.035} & .864{\scriptsize$\pm$.019} & .871{\scriptsize$\pm$.024} \\
+Lemmatization & .668 & .803 & \textbf{.856}{\scriptsize$\pm$.006} & .836{\scriptsize$\pm$.027} & .754{\scriptsize$\pm$.034} & .815{\scriptsize$\pm$.007} & .849{\scriptsize$\pm$.008} \\
+Normalization & .691 & .847 & .872{\scriptsize$\pm$.009} & .845{\scriptsize$\pm$.006} & .848{\scriptsize$\pm$.010} & .858{\scriptsize$\pm$.013} & \textbf{.880}{\scriptsize$\pm$.005} \\
+Unicode & .747 & .838 & .829{\scriptsize$\pm$.010} & .844{\scriptsize$\pm$.023} & .800{\scriptsize$\pm$.038} & .836{\scriptsize$\pm$.027} & \textbf{.848}{\scriptsize$\pm$.013} \\
+\bottomrule
+\end{tabular}
+\caption{Test macro-F1 per text (chunk probabilities averaged over each text). Transformers: mean over three seeds at the selected learning rate, with the standard deviation in small type; NB and LR: one deterministic run. Best in each row in bold.}
+\label{tab:main}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Level & NB & LR & mmBERT & CAMeLBERT & mDeBERTa & CANINE & ByT5 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Genre}} \\
+Transliteration & .618 & .627 & .772{\scriptsize$\pm$.008} & .761{\scriptsize$\pm$.016} & .751{\scriptsize$\pm$.002} & .757{\scriptsize$\pm$.028} & \textbf{.795}{\scriptsize$\pm$.019} \\
+Lemmatization & .664 & .642 & \textbf{.801}{\scriptsize$\pm$.012} & .748{\scriptsize$\pm$.021} & .724{\scriptsize$\pm$.016} & .753{\scriptsize$\pm$.015} & .759{\scriptsize$\pm$.028} \\
+Normalization & .655 & .632 & .810{\scriptsize$\pm$.009} & .780{\scriptsize$\pm$.014} & .791{\scriptsize$\pm$.002} & .776{\scriptsize$\pm$.012} & \textbf{.824}{\scriptsize$\pm$.014} \\
+Unicode & .692 & .650 & .740{\scriptsize$\pm$.004} & .708{\scriptsize$\pm$.009} & .662{\scriptsize$\pm$.018} & .695{\scriptsize$\pm$.007} & \textbf{.745}{\scriptsize$\pm$.027} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Provenience}} \\
+Transliteration & .379 & .389 & \textbf{.589}{\scriptsize$\pm$.025} & .520{\scriptsize$\pm$.034} & .384{\scriptsize$\pm$.093} & .499{\scriptsize$\pm$.015} & .552{\scriptsize$\pm$.018} \\
+Lemmatization & .367 & .425 & \textbf{.509}{\scriptsize$\pm$.014} & .477{\scriptsize$\pm$.013} & .383{\scriptsize$\pm$.048} & .423{\scriptsize$\pm$.014} & .507{\scriptsize$\pm$.015} \\
+Normalization & .382 & .435 & \textbf{.565}{\scriptsize$\pm$.008} & .500{\scriptsize$\pm$.025} & .455{\scriptsize$\pm$.011} & .477{\scriptsize$\pm$.004} & .527{\scriptsize$\pm$.017} \\
+Unicode & .430 & .438 & \textbf{.508}{\scriptsize$\pm$.028} & .429{\scriptsize$\pm$.014} & .239{\scriptsize$\pm$.101} & .427{\scriptsize$\pm$.009} & .503{\scriptsize$\pm$.011} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Period}} \\
+Transliteration & .669 & .791 & \textbf{.858}{\scriptsize$\pm$.025} & .828{\scriptsize$\pm$.022} & .824{\scriptsize$\pm$.026} & .835{\scriptsize$\pm$.018} & .846{\scriptsize$\pm$.020} \\
+Lemmatization & .646 & .742 & \textbf{.809}{\scriptsize$\pm$.011} & .796{\scriptsize$\pm$.020} & .721{\scriptsize$\pm$.021} & .781{\scriptsize$\pm$.005} & .806{\scriptsize$\pm$.005} \\
+Normalization & .669 & .802 & .839{\scriptsize$\pm$.011} & .828{\scriptsize$\pm$.007} & .823{\scriptsize$\pm$.015} & .838{\scriptsize$\pm$.007} & \textbf{.857}{\scriptsize$\pm$.004} \\
+Unicode & .743 & .796 & .788{\scriptsize$\pm$.013} & .803{\scriptsize$\pm$.012} & .759{\scriptsize$\pm$.022} & .802{\scriptsize$\pm$.020} & \textbf{.813}{\scriptsize$\pm$.021} \\
+\bottomrule
+\end{tabular}
+\caption{Test macro-F1 per chunk. Transformers: mean over three seeds at the selected learning rate, with the standard deviation in small type; NB and LR: one deterministic run. Best in each row in bold.}
+\label{tab:chunk}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Level & NB & LR & mmBERT & CAMeLBERT & mDeBERTa & CANINE & ByT5 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Genre}} \\
+Transliteration & .795 & .871 & .912{\scriptsize$\pm$.001} & .906{\scriptsize$\pm$.001} & .909{\scriptsize$\pm$.002} & .907{\scriptsize$\pm$.008} & \textbf{.924}{\scriptsize$\pm$.007} \\
+Lemmatization & .822 & .883 & .912{\scriptsize$\pm$.005} & .894{\scriptsize$\pm$.006} & .901{\scriptsize$\pm$.001} & .903{\scriptsize$\pm$.001} & \textbf{.914}{\scriptsize$\pm$.004} \\
+Normalization & .825 & .884 & .922{\scriptsize$\pm$.003} & .912{\scriptsize$\pm$.008} & .919{\scriptsize$\pm$.004} & .912{\scriptsize$\pm$.004} & \textbf{.924}{\scriptsize$\pm$.001} \\
+Unicode & .832 & .890 & .895{\scriptsize$\pm$.006} & .892{\scriptsize$\pm$.006} & .873{\scriptsize$\pm$.006} & .879{\scriptsize$\pm$.007} & \textbf{.901}{\scriptsize$\pm$.005} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Provenience}} \\
+Transliteration & .622 & .781 & .829{\scriptsize$\pm$.010} & .816{\scriptsize$\pm$.002} & .783{\scriptsize$\pm$.030} & .812{\scriptsize$\pm$.008} & \textbf{.838}{\scriptsize$\pm$.004} \\
+Lemmatization & .621 & .788 & \textbf{.798}{\scriptsize$\pm$.001} & .784{\scriptsize$\pm$.003} & .773{\scriptsize$\pm$.010} & .765{\scriptsize$\pm$.013} & .796{\scriptsize$\pm$.003} \\
+Normalization & .624 & .793 & .809{\scriptsize$\pm$.005} & .804{\scriptsize$\pm$.006} & .799{\scriptsize$\pm$.009} & .787{\scriptsize$\pm$.004} & \textbf{.813}{\scriptsize$\pm$.006} \\
+Unicode & .675 & .802 & .789{\scriptsize$\pm$.009} & .775{\scriptsize$\pm$.005} & .683{\scriptsize$\pm$.060} & .772{\scriptsize$\pm$.005} & \textbf{.810}{\scriptsize$\pm$.004} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Period}} \\
+Transliteration & .850 & .893 & .922{\scriptsize$\pm$.013} & .917{\scriptsize$\pm$.006} & .925{\scriptsize$\pm$.004} & .924{\scriptsize$\pm$.004} & \textbf{.932}{\scriptsize$\pm$.005} \\
+Lemmatization & .805 & .893 & \textbf{.909}{\scriptsize$\pm$.004} & .899{\scriptsize$\pm$.007} & .885{\scriptsize$\pm$.016} & .898{\scriptsize$\pm$.005} & \textbf{.909}{\scriptsize$\pm$.008} \\
+Normalization & .839 & .897 & .923{\scriptsize$\pm$.000} & .907{\scriptsize$\pm$.004} & .920{\scriptsize$\pm$.002} & .915{\scriptsize$\pm$.005} & \textbf{.932}{\scriptsize$\pm$.002} \\
+Unicode & .851 & .909 & .907{\scriptsize$\pm$.006} & .893{\scriptsize$\pm$.001} & .904{\scriptsize$\pm$.008} & .892{\scriptsize$\pm$.003} & \textbf{.914}{\scriptsize$\pm$.005} \\
+\bottomrule
+\end{tabular}
+\caption{Test accuracy per text. Transformers: mean over three seeds at the selected learning rate, with the standard deviation in small type; NB and LR: one deterministic run. Best in each row in bold.}
+\label{tab:acc}
+\end{table*}

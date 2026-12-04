@@ -24,6 +24,7 @@ import run_grid as G        # noqa: E402
 
 OUT_MD = REPO / "results" / "RESULTS.md"
 OUT_CSV = REPO / "results" / "results_all.csv"
+OUT_TEX = REPO / "results" / "results_tables.tex"   # paper tables (table*), generated
 BASELINES = REPO / "results" / "baselines" / "chunked" / "summary.csv"
 TRANSFORMERS = ["mmbert", "camelbert", "mdeberta", "canine", "byt5"]
 NAMES = {"nb": "NB", "lr": "LR", "mmbert": "mmBERT", "camelbert": "CAMeLBERT",
@@ -37,7 +38,8 @@ def baseline_rows() -> pd.DataFrame:
     rows = []
     for _, r in b.iterrows():
         rows.append({"model": r["model"], "task": r["task"], "level": r["level"],
-                     "unit": r["unit"], "accuracy": r["accuracy"], "f1_macro": r["f1_macro"],
+                     "unit": r["unit"], "accuracy": r["accuracy"],
+                     "accuracy_sd": float("nan"), "f1_macro": r["f1_macro"],
                      "f1_macro_sd": float("nan"), "n_seeds": None, "lr": None,
                      "lr_at_sweep_edge": False})
     return pd.DataFrame(rows)
@@ -51,6 +53,7 @@ def transformer_rows(runs: pd.DataFrame) -> pd.DataFrame:
         for unit, pre in (("chunk", "test_"), ("text", "test_text_")):
             rows.append({"model": r["model"], "task": r["task"], "level": r["level"],
                          "unit": unit, "accuracy": r[f"{pre}accuracy_mean"],
+                         "accuracy_sd": r[f"{pre}accuracy_sd"],
                          "f1_macro": r[f"{pre}f1_macro_mean"],
                          "f1_macro_sd": r[f"{pre}f1_macro_sd"], "n_seeds": int(r["n_seeds"]),
                          "lr": r["lr"], "lr_at_sweep_edge": bool(edge)})
@@ -90,6 +93,46 @@ def table(df: pd.DataFrame, task: str, unit: str) -> str:
     return "\n".join(lines)
 
 
+TEX_LEVELS = {"transliteration": "Transliteration", "lemmatization": "Lemmatization",
+              "normalization": "Normalization", "unseg_unicode": "Unicode"}
+TEX_TASKS = {"genre": "Genre", "provenance": "Provenience", "period": "Period"}
+
+
+def latex_table(df: pd.DataFrame, unit: str, metric: str, caption: str, label: str) -> str:
+    """A table* for the paper: rows task x level, columns NB, LR, the transformers;
+    transformer cells mean with the seed sd as a small subscript; best (3 decimals) bold."""
+    models = ["nb", "lr"] + TRANSFORMERS
+    sub = df[df["unit"] == unit]
+    fmt = lambda v: f"{v:.3f}".lstrip("0") if v >= 0 else f"{v:.3f}"   # .851, not 0.851
+    out = [r"\begin{table*}[t]", r"\centering", r"\small",
+           r"\setlength{\tabcolsep}{4pt}",
+           r"\begin{tabular}{@{}l" + "c" * len(models) + "@{}}", r"\toprule",
+           " & ".join(["Level"] + [NAMES[m] for m in models]) + r" \\"]
+    for task in C.TASKS:
+        out += [r"\midrule", rf"\multicolumn{{{len(models) + 1}}}{{@{{}}l}}"
+                rf"{{\textit{{{TEX_TASKS[task]}}}}} \\"]
+        for lv in LEVELS:
+            here = sub[(sub["task"] == task) & (sub["level"] == lv)].set_index("model")
+            best = round(here[metric].max(), 3)
+            cells = []
+            for m in models:
+                if m not in here.index:
+                    cells.append("--")
+                    continue
+                r = here.loc[m]
+                c = fmt(r[metric])
+                if round(r[metric], 3) == best:
+                    c = rf"\textbf{{{c}}}"
+                sd = r.get(f"{metric}_sd")
+                if pd.notna(sd):
+                    c += rf"{{\scriptsize$\pm${fmt(sd)}}}"
+                cells.append(c)
+            out.append(" & ".join([TEX_LEVELS[lv]] + cells) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}", rf"\caption{{{caption}}}",
+            rf"\label{{{label}}}", r"\end{table*}"]
+    return "\n".join(out)
+
+
 def main() -> None:
     runs = G.load_runs()
     df = pd.concat([baseline_rows(), transformer_rows(runs)], ignore_index=True)
@@ -119,8 +162,21 @@ def main() -> None:
         for task in C.TASKS:
             md += [f"### {task}", "", table(df, task, unit), ""]
     OUT_MD.write_text("\n".join(md), encoding="utf-8")
-    print(f"Wrote {OUT_MD.relative_to(REPO)} and {OUT_CSV.relative_to(REPO)} "
-          f"({len(runs)} transformer runs)")
+    seeds = (r"Transformers: mean over three seeds at the selected learning rate, with the "
+             r"standard deviation in small type; NB and LR: one deterministic run. "
+             r"Best in each row in bold.")
+    tex = [f"% Generated {datetime.now():%Y-%m-%d %H:%M} by scripts/analysis/results_table.py "
+           "-- paste into docs/ACL_article.tex; do not edit by hand.", "",
+           latex_table(df, "text", "f1_macro",
+                       r"Test macro-F1 per text (chunk probabilities averaged over each "
+                       r"text). " + seeds, "tab:main"), "",
+           latex_table(df, "chunk", "f1_macro",
+                       r"Test macro-F1 per chunk. " + seeds, "tab:chunk"), "",
+           latex_table(df, "text", "accuracy",
+                       r"Test accuracy per text. " + seeds, "tab:acc")]
+    OUT_TEX.write_text("\n".join(tex) + "\n", encoding="utf-8")
+    print(f"Wrote {OUT_MD.relative_to(REPO)}, {OUT_CSV.relative_to(REPO)} and "
+          f"{OUT_TEX.relative_to(REPO)} ({len(runs)} transformer runs)")
 
 
 if __name__ == "__main__":
