@@ -36,6 +36,12 @@ results/**
 !results/RESULTS.md
 !results/results_all.csv
 !results/results_tables.tex
+# the 30-epoch re-sweep's summary CSVs (worklog §9.5; kept although not in the paper).
+# Per-run JSONs / predictions (e30_p5/runs/, ~50 MB) and checkpoints stay local.
+!results/models/
+!results/models/e30_p5/
+!results/models/e30_p5/*.csv
+!results/models/e30_p5/budget.json
 runs/
 checkpoints/
 wandb/

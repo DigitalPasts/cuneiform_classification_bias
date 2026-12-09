@@ -45,8 +45,12 @@ README.
   `% [superseded 2026-11-27 …]` comments) — **re-upload the `.tex` and
   `figures/chunking_class_shift.pdf` to Overleaf.**
 
-**Next:** run the grid (`MODEL_GRID_GUIDE.md`; check `nvidia-smi` is free first: the
-SynthCuneiform3D Blender jobs share the card), then fill Results/Discussion in the paper.
+- **Transformer grid DONE** (§9.4: 220 runs, 10 epochs; the paper's headline results) and
+  the mDeBERTa provenance per-task LR check (§9.4, Follow-up 1; in the paper).
+- **30-epoch re-sweep DONE** (§9.5; kept in the repo, not in the paper for now).
+
+**Next:** per-class F1 (genre / provenance small classes), length bands, then the paper's
+Discussion and Conclusion.
 
 Everything is loaded in code via `label_mapping.load_corpus()` +
 `add_normalized_labels()` (instant once the flat cache exists). Rebuild the materialized
@@ -926,6 +930,20 @@ provenance-selected LR differs from the genre one. Runner `results/models/follow
 status `logs/followup_status.log`, output `logs/mdeberta_prov_sweep.log`.
 `RESULTS.md` and the paper tables still use the per_level selection.
 
+*Result (done 2026-12-03 15:39, exit 0).* Seed-42 VAL macro-F1 at 1e-5 / 2e-5 / 5e-5 on
+provenance: transliteration .374 / **.447** / .447 (2e-5 by .0004), lemmatization .294 / .322 /
+**.331**, normalization .383 / **.445** / .397, unseg_unicode .310 / .335 / **.345**. So the
+provenance sweep picks the genre LR on 3 of 4 levels and a lower one only for
+transliteration (5e-5 → 2e-5). There the seeds become stable: test macro-F1 per text
+**.431 ± .009** (s42 .421, s43 .437, s44 .435; per chunk .437 ± .009) vs .384 ± .104 at 5e-5,
+and seed 43, which stalled at VAL .26 at 5e-5, trains normally (.437). mDeBERTa is still the
+weakest encoder on provenance transliteration. Unicode keeps 5e-5 because seed 42 trains
+normally there (test .354 per text), so a one-seed sweep cannot see that seeds 43/44 fail at
+that rate (.171 / .170). Lesson for the paper: the LR selected on one task does not
+necessarily carry over to another task (same model, same input), and a one-seed sweep does
+not detect an LR at which some seeds are unstable. Reported in the paper's results text
+(2026-12-09); the main tables keep the per_level selection.
+
 **Paper results** (2026-12-03): `results_table.py` also writes `results/results_tables.tex`
 (main table per text, per chunk, accuracy). `results_figure.py` draws the accuracy/F1
 figure into `docs/figures/`. Both are pasted into `ACL_article.tex` §Results
@@ -947,7 +965,7 @@ figure into `docs/figures/`. Both are pasted into `ACL_article.tex` §Results
    sweep for mDeBERTa provenance (4 levels × 3 LRs + seeds, ~18 runs, ~6 h), maybe with a
    longer cap; report as such in the paper.
 
-### 9.5 Epoch-budget experiment (started 2026-12-04)
+### 9.5 Epoch-budget experiment (2026-12-04 – 2026-12-09, DONE; not in the paper)
 
 **Question.** Many runs were still improving at epoch 10. How much do the non-ByT5
 transformers gain from a longer budget, relative to NB/LR and to ByT5 at 10 epochs (on
@@ -1010,6 +1028,88 @@ Runner `results/models/e30_runner.ps1`, status `logs/e30_full_status.log`.
 scope used in `write_summary`, so `summary.csv` / `selected_lr.csv` held only the 4 mDeBERTa
 provenance cells. Summaries now always use config's scope; both files were rebuilt (60 cells,
 identical to `results_all.csv`). `results_all.csv`, `RESULTS.md` and the paper were never affected.
+
+**Full re-sweep: DONE (2026-12-04 23:54 – 2026-12-09 07:32).** 204 runs in `e30_p5/` (the
+192-run protocol, plus pilot runs at LRs that were not reselected), no failed runs, 112
+GPU-hours, **32.2 kWh** (CAMeLBERT 4.8, CANINE 7.5, mmBERT 9.1, mDeBERTa 10.8). The same four
+models took 14.5 kWh in the 10-epoch grid (2.2×); ByT5 alone took 31.2 kWh there.
+
+*Second bug and restart.* The first pass stopped CAMeLBERT (01:18), mmBERT (01:50) and
+mDeBERTa (03:13) on 2026-12-05 with an IndexError in `run_grid.summarize()`: a cell had a
+selected LR but runs only at other LRs (pilot provenance runs at the 10-epoch LRs). Fixed
+(`if at.empty: continue`); no runs were lost. CANINE ran on the fixed code;
+`results/models/e30_restart_watcher.ps1` started a second, resumable pass when the first
+ended (2026-12-06 13:36), which did the other three models. Status log:
+`logs/e30_full_status.log` (the first pass's own "E30 DONE" is not the end; the second's is,
+2026-12-09 07:32).
+
+*Selected LRs (genre VAL, seed 42), 10 → 30 epochs.* Down in 6 of 16 cells, up in 5, same in
+5; the new 5e-6 won once (mDeBERTa normalization) and was usually the worst rate. Most
+changes are VAL near-ties of .001–.01 on one seed, so the choice is close to noise (e.g.
+mmBERT genre normalization: 1e-5 beat 3e-5 by .001 on VAL, but scored .781 vs .812 on test).
+A longer budget does **not** make lower LRs win.
+
+| model | translit. | lemma. | normal. | unicode |
+|---|---|---|---|---|
+| CAMeLBERT | 2e-5 → 1e-5 | 5e-5 → 2e-5 | 2e-5 → 5e-5 | 5e-5 = |
+| CANINE | 5e-5 → 1e-5 | 2e-5 → 5e-5 | 5e-5 = | 2e-5 = |
+| mmBERT | 1e-5 → 5e-5 | 1e-5 → 5e-5 | 3e-5 → 1e-5 | 3e-5 → 5e-5 |
+| mDeBERTa | 5e-5 = | 5e-5 = | 2e-5 → 5e-6 | 5e-5 → 2e-5 |
+
+*Mean change, 30 − 10 epochs, test macro-F1 per text (per chunk), over the four levels:*
+
+| model | genre | period | provenance | median best epoch (genre / period / prov.) |
+|---|---|---|---|---|
+| mDeBERTa | +.028 (+.016) | +.011 (+.010) | **+.094 (+.093)** | 18 / 14 / 23 |
+| CANINE | −.015 (−.007) | −.014 (−.010) | **+.065 (+.057)** | 14 / 11.5 / 23 |
+| CAMeLBERT | −.011 (−.010) | −.007 (−.012) | +.023 (+.020) | 12 / 13 / 23 |
+| mmBERT | −.006 (−.006) | −.010 (−.005) | −.004 (−.004) | 12 / 6 / 10.5 |
+
+*Per cell, test macro-F1 per text at 30 epochs (change vs 10 epochs), with ByT5 and LR at 10
+epochs.* Per-chunk scores and all other metrics: `results/models/e30_p5/summary.csv`.
+
+| task | level | mmBERT | CAMeLBERT | mDeBERTa | CANINE | ByT5@10 | LR@10 |
+|---|---|---|---|---|---|---|---|
+| genre | transliteration | .816 (+.010) | .755 (−.021) | .790 (+.011) | .762 (−.040) | .836 | .642 |
+| genre | lemmatization | .808 (−.021) | .756 (−.016) | .793 (+.032) | .756 (−.024) | .778 | .660 |
+| genre | normalization | .850 (−.001) | .804 (−.012) | .816 (+.004) | .810 (−.002) | .846 | .639 |
+| genre | unseg_unicode | .762 (−.012) | .726 (+.004) | .737 (+.065) | .708 (+.006) | .748 | .677 |
+| provenance | transliteration | .600 (−.010) | .566 (+.047) | .515 (+.131) | .549 (+.051) | .552 | .382 |
+| provenance | lemmatization | .533 (+.012) | .490 (+.011) | .478 (+.084) | .487 (+.069) | .521 | .418 |
+| provenance | normalization | .570 (−.008) | .519 (+.014) | .452 (−.005) | .542 (+.064) | .535 | .426 |
+| provenance | unseg_unicode | .515 (−.009) | .456 (+.019) | .396 (+.164) | .510 (+.077) | .517 | .430 |
+| period | transliteration | .867 (−.024) | .857 (+.009) | .825 (−.014) | .827 (−.037) | .871 | .830 |
+| period | lemmatization | .834 (−.022) | .829 (−.007) | .796 (+.042) | .828 (+.014) | .849 | .803 |
+| period | normalization | .860 (−.012) | .835 (−.010) | .836 (−.012) | .837 (−.020) | .880 | .847 |
+| period | unseg_unicode | .848 (+.019) | .824 (−.020) | .829 (+.028) | .826 (−.010) | .848 | .838 |
+
+*What we learned.*
+- A longer budget helps only models that were still learning at epoch 10: mDeBERTa on all
+  three tasks, and CANINE and CAMeLBERT on provenance (28 classes, slowest to learn). mmBERT
+  has converged by epoch ~11 and gains nothing. Genre and period mostly peak by epochs 5–15,
+  and the stretched LR schedule costs them about .01.
+- The ranking does not change: mmBERT is still the best of the four in every cell, and the
+  best of the four at 30 epochs beats the best at 10 epochs in only 3 of 12 cells per text
+  (genre transliteration, period unicode, provenance lemmatization). ByT5 still leads where
+  it led (genre normalization / transliteration, period normalization); NB/LR comparisons are
+  unchanged.
+- mDeBERTa was under-trained at 10 epochs, not only badly tuned: provenance unicode .232 →
+  .396, transliteration .384 → .515 (same 5e-5), with most runs peaking at epochs 19–28 (30
+  may still be short). Its weakness in the 10-epoch tables is partly a budget effect.
+- The LR selected on genre does not necessarily carry over to other tasks: mDeBERTa
+  normalization picked 5e-6 on genre (by .005 VAL); on provenance that rate is far too slow
+  (.452 vs .457 at 10 epochs, best epochs 20–30), while its other provenance cells gained
+  .08–.16. Same lesson as the 10-epoch per-cell sweep (§9.4, Follow-up 1).
+- Seed variance (sd up to .03–.04) is as large as most 30-vs-10 differences; single-seed
+  observations during the run were repeatedly overturned by the other seeds.
+
+**Decided 2026-12-09 (user):** the **10-epoch grid stays the paper's headline**; the 30-epoch
+re-sweep is left out of the article for now, but kept in the repo (this section;
+`results/models/e30_p5/{runs,summary,selected_lr,pilot_lrs}.csv` and `budget.json` are
+git-tracked; the per-run JSONs and prediction files, 49 MB, stay local in
+`results/models/e30_p5/runs/`). The paper does report the 10-epoch per-task LR check for
+mDeBERTa on provenance and the conclusion that a learning rate does not necessarily carry
+over between tasks (§Results, "Instability of mDeBERTa on provenience").
 
 ---
 

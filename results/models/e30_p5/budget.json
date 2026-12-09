@@ -1,0 +1,7 @@
+{
+  "epochs": 30,
+  "patience": 5,
+  "extra_lrs": [
+    5e-06
+  ]
+}

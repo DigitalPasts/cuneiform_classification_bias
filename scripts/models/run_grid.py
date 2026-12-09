@@ -155,6 +155,10 @@ def summarize(runs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         if lr is None:
             continue
         at = cell[cell["lr"] == lr]
+        if at.empty:
+            # the LR is chosen but this cell has runs only at other LRs so far (e.g. pilot
+            # runs at a different LR in a budget folder): nothing to summarise yet
+            continue
         row = {"model": m, "family": at["family"].iloc[0], "task": t, "level": l,
                "lr": lr, "n_seeds": len(at), "seeds": " ".join(map(str, sorted(at["seed"])))}
         for k in METRICS:
