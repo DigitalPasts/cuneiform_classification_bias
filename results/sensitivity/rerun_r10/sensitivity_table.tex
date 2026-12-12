@@ -1,0 +1,19 @@
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Genre} & \multicolumn{2}{c}{Provenience} & \multicolumn{2}{c}{Period} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$N_{\text{train}}$ & 10--14 & 25+ & 10--14 & 25+ & 10--14 & 25+ \\
+\midrule
+10 & .429 & .632 & .237 & .295 & .731 & .847 \\
+15 & .420 & .630 & .210 & .301 & .688 & .827 \\
+20 & .402 & .628 & .184 & .296 & .673 & .828 \\
+25 & .407 & .610 & .171 & .294 & .647 & .799 \\
+\bottomrule
+\end{tabular}
+\caption{Sensitivity to the real-token threshold: macro-F1 of logistic regression (mean over the four word levels) by the minimum length of the training texts ($N_{\text{train}}$, rows), on the test texts with 10--14 and with 25+ real tokens ($N_{\text{test}}$, columns) from the second test set. The test texts are the same for every $N_{\text{train}}$.}
+\label{tab:sensitivity}
+\end{table}

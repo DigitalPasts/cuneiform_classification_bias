@@ -1,6 +1,6 @@
 # Results: test macro-F1, all models
 
-Updated 2026-12-03 10:31 by `scripts/analysis/results_table.py`. Transformer grid: 220 / 220 runs (mmBERT 44, CAMeLBERT 44, mDeBERTa 44, CANINE 44, ByT5 44).
+Updated 2026-12-12 15:58 by `scripts/analysis/results_table.py`. Transformer grid: 230 / 220 runs (mmBERT 44, CAMeLBERT 44, mDeBERTa 54, CANINE 44, ByT5 44).
 
 - Transformers: mean ± sd over seeds at the LR selected on genre VAL macro-F1 (`SWEEP_SCOPE = 'per_level'`). `(n/3)` = seeds finished so far; a cell appears once its LR sweep is complete.
 - † = the selected LR is the largest one swept (a higher LR might do better).
