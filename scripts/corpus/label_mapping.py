@@ -51,6 +51,24 @@ PROVENANCE_RECOVERY: dict[str, str] = {
 #     "CITY NOT MAPPED YET" here = the leftovers after (a): regions/multi-site/
 #     genuinely unknown provenances we are not recovering for now.
 PROVENANCE_PLACEHOLDER = "CITY NOT MAPPED YET"
+# (a2) One site under two names (added 2026-12-13 after the hard-text review and the
+#      Pleiades/CDLI audit, scripts/labels/provenance_audit.py). Different projects spell
+#      the catalogue entry differently and oracc-parser's city table maps the spellings to
+#      different cities; these share a Pleiades id (or the coordinates of one mound).
+#      Applied to the parser's city output, before the rare-city cutoff.
+PROVENANCE_SAME_SITE: dict[str, str] = {
+    "Tell Billa": "Šibaniba",            # 'Tell Billa (Šibaniba)' vs 'Šibaniba (mod. Tell Billa)'; Pleiades 237391811
+    "Cutha": "Kutha",                    # 'Cutha' vs 'Kutha (mod. Tell Ibrahim)'; Pleiades 893977
+    "Tell Fakhariyah": "Tell Fekheriye", # same mound (0 km); both under the 20-text cutoff
+}
+
+# (a3) Tell Khaiber (added 2026-12-13, CDLI provenience audit,
+#      scripts/labels/provenance_audit_cdli.py). The Ur Region Archaeology Project (urap)
+#      gives excavation units as provenience ('TK1 Room 300-N', ...); oracc-parser maps them
+#      to Ur, but they are from Tell Khaiber, a separate site ~20 km from Ur (CDLI:
+#      'uncertain (mod. Tell Khaiber)'). Keyed on the raw string.
+PROVENANCE_TELL_KHAIBER_PREFIX = "TK1 "
+
 PROVENANCE_UNCERTAIN: set[str] = {
     PROVENANCE_PLACEHOLDER, "Uncertain", "uncertain", "unknown", "Unknown",
 }
@@ -80,9 +98,11 @@ def normalize_provenance(oracc_city: str, raw_provenience: str = "") -> str:
     raw = (raw_provenience or "").strip()
     if raw in PROVENANCE_RECOVERY:
         return PROVENANCE_RECOVERY[raw]
+    if raw.startswith(PROVENANCE_TELL_KHAIBER_PREFIX):
+        return "Tell Khaiber"
     if city in PROVENANCE_UNCERTAIN:
         return UNCERTAIN_LABEL
-    return city
+    return PROVENANCE_SAME_SITE.get(city, city)
 
 
 def apply_provenance_rare_merge(df: pd.DataFrame,

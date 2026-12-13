@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Translit. & Lemma. & Normal. & Unicode \\
+\midrule
+NB & .623 (+.004) & .668 (+.009) & .671 (+.009) & .679 ($-$.001) \\
+LR & .659 (+.018) & .678 (+.018) & .654 (+.015) & .698 (+.021) \\
+mmBERT & .825 (+.020) & .848 (+.019) & .867 (+.016) & .783 (+.009) \\
+CAMeLBERT & .784 (+.008) & .785 (+.013) & .831 (+.015) & .734 (+.012) \\
+mDeBERTa & .796 (+.017) & .777 (+.016) & .828 (+.016) & .688 (+.017) \\
+CANINE & .818 (+.016) & .793 (+.014) & .830 (+.019) & .713 (+.010) \\
+ByT5 & .850 (+.015) & .795 (+.017) & .860 (+.014) & .766 (+.018) \\
+\bottomrule
+\end{tabular}
+\caption{Genre test macro-F1 per text with corrected test labels (change from Table~\ref{tab:main} in parentheses). The predictions are those of the main grid; only the gold labels of the test set are corrected.}
+\label{tab:corrected}
+\end{table}

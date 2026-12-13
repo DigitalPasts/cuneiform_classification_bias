@@ -1241,3 +1241,77 @@ signs are newly added embeddings. ByT5 costs ~4× the time and ~4.6× the energy
 
 **Commits this session (master).** `184ff10` ByT5 eval-memory fix (pushed); `5e6a07b`
 information analyses, figure script, figures and these notes.
+
+---
+
+## 12. Colleague review follow-up, label audit, relabel (2026-12-13)
+
+A colleague read the draft and the 2023 class paper and suggested what to emphasize.
+Taken: reframe abstract/discussion around three findings (layers add label information;
+the editorial unit explains information and errors; information present is not usable),
+a held-out-project test, test-sampling uncertainty, granularity-matched baselines,
+post-extension tokenizer statistics, a pretraining-contamination check, and new citations
+(each paper read in full first). Not taken: an UNK ablation (its premise was wrong: UNK in
+transliteration/Unicode marks words with no signs, 0.8% / 0.3% of tokens; only lemma/norm
+use UNK for unlemmatized words), sign-embedding initialization (future work).
+
+**New analyses (all on the grid of §9.4, i.e. BEFORE the relabel below):**
+- Held-out projects (`scripts/analysis/heldout_projects.py`, `scripts/models/heldout_projects_mmbert.py`):
+  5-fold random vs project-grouped CV, classes with >= 2 projects of >= 5 texts.
+  NB/LR macro-F1 drop 20-27 (genre), 32-40 (provenience, to 0.13-0.15), 29-41 (period);
+  umbrella grouping lower still. mmBERT genre: 0.823 -> 0.49. Drop grows with the share
+  of a class's largest project (r = 0.55) but classes spread over many projects still lose 15-27.
+- Paired bootstrap over test texts (`scripts/analysis/bootstrap_ci.py`): 95% CI ~9 points
+  wide, ~3x the seed range. Unicode loss significant for 4/5 encoders on genre and
+  provenience, 1/5 on period; normalization > transliteration on genre significant only for
+  mmBERT, CAMeLBERT; mmBERT vs ByT5 significant in 2/12 rows (both mmBERT).
+- Granularity baselines (`scripts/analysis/baseline_granularity.py`): transliteration split
+  into signs scores within 4 points of Unicode; the baselines' "Unicode gain" was word vs
+  sign n-grams.
+- Tokenizers after extension (`scripts/models/tokenizer_audit_extended.py`; mDeBERTa under
+  transformers 4.57.6): UNK ~0; Unicode tokens that are mean-initialized added tokens:
+  mDeBERTa 71%, CAMeLBERT 82%, mmBERT 41%.
+- 30-epoch appendix tables (`scripts/analysis/e30_table.py`).
+- Pretraining data (`scripts/analysis/cc_contamination.py`): FineWeb2 has no Akkadian/Sumerian
+  subset (GlotLID v3 had no label); ORACC/CDLI edition pages (transliteration + translation
+  + catalogue block with genre/period/provenience) are in Common Crawl (e.g. 182 corpus texts
+  in CC-MAIN-2022-21). Full count PAUSED at 292 of ~500 index queries (index server
+  rate-limiting); resumable. Then: crawled vs not-crawled comparison (user's choice).
+
+**Hard-text review (user, 2026-12-13)** -> `data/label_review/hard_texts_review.csv` (with a
+CDLI cross-check, `scripts/labels/hard_text_review.py`) and `hard_texts_review_notes.json`;
+analysis `scripts/labels/apply_review.py`. Genre: 39 of 71 hard texts mislabeled (32
+catalogue, 6 our genre map, 1 our VS 3 publication rule); for 36 the models' prediction is
+right; 23 in balt (Legal/Administrative in both directions: the boundary follows the
+volume). Texts in legal form about temple business count as Legal (user). Period: 27 of 62
+hard texts confuse Neo-Babylonian/Achaemenid/Hellenistic; 29 of the other 35 are canonical
+texts. Provenience: 132 of 161 within one region; 21 of the other 29 canonical. Corrected
+TEST labels only (appendix): genre macro-F1 +1.4 on average. Decided (user): the paper's
+scores keep train and test consistent, so corrections appear only in the appendix.
+CDLI disagreement is a weak filter (6/15 differing were errors; 28/42 agreeing were too).
+X001066 = ORACC's newer P545392 (Yavuz Tatis 1439); not a duplicate in our snapshot.
+
+**Label audit and fixes** (`scripts/labels/provenance_audit.py`: Pleiades ids, coordinates,
+CDLI samples; `scripts/labels/provenance_audit_cdli.py`: all 746 CDLI proveniences):
+- one site, two names: Tell Billa = Šibaniba (both classes), Cutha = Kutha (1 text in
+  Other), Tell Fakhariyah = Tell Fekheriye (both in Other) -> `PROVENANCE_SAME_SITE`;
+- urap excavation units ('TK1 Room ...', 85 texts) were mapped to Ur but are from Tell
+  Khaiber, a separate site -> own class; Ur keeps 21 texts;
+- no other city outside the classes matches a class, and no group of small cities reaches 20;
+- Byblos (Amarna letters, place of writing) kept: provenience = place of origin (user);
+- genre map: 'Delivery note', 'Work contract' (3 spellings), 'Collection of loans' ->
+  Administrative (`data/label_maps/genre_mapping.csv`, dated comments).
+Applied with `scripts/corpus/relabel_frozen.py` (recomputes all labels from the catalogue,
+writes only if every difference is expected): 45 genre and 110 provenience labels changed;
+28 provenience classes. Provenience re-split with `scripts/corpus/resplit_provenance.py`
+(same procedure as make_splits.py, seed 42; 2,033 texts moved; Ur 17/2/2, Tell Khaiber
+68/9/8). Genre and period splits unchanged. Previous files:
+`data/dataset/archive_labels_2026-12-12/` (local). The paper does not discuss these fixes.
+
+**Plan (approved 2026-12-13):** archive the genre and provenience runs of §9.4; retrain
+genre + provenience (5 models x 4 levels x 3 seeds = 120 runs) at the §9.4 learning rates
+(selected on genre with the old labels; 45 genre labels changed, no re-sweep), smaller
+encoders first (~25 h), ByT5 last (~46 h). Then CPU reruns of every analysis, figure and
+table, and the paper numbers. Optional, ASK BEFORE RUNNING: mmBERT held-out genre on the new
+labels (~5 h), mDeBERTa provenience learning-rate check (~3.5 h). Not rerun: the 30-epoch
+appendix (state it used the earlier labels).

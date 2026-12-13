@@ -1,0 +1,237 @@
+﻿city,label,raw,n_texts,projects,table_pleiades,table_lat,table_lon,cat_pleiades,cdli_sample,cdli_prov_id,cdli_prov,pleiades_titles
+Akko,Other,Akko,4,aemw-amarna,678010,32.92128675,35.079835,,P270917,266,Akhetaten (mod. el-Amarna),Ake/Ptolemais
+Akšapa,Other,Akšapa,1,aemw-amarna,?,,,,P271165,266,Akhetaten (mod. el-Amarna),
+Al-Yahudu,Other,Al-Yahudu,4,ctij,?,,,,,,,
+Alalakh,Other,Alalakh,1,aemw-alalakh-idrimi,309866128,36.23807544872566,36.38383192027712,,P500443,162,Alalakh (mod. Tell Açana/Atshana),Alalaḫ
+Amurru,Other,Amurru,18,aemw-amarna,?,,,,P270883,266,Akhetaten (mod. el-Amarna),
+Ana,Other,Ana,4,suhu,893936,34.4678,41.9794,893936,,,,Anatho
+Anaharat,Other,Anaharat,3,aemw-amarna,?,,,,P271141,266,Akhetaten (mod. el-Amarna),
+Antakya,Other,Antakya,1,riao-ria5,658381,36.2225515,36.183214,658381,,,,Antiochia/Theoupolis
+Arslan Tash,Other,Arslan Tash (Ḫadatu),2,rinap-rinap1,658399,36.8516655007633,38.40063987181522,658399,,,,Ballatha
+Ashdod,Other,Ashdod (Asdūdu),1,rinap-rinap2,687843,31.78042631529533,34.62164696402221,687838,,,,"Ashdod/Azotos (Mesogeios), Azotos Paralios"
+Ashkelon,Other,Ashkelon,15,aemw-amarna,687839,31.664797212161965,34.550521466715146,,P270923,266,Akhetaten (mod. el-Amarna),Ashqelon/Ascalon
+Assur,Assur,Assur,17,"akklove,blms,glass",893945,35.45557316179846,43.2613012875624,,P282615,211,Assur (mod. Qalat Sherqat),Ashur/‘Lamban’?/‘Liba(nai)’?
+Assur,Assur,Assur (mod. Qalat Sherqat),12,"ccpo,ctij",893945,35.45557316179846,43.2613012875624,,P285522,211,Assur (mod. Qalat Sherqat),Ashur/‘Lamban’?/‘Liba(nai)’?
+Assur,Assur,Aššur (mod. Qalʿat Sherqat),1204,"tcma-assur,tcma-laws",893945,35.45557316179846,43.2613012875624,,P216609,211,Assur (mod. Qalat Sherqat),Ashur/‘Lamban’?/‘Liba(nai)’?
+Assur,Assur,Qalat Sherqat (Assur),674,"atae-assurmisc,atae-saab0509,atae-stat1,atae-stat3,atae-wvdog152,riao-ria1,riao-ria2,riao-ria3,riao-ria4,riao-ria5,rinap-rinap1,rinap-rinap2,rinap-rinap3,rinap-rinap4,rinap-rinap5,rinap-rinap5p1,saao-saa02,saao-saa03,saao-saa12,saao-saa13,saao-saa20,saao-saas2",893945,35.45557316179846,43.2613012875624,893945,P250657,306,uncertain (mod. uncertain),Ashur/‘Lamban’?/‘Liba(nai)’?
+Babylon,Babylon,Babil,1,riao-ria4,893951,32.53729695,44.42497815,7082320,,,,"(error HTTPError), Babylon"
+Babylon,Babylon,Babili (mod. Babylon),1,ctij,,,,,P408021,200,Babylon (mod. Bābil),
+Babylon,Babylon,Babylon,601,"adsd-adart1,adsd-adart2,adsd-adart3,akklove,ario,blms,btto,cams-tlab,hbtin,ribo-babylon2,ribo-babylon6,ribo-babylon7,suhu",893951,32.53729695,44.42497815,893951,P347156,200,Babylon (mod. Bābil),Babylon
+Babylon,Babylon,Babylon (Bābili),27,"rinap-rinap2,rinap-rinap4,rinap-rinap5",893951,32.53729695,44.42497815,893951,,,,Babylon
+Babylon,Babylon,Babylon (mod. Bābil),275,balt,893951,32.53729695,44.42497815,893951,P285904,200,Babylon (mod. Bābil),Babylon
+Babylon,Babylon,Bābili (mod. Babylon),73,"babcity,ccpo",893951,32.53729695,44.42497815,893951,P285916,200,Babylon (mod. Bābil),Babylon
+Balāwāt,Balāwāt,Balawat (Imgur-Enlil),44,"atae-imgurenlil,riao-ria4,riao-ria5",924247288,36.2294,43.4033,90032637,P522820,275,Imgur-Enlil (mod. Balawat),Balāwāt
+Balāwāt,Balāwāt,Imgur-Enlil (mod. Balawat),1,ctij,924247288,36.2294,43.4033,,,,,Balāwāt
+Bavian,Other,Bavian,1,rinap-rinap3,874398,36.76058565,43.419754100000006,359792983,,,,"(error HTTPError), Bavian/Khinnis"
+Beirut,Other,Beirut,3,aemw-amarna,678060,33.898593500000004,35.511241,,P270911,266,Akhetaten (mod. el-Amarna),Beirut
+Bisutun,Other,Bisutun,9,ario,903002,34.3881,47.4318,903002,,,,Bisutun/Bagistana/Vastan?/Baptana
+Borsippa,Borsippa,Birs Nimrud (Borsippa),3,"rinap-rinap4,rinap-rinap5,rinap-rinap5p1",893964,32.3924,44.3434,893964,,,,Borsippa/Burs
+Borsippa,Borsippa,Borsippa,21,"blms,ribo-babylon6,ribo-babylon7",893964,32.3924,44.3434,893964,,,,Borsippa/Burs
+Borsippa,Borsippa,Borsippa (mod. Birs Nimrud),244,"babcity,balt,borsippa,ctij",893964,32.3924,44.3434,893964,P295135,83,Borsippa (mod. Birs Nimrud),Borsippa/Burs
+Brissa,Other,Brissa,2,ribo-babylon7,809004346,34.430959,36.3115835,809004346,,,,Nebuchadnezzar II Inscriptions near Brissa
+Burmarina,Other,Tell Shiukh Fawqani (Burmarina),7,atae-burmarina,193113381,36.78753445,38.0359452,,P522614,365,Burmarina (mod. Tell Shiukh Fawqani),Burmarina
+Byblos,Byblos,Byblos,71,aemw-amarna,668216,34.11924879240043,35.64612465977221,,P270873,266,Akhetaten (mod. el-Amarna),Byblos
+Byblos,Byblos,Byblos (Gubla),1,riao-ria5,668216,34.11924879240043,35.64612465977221,668250,,,,"Byblos, Gabala"
+Carchemish,Other,Europos (Carchemish),2,rinap-rinap2,658465,36.829422953272655,38.014920519720285,658465,,,,Carchemish
+Cutha,Other,Cutha,1,ribo-babylon7,893977,32.76070982402899,44.61139350591287,893977,,,,Cutha
+Dawali,Other,Dawali,1,suhu,945906723,34.45353575,41.9911905,945906723,,,,Dawali
+Der,Other,Tell Aqar (Der),1,rinap-rinap5,903013,33.11927753333334,45.937332966666666,903013,,,,Deru/Beth Daraya/[Badra]
+Dilbat,Other,Deilam (Dilbat),1,rinap-rinap5,893987,32.29579523333334,44.46689346666667,893987,,,,Dilbat
+Dilbat,Other,Dilbat,1,btto,893987,32.29579523333334,44.46689346666667,893987,P479218,253,Dilbat (mod. Deilam),Dilbat
+Dohuk,Other,Dohok,1,riao-ria5,955792756,36.8623975,42.9199576,955792756,,,,Dohuk
+Dur-Katlimmu,Dur-Katlimmu,Dur-Katlimmu (mod. Tall Shekh Hamad),1,ctij,893991,35.64487477378191,40.74249489282332,,,,,[Dur-Katlimmu]/Magdalu
+Dur-Katlimmu,Dur-Katlimmu,Dūr-Katlimmu (mod. Tell Sheikh Hamad),234,tcma-tsh1,893991,35.64487477378191,40.74249489282332,,P282635,135,Dur-Katlimmu (mod. Tall Shekh Hamad),[Dur-Katlimmu]/Magdalu
+Dur-Katlimmu,Dur-Katlimmu,Tall Shekh Hamad (Dur-Katlimmu),1,riao-ria5,893991,35.64487477378191,40.74249489282332,893991,,,,[Dur-Katlimmu]/Magdalu
+Dur-Katlimmu,Dur-Katlimmu,Tell Sheikh Hamad (Dur-Katlimmu),141,atae-durkatlimmu,893991,35.64487477378191,40.74249489282332,,P254045,306,uncertain (mod. uncertain),[Dur-Katlimmu]/Magdalu
+Dur-Katlimmu,Dur-Katlimmu,Tell Shekh Hamad (Dur-Katlimmu),1,riao-ria5,893991,35.64487477378191,40.74249489282332,29492,,,,"Assyria (kingdom), [Dur-Katlimmu]/Magdalu"
+Dur-Kurigalzu,Other,Dur-Kurigalzu,1,ribo-babylon6,893988,33.35607304048341,44.197416520972745,893988,,,,Dur-(Kuri)galzu
+Dur-Sharrukin,Dur-Sharrukin,Dur-Šarrukin,1,ribo-babylon2,874458,36.50661765,43.23141415,874458,,,,Dur-Sharrukin
+Dur-Sharrukin,Dur-Sharrukin,Khorsabad (Dur-Šarrukin),44,"riao-ria3,rinap-rinap2,saao-saa05,saao-saa06,saao-saa20",874458,36.50661765,43.23141415,874458,P337150,,,Dur-Sharrukin
+Ecbatana,Other,Ecbatana,8,ario,903021,34.80555515,48.516405750000004,903021,,,,Ecbatana/Hagmatana/Achmeta/Epiphaneia/Ahmadan
+El-Qitar,Other,Mod. El-Qitar,1,tcma-qitar,457651161,36.38403625435676,38.18072421793375,,P543068,901,uncertain (mod. Tall al-Qiṭar),El-Qitar
+Elvend,Other,Elvend,2,ario,903032,34.7622,48.4373,903032,,,,Ganj Nameh
+Emar,Other,Emar? (mod. Tell Meskene?),2,tcma-emar,279984092,35.987310155382374,38.11179882347007,,P531203,135,Dur-Katlimmu (mod. Tall Shekh Hamad),Emar
+Gath,Other,Gath,13,aemw-amarna,889522884,31.7019809,34.8474001,,P270875,266,Akhetaten (mod. el-Amarna),Gimtu
+Gezer,Other,Gezer,13,aemw-amarna,687904,31.85979075,34.920993100000004,,P270838,266,Akhetaten (mod. el-Amarna),Gazara
+Gherla,Other,Gherla (Romania),1,ario,207133,47.02427563044873,23.89699518491554,207133,,,,Gherla
+Ginti-Kirmil,Other,Ginti-Kirmil,3,aemw-amarna,718809993,32.97396069268557,35.23055496370524,,P270955,266,Akhetaten (mod. el-Amarna),Tel Jatt
+Ginti-ašna,Other,Ginti-ašna,1,aemw-amarna,?,,,,P271157,266,Akhetaten (mod. el-Amarna),
+Giricano,Other,Dunnu-ša-Uzībi (mod. Giricano),14,tcma-giricano,293088342,37.816943,40.7499095,,P283937,150,uncertain (mod. Giricano),Giricano
+Girnavaz,Other,Girnavaz,1,ctij,?,,,,,,,
+Guddašuna,Other,Guddašuna,1,aemw-amarna,?,,,,P271126,266,Akhetaten (mod. el-Amarna),
+Guzana,Guzana,Guzana (mod. Tell Halaf),1,ctij,874739,36.8267304,40.03967656666666,,,,,Guzana (Tell Halaf)
+Guzana,Guzana,Tell Halaf (Guzana),74,atae-guzana,874739,36.8267304,40.03967656666666,,P527337,637,Guzana (mod. Tell Halaf),Guzana (Tell Halaf)
+Hana,Other,Hana (mod. uncertain),2,tcma-hana,?,,,,P452122,61,Qatuna (mod. uncertain),
+Haradum,Other,Haradum (modern Khirbit ed-Diniye),2,tcma-haradum,894003,34.4611,41.5866,,P532036,276,Harradum (mod. Khirbet ed-Diniye),Haradu
+Harran/Carrhae,Other,Harran,7,ribo-babylon7,658427,36.86359430938534,39.03074965053609,658427,,,,Harran/Carrhae
+Hattusa,Other,Hattuša,1,akklove,283602441,40.01491320970003,34.617157622536865,,P439053,171,Ḫattusa (mod. Boğazkale),Hattusa
+Hattusa,Other,Ḫattusa (mod. Boğazkale),8,tcma-hatti,283602441,40.01491320970003,34.617157622536865,,P282480,171,Ḫattusa (mod. Boğazkale),Hattusa
+Hazi,Other,Hazi,3,aemw-amarna,238779461,,,,P271046,266,Akhetaten (mod. el-Amarna),Hazī
+Hazor,Other,Hazor,2,aemw-amarna,779967430,33.01918106401564,35.56676858800079,,P270932,266,Akhetaten (mod. el-Amarna),Tel Hazor
+Hašabu,Other,Hašabu,1,aemw-amarna,?,,,,P271044,266,Akhetaten (mod. el-Amarna),
+Huzirina,Huzirina,Huzirina,59,cams-gkab,249509021,37.050148404418806,38.906303464789374,249509021,P273162,263,Huzirina (mod. Sultantepe),Huzirina
+Huzirina,Huzirina,Huzirina (Sultantepe),8,blms,249509021,37.050148404418806,38.906303464789374,,P338471,263,Huzirina (mod. Sultantepe),Huzirina
+Huzirina,Huzirina,Sultantepe (Huzirina),16,"atae-huzirina,riao-ria5,saao-saa03",249509021,37.050148404418806,38.906303464789374,"249509021,9249509021",P338308,263,Huzirina (mod. Sultantepe),"(error HTTPError), Huzirina"
+Irqata,Other,Irqata,1,aemw-amarna,?,,,,P270927,266,Akhetaten (mod. el-Amarna),
+Isin,Other,Isin,2,"ribo-babylon2,ribo-babylon7",912868,31.88531532992065,45.26927261813815,912868,,,,Isin
+Isin,Other,Isin (mod. Bahriyat),1,ctij,,,,,P417501,,,
+Jerusalem,Other,Jerusalem,7,aemw-amarna,687928,31.7771895,35.234978,,P271057,266,Akhetaten (mod. el-Amarna),Ierusalem/Hierosolyma/Col. Aelia Capitolina
+Jerwan,Other,Jerwan Aqueduct,3,rinap-rinap3,10280471,36.66952111821483,43.39459501946802,10280471,,,,Jerwan Aqueduct
+Judi Dagh,Other,Judi Dagh,1,rinap-rinap3,471828778,37.384169400000005,42.36716355714286,471828778,,,,Mount Judi
+Kalmākarra,Other,Cave Kalm-karra,1,rinap-rinap4,764638887,33.1998,47.601,413309734,,,,"Kalmākarrah Cave, Pol-e Dokhtar"
+Kanesh,Other,Kültepe (Kanesh),1,riao-ria1,58129442,38.85006045,35.63763255,628923,,,,"Anisa, Kaneš"
+Kenk Boǧazı,Other,Kenk Boǧazı,1,riao-ria5,842949950,37.24613335,37.84896665,842949950,,,,Kenk Boğazı
+Kilizu,Other,Qasr Shamamuk (Kilizu),3,"riao-ria3,rinap-rinap3",894027,36.104798292713,43.75178937310088,894027,,,,Kilizu
+Kish,Kish,Hursagkalama (mod. Ingharra),1,ctij,894028,32.5460878,44.59316393333333,,P385196,85,Kish (mod. Tell Ingharra),Kish
+Kish,Kish,Kish,14,"blms,btto,hbtin,ribo-babylon6,ribo-babylon7",894028,32.5460878,44.59316393333333,894028,P450781,85,Kish (mod. Tell Ingharra),Kish
+Kish,Kish,Kish (mod. Tell Ingharra),2,balt,894028,32.5460878,44.59316393333333,894028,P551054,85,Kish (mod. Tell Ingharra),Kish
+Kish,Kish,Kiš,6,akklove,894028,32.5460878,44.59316393333333,,P285640,184,Kish (mod. Tell Uhaimir),Kish
+Kissik,Other,Kissik,1,ribo-babylon7,912953,30.774,46.3659,912953,,,,Tell al-Lahm
+Kizkapanlı,Other,Kizkapanlı,2,riao-ria5,193878353,37.39517721,37.28509209,193878353,,,,Kizkapanli
+Kulišhinaš,Other,Kulišhinaš (mod. (mod. Amuda?),15,tcma-kulishinas,874318,37.100683,40.92965,,P250584,179,Kulišhinaš (mod. Amuda),Ammodios/Amouda
+Kumidu,Other,Kumidu,1,aemw-amarna,?,,,,P270993,266,Akhetaten (mod. el-Amarna),
+Kurkh,Other,Kurkh,2,"riao-ria4,riao-ria5",874418,37.82605520514144,40.5397477189682,874418,,,,Charcha/‘Arcaiapis’/Karcharoman
+Kutha,Kutha,Kutha (mod. Tell Ibrahim),36,babcity,893977,32.76070982402899,44.61139350591287,893977,P522420,23,Kutha (mod. Tell Ibrahim),Cutha
+Kār-Tukultī-Ninurta,Kār-Tukultī-Ninurta,Kār-Tukultī-Ninurta (mod. Tulul ul-Aqar),63,tcma-kartn,430344980,35.495175,43.27415,,P281893,234,Kar-Tukulti-Ninurta (mod. Tulul al-ʿAqir),Kār-Tukultī-Ninurta
+Kār-Tukultī-Ninurta,Kār-Tukultī-Ninurta,Tulul al-ʿAqir (Kar-Tukulti-Ninurta),6,riao-ria2,430344980,35.495175,43.27415,430344980,,,,Kār-Tukultī-Ninurta
+Labana,Other,Labana,1,aemw-amarna,?,,,,P271064,266,Akhetaten (mod. el-Amarna),
+Lachish,Other,Lachish,5,aemw-amarna,687951,31.5655212,34.8491898,,P270950,266,Akhetaten (mod. el-Amarna),Lachish
+Larnaka,Other,Larnaka,1,rinap-rinap2,707556,34.916662,33.633337,707556,,,,Larnaka
+Larsa,Larsa,Larsa,44,"akklove,hbtin,obta,ribo-babylon2,ribo-babylon7",912897,31.2832165,45.852450000000005,912897,P274691,,,Larsa
+Larsa,Larsa,Larsa (mod. Tell as-Senkereh),2,balt,912897,31.2832165,45.852450000000005,912897,P308308,168,Larsa (mod. Tell as-Senkereh),Larsa
+Luristan,Other,Luristan,2,"ribo-babylon2,rinap-rinap1",191400484,33.5,48.66667,191400484,,,,Luristan
+Ma'allanate,Ma'allanate,unknown (Ma'allanate),50,atae-mallanate,193241521 (?),,,,P249670,393,Ma'allanate (mod. uncertain),
+Marad,Other,Marad,4,ribo-babylon7,912901,32.08143295,44.7855561,912901,,,,Marad
+Mardin,Other,Mardin,1,riao-ria1,874588,37.318418,40.7264555,874588,,,,Marde/Margdis
+Mari,Other,Mari,1,nere,286681704,34.55033901027138,40.88862038208488,,,,,Māri
+Mari,Other,Tell Hariri (Mari),4,riao-ria1,286681704,34.55033901027138,40.88862038208488,286681704,,,,Māri
+Marqasu,Marqasu,Kahramanmaraş  (Marqasu),41,atae-marqasu,658474,37.5841372,36.9264045,,P522546,394,Marqasu (mod. Kahramanmaraş),Germanikeia
+Me-Turran,Other,Me-Turran,1,ribo-babylon6,894042,34.1928,45.0563,894042,,,,Me-Turnat
+Me-Turran,Other,Tell Haddad (Me-Turan),2,rinap-rinap2,894042,34.1928,45.0563,894042,,,,Me-Turnat
+Megiddo,Other,Megiddo,7,aemw-amarna,26356565,32.58377626673209,35.18373148466008,,P270877,266,Akhetaten (mod. el-Amarna),Magidû
+Melid,Other,Arslantepe (Melidu),4,rinap-rinap2,629040,38.382217,38.361152,629040,,,,Melitene
+Mila Mergi,Other,Mila Mergi,1,rinap-rinap1,649834357,37.00591665,42.91355,649834357,,,,Mila Mergi
+Mušihuna,Other,Mušihuna,8,aemw-amarna,?,,,,P270882,266,Akhetaten (mod. el-Amarna),
+Nahr el-Kelb,Other,Nahr el-Kelb,3,"ribo-babylon7,rinap-rinap4",2970016,33.955422666666664,35.597074666666664,2970016,,,,Nahr al-Kalb monuments
+Najafabad,Other,Najafabad (Kišesim),1,rinap-rinap2,811827554,34.652384600000005,47.975168,811827554,,,,Najafabad
+Naqsh-I Rustam,Other,Naqsh-I Rustam,3,ario,922685,29.98865645840391,52.87460546013768,922685,,,,Naqsh-i Rustam
+Naṣiba,Other,Naṣiba,1,aemw-amarna,?,,,,P270992,266,Akhetaten (mod. el-Amarna),
+Negub Tunnel,Other,Negub Tunnel,1,rinap-rinap4,413309737,36.0446,43.4762,413309737,,,,Negub tunnel
+Nimrud,Nimrud,Kalhu,70,cams-gkab,894019,36.09997517089619,43.331535265776814,894019,P273200,81,Kalhu (mod. Nimrūd),Nimrud
+Nimrud,Nimrud,Kalhu (mod. Nimrud),5,"ctij,tcma-kalhu",894019,36.09997517089619,43.331535265776814,,P428937,81,Kalhu (mod. Nimrūd),Nimrud
+Nimrud,Nimrud,Nimrud,4,"blms,ribo-babylon6,rinap-rinap1",894019,36.09997517089619,43.331535265776814,894019,P363616,81,Kalhu (mod. Nimrūd),Nimrud
+Nimrud,Nimrud,Nimrud (Kalhu),884,"atae-ctn1,atae-ctn2,atae-ctn3,atae-ctn6,atae-edubba10,riao-ria4,riao-ria5,rinap-rinap1,rinap-rinap2,rinap-rinap3,rinap-rinap4,rinap-rinap5,saao-saa01,saao-saa02,saao-saa05,saao-saa12,saao-saa15,saao-saa19,saao-saa20",894019,36.09997517089619,43.331535265776814,894019,P224654,81,Kalhu (mod. Nimrūd),Nimrud
+Nineveh,Nineveh,Kuyunjik (Nineveh),4582,"riao-ria1,riao-ria2,riao-ria3,riao-ria4,riao-ria5,rinap-rinap2,rinap-rinap3,rinap-rinap4,rinap-rinap5,rinap-rinap5p1,saao-saa01,saao-saa02,saao-saa03,saao-saa04,saao-saa05,saao-saa06,saao-saa07,saao-saa08,saao-saa09,saao-saa10,saao-saa11,saao-saa12,saao-saa13,saao-saa14,saao-saa15,saao-saa16,saao-saa17,saao-saa18,saao-saa20,saao-saa21,saao-saas2",874621,36.36076152375775,43.159936889690734,874621,P313416,279,Nineveh (mod. Kuyunjik),Nineveh/Ninos
+Nineveh,Nineveh,Nineveh,70,"blms,btto,glass,ribo-babylon2,ribo-babylon6",874621,36.36076152375775,43.159936889690734,874621,P237717,279,Nineveh (mod. Kuyunjik),Nineveh/Ninos
+Nineveh,Nineveh,Nineveh (mod. Kuyunjik),44,"cams-barutu,ccpo,ctij",874621,36.36076152375775,43.159936889690734,874621,P240196,279,Nineveh (mod. Kuyunjik),Nineveh/Ninos
+Nineveh,Nineveh,Ninua (mod. Nineveh),8,tcma-nineveh,874621,36.36076152375775,43.159936889690734,,P238889,279,Nineveh (mod. Kuyunjik),Nineveh/Ninos
+Nippur,Nippur,Nippur,11,"adsd-adart5,akklove,blms,ribo-babylon2,ribo-babylon6",912910,32.126762633333335,45.23056353333333,912910,P259300,22,Nippur (mod. Nuffar),Nippur/Nufar/‘Hippareni’
+Nippur,Nippur,Nippur (mod. Nuffar),101,"babcity,balt,ccpo,csik,ctij,tcma-nippur",912910,32.126762633333335,45.23056353333333,912910,P261352,22,Nippur (mod. Nuffar),Nippur/Nufar/‘Hippareni’
+Nippur,Nippur,Nippur (mod. Nuffar)?,1,ctij,912910,32.126762633333335,45.23056353333333,,,,,Nippur/Nufar/‘Hippareni’
+Nippur,Nippur,Nuffar (Nippur),6,"rinap-rinap4,rinap-rinap5",912910,32.126762633333335,45.23056353333333,912910,,,,Nippur/Nufar/‘Hippareni’
+Nuhašše,Other,Nuhašše,1,aemw-amarna,?,,,,P271215,266,Akhetaten (mod. el-Amarna),
+Nuzi,Other,Nuzi? (mod. Yorghan Tepe?),1,tcma-nuzi,894054,35.37079878439653,44.254769846709166,,P413275,222,Gasur/Nuzi (mod. Yorgan Tepe),[Nuzi]
+Opis,Other,Upi (mod. Opis),7,balt,894056,33.1844,44.7015,894056,P294376,55,Upi (mod. Opis),Opis
+Padakku,Other,Padakku,1,ribo-babylon7,982176368,25.9786,40.4668,982176368,,,,Padakku/Fadak
+Persepolis,Other,Persepolis,19,"ario,suhu",922695,29.93519729783907,52.8904279399187,922695,,,,Persepolis/Parsa/Persai/Sat Setun
+Pihilu,Other,Pihilu,2,aemw-amarna,?,,,,P270949,266,Akhetaten (mod. el-Amarna),
+Pāra,Other,Pāra,1,riao-ria5,914118847,36.3734185,41.4880515,914118847,,,,Bara
+Qadesh,Other,Qadesh,1,aemw-amarna,668291,34.557074935680944,36.51937786424415,,P271198,266,Akhetaten (mod. el-Amarna),Laodicea ad Libanum
+Qanu,Other,Qanu,1,aemw-amarna,?,,,,P271190,266,Akhetaten (mod. el-Amarna),
+Qaṭna,Other,Qaṭna,6,aemw-amarna,412342122,34.83467121806856,36.866305386896926,,P270921,266,Akhetaten (mod. el-Amarna),Qatna
+Rahabu,Other,Rahabu,3,aemw-amarna,?,,,,P270998,266,Akhetaten (mod. el-Amarna),
+Ruhizu,Other,Ruhizu,2,aemw-amarna,?,,,,P270990,266,Akhetaten (mod. el-Amarna),
+Sabaʾa,Other,Sabaʾa,1,riao-ria5,528477900,36.0807029,40.6565033,528477900,,,,Al-Sabaa wa Arbain
+Samarra,Other,Samarra (Sur-marrati),1,rinap-rinap3,894082,34.200116,43.876735,894082,,,,[Samarra]/‘Sumere’
+Selaʾ,Other,Selaʾ,1,ribo-babylon7,86623849,30.7504121,35.7265981,86623849,,,,Sela
+Shechem,Other,Shechem,3,aemw-amarna,678301,32.218684999999994,35.262911,,P270946,266,Akhetaten (mod. el-Amarna),Neapolis
+Shikaft-i Gulgul,Other,Shikaft-i Gulgul,1,rinap-rinap5,?,,,,,,,
+Sidon,Other,Sidon,2,aemw-amarna,678393,33.56101866666666,35.372060000000005,,P271136,266,Akhetaten (mod. el-Amarna),Sidon/Col. Aurelia Pia
+Sippar,Sippar,Sippar,56,"akklove,blms,btto,cams-tlab,ribo-babylon2,ribo-babylon6,ribo-babylon7",894089,33.05973769416011,44.254243286471,894089,P251898,306,uncertain (mod. uncertain),Sippar
+Sippar,Sippar,Sippar (mod. Tell Abu Habbah),14,ctij,,,,,P314732,25,Sippar-Yahrurum (mod. Tell Abu Habbah),
+Sippar,Sippar,Sippar-Yahrurum (mod. Tell Abu Habbah),335,"babcity,balt,cams-barutu,ccpo",894089,33.05973769416011,44.254243286471,894089,P315183,25,Sippar-Yahrurum (mod. Tell Abu Habbah),Sippar
+Sippar,Sippar,Tell Abu Habbah (Sippar-Yahrurum),6,"riao-ria3,rinap-rinap4,saao-saa02",894089,33.05973769416011,44.254243286471,894089,P336216,25,Sippar-Yahrurum (mod. Tell Abu Habbah),Sippar
+Suez,Other,Suez,2,ario,727101,29.96585,32.54989,727088,,,,"Boubastis, Clysma"
+Sur Jureh,Other,Sur Jureh,13,suhu,413309738,34.309098,42.199709,413309738,,,,Sur Jureh
+Susa,Susa,Susa,24,"ario,ribo-babylon7",912936,32.189934471571,48.253537054323495,912936,,,,Susa/Seleucia ad Eulaeum
+Susa,Susa,Susa (mod. Shush),2,ctij,,,,,P372050,,,
+Taanach,Other,Taanach,1,aemw-amarna,678418,32.520555268019294,35.22067086748318,,P270944,266,Akhetaten (mod. el-Amarna),Tha'anach
+Tang-i Var,Other,Tang-i Var,1,rinap-rinap2,155838204,35.0042587,46.62359516666667,155838204,,,,Tang-i Var Rock Relief
+Tanis,Other,Grave of Psusennes I,1,tcma-amarna,727236,30.975452837412377,31.883619562443883,,P463580,,,Tanis
+Tarbisu,Other,Tell Sherif Khan (Tarbisu),9,"riao-ria5,rinap-rinap3,rinap-rinap4",30774368,36.4088442,43.0774055,30774368,,,,Tarbiṣu
+Tayma,Other,Tayma,1,ribo-babylon7,814739,27.6219,38.55,814739,,,,Thaima
+Tell 'Ali,Tell 'Ali,Atmannu (mod. Tell Ali),24,tcma-ali1,532748466,35.381955000000005,43.6816975,,P543030,731,Admannu (mod. Tall ‘Ali),Tell 'Ali
+Tell Abta,Other,Tell Abta (Dūr-Bēl-Ḫarrān-bēlī-uṣur),1,riao-ria5,111343632,36.2145244,42.1622211,111343632,,,,Dur-Bel-Harran-belu-uṣur
+Tell Abu Marya,Other,Tell Abu Marya (Apqu-ša-Adad),2,"riao-ria2,riao-ria4",874723,36.42973925,42.5972703,874723,,,,Tell Abu Marya/[Apqu]
+Tell Baradan,Other,Tell Baradan,1,rinap-rinap2,894127,34.191,45.0512,894127,,,,Tell Baradan
+Tell Barri,Other,Kahat (Mod. Tell Barri),4,tcma-barri,874732,36.73880012076283,41.12704239760552,,P532071,300,Kahat (mod. Tell Barri),Tell Barri/[Kahat]
+Tell Barri,Other,Tell Barri (Kahat),1,riao-ria3,874732,36.73880012076283,41.12704239760552,874732,,,,Tell Barri/[Kahat]
+Tell Bazmusian,Other,Mod. Tell Bazmusian,3,tcma-bazmusian,532748467,36.05927845504743,44.701649891393394,,P282573,,,Tell Bazmusian
+Tell Billa,Tell Billa,Tell Billa (Šibaniba),24,"atae-szibaniba,riao-ria3,riao-ria5",237391811,36.4332805,43.3478725,237391811,P282749,526,Šibaniba (mod. Tell Billa),Šibaniba
+Tell Brak,Other,Nagar (Mod. Tell Brak),1,tcma-brak,874735,36.66715800984355,41.05854502470146,,,,,Tell Brak
+Tell Chuera,Tell Chuera,Ḫarbe (mod. Tell Chuera),65,tcma-chuera,677382294,36.64664793333333,39.49819266666667,,P430704,204,Ḫarbe (mod. Tell Chuera),Tell Chuēra/Harbe
+Tell Fakhariyah,Other,Tell Fakhariyah (Sikāni),1,riao-ria4,572048102,36.8424461,40.0708408,572048102,,,,Sikani
+Tell Fekheriye,Other,Waššukanni? (mod. Tell Fekheriye),10,tcma-fekheriye,413537087,36.8425922,40.0709816,,P332987,32,uncertain (mod. Tell Fakhariyah),Tell Fekheriye
+Tell Rimah,Tell Rimah,Qaṭṭara (mod. Tell Rimah),98,tcma-rimah,356369838,34.701245414906865,43.33427845446918,,P282772,242,Qattara (mod. Tell al Rimah),Qattara?/Karana?
+Tell Rimah,Tell Rimah,Tell al Rimah (Qatara),1,riao-ria5,356369838,34.701245414906865,43.33427845446918,356369838,,,,Qattara?/Karana?
+Tell Sabi Abyad,Other,Dunni-Aššur (mod. Tell Sabi Abyad),16,tcma-tsa1,413537086,36.503762580721855,39.09286433944887,,P532054,640,uncertain (mod. Tell Sabi Abyad),Tell Sabi Abyad
+Tell Taban,Other,Ṭabete (mod. Tell Taban),13,tcma-taban,874754,36.336225850000005,40.787786100000005,,P532040,34,Ṭābetu (mod. Tell Taban),Tell Taban/[Tabite]/Thebet(h)a?
+Tell Tayinat,Other,Tell Tayinat (Kunalia),1,saao-saa02,913163220,36.24826822114462,36.375942205920666,,P500551,90,Unqi (mod. Tell Ta'ynat),Kunulua/Tell Tayinat
+Tell Tayinat,Other,Tell Tayinat (Unqi),2,"rinap-rinap1,rinap-rinap2",913163220,36.24826822114462,36.375942205920666,913163220,,,,Kunulua/Tell Tayinat
+Tell Yokneam,Other,Tell Yokneam,5,aemw-amarna,180354033,32.6643757168979,35.1089361357771,,P270960,266,Akhetaten (mod. el-Amarna),Tel Yokneam
+Tell al-Hawa,Other,Tell al-Hawa,2,riao-ria5,874728,36.748449,42.30115215,874728,,,,Tell al-Hawa
+Terqa,Other,Ashara (Terqa),1,riao-ria1,894158,34.9224178,40.56815636666667,894158,,,,[Terqa]/Asicha?
+Tigris Tunnel,Other,Tigris Tunnel,5,"riao-ria3,riao-ria5",914118846,38.529722,40.5475,914118846,,,, Tigris Tunnel Inscriptions
+Tikrit,Other,Tikrit,1,rinap-rinap3,894099,34.60665349999999,43.676953,894099,,,,Takrit/Birta
+Til Barsip,Other,Tell Ahmar (Til Barsip),18,"atae-tilbarsip,riao-ria5,rinap-rinap2,rinap-rinap4",658410,36.67423358512357,38.12092120794608,658410,P522592,304,Til Barsip (mod. Tell Ahmar),Bersiba
+Tinni,Other,Tinni,3,aemw-amarna,727247 (?),31.255258,32.292698,,P270959,266,Akhetaten (mod. el-Amarna),
+Tunip,Other,Acharneh (Tunip),1,rinap-rinap2,668200,35.2833333,36.4,668200,,,,Asharne
+Tunip,Other,Tunip,1,aemw-amarna,668200,35.2833333,36.4,,P270926,266,Akhetaten (mod. el-Amarna),Asharne
+Turlu Höyük,Other,Turlu Höyük,1,rinap-rinap2,201144661,37.758916,37.069119,201144661,,,,Turlu Höyük
+Tushpa,Other,Tushpa,1,ario,874771,38.501497109302505,43.338534353181714,874771,,,,Thospia/Bouana/‘Ospa’/Ṭušpa
+Tušhan,Other,Ziyaret Tepe (Tušhan),18,atae-tuszhan,986129162,37.79361975773317,40.79298696458724,,P393071,244,Tushhan (mod. Ziyaret Tepe),Ziyaret Tepe
+Tyre,Other,Tyre,11,aemw-amarna,678437,33.2693355,35.201829000000004,,P270913,266,Akhetaten (mod. el-Amarna),Tyrus/Col. Septimia Severa
+Ugarit,Ugarit,Ugarit,5,aemw-amarna,668295,35.6078548,35.7764238,,P271011,266,Akhetaten (mod. el-Amarna),Leukos Limen
+Ugarit,Ugarit,Ugarit (mod. Ras Shamra),672,"aemw-ugarit,tcma-ugarit",668295,35.6078548,35.7764238,,P282588,131,Ugarit (mod. Ras Shamra),Leukos Limen
+Ullaza,Other,Ullaza,1,aemw-amarna,-,,,,P271152,266,Akhetaten (mod. el-Amarna),
+Ur,Ur,TK1 Room 300 dry-sieve,1,urap,912985,30.96131794655308,46.10541981168791,,P523940,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 300-C,3,urap,912985,30.96131794655308,46.10541981168791,,P523870,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 300-E,4,urap,912985,30.96131794655308,46.10541981168791,,P523873,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 300-N,7,urap,912985,30.96131794655308,46.10541981168791,,P523865,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 300-NC,3,urap,912985,30.96131794655308,46.10541981168791,,P523888,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 300-NE,9,urap,912985,30.96131794655308,46.10541981168791,,P523866,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 300-S,3,urap,912985,30.96131794655308,46.10541981168791,,P523936,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 300-SC,9,urap,912985,30.96131794655308,46.10541981168791,,P523864,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 300-SE,2,urap,912985,30.96131794655308,46.10541981168791,,P523872,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 309-E,6,urap,912985,30.96131794655308,46.10541981168791,,P523920,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 309-N,7,urap,912985,30.96131794655308,46.10541981168791,,P523942,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 309-S,6,urap,912985,30.96131794655308,46.10541981168791,,P523966,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 309-SC,7,urap,912985,30.96131794655308,46.10541981168791,,P523962,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 309-SE,5,urap,912985,30.96131794655308,46.10541981168791,,P523991,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,TK1 Room 309-W,13,urap,912985,30.96131794655308,46.10541981168791,,P523954,635,uncertain (mod. Tell Khaiber),Ur(i)
+Ur,Ur,Ur,20,"ario,blms,ribo-babylon2,ribo-babylon6,ribo-babylon7",912985,30.96131794655308,46.10541981168791,912985,P347088,21,Ur (mod. Tell Muqayyar),Ur(i)
+Ur,Ur,Ur (mod. Tell Muqayyar),1,ccpo,912985,30.96131794655308,46.10541981168791,,P346934,21,Ur (mod. Tell Muqayyar),Ur(i)
+Urmia,Other,Lake Urmia,1,riao-ria2,874631,37.55,45.1,874631,,,,Ormi/[Urmia]
+Uruk,Uruk,Probably Uruk,1,adsd-adart5,912986,31.32337501090747,45.6390521574333,,,,,Uruk/Orchoe/Erech/Orikut
+Uruk,Uruk,Uruk,684,"adsd-adart1,adsd-adart5,ario,blms,cams-gkab,hbtin,ribo-babylon4,ribo-babylon6,ribo-babylon7",912986,31.32337501090747,45.6390521574333,912986,P348506,105,Uruk (mod. Warka),Uruk/Orchoe/Erech/Orikut
+Uruk,Uruk,Uruk (mod. Warka),1823,"babcity,balt,ccpo,rimanum",912986,31.32337501090747,45.6390521574333,912986,P297595,105,Uruk (mod. Warka),Uruk/Orchoe/Erech/Orikut
+Uruk,Uruk,Warka (Uruk),14,"rinap-rinap2,rinap-rinap4,rinap-rinap5",912986,31.32337501090747,45.6390521574333,912986,,,,Uruk/Orchoe/Erech/Orikut
+Wadi Bastura Tunnel,Other,Wadi Bastura Tunnel,1,rinap-rinap3,359792984,36.3516938,44.1158443,359792984,,,,Wadi Bastura Tunnel Inscription
+Yoncali,Other,Yoncali,1,riao-ria3,708232007,39.1294968,42.18740743333333,708232007,,,,Yoncalı
+Yurza,Other,Yurza,3,aemw-amarna,?,,,,P270940,266,Akhetaten (mod. el-Amarna),
+Zazannu,Other,Zazannu,1,ctij,?,,,,,,,
+Zincirli,Other,Zinčirli (Samal),3,"atae-samal,rinap-rinap4",192555966,37.1031937143523,36.67833017601037,192555966,P522658,14,Samal (mod. Zinčirli),Sam'al
+Zuhru,Other,Zuhru,2,aemw-amarna,?,,,,P271065,266,Akhetaten (mod. el-Amarna),
+Zunu,Other,Zunu,1,aemw-amarna,?,,,,P271013,266,Akhetaten (mod. el-Amarna),
+el-Amarna,Other,Akhetaten (Mod. Amarna),2,tcma-amarna,149576487,27.644099597341675,30.89818203754354,,P270976,266,Akhetaten (mod. el-Amarna),Amarna
+Šamhuna,Other,Šamhuna,2,aemw-amarna,?,,,,P270951,266,Akhetaten (mod. el-Amarna),
+Šaruna,Other,Šaruna,1,aemw-amarna,?,,,,P271121,266,Akhetaten (mod. el-Amarna),
+Šasʿimu,Other,Šasʿimu,1,aemw-amarna,?,,,,P271192,266,Akhetaten (mod. el-Amarna),
+Šibaniba,Šibaniba,Šibaniba (mod. Tell Billa),59,tcma-billa,237391811,36.4332805,43.3478725,,P282681,526,Šibaniba (mod. Tell Billa),Šibaniba
+Šūru,Other,Šūru (mod. Savur?),5,tcma-suri,,,,,P531093,644,Šūru (mod. uncertain),
+ʿAštartu,Other,ʿAštartu,1,aemw-amarna,?,,,,P270874,266,Akhetaten (mod. el-Amarna),
+ʿEnu-Šasi,Other,ʿEnu-Šasi,2,aemw-amarna,?,,,,P270876,266,Akhetaten (mod. el-Amarna),
+ṢaBUma,Other,ṢaBUma,2,aemw-amarna,?,,,,P271001,266,Akhetaten (mod. el-Amarna),
+Ṣiri-Bašani,Other,Ṣiri-Bašani,1,aemw-amarna,?,,,,P271200,266,Akhetaten (mod. el-Amarna),
+Ṭubihu,Other,Ṭubihu,1,aemw-amarna,?,,,,P271143,266,Akhetaten (mod. el-Amarna),
+Ṭubu,Other,Ṭubu,1,aemw-amarna,?,,,,P270963,266,Akhetaten (mod. el-Amarna),

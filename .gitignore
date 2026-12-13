@@ -42,6 +42,28 @@ results/**
 !results/models/e30_p5/
 !results/models/e30_p5/*.csv
 !results/models/e30_p5/budget.json
+!results/models/e30_p5/e30_tables.tex
+# 2026-12-13 analyses (colleague review): small tables only; per-text predictions stay local
+!results/models/tokenizer_audit_extended.csv
+!results/bootstrap/
+!results/bootstrap/*.csv
+!results/heldout/
+!results/heldout/*_summary.csv
+!results/heldout/*_perclass.csv
+!results/heldout/*.tex
+!results/errors/
+!results/errors/*.csv
+!results/errors/*.json
+!results/errors/*.tex
+!results/baselines/
+!results/baselines/granularity/
+!results/baselines/granularity/*.csv
+# manual label review + provenience audits (hand-made / slow to regenerate)
+!data/label_review/
+!data/label_review/hard_texts_review.csv
+!data/label_review/hard_texts_review_notes.json
+!data/label_review/balt_labels.csv
+!data/label_review/provenance_audit*.csv
 runs/
 checkpoints/
 wandb/
@@ -94,3 +116,6 @@ desktop.ini
 .idea/
 .vscode/
 *.swp
+
+# run logs (local)
+logs/

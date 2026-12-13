@@ -73,7 +73,7 @@ genres,Divination,17,2,Scholarly,cams-barutu_P240196; cams-barutu_P240212; ccpo_
 genre,Hemerological,12,1,Scholarly,cams-gkab_P338617; cams-gkab_P348756; cams-gkab_P348757,
 genre,Astrological,7,1,Scholarly,cams-gkab_P348760; cams-gkab_P363345; cams-gkab_P363346,
 subgenre,Note on delivery,5,1,Scholarly,tcma-assur_P282195; tcma-assur_P282197; tcma-assur_P282237,
-subgenre,Delivery note,4,2,Scholarly,tcma-assur_P413272; tcma-assur_P522817; tcma-assur_P543027,
+subgenre,Delivery note,4,2,Administrative,tcma-assur_P413272; tcma-assur_P522817; tcma-assur_P543027,Changed 2026-12-13 to Administrative after the hard-text review (was Scholarly)
 subgenre,Extispicy,4,2,Scholarly,tcma-assur_P282628; tcma-assur_P479246; tcma-nineveh_P282465,
 subgenre,Delivery?,2,1,Administrative,tcma-assur_P282287; tcma-assur_P282984,
 subgenre,List of deliveries,2,1,Administrative,tcma-assur_P281887; tcma-assur_P281888,
@@ -82,7 +82,7 @@ genre,Legal Transaction,927,19,Legal,atae-assurmisc_P250657; atae-assurmisc_P250
 genres,Legal,182,1,Legal,aemw-ugarit_P503265; aemw-ugarit_P503266; aemw-ugarit_P503269,
 subgenre,Loan of lead,50,2,Legal,tcma-assur_P281875; tcma-assur_P282026; tcma-assur_P282027,
 subgenre,Loan of barley,49,5,Legal,tcma-assur_P281913; tcma-assur_P281962; tcma-assur_P282073,
-subgenre,Work contract,31,4,Legal,tcma-assur_P281908; tcma-assur_P282008; tcma-assur_P282121,
+subgenre,Work contract,31,4,Administrative,tcma-assur_P281908; tcma-assur_P282008; tcma-assur_P282121,Changed 2026-12-13 to Administrative after the hard-text review (was Legal)
 subgenre,Loan,23,7,Legal,tcma-assur_P282115; tcma-assur_P493475; tcma-assur_P493476,
 subgenre,Purchase,18,1,Legal,tcma-assur_P282093; tcma-assur_P282146; tcma-assur_P282149,
 subgenre,Laws,13,3,Laws,tcma-assur_P281779; tcma-assur_P281780; tcma-assur_P281782,
@@ -109,12 +109,12 @@ subgenre,Legal document,2,2,Legal,tcma-giricano_P283940; tcma-nineveh_P422466,
 subgenre,Loan of a sheep,2,1,Legal,tcma-assur_P282110; tcma-assur_P282111,
 subgenre,Purchase of slave + envelope,2,1,Legal,tcma-taban_P532047; tcma-taban_P532048,
 subgenre,Sale of land,2,1,Legal,tcma-hana_P452122; tcma-hana_X001067,
-subgenre,Work-contract,2,1,Legal,tcma-kartn_P283054; tcma-kartn_P283472,
+subgenre,Work-contract,2,1,Administrative,tcma-kartn_P283054; tcma-kartn_P283472,Changed 2026-12-13 to Administrative after the hard-text review (was Legal)
 genre,Gift,1,1,Legal,saao-saa12_P334915,
 subgenre,Adoption(?),1,1,Legal,tcma-qitar_P543068,
 subgenre,Barley loan,1,1,Legal,tcma-tsh1_P531247,
 subgenre,Change in contract,1,1,Legal,tcma-assur_P282135,
-subgenre,Collection of loans,1,1,Legal,tcma-billa_P282709,
+subgenre,Collection of loans,1,1,Administrative,tcma-billa_P282709,Changed 2026-12-13 to Administrative after the hard-text review (was Legal)
 subgenre,Contract for barley,1,1,Legal,tcma-rimah_P282779,
 subgenre,Contract for lead,1,1,Legal,tcma-rimah_P282778,
 subgenre,Contract of cultivation of state land,1,1,Legal,tcma-kartn_P283047,
@@ -266,6 +266,6 @@ subgenre,School tablet,1,1,Scholarly,tcma-assur_P448010,"Added 2026-11-18 for >=
 subgenre,Scribal exercise,4,1,Scholarly,tcma-assur_P357323; tcma-assur_P357324; tcma-assur_P357325,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: genre,School)"
 subgenre,Testimony(?),1,1,Legal,tcma-rimah_P282858,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Testimony?)"
 subgenre,Unclear,1,1,Uncertain,tcma-assur_P416777,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Uncertain)"
-subgenre,Work Contract,1,1,Legal,tcma-assur_P283347,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Work contract)"
+subgenre,Work Contract,1,1,Administrative,tcma-assur_P283347,Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Work contract) | Changed 2026-12-13 to Administrative after the hard-text review (was Legal)
 subgenre,letter order(?),1,1,Letter,tcma-rimah_P282793,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: analogy: Letter order(?))"
 subgenre,Úlutin = nabnītu,1,1,Lexical,tcma-assur_P282496,"Added 2026-11-18 for >=10 corpus; reviewed by user (suggestion: lexical series)"
