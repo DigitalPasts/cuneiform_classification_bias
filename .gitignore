@@ -45,6 +45,8 @@ results/**
 !results/models/e30_p5/e30_tables.tex
 # 2026-12-13 analyses (colleague review): small tables only; per-text predictions stay local
 !results/models/tokenizer_audit_extended.csv
+# frozen LR selection for the 2026-12-13 genre/provenience retrain (run_grid.select_lr)
+!results/models/fixed_lrs.csv
 !results/bootstrap/
 !results/bootstrap/*.csv
 !results/heldout/

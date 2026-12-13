@@ -86,6 +86,12 @@ SEEDS = [42, 43, 44]       # SEEDS[0] is the sweep seed; the others run at the s
 #                 tasks (cheaper: the sweep costs len(lrs)× on one task instead of three)
 SWEEP_SCOPE = "per_level"  # chosen 2026-11-27 (budget option B: 220 runs, ~7 days at 7 epochs)
 SWEEP_TASK = "genre"       # used only when SWEEP_SCOPE == "per_level"
+# Frozen LR selection (2026-12-13): after the label fixes, genre and provenience were
+# retrained at the LRs the original sweep selected, without a new sweep (the old genre
+# sweep runs are archived in archive/grid_e10_p3_labels_2026-12-12/). When this file
+# exists in an output folder, run_grid.select_lr reads each cell's LR from it instead of
+# from the sweep runs. Columns model,task,level,lr,sweep_val_f1_macro (the old sweep's val).
+FIXED_LRS_NAME = "fixed_lrs.csv"
 # Run the extra seeds (SEEDS[1:]) on every cell, or only on cells listed here
 # (as (model, task, level) tuples). None = every cell.
 SEED_CELLS: list[tuple[str, str, str]] | None = None

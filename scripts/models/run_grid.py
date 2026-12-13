@@ -67,11 +67,24 @@ def sweep_task_for(task: str) -> str:
     return task if C.SWEEP_SCOPE == "per_cell" else C.SWEEP_TASK
 
 
+def _fixed_lrs() -> dict[tuple[str, str, str], tuple[float, float | None]]:
+    """(model, task, level) -> (LR, old sweep val F1) from OUT_DIR/FIXED_LRS_NAME, if present."""
+    p = C.OUT_DIR / C.FIXED_LRS_NAME
+    if not p.exists():
+        return {}
+    t = pd.read_csv(p)
+    return {(r.model, r.task, r.level): (float(r.lr), float(r.sweep_val_f1_macro))
+            for r in t.itertuples()}
+
+
 def select_lr(runs: pd.DataFrame, model: str, task: str, level: str) -> tuple[float | None, float | None]:
     """(selected LR, its val macro-F1) for a cell, or (None, None) if the sweep for it
     isn't complete. Selection uses VAL macro-F1 of the SEEDS[0] sweep runs only."""
     if C.SWEEP_SCOPE not in ("per_cell", "per_level"):
         raise ValueError(f"SWEEP_SCOPE must be per_cell or per_level, not {C.SWEEP_SCOPE!r}")
+    fixed = _fixed_lrs()
+    if (model, task, level) in fixed:          # frozen selection (config.FIXED_LRS_NAME)
+        return fixed[(model, task, level)]
     lrs = C.MODELS[model]["lrs"]
     st = sweep_task_for(task)
     if runs.empty:
