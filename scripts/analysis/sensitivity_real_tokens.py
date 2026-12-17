@@ -228,7 +228,7 @@ def fit_predict(task: str, level: str, train: pd.DataFrame,
     preds = {}
     for model_tag, tfidf, clf in (("nb", False, MultinomialNB()),
                                   ("lr", True, LogisticRegression(max_iter=5000))):
-        vec = _vec(tfidf)
+        vec = _vec(tfidf, level)
         clf.fit(vec.fit_transform(xtr), train[label_col])
         preds[model_tag] = clf.predict(vec.transform(xte))
     return preds

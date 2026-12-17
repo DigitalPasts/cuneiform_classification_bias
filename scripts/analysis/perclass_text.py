@@ -41,7 +41,7 @@ def baseline_preds(df: pd.DataFrame, task: str, level: str) -> dict[str, pd.Data
     out = {}
     for tag, tfidf, clf in (("nb", False, MultinomialNB()),
                             ("lr", True, LogisticRegression(max_iter=5000))):
-        vec = B._vec(tfidf)
+        vec = B._vec(tfidf, level)
         clf.fit(vec.fit_transform(tr["text"]), tr[label_col])
         proba = pd.DataFrame(clf.predict_proba(vec.transform(te["text"])),
                              columns=clf.classes_, index=te.index)
@@ -61,6 +61,12 @@ def scores(p: pd.DataFrame, classes: list[str]) -> pd.DataFrame:
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--baselines-only", action="store_true",
+                    help="only write the baselines' per-text predictions (no transformers, "
+                         "no perclass_text.csv), e.g. while the grid is still running")
+    args = ap.parse_args()
     df = pd.read_parquet(B.CHUNKED)
     summ = pd.read_csv(B.OUT_DIR / "chunked" / "summary.csv")
     sel = pd.read_csv(SEL).set_index(["model", "task", "level"])["selected_lr"]
@@ -82,7 +88,7 @@ def main() -> None:
                     sys.exit(f"baseline mismatch {tag} {task} {level}: {acc:.4f}/{f1:.4f} vs "
                              f"{ref['accuracy']:.4f}/{ref['f1_macro']:.4f}")
                 rows.append(scores(p, classes).assign(model=tag, task=task, level=level))
-            for m in TRANSFORMERS:
+            for m in ([] if args.baselines_only else TRANSFORMERS):
                 lr = sel[(m, task, level)]
                 per_seed = []
                 for f in sorted(RUN_DIR.glob(f"{m}_{task}_{level}_lr{lr:.0e}_s*_test_text_preds.csv")):
@@ -93,6 +99,9 @@ def main() -> None:
                 rows.append(avg.assign(model=m, task=task, level=level,
                                        n_seeds=len(per_seed)))
             print(f"{task:11} {level:16} done")
+    if args.baselines_only:
+        print(f"Wrote baseline predictions in {PRED_DIR.relative_to(REPO)} (match summary.csv)")
+        return
     out = pd.concat(rows, ignore_index=True)
     out = out[["model", "task", "level", "class", "support", "precision", "recall", "f1",
                "n_pred"] + (["n_seeds"] if "n_seeds" in out else [])]

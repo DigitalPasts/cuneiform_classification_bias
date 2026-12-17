@@ -1,0 +1,16 @@
+N,task,n_train,n_test,train_classes,smallest_train_class
+5,genre,14581,1250,11,80
+10,genre,13518,1250,11,70
+15,genre,12431,1250,11,64
+20,genre,11383,1250,11,58
+25,genre,10404,1250,11,53
+5,provenance,12450,1250,28,18
+10,provenance,11524,1250,28,18
+15,provenance,10592,1250,28,13
+20,provenance,9658,1250,28,12
+25,provenance,8768,1250,28,9
+5,period,14205,1250,9,68
+10,period,13169,1250,9,47
+15,period,12142,1250,9,34
+20,period,11086,1250,9,28
+25,period,10123,1250,9,24

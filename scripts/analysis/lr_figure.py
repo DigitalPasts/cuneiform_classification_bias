@@ -7,7 +7,7 @@ criterion; bottom row: test macro-F1 per text of the same runs. One panel per wo
 the selected rate is the highest point in the top row. Points below the y range (ByT5 at 1e-3) are drawn on the
 bottom edge with their value.
 
-Reads results/models/runs.csv.
+Reads the archived results/models/archive/grid_e10_p3_labels_2026-12-12/runs.csv.
 Output: results/figures/lr_sweep_genre.png/.pdf, and the PDF also to docs/figures/.
 
     PYTHONUTF8=1 python scripts/analysis/lr_figure.py
@@ -20,7 +20,10 @@ from matplotlib.ticker import FixedLocator, NullLocator
 
 import fig_style as S
 
-RUNS = S.REPO_ROOT / "results" / "models" / "runs.csv"
+# The genre sweep that selected every LR ran before the 2026-12-13 relabel; its runs were
+# archived when genre/provenance were retrained at the frozen LRs (worklog §12).
+RUNS = (S.REPO_ROOT / "results" / "models" / "archive" / "grid_e10_p3_labels_2026-12-12"
+        / "runs.csv")
 ROWS = [("val_f1_macro", "Val. macro-F1\n(per chunk)"),
         ("test_text_f1_macro", "Test macro-F1\n(per text)")]
 YLIM = (0.60, 0.885)

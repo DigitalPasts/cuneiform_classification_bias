@@ -14,6 +14,9 @@ was selected on) and reports, over the TRAIN texts:
   new_tok_share  share of tokens that are ADDED tokens, i.e. start from the mean
                  embedding and have to be learned during fine-tuning
   types_new      share of distinct token types in the text that are added tokens
+  seq_p95        95th-percentile unit length in tokens, special tokens included (as in
+                 tokenizer_audit.py)
+  pct_over       share of units longer than the model's max_len
 
 For CANINE (hashed codepoints) and ByT5 (UTF-8 bytes) there is no extension; for ByT5
 the script reports bytes per word and, at the Unicode level, how many distinct byte
@@ -28,6 +31,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 _HERE = Path(__file__).resolve().parent
@@ -57,10 +61,13 @@ def main() -> None:
             n_added = M.extend_tokenizer(tok, texts) if spec["family"] == "subword" else 0
             unk = getattr(tok, "unk_token_id", None)
             n_tok = n_word = n_unk = n_new = 0
+            n_special = tok.num_special_tokens_to_add()
+            lengths = []
             types, new_types = Counter(), set()
             for t in texts:
                 ids = tok(t, add_special_tokens=False, truncation=False)["input_ids"]
                 n_tok += len(ids)
+                lengths.append(len(ids) + n_special)
                 n_word += max(1, len(t.split()))
                 n_unk += sum(1 for i in ids if unk is not None and i == unk)
                 n_new += sum(1 for i in ids if i >= old)
@@ -72,7 +79,9 @@ def main() -> None:
                  "fertility": round(n_tok / max(1, n_word), 3),
                  "unk_rate": round(n_unk / max(1, n_tok), 4),
                  "new_tok_share": round(n_new / max(1, n_tok), 4),
-                 "types_new": round(len(new_types) / max(1, len(types)), 4)}
+                 "types_new": round(len(new_types) / max(1, len(types)), 4),
+                 "seq_p95": int(np.percentile(lengths, 95)),
+                 "pct_over": round(float(np.mean(np.array(lengths) > spec["max_len"])), 4)}
             if level == "unseg_unicode":
                 signs = Counter(ch for t in texts for ch in t if ord(ch) >= 0x12000)
                 r["n_sign_types"] = len(signs)

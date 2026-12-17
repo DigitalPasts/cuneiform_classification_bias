@@ -19,7 +19,10 @@ import pandas as pd
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 E30 = REPO / "results" / "models" / "e30_p5"
-MAIN = REPO / "results" / "results_all.csv"
+# The 30-epoch re-sweep ran on the labels before the 2026-12-13 relabel (worklog §12), so it is
+# compared with the 10-epoch grid on the same labels: results_all.csv as of commit 684b181,
+# saved next to the archived genre/provenance runs.
+MAIN = REPO / "results" / "models" / "archive" / "grid_e10_p3_labels_2026-12-12" / "results_all.csv"
 MODELS = [("mmbert", "mmBERT"), ("camelbert", "CAMeLBERT"), ("mdeberta", "mDeBERTa"),
           ("canine", "CANINE")]
 LEVELS = [("transliteration", "Translit."), ("lemmatization", "Lemma."),

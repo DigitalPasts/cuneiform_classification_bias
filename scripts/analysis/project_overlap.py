@@ -42,7 +42,7 @@ REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exi
 sys.path.insert(0, str(REPO_ROOT / "scripts" / "analysis"))
 sys.path.insert(0, str(REPO_ROOT / "scripts" / "corpus"))
 import level_information as LI
-from baseline_clf import LEVELS as BASE_LEVELS, _vec, NGRAM, TOKEN
+from baseline_clf import LEVELS as BASE_LEVELS, _vec
 
 OUT_DIR = LI.OUT_DIR
 TASKS = LI.TASKS
@@ -91,7 +91,7 @@ def project_probe(df: pd.DataFrame) -> pd.DataFrame:
     maj = tr["project"].value_counts().idxmax()
     rows = []
     for level in BASE_LEVELS:
-        vec = _vec(True)
+        vec = _vec(True, level)
         Xtr, Xte = vec.fit_transform(_texts(tr, level)), vec.transform(_texts(te, level))
         pred = LogisticRegression(max_iter=5000).fit(Xtr, tr["project"]).predict(Xte)
         rows.append({"level": level, "n_projects": tr["project"].nunique(),
@@ -120,8 +120,7 @@ def within_class_probe(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                 continue
             maj = tr["project"].value_counts().idxmax()
             for level in BASE_LEVELS:
-                vec = TfidfVectorizer(lowercase=False, token_pattern=TOKEN,
-                                      ngram_range=NGRAM, min_df=2)
+                vec = _vec(True, level, min_df=2, max_df=1.0)
                 Xtr = vec.fit_transform(_texts(tr, level))
                 pred = LogisticRegression(max_iter=5000).fit(Xtr, tr["project"]).predict(
                     vec.transform(_texts(te, level)))
@@ -185,9 +184,22 @@ def main() -> None:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--perms", type=int, default=20)
     ap.add_argument("--skip-probes", action="store_true")
+    ap.add_argument("--probes-only", action="store_true",
+                    help="only the two project-identification probes (no dependence, no I(P;W|Y))")
     args = ap.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     df = pd.read_parquet(LI.FROZEN)
+
+    if args.probes_only:
+        print("Project identification ...", flush=True)
+        project_probe(df).to_csv(OUT_DIR / "project_probe.csv", index=False)
+        print("Within-class project identification ...", flush=True)
+        pooled, det = within_class_probe(df)
+        pooled.to_csv(OUT_DIR / "project_probe_within_class.csv", index=False)
+        det.to_csv(OUT_DIR / "project_probe_within_class_detail.csv", index=False,
+                   encoding="utf-8")
+        print(pooled.to_string(index=False))
+        return
 
     dep, by_class = dependence(df)
     dep.to_csv(OUT_DIR / "project_label_dependence.csv", index=False, encoding="utf-8")

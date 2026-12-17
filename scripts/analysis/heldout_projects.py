@@ -11,7 +11,7 @@ same texts are classified twice, with 5-fold cross-validation:
            no project of a test text is seen in training.
 
 Same texts, same classes, same fold sizes (roughly), same models (NB on counts, LR on
-TF-IDF word 1-3-grams, exactly as baseline_clf.py), so the drop from random to grouped
+TF-IDF, with baseline_clf.py's vectorizer: character n-grams since 2026-12-14), so the drop from random to grouped
 measures how much the baselines rely on project-specific signal.
 
 Eligible classes: a class must have at least MIN_GROUP_TEXTS texts in at least two
@@ -100,7 +100,7 @@ def run(task: str, level: str, chunks: pd.DataFrame, group: str) -> tuple[list, 
             text_pred, unseen = {}, 0
             for k in range(K):
                 tr, te = c[cf != k], c[cf == k]
-                vec = B._vec(tfidf)
+                vec = B._vec(tfidf, level)
                 Xtr = vec.fit_transform(tr["text"])
                 clf = make().fit(Xtr, tr[label])
                 proba = pd.DataFrame(clf.predict_proba(vec.transform(te["text"])),

@@ -13,7 +13,14 @@ unicode. The unicode level is the mask/X/UNK-ALIGNED rebuild from unicode_masked
 (oracc-parser's native unicode drops masks and word-level X — see that script), then
 split to one-codepoint-per-token with ASCII tags kept whole.
 
-Vectorizer (kept from the 2023 setup, with the agreed changes):
+FEATURES (2026-12-14): the baselines read CHARACTER n-grams (FEATURES = "char", the
+default): character 2-5-grams within words (scikit-learn char_wb) on transliteration,
+lemmatization and normalization; on unseg_unicode, where every sign is one character,
+sign 1-3-grams over the unsegmented sign stream (as before). `--features word` gives
+the earlier word 1-3-gram baselines described below (results archived in
+results/baselines/archive_word_2026-12-14/).
+
+Word vectorizer (kept from the 2023 setup, with the agreed changes):
   * token_pattern = \\S+  (whitespace tokens; keeps 1-char tokens, subscripts, hyphens,
     brackets/{det}/erasure marks intact instead of splitting on them into nonsense)
   * lowercase=False (logogram vs syllabic distinction is meaningful)
@@ -64,7 +71,9 @@ OUT_DIR = REPO_ROOT / "results" / "baselines"
 CHUNKED = REPO_ROOT / "data" / "dataset" / "chunked" / "corpus_chunked.parquet"
 
 SEED = 42
-NGRAM = (1, 3)
+FEATURES = "char"          # "char" (paper, 2026-12-14) or "word" (earlier baselines)
+NGRAM = (1, 3)             # word n-grams, and sign n-grams on unseg_unicode
+CHAR_NGRAM = (2, 5)        # character n-grams within words (char_wb)
 MIN_DF = 20
 MAX_DF = 0.85
 TOKEN = r"(?u)\S+"
@@ -81,10 +90,14 @@ LEVELS = {
 }
 
 
-def _vec(tfidf: bool):
+def _vec(tfidf: bool, level: str, min_df: int = MIN_DF, max_df: float = MAX_DF):
+    """The baselines' vectorizer for one level (FEATURES: char or word n-grams)."""
     cls = TfidfVectorizer if tfidf else CountVectorizer
+    if FEATURES == "char" and level != "unseg_unicode":
+        return cls(lowercase=False, analyzer="char_wb", ngram_range=CHAR_NGRAM,
+                   min_df=min_df, max_df=max_df)
     return cls(lowercase=False, token_pattern=TOKEN, ngram_range=NGRAM,
-               min_df=MIN_DF, max_df=MAX_DF)
+               min_df=min_df, max_df=max_df)
 
 
 def run_cell(task: str, level: str, df: pd.DataFrame) -> tuple[list[dict], pd.DataFrame]:
@@ -110,7 +123,7 @@ def run_cell(task: str, level: str, df: pd.DataFrame) -> tuple[list[dict], pd.Da
         ("nb", False, MultinomialNB()),
         ("lr", True, LogisticRegression(max_iter=5000)),
     ):
-        vec = _vec(tfidf)
+        vec = _vec(tfidf, level)
         Xtr = vec.fit_transform(Xtr_text)      # fit on TRAIN only
         Xte = vec.transform(Xte_text)
         clf.fit(Xtr, ytr)
@@ -163,12 +176,18 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--chunked", action="store_true",
                     help="use the chunked corpus (chunk- and text-level scores)")
+    ap.add_argument("--features", choices=["char", "word"], default=FEATURES)
+    ap.add_argument("--corpus", type=Path, default=CHUNKED,
+                    help="chunked corpus to use (e.g. an archived pre-relabel copy)")
+    ap.add_argument("--out", type=Path, default=OUT_DIR, help="output root")
     args = ap.parse_args()
-    out_dir = OUT_DIR / "chunked" if args.chunked else OUT_DIR
+    globals()["FEATURES"] = args.features
+    out_dir = args.out / "chunked" if args.chunked else args.out
+    print(f"Features: {args.features} n-grams; corpus {args.corpus}; out {out_dir}")
     if args.chunked:
-        if not CHUNKED.exists():
-            sys.exit(f"{CHUNKED} missing — run scripts/corpus/chunk_corpus.py first.")
-        df = pd.read_parquet(CHUNKED)
+        if not args.corpus.exists():
+            sys.exit(f"{args.corpus} missing — run scripts/corpus/chunk_corpus.py first.")
+        df = pd.read_parquet(args.corpus)
         print(f"Chunked corpus: {len(df):,} units from {df['parent_id'].nunique():,} texts\n")
     else:
         df = load_unchunked()

@@ -1315,3 +1315,55 @@ encoders first (~25 h), ByT5 last (~46 h). Then CPU reruns of every analysis, fi
 table, and the paper numbers. Optional, ASK BEFORE RUNNING: mmBERT held-out genre on the new
 labels (~5 h), mDeBERTa provenience learning-rate check (~3.5 h). Not rerun: the 30-epoch
 appendix (state it used the earlier labels).
+
+### 12.1 Retrain done; reruns on the new labels (2026-12-14 to 12-16)
+
+**Decisions (user, 2026-12-14):** baselines are character n-grams only (char_wb 2-5 on the
+Latin levels, sign 1-3-grams on Unicode; word results archived in
+`results/baselines/archive_word_2026-12-14/`); the held-out-project test is dropped from the
+paper (unfair: classes concentrated in one project, and the other tasks' labels shift between
+projects); Common Crawl coverage left at 97% (480/495 index queries; 15 failed repeatedly on
+server errors) and noted in the appendix.
+
+**Retrain** (`results/models/relabel_runner.ps1`): 120 genre + provenance runs at the frozen
+LRs (`fixed_lrs.csv`), 2026-12-13 15:54 to 12-16 18:20, no failures. Protocol cost as
+reported (180 main runs + the 40 archived genre sweep runs at other LRs): 220 runs, 5.8 days,
+45.2 kWh (ByT5 31.6). Best per text: genre mmBERT normalization .851; provenience mmBERT
+normalization .617. Changes worth knowing: mmBERT now scores higher on Unicode than on the
+transliteration on genre (.810 vs .802), so the Unicode loss is 14 of 15 encoder-task pairs;
+mDeBERTa provenience Unicode .242 (all three seeds low, unlike the old labels where one seed
+trained normally); on provenience the transliteration/normalization ordering is mixed
+(only CANINE significantly prefers the transliteration); ByT5 leads mmBERT in 4/12 rows, none
+significantly.
+
+**CPU reruns (all on the new labels):** results_table (char baselines), perclass_text,
+bootstrap_ci, score_length_bands, extra_results, error_analysis, confusion_figure,
+level_information, project_overlap (probes were rerun on 12-14), all figures,
+native tokenizer audit (3 cells change by 1 token), chunk stats (`chunking_by_label.csv` was
+stale; recomputed by rerunning chunk_corpus.py to a scratch dir and checking the parquet is
+identical), hard_text_review (now keeps existing review notes) + apply_review (unreviewed
+texts no longer crash it; Tell Khaiber counted as Babylonia), new
+`scripts/analysis/contamination_scores.py` (crawled vs uncrawled, class-standardized accuracy,
+encoder gap minus LR gap with paired bootstrap: no encoder exceeds LR significantly).
+`lr_figure.py` and `e30_table.py` now read the archived old-label runs / results_all
+(`results/models/archive/grid_e10_p3_labels_2026-12-12/`), because the genre sweep and the
+30-epoch re-sweep ran on the old labels. Threshold sensitivity rerun with char baselines
+(word results archived in `results/sensitivity/archive_word_2026-12-14/`).
+
+**Hard texts on the new predictions:** genre 62 (56 reviewed by the user; 6 new, listed in
+`data/label_review/hard_texts_review.csv` with a blank verdict), provenience 158 (99 new: the
+test split changed), period 59. Corrected-label genre macro-F1 +1.2 on average.
+
+**mDeBERTa provenience LR check on the new labels** (`results/models/followup2_runner.ps1`,
+`scripts/models/percell_select.py`): per-cell sweep on provenience, then seeds 43/44 where the
+selected LR differs. Started 2026-12-16 19:42. Main tables keep the genre-selected LRs.
+Finished 23:03 (12 runs, 3.4 h).
+Selected on provenience: lemmatization 5e-5 and normalization 2e-5 (= genre); transliteration and
+Unicode 2e-5 (genre 5e-5). Text macro-F1 (3 seeds): Unicode .242 ±.044 at 5e-5 → .338 ±.032 at
+2e-5 (still weakest; CAMeLBERT .462); transliteration .459 ±.013 → .445 ±.035 (no gain). On the
+new labels no seed diverges at the genre LR (old labels: SD up to .10, one Unicode seed diverged);
+one Unicode seed stays < .14 val for 7 epochs. So the paper's largest Unicode loss (22 points,
+mDeBERTa provenience) is partly the LR: 12 points at the provenience-selected rate. Paper: the
+appendix paragraph was rewritten, and a pointer was added to the Unicode paragraph in the results.
+Abstract/contribution "up to 22 points" left as is (protocol number). `summary.csv` all-run
+cost columns now include these runs; the paper's cost (220 runs) does not.

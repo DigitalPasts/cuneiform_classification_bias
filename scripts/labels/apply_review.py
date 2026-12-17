@@ -69,7 +69,8 @@ CHAIN = {"Neo-Babylonian", "Achaemenid", "Hellenistic"}
 ASSYRIA = {"Assur", "Nineveh", "Nimrud", "Kār-Tukultī-Ninurta", "Šibaniba", "Tell Billa",
            "Tell Rimah", "Dur-Katlimmu", "Huzirina", "Guzana", "Balāwāt", "Tell 'Ali",
            "Tell Chuera", "Ma'allanate", "Marqasu", "Dur-Sharrukin"}
-BABYLONIA = {"Babylon", "Borsippa", "Kish", "Kutha", "Larsa", "Nippur", "Sippar", "Ur", "Uruk"}
+BABYLONIA = {"Babylon", "Borsippa", "Kish", "Kutha", "Larsa", "Nippur", "Sippar", "Ur", "Uruk",
+             "Tell Khaiber"}
 
 
 def region(city: str) -> str:
@@ -112,13 +113,18 @@ def main() -> None:
     key = rev.task + "|" + rev.id
     rev["review_notes"] = key.map(notes).fillna(rev["review_notes"])
     g = rev.task == "genre"
-    rev.loc[g, "review_verdict"] = rev.loc[g, "id"].map(lambda i: gv[i][0])
-    rev.loc[g, "corrected_label"] = rev.loc[g, "id"].map(lambda i: gv[i][1])
+    # texts that became hard only after a rerun may not be reviewed yet (blank verdict)
+    rev.loc[g, "review_verdict"] = rev.loc[g, "id"].map(lambda i: gv.get(i, ["", ""])[0])
+    rev.loc[g, "corrected_label"] = rev.loc[g, "id"].map(lambda i: gv.get(i, ["", ""])[1])
+    todo = rev.loc[g & ~rev.id.isin(gv), "id"].tolist()
+    if todo:
+        print(f"!! {len(todo)} hard genre texts not reviewed yet: {todo}")
     rev.to_csv(REV, index=False, encoding="utf-8-sig")
     print(f"notes written for {int(key.isin(notes).sum())} rows")
 
     # ---- genre review summary
     gr = rev[g].copy()
+    gr = gr[gr.review_verdict != ""]
     gr["kind"] = gr.review_verdict.str.split(":").str[0]
     print("\ngenre verdicts:", gr.kind.value_counts().to_dict())
     print(gr.review_verdict.value_counts().to_string())

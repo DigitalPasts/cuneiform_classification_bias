@@ -2,9 +2,9 @@ task,split,n_texts,n_split_texts,n_units_after_chunking
 genre,train,12904,4396,23518
 genre,val,1613,576,2958
 genre,test,1614,584,3048
-provenance,train,11132,3794,19836
-provenance,val,1391,462,2592
-provenance,test,1392,466,2493
+provenance,train,11132,3802,19768
+provenance,val,1392,461,2542
+provenance,test,1392,459,2612
 period,train,12594,4323,22819
 period,val,1574,511,2707
 period,test,1575,515,2999

@@ -246,6 +246,15 @@ def main() -> None:
     hard["unanimous"] = hard.modal_share == 1.0
     for c in ("review_verdict", "corrected_label", "review_notes"):
         hard[c] = ""
+    # Keep the manual review of texts that were already in the sheet (a rerun after new
+    # predictions must not wipe it); texts that are no longer hard are dropped from the sheet
+    # but their notes stay in hard_texts_review_notes.json.
+    if OUT.exists():
+        prev = pd.read_csv(OUT, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+        prev = prev.set_index(["task", "id"])
+        for c in ("review_verdict", "corrected_label", "review_notes"):
+            if c in prev:
+                hard[c] = [prev[c].get((t, i), "") for t, i in zip(hard.task, hard.id)]
 
     cols = ["task", "id", "designation", "project", "gold", "modal_wrong", "n_wrong",
             "n_systems", "modal_share", "unanimous", "consistent", "project_majority",

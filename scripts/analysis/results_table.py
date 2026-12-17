@@ -281,7 +281,7 @@ def main() -> None:
         f"(`SWEEP_SCOPE = {C.SWEEP_SCOPE!r}`). `(n/{N_SEEDS})` = seeds finished so far; a "
         "cell appears once its LR sweep is complete.",
         "- † = the selected LR is the largest one swept (a higher LR might do better).",
-        "- NB / LR: bag-of-words baselines (one deterministic run), trained on the same "
+        "- NB / LR: character n-gram baselines (one deterministic run), trained on the same "
         "chunks.",
         "- **Bold** = best in the row.",
         "",

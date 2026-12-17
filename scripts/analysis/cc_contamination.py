@@ -39,7 +39,10 @@ ID_RE = re.compile(r"(?<![A-Za-z0-9])([PQX]\d{6})(?!\d)")
 UA = {"User-Agent": "research-script"}
 
 
-def get(url: str, tries: int = 5) -> str | None:
+PAUSE = 8      # seconds between index requests; the CC index rate-limits fast clients
+
+
+def get(url: str, tries: int = 6) -> str | None:
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180) as r:
@@ -47,9 +50,10 @@ def get(url: str, tries: int = 5) -> str | None:
         except urllib.error.HTTPError as e:
             if e.code == 404:          # no captures for this domain in this snapshot
                 return ""
-            time.sleep(5 * (k + 1))
+            # 429/503 = slow down: back off much longer than for other errors
+            time.sleep((60 if e.code in (429, 503) else 10) * (k + 1))
         except Exception:  # noqa: BLE001
-            time.sleep(5 * (k + 1))
+            time.sleep(10 * (k + 1))
     return None
 
 
@@ -84,7 +88,7 @@ def query(snap: str, dom: str) -> set[str] | None:
                 return None
             if r.get("status") == "200":
                 ids.update(ID_RE.findall(r["url"]))
-        time.sleep(1)
+        time.sleep(PAUSE)
     return ids
 
 
@@ -103,7 +107,7 @@ def main() -> None:
                 continue
             f.write_text(json.dumps(sorted(ids)))
             print(f"  {s} {d}: {len(ids)} ids", flush=True)
-            time.sleep(1)
+            time.sleep(PAUSE)
 
     rows = []
     for f in sorted(CDX.glob("*.json")):

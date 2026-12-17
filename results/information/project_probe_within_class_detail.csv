@@ -1,107 +1,111 @@
 task,class,level,n_projects,n_train,n_test,correct,majority_correct
-genre,Administrative,transliteration,26,3078,387,318,161
-genre,Administrative,lemmatization,26,3078,387,310,161
-genre,Administrative,normalization,26,3078,387,318,161
-genre,Administrative,unseg_unicode,26,3078,387,319,161
-genre,Astronomical,transliteration,7,987,124,105,50
-genre,Astronomical,lemmatization,7,987,124,104,50
-genre,Astronomical,normalization,7,987,124,109,50
+genre,Administrative,transliteration,26,3109,397,333,161
+genre,Administrative,lemmatization,26,3109,397,324,161
+genre,Administrative,normalization,26,3109,397,338,161
+genre,Administrative,unseg_unicode,26,3109,397,328,161
+genre,Astronomical,transliteration,7,987,124,103,50
+genre,Astronomical,lemmatization,7,987,124,107,50
+genre,Astronomical,normalization,7,987,124,110,50
 genre,Astronomical,unseg_unicode,7,987,124,105,50
 genre,Laws,transliteration,2,61,7,7,7
 genre,Laws,lemmatization,2,61,7,7,7
 genre,Laws,normalization,2,61,7,7,7
 genre,Laws,unseg_unicode,2,61,7,7,7
-genre,Legal,transliteration,27,3303,415,292,121
-genre,Legal,lemmatization,27,3303,415,304,121
-genre,Legal,normalization,27,3303,415,319,121
-genre,Legal,unseg_unicode,27,3303,415,306,121
-genre,Letter,transliteration,19,2730,342,192,49
-genre,Letter,lemmatization,19,2730,342,189,49
-genre,Letter,normalization,19,2730,342,192,49
+genre,Legal,transliteration,27,3281,408,310,121
+genre,Legal,lemmatization,27,3281,408,290,121
+genre,Legal,normalization,27,3281,408,303,121
+genre,Legal,unseg_unicode,27,3281,408,300,121
+genre,Letter,transliteration,19,2730,342,226,49
+genre,Letter,lemmatization,19,2730,342,188,49
+genre,Letter,normalization,19,2730,342,193,49
 genre,Letter,unseg_unicode,19,2730,342,192,49
 genre,Lexical,transliteration,2,72,10,8,8
-genre,Lexical,lemmatization,2,72,10,8,8
-genre,Lexical,normalization,2,72,10,8,8
+genre,Lexical,lemmatization,2,72,10,9,8
+genre,Lexical,normalization,2,72,10,9,8
 genre,Lexical,unseg_unicode,2,72,10,8,8
-genre,Literary,transliteration,5,158,19,14,6
-genre,Literary,lemmatization,5,158,19,15,6
+genre,Literary,transliteration,5,158,19,15,6
+genre,Literary,lemmatization,5,158,19,14,6
 genre,Literary,normalization,5,158,19,15,6
 genre,Literary,unseg_unicode,5,158,19,14,6
-genre,Ritual/Incantation,transliteration,7,238,29,19,7
-genre,Ritual/Incantation,lemmatization,7,238,29,20,7
-genre,Ritual/Incantation,normalization,7,238,29,19,7
+genre,Ritual/Incantation,transliteration,7,238,29,22,7
+genre,Ritual/Incantation,lemmatization,7,238,29,22,7
+genre,Ritual/Incantation,normalization,7,238,29,22,7
 genre,Ritual/Incantation,unseg_unicode,7,238,29,19,7
-genre,Royal Inscription,transliteration,16,1253,156,87,26
-genre,Royal Inscription,lemmatization,16,1253,156,89,26
-genre,Royal Inscription,normalization,16,1253,156,92,26
+genre,Royal Inscription,transliteration,16,1253,156,98,26
+genre,Royal Inscription,lemmatization,16,1253,156,83,26
+genre,Royal Inscription,normalization,16,1253,156,95,26
 genre,Royal Inscription,unseg_unicode,16,1253,156,100,26
-genre,Scholarly,transliteration,8,687,88,68,32
-genre,Scholarly,lemmatization,8,687,88,65,32
-genre,Scholarly,normalization,8,687,88,65,32
-genre,Scholarly,unseg_unicode,8,687,88,69,32
+genre,Scholarly,transliteration,8,685,86,69,32
+genre,Scholarly,lemmatization,8,685,86,67,32
+genre,Scholarly,normalization,8,685,86,69,32
+genre,Scholarly,unseg_unicode,8,685,86,69,32
 genre,Treaty,transliteration,2,71,9,7,7
 genre,Treaty,lemmatization,2,71,9,7,7
 genre,Treaty,normalization,2,71,9,7,7
 genre,Treaty,unseg_unicode,2,71,9,7,7
-provenance,Assur,transliteration,16,1478,184,154,128
-provenance,Assur,lemmatization,16,1478,184,152,128
-provenance,Assur,normalization,16,1478,184,157,128
-provenance,Assur,unseg_unicode,16,1478,184,153,128
-provenance,Babylon,transliteration,10,762,98,81,28
-provenance,Babylon,lemmatization,10,762,98,81,28
-provenance,Babylon,normalization,10,762,98,86,28
-provenance,Babylon,unseg_unicode,10,762,98,84,28
-provenance,Borsippa,transliteration,3,202,25,24,24
-provenance,Borsippa,lemmatization,3,202,25,24,24
-provenance,Borsippa,normalization,3,202,25,24,24
-provenance,Borsippa,unseg_unicode,3,202,25,24,24
-provenance,Dur-Katlimmu,transliteration,2,301,37,35,26
-provenance,Dur-Katlimmu,lemmatization,2,301,37,36,26
-provenance,Dur-Katlimmu,normalization,2,301,37,36,26
-provenance,Dur-Katlimmu,unseg_unicode,2,301,37,37,26
-provenance,Huzirina,transliteration,2,57,8,6,6
-provenance,Huzirina,lemmatization,2,57,8,6,6
-provenance,Huzirina,normalization,2,57,8,6,6
-provenance,Huzirina,unseg_unicode,2,57,8,6,6
-provenance,Nimrud,transliteration,12,749,92,56,16
-provenance,Nimrud,lemmatization,12,749,92,58,16
-provenance,Nimrud,normalization,12,749,92,56,16
-provenance,Nimrud,unseg_unicode,12,749,92,61,16
-provenance,Nineveh,transliteration,31,3735,470,246,51
-provenance,Nineveh,lemmatization,31,3735,470,248,51
-provenance,Nineveh,normalization,31,3735,470,249,51
-provenance,Nineveh,unseg_unicode,31,3735,470,259,51
-provenance,Sippar,transliteration,5,299,38,36,34
-provenance,Sippar,lemmatization,5,299,38,35,34
-provenance,Sippar,normalization,5,299,38,37,34
-provenance,Sippar,unseg_unicode,5,299,38,36,34
-provenance,Uruk,transliteration,6,1988,250,243,149
-provenance,Uruk,lemmatization,6,1988,250,245,149
-provenance,Uruk,normalization,6,1988,250,245,149
-provenance,Uruk,unseg_unicode,6,1988,250,246,149
-period,Achaemenid,transliteration,7,798,100,81,50
-period,Achaemenid,lemmatization,7,798,100,83,50
-period,Achaemenid,normalization,7,798,100,86,50
+provenance,Assur,transliteration,15,1470,182,158,126
+provenance,Assur,lemmatization,15,1470,182,151,126
+provenance,Assur,normalization,15,1470,182,155,126
+provenance,Assur,unseg_unicode,15,1470,182,158,126
+provenance,Babylon,transliteration,10,762,96,79,27
+provenance,Babylon,lemmatization,10,762,96,74,27
+provenance,Babylon,normalization,10,762,96,79,27
+provenance,Babylon,unseg_unicode,10,762,96,82,27
+provenance,Borsippa,transliteration,3,202,23,21,21
+provenance,Borsippa,lemmatization,3,202,23,21,21
+provenance,Borsippa,normalization,3,202,23,21,21
+provenance,Borsippa,unseg_unicode,3,202,23,21,21
+provenance,Dur-Katlimmu,transliteration,2,300,38,36,25
+provenance,Dur-Katlimmu,lemmatization,2,300,38,35,25
+provenance,Dur-Katlimmu,normalization,2,300,38,35,25
+provenance,Dur-Katlimmu,unseg_unicode,2,300,38,37,25
+provenance,Huzirina,transliteration,2,57,8,5,5
+provenance,Huzirina,lemmatization,2,57,8,5,5
+provenance,Huzirina,normalization,2,57,8,5,5
+provenance,Huzirina,unseg_unicode,2,57,8,5,5
+provenance,Nimrud,transliteration,12,749,94,68,14
+provenance,Nimrud,lemmatization,12,749,94,57,14
+provenance,Nimrud,normalization,12,749,94,60,14
+provenance,Nimrud,unseg_unicode,12,749,94,62,14
+provenance,Nineveh,transliteration,31,3737,466,295,52
+provenance,Nineveh,lemmatization,31,3737,466,275,52
+provenance,Nineveh,normalization,31,3737,466,290,52
+provenance,Nineveh,unseg_unicode,31,3737,466,276,52
+provenance,Sippar,transliteration,5,302,33,31,29
+provenance,Sippar,lemmatization,5,302,33,30,29
+provenance,Sippar,normalization,5,302,33,30,29
+provenance,Sippar,unseg_unicode,5,302,33,30,29
+provenance,Uruk,transliteration,6,1989,247,239,155
+provenance,Uruk,lemmatization,6,1989,247,239,155
+provenance,Uruk,normalization,6,1989,247,240,155
+provenance,Uruk,unseg_unicode,6,1989,247,239,155
+provenance,Šibaniba,transliteration,2,64,7,7,5
+provenance,Šibaniba,lemmatization,2,64,7,7,5
+provenance,Šibaniba,normalization,2,64,7,7,5
+provenance,Šibaniba,unseg_unicode,2,64,7,6,5
+period,Achaemenid,transliteration,7,798,100,85,50
+period,Achaemenid,lemmatization,7,798,100,82,50
+period,Achaemenid,normalization,7,798,100,87,50
 period,Achaemenid,unseg_unicode,7,798,100,81,50
-period,Hellenistic,transliteration,9,994,125,104,43
-period,Hellenistic,lemmatization,9,994,125,110,43
-period,Hellenistic,normalization,9,994,125,107,43
+period,Hellenistic,transliteration,9,994,125,109,43
+period,Hellenistic,lemmatization,9,994,125,106,43
+period,Hellenistic,normalization,9,994,125,109,43
 period,Hellenistic,unseg_unicode,9,994,125,103,43
-period,Middle Assyrian,transliteration,15,1603,201,139,118
-period,Middle Assyrian,lemmatization,15,1603,201,138,118
-period,Middle Assyrian,normalization,15,1603,201,137,118
+period,Middle Assyrian,transliteration,15,1603,201,143,118
+period,Middle Assyrian,lemmatization,15,1603,201,141,118
+period,Middle Assyrian,normalization,15,1603,201,144,118
 period,Middle Assyrian,unseg_unicode,15,1603,201,139,118
-period,Middle Babylonian,transliteration,3,781,99,92,70
-period,Middle Babylonian,lemmatization,3,781,99,92,70
-period,Middle Babylonian,normalization,3,781,99,93,70
+period,Middle Babylonian,transliteration,3,781,99,95,70
+period,Middle Babylonian,lemmatization,3,781,99,95,70
+period,Middle Babylonian,normalization,3,781,99,95,70
 period,Middle Babylonian,unseg_unicode,3,781,99,92,70
-period,Neo-Assyrian,transliteration,57,5624,702,359,63
-period,Neo-Assyrian,lemmatization,57,5624,702,351,63
-period,Neo-Assyrian,normalization,57,5624,702,366,63
+period,Neo-Assyrian,transliteration,57,5624,702,420,63
+period,Neo-Assyrian,lemmatization,57,5624,702,337,63
+period,Neo-Assyrian,normalization,57,5624,702,378,63
 period,Neo-Assyrian,unseg_unicode,57,5624,702,369,63
-period,Neo-Babylonian,transliteration,9,2095,262,246,231
-period,Neo-Babylonian,lemmatization,9,2095,262,243,231
-period,Neo-Babylonian,normalization,9,2095,262,243,231
+period,Neo-Babylonian,transliteration,9,2095,262,244,231
+period,Neo-Babylonian,lemmatization,9,2095,262,244,231
+period,Neo-Babylonian,normalization,9,2095,262,244,231
 period,Neo-Babylonian,unseg_unicode,9,2095,262,243,231
 period,Old Babylonian,transliteration,5,440,55,50,27
 period,Old Babylonian,lemmatization,5,440,55,50,27
