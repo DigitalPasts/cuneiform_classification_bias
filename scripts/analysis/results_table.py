@@ -270,17 +270,19 @@ def main() -> None:
     df.sort_values(["task", "level", "unit", "model"]).to_csv(OUT_CSV, index=False,
                                                                encoding="utf-8")
     per_model = runs.groupby("model").size() if not runs.empty else pd.Series(dtype=int)
-    total = G.full_grid_size(TRANSFORMERS, C.TASKS, LEVELS)["total_runs"]
-    progress = ", ".join(f"{NAMES[m]} {int(per_model.get(m, 0))}" for m in TRANSFORMERS)
+    counts = ", ".join(f"{NAMES[m]} {int(per_model.get(m, 0))}" for m in TRANSFORMERS)
     md = [
         "# Results: test macro-F1, all models",
         "",
         f"Updated {datetime.now():%Y-%m-%d %H:%M} by `scripts/analysis/results_table.py`. "
-        f"Transformer grid: {len(runs)} / {total} runs ({progress}).",
+        f"Transformer runs read: {len(runs)} ({counts}). These are the runs in "
+        "`results/models/runs/` (with the Unicode runs of the subword models taken from "
+        "`results/models/init_readings/`); the genre and provenience learning-rate sweeps "
+        "of the 220-run grid were run before the label fixes of 2026-12-13 and are archived "
+        "in `results/models/archive/`.",
         "",
         "- Transformers: mean ± sd over seeds at the LR selected on genre VAL macro-F1 "
-        f"(`SWEEP_SCOPE = {C.SWEEP_SCOPE!r}`). `(n/{N_SEEDS})` = seeds finished so far; a "
-        "cell appears once its LR sweep is complete.",
+        f"(`SWEEP_SCOPE = {C.SWEEP_SCOPE!r}`). `(n/{N_SEEDS})` = number of seeds.",
         "- † = the selected LR is the largest one swept (a higher LR might do better).",
         "- NB / LR: character n-gram baselines (one deterministic run), trained on the same "
         "chunks.",

@@ -1,8 +1,8 @@
 # Results: test macro-F1, all models
 
-Updated 2026-12-24 11:08 by `scripts/analysis/results_table.py`. Transformer grid: 188 / 220 runs (mmBERT 36, CAMeLBERT 36, mDeBERTa 44, CANINE 36, ByT5 36).
+Updated 2026-12-24 18:32 by `scripts/analysis/results_table.py`. Transformer runs read: 188 (mmBERT 36, CAMeLBERT 36, mDeBERTa 44, CANINE 36, ByT5 36). These are the runs in `results/models/runs/` (with the Unicode runs of the subword models taken from `results/models/init_readings/`); the genre and provenience learning-rate sweeps of the 220-run grid were run before the label fixes of 2026-12-13 and are archived in `results/models/archive/`.
 
-- Transformers: mean ± sd over seeds at the LR selected on genre VAL macro-F1 (`SWEEP_SCOPE = 'per_level'`). `(n/3)` = seeds finished so far; a cell appears once its LR sweep is complete.
+- Transformers: mean ± sd over seeds at the LR selected on genre VAL macro-F1 (`SWEEP_SCOPE = 'per_level'`). `(n/3)` = number of seeds.
 - † = the selected LR is the largest one swept (a higher LR might do better).
 - NB / LR: character n-gram baselines (one deterministic run), trained on the same chunks.
 - **Bold** = best in the row.
