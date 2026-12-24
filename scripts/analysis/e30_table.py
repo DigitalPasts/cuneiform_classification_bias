@@ -19,10 +19,17 @@ import pandas as pd
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 E30 = REPO / "results" / "models" / "e30_p5"
-# The 30-epoch re-sweep ran on the labels before the 2026-12-13 relabel (worklog §12), so it is
-# compared with the 10-epoch grid on the same labels: results_all.csv as of commit 684b181,
-# saved next to the archived genre/provenance runs.
-MAIN = REPO / "results" / "models" / "archive" / "grid_e10_p3_labels_2026-12-12" / "results_all.csv"
+# The 30-epoch re-sweep ran on the labels before the 2026-12-13 relabel (worklog §12). Until
+# 2026-12-24 it was compared with the 10-epoch grid on the same labels (results_all.csv as of
+# commit 684b181, results/models/archive/grid_e10_p3_labels_2026-12-12/). By the user's decision
+# (2026-12-24) it is now compared with the 10-epoch grid of the main table (current labels), so
+# the genre and provenience changes include the effect of the relabel.
+MAIN = REPO / "results" / "results_all.csv"
+# The 30-epoch runs initialize the Unicode signs to the mean, so the subword models' Unicode
+# cells are compared with the 10-epoch mean-init runs (Appendix app:init), not the readings-init
+# runs of the main table.
+MAIN_UNICODE_MEAN = REPO / "results" / "archive" / "unicode_meaninit_2026-12-24" / "results_all.csv"
+SUBWORD_UNICODE = {("unseg_unicode", m) for m in ("mmbert", "camelbert", "mdeberta")}
 MODELS = [("mmbert", "mmBERT"), ("camelbert", "CAMeLBERT"), ("mdeberta", "mDeBERTa"),
           ("canine", "CANINE")]
 LEVELS = [("transliteration", "Translit."), ("lemmatization", "Lemma."),
@@ -38,6 +45,8 @@ def main() -> None:
     s = pd.read_csv(E30 / "summary.csv").set_index(["task", "level", "model"])
     m = pd.read_csv(MAIN)
     m = m[m.unit == "text"].set_index(["task", "level", "model"])
+    mu = pd.read_csv(MAIN_UNICODE_MEAN)
+    mu = mu[mu.unit == "text"].set_index(["task", "level", "model"])
     runs = pd.read_csv(E30 / "runs.csv")
     sel30 = s.reset_index()[["model", "task", "level", "lr"]]
     sel = sel30.merge(runs[["model", "task", "level", "lr", "seed", "best_epoch"]],
@@ -59,7 +68,7 @@ def main() -> None:
             cells = []
             for mk, _ in MODELS:
                 v30 = s.loc[(t, lv, mk), "test_text_f1_macro_mean"]
-                v10 = m.loc[(t, lv, mk), "f1_macro"]
+                v10 = (mu if (lv, mk) in SUBWORD_UNICODE else m).loc[(t, lv, mk), "f1_macro"]
                 deltas.append({"task": t, "level": lv, "model": mk, "e30": v30, "e10": v10,
                                "delta": v30 - v10})
                 cells.append(f"{v30:.3f} ({v30 - v10:+.3f})".replace("0.", ".", 1).replace("(+0.", "(+.").replace("(-0.", "($-$."))

@@ -22,6 +22,7 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedLocator, NullLocator
 
 import fig_style as S
+import unicode_init as U  # Unicode subword runs: readings init (see unicode_init.py)
 
 RUNS = S.REPO_ROOT / "results" / "models" / "runs.csv"
 SEL = S.REPO_ROOT / "results" / "models" / "selected_lr.csv"
@@ -32,7 +33,7 @@ XTICKS = [0.03, 0.1, 0.3, 1.0]
 
 def energy_per_level() -> pd.DataFrame:
     """Mean kWh of one training run at the selected LR, per model, task, and level."""
-    r = pd.read_csv(RUNS)
+    r = U.swap_runs(pd.read_csv(RUNS), keep_sweep=True)
     sel = pd.read_csv(SEL)[["model", "task", "level", "selected_lr"]]
     # selected_lr.csv lists the genre-selected rate for every task (reused across tasks)
     m = r.merge(sel, on=["model", "task", "level"])

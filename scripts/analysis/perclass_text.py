@@ -23,6 +23,7 @@ from sklearn.metrics import accuracy_score, f1_score, precision_recall_fscore_su
 from sklearn.naive_bayes import MultinomialNB
 
 import baseline_clf as B
+import unicode_init as U  # Unicode subword runs: readings init (see unicode_init.py)
 
 REPO = B.REPO_ROOT
 PRED_DIR = REPO / "results" / "baselines" / "chunked" / "preds"
@@ -91,7 +92,7 @@ def main() -> None:
             for m in ([] if args.baselines_only else TRANSFORMERS):
                 lr = sel[(m, task, level)]
                 per_seed = []
-                for f in sorted(RUN_DIR.glob(f"{m}_{task}_{level}_lr{lr:.0e}_s*_test_text_preds.csv")):
+                for f in sorted(U.run_dir(m, level, RUN_DIR).glob(f"{m}_{task}_{level}_lr{lr:.0e}_s*_test_text_preds.csv")):
                     per_seed.append(scores(pd.read_csv(f, keep_default_na=False), classes))
                 if not per_seed:
                     sys.exit(f"no predictions for {m} {task} {level} lr={lr}")

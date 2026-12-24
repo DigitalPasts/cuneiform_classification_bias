@@ -27,6 +27,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import unicode_init as U  # Unicode subword runs: readings init (see unicode_init.py)
+
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 CRAWL = REPO / "results" / "contamination" / "crawled_texts.csv"
 RUN_DIR = REPO / "results" / "models" / "runs"
@@ -49,7 +51,7 @@ def correct(task: str) -> tuple[pd.DataFrame, pd.Series]:
                 fs = [BASE_DIR / f"{m}_{task}_{lv}_test_text_preds.csv"]
             else:
                 lr = sel[(m, task, lv)]
-                fs = sorted(RUN_DIR.glob(f"{m}_{task}_{lv}_lr{lr:.0e}_s*_test_text_preds.csv"))
+                fs = sorted(U.run_dir(m, lv, RUN_DIR).glob(f"{m}_{task}_{lv}_lr{lr:.0e}_s*_test_text_preds.csv"))
             ps = [pd.read_csv(f, keep_default_na=False).set_index("id") for f in fs]
             assert ps, (m, task, lv)
             cols[(m, lv)] = sum((p["pred"] == p["gold"]).astype(float) for p in ps) / len(ps)

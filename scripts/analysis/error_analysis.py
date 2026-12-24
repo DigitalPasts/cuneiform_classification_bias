@@ -29,6 +29,7 @@ import numpy as np
 import pandas as pd
 
 import fig_style as S
+import unicode_init as U  # Unicode subword runs: readings init (see unicode_init.py)
 
 REPO = S.REPO_ROOT
 RUN_DIR = REPO / "results" / "models" / "runs"
@@ -55,7 +56,7 @@ def system_preds(task: str) -> pd.DataFrame:
                 pred = p["pred"]
             else:
                 lr = sel[(m, task, lv)]
-                seeds = sorted(RUN_DIR.glob(f"{m}_{task}_{lv}_lr{lr:.0e}_s*_test_text_preds.csv"))
+                seeds = sorted(U.run_dir(m, lv, RUN_DIR).glob(f"{m}_{task}_{lv}_lr{lr:.0e}_s*_test_text_preds.csv"))
                 if len(seeds) != 3:
                     sys.exit(f"{m} {task} {lv}: expected 3 seeds, found {len(seeds)}")
                 ps = [pd.read_csv(f, keep_default_na=False).set_index("id") for f in seeds]

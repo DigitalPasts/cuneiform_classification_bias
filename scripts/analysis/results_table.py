@@ -21,6 +21,7 @@ REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists()
 sys.path.insert(0, str(REPO / "scripts" / "models"))
 import config as C          # noqa: E402
 import run_grid as G        # noqa: E402
+import unicode_init as U     # noqa: E402  Unicode subword runs: readings init
 
 OUT_MD = REPO / "results" / "RESULTS.md"
 OUT_CSV = REPO / "results" / "results_all.csv"
@@ -264,7 +265,7 @@ def latex_table_f1(df: pd.DataFrame, unit: str, caption: str, label: str) -> str
 
 
 def main() -> None:
-    runs = G.load_runs()
+    runs = U.swap_runs(G.load_runs())
     df = pd.concat([baseline_rows(), transformer_rows(runs)], ignore_index=True)
     df.sort_values(["task", "level", "unit", "model"]).to_csv(OUT_CSV, index=False,
                                                                encoding="utf-8")

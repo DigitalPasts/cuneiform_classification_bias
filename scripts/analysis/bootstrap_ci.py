@@ -28,6 +28,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import unicode_init as U  # Unicode subword runs: readings init (see unicode_init.py)
+
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 RUN_DIR = REPO / "results" / "models" / "runs"
 BASE_DIR = REPO / "results" / "baselines" / "chunked" / "preds"
@@ -62,7 +64,7 @@ def load_task(task: str) -> tuple[pd.Index, np.ndarray, dict[tuple[str, str], li
                 fs = [BASE_DIR / f"{m}_{task}_{lv}_test_text_preds.csv"]
             else:
                 lr = sel[(m, task, lv)]
-                fs = sorted(RUN_DIR.glob(f"{m}_{task}_{lv}_lr{lr:.0e}_s*_test_text_preds.csv"))
+                fs = sorted(U.run_dir(m, lv, RUN_DIR).glob(f"{m}_{task}_{lv}_lr{lr:.0e}_s*_test_text_preds.csv"))
                 assert len(fs) == 3, (m, task, lv, fs)
             raw[(m, lv)] = [pd.read_csv(f, keep_default_na=False).set_index("id") for f in fs]
     first = raw[("lr", "transliteration")][0]

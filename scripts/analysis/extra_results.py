@@ -29,6 +29,7 @@ import pandas as pd
 from sklearn.metrics import f1_score
 
 import fig_style as S
+import unicode_init as U  # Unicode subword runs: readings init (see unicode_init.py)
 
 REPO = S.REPO_ROOT
 RUN_DIR = REPO / "results" / "models" / "runs"
@@ -47,7 +48,7 @@ def run_preds(model: str, task: str, level: str, sel: pd.Series) -> list[pd.Data
         return [pd.read_csv(BASE_DIR / f"{model}_{task}_{level}_test_text_preds.csv",
                             keep_default_na=False)]
     lr = sel[(model, task, level)]
-    files = sorted(RUN_DIR.glob(f"{model}_{task}_{level}_lr{lr:.0e}_s*_test_text_preds.csv"))
+    files = sorted(U.run_dir(model, level, RUN_DIR).glob(f"{model}_{task}_{level}_lr{lr:.0e}_s*_test_text_preds.csv"))
     if len(files) != 3:
         sys.exit(f"{model} {task} {level}: expected 3 seeds, found {len(files)}")
     return [pd.read_csv(f, keep_default_na=False) for f in files]
