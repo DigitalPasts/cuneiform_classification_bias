@@ -1,5 +1,5 @@
 {
- "_about": "Manual review of the hard test texts (2026-12-13). notes: the reviewer's notes, verbatim. genre: verdict and corrected label derived from the notes; corrected_label = label used for the corrected-label evaluation ('' = keep gold; 'Uncertain' = drop from the genre task). 2026-12-13 (2): texts in legal form about temple matters are Legal (reviewer).",
+ "_about": "Manual review of the hard test texts (2026-12-13). notes: the reviewer's notes, verbatim. genre: verdict and corrected label derived from the notes; corrected_label = label used for the corrected-label evaluation ('' = keep gold; 'Uncertain' = drop from the genre task). 2026-12-13 (2): texts in legal form about temple matters are Legal (reviewer). 2026-12-23: the six texts that became hard after the relabel retrain reviewed; gold label correct for all six (reviewer); their notes are the label the reviewer entered.",
  "notes": {
   "genre|saao-saa09_P334828": "it's a prophecy that does resemble the structure of a letter",
   "genre|tcma-assur_P413279": "mapping mistake - delivery note should be mapped to administrative",
@@ -79,7 +79,13 @@
   "period|ribo-babylon6_Q006295": "at this point in time, the Neo-Babylonian and Neo-Assyrian periods overlap. Distinction is more geographical than period",
   "period|ribo-babylon6_Q006316": "at this point in time, the Neo-Babylonian and Neo-Assyrian periods overlap. Distinction is more geographical than period",
   "period|ribo-babylon7_Q005465": "Nabonidus was influenced by Neo-Assyrian royal inscriptions",
-  "period|tcma-assur_X001066": "this text may have received a P number, please check this is the same: https://oracc.museum.upenn.edu/tcma/P545392?srch=s.KTIqDG"
+  "period|tcma-assur_X001066": "this text may have received a P number, please check this is the same: https://oracc.museum.upenn.edu/tcma/P545392?srch=s.KTIqDG",
+  "genre|saao-saa02_P237185": "treaty",
+  "genre|aemw-alalakh-idrimi_P500443": "royal inscription",
+  "genre|tcma-assur_P522709": "legal",
+  "genre|saao-saa08_P336673": "astronomical",
+  "genre|tcma-kalhu_P282433": "ritual/incantation",
+  "genre|cmawro-cmawr2_Q005074": "ritual/incantation"
  },
  "genre": {
   "saao-saa09_P334828": [
@@ -365,6 +371,30 @@
   "balt_P551008": [
    "wrong: catalogue",
    "Administrative"
+  ],
+  "saao-saa02_P237185": [
+   "correct",
+   ""
+  ],
+  "aemw-alalakh-idrimi_P500443": [
+   "correct",
+   ""
+  ],
+  "tcma-assur_P522709": [
+   "correct",
+   ""
+  ],
+  "saao-saa08_P336673": [
+   "correct",
+   ""
+  ],
+  "tcma-kalhu_P282433": [
+   "correct",
+   ""
+  ],
+  "cmawro-cmawr2_Q005074": [
+   "correct",
+   ""
   ]
  }
 }
