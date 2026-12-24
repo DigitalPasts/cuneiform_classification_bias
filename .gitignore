@@ -121,3 +121,39 @@ desktop.ini
 
 # run logs (local)
 logs/
+
+# --- Per-run outputs for reproducing the paper's analyses without a GPU (2026-12-24) ---
+# One JSON (config, scores, time, energy) + text- and chunk-level test predictions per run.
+# Checkpoints and saved embeddings (*.pt, _ckpt/) stay ignored. These negations must come
+# after the generic `runs/` pattern above.
+!results/models/*.csv
+!results/models/tokenizer_table.tex
+!results/models/runs/
+!results/models/runs/*.json
+!results/models/runs/*.csv
+!results/models/e30_p5/runs/
+!results/models/e30_p5/runs/*.json
+!results/models/e30_p5/runs/*.csv
+!results/models/init_readings/
+!results/models/init_readings/*.csv
+!results/models/init_readings/runs/
+!results/models/init_readings/runs/*.json
+!results/models/init_readings/runs/*.csv
+!results/models/init_mean/
+!results/models/init_mean/*.csv
+!results/models/init_mean/runs/
+!results/models/init_mean/runs/*.json
+!results/models/init_mean/runs/*.csv
+# archived summaries the paper's LR-sweep figure and 30-epoch table compare against
+!results/models/archive/
+!results/models/archive/grid_e10_p3_labels_2026-12-12/
+!results/models/archive/grid_e10_p3_labels_2026-12-12/*.csv
+!results/archive/
+!results/archive/unicode_meaninit_2026-12-24/
+!results/archive/unicode_meaninit_2026-12-24/results_all.csv
+# sign list used for the readings initialization of Unicode signs (from oracc-parser 0.1.7)
+!data/sign_list/
+!data/sign_list/sign_readings.csv
+# Appendix app:init table (scripts/analysis/init_compare.py)
+!results/models/init_followup/
+!results/models/init_followup/compare.csv

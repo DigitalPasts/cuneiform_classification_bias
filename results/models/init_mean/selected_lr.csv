@@ -1,0 +1,10 @@
+model,task,level,selected_lr,sweep_val_f1_macro,sweep_scope,sweep_task
+camelbert,genre,unseg_unicode,5e-05,0.7472899705867494,per_level,genre
+camelbert,period,unseg_unicode,5e-05,0.7472899705867494,per_level,genre
+camelbert,provenance,unseg_unicode,5e-05,0.7472899705867494,per_level,genre
+mdeberta,genre,unseg_unicode,5e-05,0.7170793085911733,per_level,genre
+mdeberta,period,unseg_unicode,5e-05,0.7170793085911733,per_level,genre
+mdeberta,provenance,unseg_unicode,5e-05,0.7170793085911733,per_level,genre
+mmbert,genre,unseg_unicode,3e-05,0.7953655697321192,per_level,genre
+mmbert,period,unseg_unicode,3e-05,0.7953655697321192,per_level,genre
+mmbert,provenance,unseg_unicode,3e-05,0.7953655697321192,per_level,genre

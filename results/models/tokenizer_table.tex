@@ -1,0 +1,37 @@
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Level & Fert. & UNK & p95 & Over & Added \\
+\midrule
+mDeBERTa & Translit. & 3.03 & 0.0\% & 409 & 0.7\% & 2,933 \\
+ & Lemma. & 1.90 & 0.0\% & 209 & 0.0\% & 2,906 \\
+ & Normal. & 1.98 & 0.0\% & 228 & 0.0\% & 2,885 \\
+ & Unicode & 1.79 & 39.9\% & 390 & 0.3\% & 399 \\
+\addlinespace
+mmBERT & Translit. & 3.21 & 0.0\% & 434 & 1.2\% & 2,984 \\
+ & Lemma. & 2.01 & 0.0\% & 224 & 0.0\% & 2,961 \\
+ & Normal. & 2.09 & 0.0\% & 242 & 0.0\% & 2,949 \\
+ & Unicode & 3.84 & 0.0\% & 932 & 31.1\% & 398 \\
+\addlinespace
+CAMeLBERT & Translit. & 3.56 & 10.1\% & 494 & 4.0\% & 3,023 \\
+ & Lemma. & 2.60 & 1.9\% & 293 & 0.0\% & 3,028 \\
+ & Normal. & 2.64 & 2.0\% & 307 & 0.0\% & 3,028 \\
+ & Unicode & 1.16 & 61.4\% & 217 & 0.0\% & 502 \\
+\addlinespace
+CANINE & Translit. & 5.23 & 0.0\% & 675 & 0.0\% & 0 \\
+ & Lemma. & 4.11 & 0.0\% & 462 & 0.0\% & 0 \\
+ & Normal. & 4.29 & 0.0\% & 504 & 0.0\% & 0 \\
+ & Unicode & 2.16 & 0.0\% & 415 & 0.0\% & 0 \\
+\addlinespace
+ByT5 & Translit. & 6.15 & 0.0\% & 802 & 0.0\% & 0 \\
+ & Lemma. & 4.60 & 0.0\% & 532 & 0.0\% & 0 \\
+ & Normal. & 4.81 & 0.0\% & 584 & 0.0\% & 0 \\
+ & Unicode & 4.30 & 0.0\% & 964 & 0.0\% & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Native tokenizer statistics on the training units: tokens per whitespace word (Fert.), share of tokens that are the unknown token (UNK), 95th-percentile length in tokens (p95), and share of units longer than the model's input limit (Over; 512 for the subword models, 2,048 for CANINE and ByT5). Added: vocabulary items added for training (genre task; the other tasks differ by at most 13 items).}
+\label{tab:tokenizers}
+\end{table}
