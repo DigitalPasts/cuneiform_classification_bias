@@ -1,4 +1,4 @@
-# Layers of Interpretation: Editorial Bias in Genre, Period, and Provenience Classification of Akkadian Cuneiform Texts
+# One Cuneiform Tablet, Four Texts: Editorial Layers as a Hidden Variable in Low-Resource Classification
 
 Code, data, and run outputs for the paper. We classify Akkadian texts from
 [ORACC](https://oracc.museum.upenn.edu/) by genre, period, and provenience at four
@@ -70,8 +70,7 @@ python scripts/reproduce.py --dry-run    # list the commands without running the
 | Figure fig:cost | `analysis/cost_figure.py` | `docs/figures/cost_text.pdf` |
 | Figures fig:bands, fig:perclass | `analysis/perclass_text.py`, `analysis/extra_results.py` | `results/extra/`, `results/perclass/` |
 | Table tab:chunk (macro-F1 per chunk) | `analysis/results_table.py` | `results/results_tables.tex` |
-| Figure fig:errors | `analysis/error_analysis.py` | `results/errors/text_errors.csv` |
-| Table tab:errors (manual review) | `labels/apply_review.py` | `results/errors/` |
+| Figure fig:errors, Table tab:errors | `analysis/error_analysis.py` | `results/errors/text_errors.csv` |
 | Figure fig:confusions | `analysis/confusion_figure.py` | `docs/figures/hard_confusions.pdf` |
 | Test-sampling uncertainty, Figure fig:boot-pairs | `analysis/bootstrap_ci.py`, `analysis/bootstrap_figure.py` | `results/bootstrap/` |
 | Figure fig:lr (learning-rate sweep) | `analysis/lr_figure.py` | `docs/figures/lr_sweep_genre.pdf` |

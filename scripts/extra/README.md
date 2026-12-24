@@ -6,6 +6,7 @@ the docstring at the top of each script gives its usage, inputs, and outputs.
 
 | Script | What it does | Output |
 |---|---|---|
+| `apply_review.py` | applies the manual review of the hard test texts (`data/label_review/`) and scores every system on corrected test labels; needs `oracc_data/` (the raw catalogues), and reads the mean-init Unicode runs of the subword models | `results/errors/corrected_*`, `review_patterns.json` |
 | `heldout_projects.py` | n-gram baselines evaluated on ORACC projects (or umbrella projects) held out of training | `results/heldout/` |
 | `heldout_projects_mmbert.py` | the same held-out-project folds for mmBERT on genre (GPU) | `results/heldout/mmbert/` |
 | `heldout_table.py` | tables for the held-out-project evaluation | `results/heldout/*.tex` |

@@ -23,7 +23,7 @@ verdict / corrected label derived from them for every hard genre text).
 Writes results/errors/corrected_scores.csv, results/errors/review_patterns.json, and
 results/errors/corrected_genre_table.tex; prints the numbers quoted in the paper.
 
-    PYTHONUTF8=1 python scripts/labels/apply_review.py
+    PYTHONUTF8=1 python scripts/extra/apply_review.py
 """
 from __future__ import annotations
 
