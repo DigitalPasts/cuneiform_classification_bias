@@ -1,5 +1,5 @@
 # Dependencies for the transformer grid (scripts/models/). Separate from the core
-# requirements.txt so the data-prep pipeline stays lightweight. See MODEL_GRID_GUIDE.md.
+# requirements.txt so the data-prep pipeline stays lightweight. See README.md.
 #
 # CUDA (RTX 4090): install the CUDA build of torch FIRST (https://pytorch.org/get-started/),
 # then `pip install -r requirements-models.txt`. Apple Silicon: the default torch wheel

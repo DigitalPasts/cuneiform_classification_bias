@@ -2,14 +2,14 @@
 
 Assessing bias in editorial layers of cuneiform texts available in ORACC projects.
 
-Paper in preparation for EACL 2027. See `docs/worklog.md` (+ `docs/fable_suggestions_130726.md`)
-for the full plan and running state.
+Code and data for the paper. Code: MIT (`LICENSE`); data derived from ORACC: CC BY-SA 3.0
+(`DATA_LICENSE.md`). Analyses not reported in the paper are in `scripts/extra/`.
 
 ## Using the dataset
 
 The frozen corpus is committed: `data/dataset/frozen/corpus_frozen.parquet` (see
 `DATA_CARD.md` next to it). Training on it needs only pandas + pyarrow, no ORACC data.
-To run the transformer grid, see `MODEL_GRID_GUIDE.md`.
+To run the transformer grid, see `scripts/models/run_grid.py`.
 
 ## Setup (data pipeline)
 
@@ -22,8 +22,8 @@ conda activate oracc_bias
 pip install "oracc-parser==0.1.7" pandas numpy scipy scikit-learn tqdm matplotlib pyarrow
 ```
 
-(`requirements.txt` also lists the modeling stack; the grid uses its own env, see
-`MODEL_GRID_GUIDE.md`.) On Windows, run everything with `PYTHONUTF8=1`.
+(`requirements.txt` also lists the modeling stack; the grid uses its own env,
+`requirements-models.txt`.) On Windows, run everything with `PYTHONUTF8=1`.
 
 ## Rebuild the frozen dataset from scratch
 
@@ -40,4 +40,4 @@ python scripts/corpus/chunk_corpus.py              # -> data/dataset/chunked/ (w
 ```
 
 Then the NB/LR baselines (`scripts/analysis/baseline_clf.py`) and the real-token
-sensitivity check (`scripts/analysis/sensitivity_real_tokens.py`, see `docs/worklog.md`).
+sensitivity check (`scripts/analysis/sensitivity_real_tokens.py`).

@@ -1,6 +1,6 @@
 # Chunked dataset — corpus_chunked
 
-Derived from `data/dataset/frozen/corpus_frozen.parquet` by `scripts/corpus/chunk_corpus.py` (worklog §2b). Long texts are cut at line boundaries into near-equal parts of at most **100 normalization words**, each kept as its own unit with its parent's labels and frozen splits (all chunks of a text are in the same split). Chunks with < 10 real tokens are dropped.
+Derived from `data/dataset/frozen/corpus_frozen.parquet` by `scripts/corpus/chunk_corpus.py`. Long texts are cut at line boundaries into near-equal parts of at most **100 normalization words**, each kept as its own unit with its parent's labels and frozen splits (all chunks of a text are in the same split). Chunks with < 10 real tokens are dropped.
 
 - Texts: **16,316** → units: **29,838**
 - Texts split: **5,603** (34.3%), into 19,125 chunks; chunks per split text: median 2, mean 3.4, max 73; split into 2: 3,029, 3: 977, 4+: 1,307

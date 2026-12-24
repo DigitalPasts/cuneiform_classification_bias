@@ -1,17 +1,17 @@
 # --- Project-specific: large / private data ---
 # raw + processed ORACC data, too big to commit (regenerated via scripts/download/download_data.py)
 oracc_data/
-# NOTE: docs/ is intentionally TRACKED (worklogs, plan, package-gaps) so a collaborator
-# + their agent can read the project. (Un-ignored 2026-07-15 for the model-run handoff.)
-# EXCEPT the paper draft + its bibliography: kept locally / on Overleaf, not in git.
-# docs/figures/ (paper figures, regenerable from scripts/analysis/*_figure.py) IS tracked.
+# docs/: only the paper figures (docs/figures/, regenerable from scripts/analysis/*_figure.py)
+# are tracked. The paper source and bibliography, and internal working notes and run
+# launchers (docs/internal/), stay local.
 docs/ACL_article.tex
 docs/NLP.bib
+docs/internal/
 
 # --- Datasets / models / experiment artifacts ---
 # Ignore all of data/ (large regenerable caches, the census, dataset exports) EXCEPT
 # the hand-curated label maps, the frozen splits, and the FROZEN DATASET (the artifact
-# the collaborator's models consume) — these MUST stay version-tracked.
+# every model consumes).
 data/**
 !data/
 !data/label_maps/
@@ -20,32 +20,31 @@ data/**
 !data/dataset/splits.csv
 !data/dataset/frozen/
 !data/dataset/frozen/**
-# the chunked corpus the models use (derived from frozen; worklog §2b) + its stats
+# the chunked corpus the models use (derived from the frozen corpus) + its stats
 !data/dataset/chunked/
 !data/dataset/chunked/**
 outputs/
-# results/ is regenerable and ignored, EXCEPT the small real-token sensitivity CSVs
-# (a paper section; produced against the >=20 corpus, which only lives in git history).
+# results/ is ignored EXCEPT the outputs the paper reports, listed below.
+# real-token sensitivity CSVs (Appendix app:sensitivity)
 results/**
 !results/sensitivity/
 !results/sensitivity/**
-# information analyses (paper §3.1.1-3.1.2 / §4.1-4.2; small CSVs, ~15 min to regenerate)
+# information analyses (label information per level, project overlap; ~15 min to regenerate)
 !results/information/
 !results/information/**
-# the combined results table (scripts/analysis/results_table.py; worklog §9.4)
+# the combined results table (scripts/analysis/results_table.py)
 !results/RESULTS.md
 !results/results_all.csv
 !results/results_tables.tex
-# the 30-epoch re-sweep's summary CSVs (worklog §9.5; kept although not in the paper).
-# Per-run JSONs / predictions (e30_p5/runs/, ~50 MB) and checkpoints stay local.
+# the 30-epoch re-sweep's summary CSVs and appendix table
 !results/models/
 !results/models/e30_p5/
 !results/models/e30_p5/*.csv
 !results/models/e30_p5/budget.json
 !results/models/e30_p5/e30_tables.tex
-# 2026-12-13 analyses (colleague review): small tables only; per-text predictions stay local
+# tokenizer statistics after vocabulary extension (Appendix app:tokenizers)
 !results/models/tokenizer_audit_extended.csv
-# frozen LR selection for the 2026-12-13 genre/provenience retrain (run_grid.select_lr)
+# the frozen learning rate of every cell (run_grid.select_lr)
 !results/models/fixed_lrs.csv
 !results/bootstrap/
 !results/bootstrap/*.csv
@@ -154,6 +153,7 @@ logs/
 # sign list used for the readings initialization of Unicode signs (from oracc-parser 0.1.7)
 !data/sign_list/
 !data/sign_list/sign_readings.csv
+!data/sign_list/README.txt
 # Appendix app:init table (scripts/analysis/init_compare.py)
 !results/models/init_followup/
 !results/models/init_followup/compare.csv
