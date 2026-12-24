@@ -7,7 +7,7 @@ heldout_projects.py) and results/heldout/mmbert/<scheme>_f<k>_<level>/*_test_tex
 (mmBERT on genre, heldout_projects_mmbert.py; pooled over the 5 folds of each scheme),
 and writes results/heldout/heldout_table.tex. Prints the numbers quoted in the text.
 
-    PYTHONUTF8=1 python scripts/analysis/heldout_table.py
+    PYTHONUTF8=1 python scripts/extra/heldout_table.py
 """
 from __future__ import annotations
 

@@ -11,7 +11,7 @@ tool-makers. Two team schemes:
 - team_broad:  umbrellas sharing a lead are merged by hand (see TEAMS_BROAD; MOCCI/LMU
                umbrellas together; Helsinki ANEE Babylonian archives; Robson's
                CAMS/OBTA/URAP; Taylor/Jiménez BM projects). SAAo (Helsinki legacy data) and
-               TCMA (Tübingen) are their own teams (user decision 2026-12-20).
+               TCMA (Tübingen) are their own teams.
 - team_narrow: as broad, but CCPO split off from Taylor/Jiménez.
 
     PYTHONUTF8=1 python scripts/analysis/project_label_shares.py

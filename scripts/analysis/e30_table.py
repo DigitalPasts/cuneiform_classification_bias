@@ -1,5 +1,5 @@
 """
-LaTeX tables for the 30-epoch re-sweep appendix (worklog §9.5).
+LaTeX tables for the 30-epoch re-sweep appendix.
 
 Reads results/models/e30_p5/{summary,selected_lr,runs}.csv (30 epochs, patience 5, LR
 range widened downward by 5e-6) and results/results_all.csv (the 10-epoch grid of the
@@ -19,10 +19,10 @@ import pandas as pd
 
 REPO = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 E30 = REPO / "results" / "models" / "e30_p5"
-# The 30-epoch re-sweep ran on the labels before the 2026-12-13 relabel (worklog §12). Until
+# The 30-epoch re-sweep ran on the labels before the 2026-12-13 relabel. Until
 # 2026-12-24 it was compared with the 10-epoch grid on the same labels (results_all.csv as of
-# commit 684b181, results/models/archive/grid_e10_p3_labels_2026-12-12/). By the user's decision
-# (2026-12-24) it is now compared with the 10-epoch grid of the main table (current labels), so
+# commit 684b181, results/models/archive/grid_e10_p3_labels_2026-12-12/). Since
+# 2026-12-24 it is compared with the 10-epoch grid of the main table (current labels), so
 # the genre and provenience changes include the effect of the relabel.
 MAIN = REPO / "results" / "results_all.csv"
 # The 30-epoch runs initialize the Unicode signs to the mean, so the subword models' Unicode

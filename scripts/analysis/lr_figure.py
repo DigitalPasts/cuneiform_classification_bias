@@ -21,7 +21,7 @@ from matplotlib.ticker import FixedLocator, NullLocator
 import fig_style as S
 
 # The genre sweep that selected every LR ran before the 2026-12-13 relabel; its runs were
-# archived when genre/provenance were retrained at the frozen LRs (worklog §12).
+# archived when genre/provenance were retrained at the frozen LRs.
 RUNS = (S.REPO_ROOT / "results" / "models" / "archive" / "grid_e10_p3_labels_2026-12-12"
         / "runs.csv")
 ROWS = [("val_f1_macro", "Val. macro-F1\n(per chunk)"),

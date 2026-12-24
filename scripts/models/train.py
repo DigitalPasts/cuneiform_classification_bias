@@ -87,7 +87,7 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
     class _FreeCachedMemory(TrainerCallback):
         # Release the CUDA blocks cached from training before each epoch's evaluation:
         # otherwise eval allocates on top of them and, on Windows, spills past 24 GB into
-        # system RAM (ByT5: eval 10-30x slower; worklog §9.2). No effect on results.
+        # system RAM (ByT5: eval 10-30x slower). No effect on results.
         def on_epoch_end(self, args, state, control, **kw):
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
@@ -98,7 +98,7 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
     if need and not _version_ok(transformers.__version__, need):
         raise RuntimeError(
             f"{model_key} must run with transformers {need} (found "
-            f"{transformers.__version__}); see MODEL_GRID_GUIDE.md. "
+            f"{transformers.__version__}); see README.md, Environments. "
             f"{spec.get('transformers_why', '')}")
     device = C.get_device()
     out_dir = out_dir or C.RUNS_DIR
@@ -183,7 +183,7 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
         emb_snap["new_final"] = w[emb_snap["new_ids"].to(w.device)].float().cpu()
         emb_snap["base_final"] = w[emb_snap["base_ids"].to(w.device)].float().cpu()
     # per-epoch VAL macro-F1 (what early stopping / best-epoch reload use), for the
-    # epoch-budget analysis (worklog §9.5): where each run peaked and whether it was still rising
+    # epoch-budget analysis: where each run peaked and whether it was still rising
     val_curve = [round(float(h["eval_f1_macro"]), 4) for h in trainer.state.log_history
                  if "eval_f1_macro" in h]
     best_epoch = (1 + max(range(len(val_curve)), key=lambda i: (val_curve[i], -i))
@@ -195,7 +195,7 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
     preds = np.asarray(test_out.predictions).argmax(-1)
     gold = np.asarray(splits["test"][1])
 
-    # text level: average each parent text's chunk probabilities (worklog §2b)
+    # text level: average each parent text's chunk probabilities
     text_level = {}
     for part, out in (("test", test_out), ("val", val_out)):
         logits = np.asarray(out.predictions, dtype=float)

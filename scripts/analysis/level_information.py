@@ -1,6 +1,6 @@
 """
 Information shared among word levels, and the label information each level carries
-(paper §3.1.1, "Information shared among word levels"; worklog §10).
+(paper §3.1.1, "Information shared among word levels").
 
 The four levels are aligned WORD BY WORD within each tablet line (transliteration,
 lemmatization, normalization, and word-segmented unicode = the word's sign sequence).

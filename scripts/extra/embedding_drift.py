@@ -20,7 +20,7 @@ training; the "after" weights are the best epoch's, the ones tested):
 
 Writes results/models/init_followup/{runs,scores,drift}.csv and prints both tables.
 
-    python scripts/analysis/embedding_drift.py
+    python scripts/extra/embedding_drift.py
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 """
 One results table for every model: the NB / LR baselines and the transformer grid,
-test macro-F1 per task x level, scored per chunk and per text (worklog §2b, §6, §9).
+test macro-F1 per task x level, scored per chunk and per text.
 
     python scripts/analysis/results_table.py
 

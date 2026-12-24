@@ -1,8 +1,8 @@
 """
-Per-length-band TEST scores for every grid run (worklog §9.1; continues §6b).
+Per-length-band TEST scores for every grid run.
 
 Scores accuracy / macro-F1 within real-token bands (default 10–14, 15–19, 20–24, 25+),
-for both units (worklog §2b):
+for both units:
   unit="chunk": `<tag>_test_preds.csv`, banded by the CHUNK's own real tokens
   unit="text" : `<tag>_test_text_preds.csv` (chunk probabilities averaged per text),
                 banded by the whole text's real tokens (frozen corpus)
@@ -13,8 +13,8 @@ Outputs in results/models/:
   length_bands_summary.csv  per (model, task, level, unit, band) at the SELECTED LR,
                             mean ± sd over seeds — the paper table
 
-    python scripts/models/score_length_bands.py
-    python scripts/models/score_length_bands.py --edges 10 15 20 25 40
+    python scripts/extra/score_length_bands.py
+    python scripts/extra/score_length_bands.py --edges 10 15 20 25 40
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, f1_score
 
 _HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(_HERE))
+sys.path.insert(0, str(_HERE.parent / "models"))
 import config as C
 import data as D
 from run_grid import load_runs, select_lr

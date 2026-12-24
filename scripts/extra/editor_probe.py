@@ -28,7 +28,7 @@ Differences between editors within a cell are not only editorial: different edit
 edited different archives or volumes. Read the contrasts by the profile ACROSS LEVELS, which
 share the same texts and content.
 
-    PYTHONUTF8=1 python scripts/analysis/editor_probe.py [--perms 20]
+    PYTHONUTF8=1 python scripts/extra/editor_probe.py [--perms 20]
 
 Writes results/editors/probe_groups.csv (per group x level x model), probe_summary.csv,
 probe_units.csv (the groups and their units) and probe.pdf/png.
@@ -54,6 +54,7 @@ from sklearn.metrics import balanced_accuracy_score, f1_score
 from sklearn.model_selection import StratifiedKFold
 from sklearn.naive_bayes import MultinomialNB
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))  # baseline_clf
 import baseline_clf as B
 import editor_credits as E
 

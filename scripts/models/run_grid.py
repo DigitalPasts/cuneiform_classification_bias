@@ -1,7 +1,7 @@
 """
 Run the transformer grid with a learning-rate sweep + seeds, and collect the results.
 
-Protocol (worklog §9.1; switches in config.py):
+Protocol (switches in config.py):
   1. SWEEP  — for each cell (SWEEP_SCOPE="per_cell") or each (model, level) on SWEEP_TASK
               ("per_level"), train once per LR in the model's `lrs`, with seed SEEDS[0].
   2. SELECT — pick the LR with the highest **VAL** macro-F1 (ties -> the earlier LR in
@@ -19,7 +19,7 @@ given; subword first is fastest and validates the pipeline.
     python scripts/models/run_grid.py --models byt5 --phase sweep  # sweep only
     python scripts/models/run_grid.py --summary-only               # rebuild the CSVs
 
-Epoch budget (worklog §9.5): `--epochs N --patience P` trains with a different epoch cap /
+Epoch budget: `--epochs N --patience P` trains with a different epoch cap /
 early-stopping patience and keeps everything (runs/, runs.csv, selected_lr.csv,
 summary.csv, checkpoints) in results/models/e<N>_p<P>/, apart from the 10-epoch grid.
 `--fixed-lrs CSV` (columns model, task, level, lr) skips the sweep and trains exactly
@@ -390,7 +390,7 @@ def main() -> None:
         need = C.MODELS[m].get("transformers")
         if need and not _version_ok(tf_version, need):
             print(f"## SKIPPING {m}: needs transformers {need}, this env has {tf_version} "
-                  f"— run it from its own env (MODEL_GRID_GUIDE.md).", flush=True)
+                  f"— run it from its own env (README.md, Environments).", flush=True)
             continue
         if args.phase in ("all", "sweep"):
             for run in planned_runs([m], args.tasks, args.levels, load_runs())["sweep"]:

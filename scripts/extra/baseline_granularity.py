@@ -16,19 +16,21 @@ chunked corpus, frozen splits and text-level aggregation:
 NB on counts and LR on TF-IDF, min_df / max_df as in baseline_clf.py.
 Writes results/baselines/granularity/summary.csv (chunk and text units).
 
-    PYTHONUTF8=1 python scripts/analysis/baseline_granularity.py
+    PYTHONUTF8=1 python scripts/extra/baseline_granularity.py
 """
 from __future__ import annotations
 
 import re
 import sys
 import time
+from pathlib import Path
 
 import pandas as pd
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import MultinomialNB
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))  # baseline_clf
 import baseline_clf as B
 
 OUT = B.REPO_ROOT / "results" / "baselines" / "granularity"

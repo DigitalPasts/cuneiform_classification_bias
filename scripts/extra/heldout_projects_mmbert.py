@@ -1,6 +1,6 @@
 """
 Held-out-project evaluation for mmBERT on genre (companion to
-scripts/analysis/heldout_projects.py, which does NB/LR on all tasks and levels).
+scripts/extra/heldout_projects.py, which does NB/LR on all tasks and levels).
 
 Same texts and the SAME 5 folds as the n-gram run (genre, group = ORACC project, all
 11 genre classes are eligible): for each fold k and each scheme (random = stratified
@@ -13,7 +13,7 @@ Implementation: `data.load_dataset` is replaced by the chunked corpus with
 `split_genre` rewritten per (scheme, fold); everything else is `train.train_one`.
 Outputs go to results/heldout/mmbert/<scheme>_f<k>_<level>/ (run JSON + predictions).
 
-    PYTHONUTF8=1 python scripts/models/heldout_projects_mmbert.py \
+    PYTHONUTF8=1 python scripts/extra/heldout_projects_mmbert.py \
         [--levels normalization transliteration] [--folds 0 1 2 3 4]
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 _HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(_HERE))
+sys.path.insert(0, str(_HERE.parent / "models"))
 sys.path.insert(0, str(_HERE.parent / "analysis"))
 import config as C  # noqa: E402
 import data as D  # noqa: E402

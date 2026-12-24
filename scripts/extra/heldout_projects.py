@@ -23,8 +23,8 @@ as wrong (reported as `n_unseen_class`).
 Units: the chunked corpus (as the main results); predictions per text = mean chunk
 probabilities. The val split is not used (no tuning), so train+val+test are pooled.
 
-    PYTHONUTF8=1 python scripts/analysis/heldout_projects.py              # project
-    PYTHONUTF8=1 python scripts/analysis/heldout_projects.py --group umbrella
+    PYTHONUTF8=1 python scripts/extra/heldout_projects.py              # project
+    PYTHONUTF8=1 python scripts/extra/heldout_projects.py --group umbrella
 
 Writes results/heldout/{group}_summary.csv, {group}_perclass.csv, {group}_preds.csv.
 """
@@ -48,6 +48,7 @@ from sklearn.metrics import f1_score, accuracy_score
 from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 from sklearn.naive_bayes import MultinomialNB
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))  # baseline_clf
 import baseline_clf as B
 
 REPO = B.REPO_ROOT

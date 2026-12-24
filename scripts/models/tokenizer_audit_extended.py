@@ -48,7 +48,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="*", default=list(C.MODELS),
                     help="run only these; their rows replace any existing ones in the CSV. "
-                         "Run mDeBERTa in the transformers-4 env (oracc_models_t4), as trained.")
+                         "Run mDeBERTa in the transformers-4 env (README.md, Environments), as trained.")
     a = ap.parse_args()
     rows = []
     for mkey in a.models:

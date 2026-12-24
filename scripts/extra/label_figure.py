@@ -14,8 +14,8 @@ throughout; each grid row is as tall as its taller panel.
 
 Output: ``results/figures/label_figure_{tag}.png`` (and ``.pdf`` for LaTeX).
 
-    PYTHONUTF8=1 python scripts/analysis/label_figure.py
-    PYTHONUTF8=1 python scripts/analysis/label_figure.py -b 0.5 -r 10 --top-n 12
+    PYTHONUTF8=1 python scripts/extra/label_figure.py
+    PYTHONUTF8=1 python scripts/extra/label_figure.py -b 0.5 -r 10 --top-n 12
 """
 from __future__ import annotations
 

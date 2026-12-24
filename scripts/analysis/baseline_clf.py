@@ -33,8 +33,7 @@ of what the paper interrogates, and it is exactly what the transformers will see
     PYTHONUTF8=1 python scripts/corpus/make_splits.py       # once, freezes data/dataset/splits.csv
     PYTHONUTF8=1 python scripts/corpus/unicode_masked.py     # once, builds the aligned unicode
     PYTHONUTF8=1 python scripts/analysis/baseline_clf.py
-    PYTHONUTF8=1 python scripts/analysis/baseline_clf.py --chunked   # worklog §2b
-
+    PYTHONUTF8=1 python scripts/analysis/baseline_clf.py --chunked
 --chunked: train/test on the CHUNKED corpus (data/dataset/chunked/corpus_chunked.parquet:
 long texts cut at line boundaries into units that fit the transformers' input limits,
 each with its parent's labels + split), the same units the transformer grid uses. Scores

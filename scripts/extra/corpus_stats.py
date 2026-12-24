@@ -18,8 +18,8 @@ All quantities come from the census (data/census/data_validation_per_text.csv), 
 re-parsing is needed. Writes results/corpus_stats_by_project.csv and prints a
 corpus-wide summary.
 
-    PYTHONUTF8=1 python scripts/analysis/corpus_stats.py                    # chosen dataset
-    PYTHONUTF8=1 python scripts/analysis/corpus_stats.py -b 1.0 -c 0.8 -m 10 --level norm
+    PYTHONUTF8=1 python scripts/extra/corpus_stats.py                    # chosen dataset
+    PYTHONUTF8=1 python scripts/extra/corpus_stats.py -b 1.0 -c 0.8 -m 10 --level norm
 """
 from __future__ import annotations
 

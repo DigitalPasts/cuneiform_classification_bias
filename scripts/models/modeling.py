@@ -113,7 +113,7 @@ def maybe_extend_vocab(model_key: str, model, tokenizer, train_texts: list[str])
     Also adds the single characters the tokenizer maps to UNK, and strips the space
     before each added word (`lstrip`); both in `extend_tokenizer`, measured 2026-11-27.
 
-    Two details matter (both measured, worklog §9.2):
+    Two details matter (both measured):
       - `single_word=True`: by default an added token also matches INSIDE longer words
         (an added "ša" would cut "šarru" into "ša"+"rru"), which mangled mDeBERTa's
         segmentation (normalization 1.75 -> 2.09 tokens/word).
@@ -247,7 +247,7 @@ def extend_tokenizer(tokenizer, train_texts: list[str]) -> int:
     # Characters the tokenizer cannot represent at all (WordPiece/CAMeLBERT: ṣ, ḫ, ŋ,
     # subscript digits, ⸢⸣ ...) turn every rare word that contains one into a single
     # [UNK]. Adding them as plain (not single_word) tokens splits such words around the
-    # character instead (CAMeLBERT transliteration UNK 5.3% -> 0.4%, worklog §9.2).
+    # character instead (CAMeLBERT transliteration UNK 5.3% -> 0.4%).
     # (Next to nothing for mmBERT, which has byte fallback, or mDeBERTa.)
     # Tested word-initially AND word-internally ("a"+ch): WordPiece may know "ē" but not
     # "##ē", which still turns "nēpešu" into one [UNK].

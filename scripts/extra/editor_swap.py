@@ -32,8 +32,8 @@ represented by other editors), else `uncovered`. On covered texts, delta measure
 benefit of having seen the editor; on uncovered ones it also includes content.
 95% CIs: bootstrap over units (texts of a unit are resampled together).
 
-    PYTHONUTF8=1 python scripts/analysis/editor_swap.py --unit editor
-    PYTHONUTF8=1 python scripts/analysis/editor_swap.py --summarize   # after all runs
+    PYTHONUTF8=1 python scripts/extra/editor_swap.py --unit editor
+    PYTHONUTF8=1 python scripts/extra/editor_swap.py --summarize   # after all runs
 
 Writes results/editors/swap_preds_{unit}.csv(.gz), swap_matching_{unit}.csv and (with
 --summarize) swap_summary.csv and swap.pdf/png.
@@ -60,6 +60,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
 from sklearn.naive_bayes import MultinomialNB
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))  # baseline_clf
 import baseline_clf as B
 import editor_credits as E
 
