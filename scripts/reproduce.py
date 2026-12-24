@@ -5,8 +5,8 @@ Stages (run from the repository root, in the analysis environment, requirements.
 
     python scripts/reproduce.py                  # analyses: every table and figure from the
                                                  # committed run outputs (CPU, no training)
-    python scripts/reproduce.py --skip-slow      # the same without the two information
-                                                 # analyses (~15 min each)
+    python scripts/reproduce.py --skip-slow      # the same without the class-project
+                                                 # overlap analysis (~10 min)
     python scripts/reproduce.py baselines        # refit the n-gram baselines, then analyses
     python scripts/reproduce.py data             # rebuild the dataset from ORACC (network,
                                                  # ~1 h), then the real-token sensitivity check
@@ -67,11 +67,11 @@ ANALYSES = [
     ("scripts/analysis/class_figure.py", [], "Figure fig:classes"),
     ("scripts/analysis/chunking_figure.py", [], "Figure fig:chunking"),
     ("scripts/analysis/project_label_shares.py", [], "Figures fig:shares-gp, fig:shares-prov"),
+    ("scripts/analysis/level_information.py", [], "Table tab:mi (label information per level)"),
 ]
 
 SLOW = [
-    ("scripts/analysis/level_information.py", [], "Table tab:mi (label information per level, ~15 min)"),
-    ("scripts/analysis/project_overlap.py", [], "class-project overlap (~15 min)"),
+    ("scripts/analysis/project_overlap.py", [], "class-project overlap (~10 min)"),
 ]
 
 
@@ -94,7 +94,7 @@ def main() -> None:
     ap.add_argument("stage", nargs="?", choices=["analyses", "baselines", "data"], default="analyses",
                     help="analyses (default); baselines = refit baselines + analyses; "
                          "data = rebuild the dataset + sensitivity check, then baselines + analyses")
-    ap.add_argument("--skip-slow", action="store_true", help="skip the two ~15 min information analyses")
+    ap.add_argument("--skip-slow", action="store_true", help="skip the ~10 min class-project overlap analysis")
     ap.add_argument("--cuneiform-font", type=Path, default=None,
                     help="cuneiform font for Figure 1 (scripts/analysis/word_levels_figure.py)")
     ap.add_argument("--dry-run", action="store_true", help="print the commands only")

@@ -34,11 +34,14 @@ the ORACC project, and compare five pretrained encoders with two n-gram baseline
 ```bash
 conda create -n oracc_bias python=3.12 -y && conda activate oracc_bias
 pip install -r requirements.txt
-python scripts/reproduce.py              # add --skip-slow to leave out the two ~15 min information analyses
+python scripts/reproduce.py              # ~20 min on one CPU; --skip-slow: ~10 min
 ```
 
 This reads the committed run outputs and rewrites `results/` and `docs/figures/`; `git
-diff` then shows any difference from the committed versions. On Windows, set
+diff` then shows any difference from the committed versions. In a fresh clone, every
+regenerated CSV and table is identical to the committed one, apart from the time stamp
+in `results/RESULTS.md` and `results/results_tables.tex`, and so is every figure, apart
+from the creation date in its PDF metadata. On Windows, set
 `PYTHONUTF8=1` when running a script directly (`reproduce.py` sets it for its steps).
 Figure 1 needs a cuneiform font that we cannot redistribute; pass
 `--cuneiform-font path/to/Assurbanipal.ttf` to include it.
