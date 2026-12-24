@@ -1,0 +1,49 @@
+task,class,n_texts,n_projects,top_project,top_share,n_projects_for_90pct,n_umbrellas
+genre,Administrative,3991,49,balt,0.37835129040340765,14,15
+genre,Astronomical,1234,7,saao-saa08,0.42382495948136145,5,3
+genre,Laws,84,8,saao-saa12,0.7261904761904762,2,3
+genre,Legal,4152,46,balt,0.2781791907514451,16,10
+genre,Letter,3499,44,saao-saa10,0.10831666190340097,14,10
+genre,Lexical,100,6,btto,0.78,2,5
+genre,Literary,204,9,blms,0.35784313725490197,5,9
+genre,Ritual/Incantation,310,12,blms,0.3225806451612903,6,7
+genre,Royal Inscription,1587,28,rinap-rinap5,0.148708254568368,12,10
+genre,Scholarly,880,16,saao-saa04,0.33295454545454545,5,10
+genre,Treaty,90,4,aemw-ugarit,0.8111111111111111,2,3
+provenance,Assur,1907,29,tcma-assur,0.6297850026219193,9,10
+provenance,Babylon,978,21,balt,0.28118609406952966,7,15
+provenance,Balāwāt,45,4,atae-imgurenlil,0.6666666666666666,3,3
+provenance,Borsippa,268,10,borsippa,0.835820895522388,3,7
+provenance,Byblos,72,2,aemw-amarna,0.9861111111111112,1,2
+provenance,Dur-Katlimmu,378,4,tcma-tsh1,0.6190476190476191,2,4
+provenance,Dur-Sharrukin,45,6,rinap-rinap2,0.8666666666666667,2,4
+provenance,Guzana,75,2,atae-guzana,0.9866666666666667,1,2
+provenance,Huzirina,83,5,cams-gkab,0.7108433734939759,3,5
+provenance,Kish,23,8,akklove,0.2608695652173913,6,7
+provenance,Kutha,37,2,babcity,0.972972972972973,1,2
+provenance,Kār-Tukultī-Ninurta,69,2,tcma-kartn,0.9130434782608695,1,2
+provenance,Larsa,46,6,obta,0.6739130434782609,4,5
+provenance,Ma'allanate,50,1,atae-mallanate,1.0,1,1
+provenance,Marqasu,41,1,atae-marqasu,1.0,1,1
+provenance,Nimrud,963,24,saao-saa19,0.2367601246105919,9,9
+provenance,Nineveh,4704,40,saao-saa08,0.11118197278911565,17,11
+provenance,Nippur,119,13,ctij,0.7310924369747899,7,11
+provenance,Sippar,411,15,balt,0.6423357664233577,5,12
+provenance,Susa,26,3,ario,0.8846153846153846,2,3
+provenance,Tell 'Ali,24,1,tcma-ali1,1.0,1,1
+provenance,Tell Chuera,65,1,tcma-chuera,1.0,1,1
+provenance,Tell Khaiber,85,1,urap,1.0,1,1
+provenance,Tell Rimah,99,2,tcma-rimah,0.98989898989899,1,2
+provenance,Ugarit,677,3,aemw-ugarit,0.9881831610044313,1,2
+provenance,Ur,21,6,ribo-babylon7,0.5714285714285714,4,4
+provenance,Uruk,2522,16,balt,0.5836637589214909,4,11
+provenance,Šibaniba,83,4,tcma-billa,0.7108433734939759,2,3
+period,Achaemenid,999,8,balt,0.46146146146146144,6,8
+period,Hellenistic,1246,10,hbtin,0.35152487961476725,6,6
+period,Middle Assyrian,2068,35,tcma-assur,0.5754352030947776,8,6
+period,Middle Babylonian,994,8,aemw-ugarit,0.6670020120724346,2,5
+period,Neo-Assyrian,7068,67,saao-saa08,0.07399547255234862,35,16
+period,Neo-Babylonian,2642,15,balt,0.8410295230885693,2,11
+period,Old Assyrian,60,2,riao-ria1,0.8333333333333334,2,2
+period,Old Babylonian,556,9,rimanum,0.5287769784172662,4,9
+period,Parthian,110,1,adsd-adart3,1.0,1,1

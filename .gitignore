@@ -1,0 +1,170 @@
+# --- Project-specific: large / private data ---
+# raw + processed ORACC data, too big to commit (regenerated via scripts/download/download_data.py)
+oracc_data/
+# docs/: only the paper figures (docs/figures/, regenerable from scripts/analysis/*_figure.py)
+# are tracked. The paper source and bibliography, and internal working notes and run
+# launchers (docs/internal/), stay local.
+docs/ACL_article.tex
+docs/NLP.bib
+docs/internal/
+
+# --- Datasets / models / experiment artifacts ---
+# Ignore all of data/ (large regenerable caches, the census, dataset exports) EXCEPT
+# the hand-curated label maps, the frozen splits, and the FROZEN DATASET (the artifact
+# every model consumes).
+data/**
+!data/
+!data/label_maps/
+!data/label_maps/**
+!data/dataset/
+!data/dataset/splits.csv
+!data/dataset/frozen/
+!data/dataset/frozen/**
+# the chunked corpus the models use (derived from the frozen corpus) + its stats
+!data/dataset/chunked/
+!data/dataset/chunked/**
+outputs/
+# results/ is ignored EXCEPT the outputs the paper reports, listed below.
+# real-token sensitivity CSVs (Appendix app:sensitivity)
+results/**
+!results/sensitivity/
+!results/sensitivity/**
+# information analyses (label information per level, project overlap; ~15 min to regenerate)
+!results/information/
+!results/information/**
+# the combined results table (scripts/analysis/results_table.py)
+!results/RESULTS.md
+!results/results_all.csv
+!results/results_tables.tex
+# the 30-epoch re-sweep's summary CSVs and appendix table
+!results/models/
+!results/models/e30_p5/
+!results/models/e30_p5/*.csv
+!results/models/e30_p5/budget.json
+!results/models/e30_p5/e30_tables.tex
+# tokenizer statistics after vocabulary extension (Appendix app:tokenizers)
+!results/models/tokenizer_audit_extended.csv
+# the frozen learning rate of every cell (run_grid.select_lr)
+!results/models/fixed_lrs.csv
+!results/bootstrap/
+!results/bootstrap/*.csv
+!results/heldout/
+!results/heldout/*_summary.csv
+!results/heldout/*_perclass.csv
+!results/heldout/*.tex
+!results/errors/
+!results/errors/*.csv
+!results/errors/*.json
+!results/errors/*.tex
+!results/baselines/
+!results/baselines/granularity/
+!results/baselines/granularity/*.csv
+# manual label review + provenience audits (hand-made / slow to regenerate)
+!data/label_review/
+!data/label_review/hard_texts_review.csv
+!data/label_review/hard_texts_review_notes.json
+!data/label_review/balt_labels.csv
+!data/label_review/provenance_audit*.csv
+runs/
+checkpoints/
+wandb/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.installed.cfg
+*.egg
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# --- Caches / tooling ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+htmlcov/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# run logs (local)
+logs/
+
+# --- Per-run outputs for reproducing the paper's analyses without a GPU (2026-12-24) ---
+# One JSON (config, scores, time, energy) + text- and chunk-level test predictions per run.
+# Checkpoints and saved embeddings (*.pt, _ckpt/) stay ignored. These negations must come
+# after the generic `runs/` pattern above.
+!results/models/*.csv
+!results/models/tokenizer_table.tex
+!results/models/runs/
+!results/models/runs/*.json
+!results/models/runs/*.csv
+!results/models/e30_p5/runs/
+!results/models/e30_p5/runs/*.json
+!results/models/e30_p5/runs/*.csv
+!results/models/init_readings/
+!results/models/init_readings/*.csv
+!results/models/init_readings/runs/
+!results/models/init_readings/runs/*.json
+!results/models/init_readings/runs/*.csv
+!results/models/init_mean/
+!results/models/init_mean/*.csv
+!results/models/init_mean/runs/
+!results/models/init_mean/runs/*.json
+!results/models/init_mean/runs/*.csv
+# archived summaries the paper's LR-sweep figure and 30-epoch table compare against
+!results/models/archive/
+!results/models/archive/grid_e10_p3_labels_2026-12-12/
+!results/models/archive/grid_e10_p3_labels_2026-12-12/*.csv
+!results/archive/
+!results/archive/unicode_meaninit_2026-12-24/
+!results/archive/unicode_meaninit_2026-12-24/results_all.csv
+# sign list used for the readings initialization of Unicode signs (from oracc-parser 0.1.7)
+!data/sign_list/
+!data/sign_list/sign_readings.csv
+!data/sign_list/README.txt
+# Appendix app:init table (scripts/analysis/init_compare.py)
+!results/models/init_followup/
+!results/models/init_followup/compare.csv
+# n-gram baseline outputs on the chunked corpus (per-text predictions read by the analyses)
+!results/baselines/chunked/
+!results/baselines/chunked/**
+# Common Crawl lookups (cc_contamination.py; needs network to redo) and their scores
+!results/contamination/
+!results/contamination/**
+# length bands and per-class scores (Appendix app:results)
+!results/extra/
+!results/extra/*.csv
+!results/perclass/
+!results/perclass/*.csv

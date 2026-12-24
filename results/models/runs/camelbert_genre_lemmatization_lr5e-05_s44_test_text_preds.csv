@@ -1,0 +1,1615 @@
+id,gold,pred,n_units
+adsd-adart1_X102613,Astronomical,Astronomical,6
+adsd-adart1_X102662,Astronomical,Astronomical,3
+adsd-adart1_X102702,Astronomical,Astronomical,8
+adsd-adart1_X103801,Astronomical,Astronomical,2
+adsd-adart1_X104181,Astronomical,Astronomical,7
+adsd-adart1_X104630,Astronomical,Astronomical,2
+adsd-adart1_X106510,Astronomical,Astronomical,6
+adsd-adart2_X201642,Astronomical,Astronomical,12
+adsd-adart2_X201672,Astronomical,Astronomical,1
+adsd-adart2_X201690,Astronomical,Astronomical,1
+adsd-adart2_X201714,Astronomical,Astronomical,1
+adsd-adart2_X201731,Astronomical,Astronomical,9
+adsd-adart2_X201795,Astronomical,Astronomical,3
+adsd-adart2_X201803,Astronomical,Astronomical,2
+adsd-adart2_X201834,Astronomical,Administrative,1
+adsd-adart2_X201880,Astronomical,Astronomical,3
+adsd-adart2_X201903,Astronomical,Astronomical,1
+adsd-adart2_X201911,Astronomical,Astronomical,8
+adsd-adart2_X201934,Astronomical,Astronomical,7
+adsd-adart2_X201941,Astronomical,Astronomical,4
+adsd-adart2_X202180,Astronomical,Astronomical,9
+adsd-adart2_X202572,Astronomical,Astronomical,2
+adsd-adart3_X300600,Astronomical,Astronomical,5
+adsd-adart3_X300830,Astronomical,Astronomical,8
+adsd-adart3_X300956,Astronomical,Astronomical,2
+adsd-adart3_X301091,Astronomical,Astronomical,6
+adsd-adart3_X301114,Astronomical,Astronomical,3
+adsd-adart3_X301171,Astronomical,Astronomical,3
+adsd-adart3_X301172,Astronomical,Astronomical,7
+adsd-adart3_X301200,Astronomical,Astronomical,4
+adsd-adart3_X301233,Astronomical,Astronomical,2
+adsd-adart3_X301251,Astronomical,Astronomical,16
+adsd-adart3_X301291,Astronomical,Astronomical,18
+adsd-adart3_X301301,Astronomical,Astronomical,2
+adsd-adart3_X301322,Astronomical,Astronomical,21
+adsd-adart3_X301363,Astronomical,Astronomical,7
+adsd-adart3_X301404,Astronomical,Astronomical,17
+adsd-adart5_X500004,Astronomical,Astronomical,3
+adsd-adart5_X500019,Astronomical,Astronomical,1
+adsd-adart5_X500020,Astronomical,Astronomical,2
+adsd-adart5_X500022,Astronomical,Astronomical,2
+adsd-adart5_X500032,Astronomical,Astronomical,1
+adsd-adart5_X500035,Astronomical,Legal,1
+adsd-adart5_X500046,Astronomical,Astronomical,6
+adsd-adart5_X500053,Astronomical,Astronomical,2
+adsd-adart5_X500062,Astronomical,Astronomical,20
+adsd-adart5_X500075,Astronomical,Astronomical,4
+adsd-adart5_X500077,Astronomical,Astronomical,8
+adsd-adart5_X500089,Astronomical,Astronomical,1
+adsd-adart5_X500093,Astronomical,Astronomical,1
+adsd-adart5_X500095,Astronomical,Astronomical,2
+adsd-adart6_X600014,Astronomical,Astronomical,4
+adsd-adart6_X600030,Astronomical,Astronomical,1
+adsd-adart6_X600031,Astronomical,Astronomical,6
+adsd-adart6_X600040,Astronomical,Astronomical,2
+adsd-adart6_X600046,Astronomical,Astronomical,7
+adsd-adart6_X600047,Astronomical,Astronomical,3
+adsd-adart6_X600058,Astronomical,Astronomical,2
+adsd-adart6_X600060,Astronomical,Astronomical,3
+adsd-adart6_X600076,Astronomical,Astronomical,3
+adsd-adart6_X600082,Astronomical,Astronomical,5
+adsd-adart6_X600092,Astronomical,Astronomical,2
+adsd-adart6_X600095,Astronomical,Astronomical,1
+adsd-adart6_X600099,Astronomical,Astronomical,1
+adsd-adart6_X600107,Astronomical,Astronomical,1
+adsd-adart6_X600114,Astronomical,Astronomical,1
+adsd-adart6_X600147,Astronomical,Astronomical,1
+adsd-adart6_X600157,Astronomical,Astronomical,1
+adsd-adart6_X600163,Astronomical,Astronomical,1
+adsd-adart6_X600176,Astronomical,Astronomical,2
+aemw-alalakh-idrimi_P500443,Royal Inscription,Royal Inscription,6
+aemw-amarna_P270880,Letter,Letter,1
+aemw-amarna_P270881,Letter,Letter,1
+aemw-amarna_P270884,Letter,Letter,2
+aemw-amarna_P270900,Letter,Letter,3
+aemw-amarna_P270911,Letter,Letter,2
+aemw-amarna_P270914,Letter,Letter,4
+aemw-amarna_P270924,Letter,Letter,1
+aemw-amarna_P270930,Letter,Letter,2
+aemw-amarna_P270942,Letter,Letter,2
+aemw-amarna_P270954,Letter,Letter,1
+aemw-amarna_P270958,Letter,Letter,2
+aemw-amarna_P270959,Letter,Letter,1
+aemw-amarna_P270985,Letter,Letter,3
+aemw-amarna_P270996,Letter,Letter,1
+aemw-amarna_P271025,Letter,Letter,1
+aemw-amarna_P271045,Letter,Letter,1
+aemw-amarna_P271067,Letter,Letter,1
+aemw-amarna_P271085,Letter,Letter,2
+aemw-amarna_P271091,Letter,Letter,2
+aemw-amarna_P271108,Letter,Letter,2
+aemw-amarna_P271132,Letter,Letter,1
+aemw-amarna_P271133,Letter,Letter,2
+aemw-amarna_P271144,Letter,Letter,1
+aemw-amarna_P271164,Letter,Letter,2
+aemw-amarna_P271188,Letter,Letter,2
+aemw-amarna_P271193,Letter,Letter,1
+aemw-amarna_P271197,Letter,Letter,2
+aemw-amarna_P271207,Letter,Letter,3
+aemw-amarna_P271217,Letter,Letter,3
+aemw-ugarit_P282588,Letter,Letter,1
+aemw-ugarit_P347862,Letter,Letter,1
+aemw-ugarit_P347885,Letter,Letter,2
+aemw-ugarit_P503270,Legal,Legal,1
+aemw-ugarit_P503284,Letter,Letter,1
+aemw-ugarit_P503296,Legal,Legal,2
+aemw-ugarit_P503316,Legal,Legal,1
+aemw-ugarit_P503320,Legal,Legal,1
+aemw-ugarit_P503321,Legal,Legal,1
+aemw-ugarit_P503324,Letter,Legal,1
+aemw-ugarit_P503325,Legal,Legal,4
+aemw-ugarit_P503329,Legal,Legal,1
+aemw-ugarit_P503339,Legal,Legal,1
+aemw-ugarit_P503354,Legal,Scholarly,1
+aemw-ugarit_P503359,Administrative,Administrative,1
+aemw-ugarit_P503365,Administrative,Scholarly,1
+aemw-ugarit_P503390,Treaty,Administrative,4
+aemw-ugarit_P503416,Legal,Legal,1
+aemw-ugarit_P503426,Legal,Legal,1
+aemw-ugarit_P503442,Legal,Legal,1
+aemw-ugarit_P503455,Legal,Legal,1
+aemw-ugarit_P503467,Legal,Legal,1
+aemw-ugarit_P503476,Legal,Legal,1
+aemw-ugarit_P503478,Legal,Legal,1
+aemw-ugarit_P503485,Legal,Legal,1
+aemw-ugarit_P503486,Legal,Administrative,1
+aemw-ugarit_P503500,Legal,Legal,1
+aemw-ugarit_P503502,Legal,Legal,1
+aemw-ugarit_P503507,Legal,Legal,2
+aemw-ugarit_P503545,Legal,Legal,1
+aemw-ugarit_P503552,Legal,Legal,1
+aemw-ugarit_P503553,Administrative,Administrative,1
+aemw-ugarit_P503558,Treaty,Treaty,1
+aemw-ugarit_P503560,Letter,Letter,2
+aemw-ugarit_P503564,Treaty,Treaty,1
+aemw-ugarit_P503577,Treaty,Treaty,2
+aemw-ugarit_P503607,Letter,Letter,1
+aemw-ugarit_P503608,Treaty,Letter,1
+aemw-ugarit_P503613,Treaty,Legal,1
+aemw-ugarit_P503665,Letter,Letter,1
+aemw-ugarit_P503678,Letter,Letter,2
+aemw-ugarit_P503679,Letter,Letter,1
+aemw-ugarit_P503696,Letter,Letter,1
+aemw-ugarit_P503710,Treaty,Treaty,1
+aemw-ugarit_P503711,Legal,Legal,2
+aemw-ugarit_P503719,Administrative,Administrative,1
+aemw-ugarit_P503746,Administrative,Administrative,1
+aemw-ugarit_P503760,Legal,Legal,1
+aemw-ugarit_P503766,Administrative,Royal Inscription,1
+aemw-ugarit_P503800,Administrative,Administrative,2
+aemw-ugarit_P503820,Administrative,Administrative,1
+aemw-ugarit_P503833,Administrative,Administrative,1
+aemw-ugarit_P503886,Letter,Letter,1
+aemw-ugarit_P503896,Administrative,Administrative,1
+aemw-ugarit_P503908,Letter,Letter,1
+aemw-ugarit_P503934,Letter,Letter,1
+aemw-ugarit_P503936,Letter,Letter,1
+aemw-ugarit_P504092,Letter,Letter,2
+aemw-ugarit_P504106,Letter,Royal Inscription,1
+aemw-ugarit_P504157,Letter,Letter,1
+aemw-ugarit_P504199,Letter,Letter,1
+aemw-ugarit_P504218,Letter,Letter,1
+aemw-ugarit_P504220,Letter,Letter,1
+aemw-ugarit_P504244,Legal,Legal,1
+aemw-ugarit_P504252,Letter,Letter,1
+aemw-ugarit_P520881,Administrative,Administrative,1
+akklove_P252006,Literary,Ritual/Incantation,1
+akklove_P285640,Literary,Scholarly,1
+akklove_P305850,Literary,Literary,2
+akklove_P413919,Literary,Literary,2
+akklove_X001002,Literary,Royal Inscription,2
+ario_Q007138,Royal Inscription,Royal Inscription,1
+ario_Q007142,Royal Inscription,Royal Inscription,1
+ario_Q007177,Royal Inscription,Royal Inscription,1
+ario_Q007205,Royal Inscription,Royal Inscription,1
+ario_Q007220,Royal Inscription,Royal Inscription,3
+ario_Q007271,Royal Inscription,Royal Inscription,1
+ario_Q007272,Royal Inscription,Royal Inscription,1
+ario_Q007275,Royal Inscription,Royal Inscription,1
+ario_Q007284,Administrative,Royal Inscription,1
+asbp-ninmed_P393782,Scholarly,Scholarly,31
+asbp-ninmed_P394415,Scholarly,Scholarly,1
+asbp-ninmed_P394529,Scholarly,Scholarly,2
+asbp-ninmed_P395058,Scholarly,Scholarly,4
+asbp-ninmed_P396382,Scholarly,Scholarly,2
+asbp-ninmed_P396392,Scholarly,Scholarly,25
+asbp-ninmed_P397531,Scholarly,Administrative,1
+asbp-ninmed_P398184,Scholarly,Scholarly,1
+asbp-ninmed_P398288,Scholarly,Scholarly,1
+asbp-ninmed_P404547,Scholarly,Scholarly,1
+asbp-ninmed_P422325,Scholarly,Scholarly,2
+asbp-ninmed_P424899,Scholarly,Ritual/Incantation,1
+asbp-ninmed_P425022,Scholarly,Scholarly,3
+asbp-ninmed_P425872,Scholarly,Scholarly,1
+asbp-ninmed_P451784,Scholarly,Scholarly,2
+asbp-ninmed_P452469,Scholarly,Scholarly,2
+atae-burmarina_P522650,Legal,Legal,1
+atae-ctn1_P224656,Administrative,Administrative,3
+atae-ctn1_P224665,Administrative,Administrative,1
+atae-ctn1_P370853,Administrative,Administrative,1
+atae-ctn2_P224506,Legal,Legal,1
+atae-ctn2_P224524,Legal,Legal,3
+atae-ctn2_P224530,Administrative,Administrative,1
+atae-ctn2_P224549,Letter,Letter,1
+atae-ctn2_P224554,Administrative,Administrative,1
+atae-ctn2_P224561,Legal,Legal,2
+atae-ctn2_P224564,Legal,Legal,1
+atae-ctn2_P224609,Legal,Legal,1
+atae-ctn2_P224623,Legal,Legal,1
+atae-ctn2_P224629,Letter,Letter,1
+atae-ctn2_P224632,Administrative,Administrative,1
+atae-ctn2_P224638,Legal,Legal,1
+atae-ctn2_P428790,Legal,Legal,1
+atae-ctn2_P428813,Legal,Legal,1
+atae-ctn2_P428815,Legal,Legal,1
+atae-ctn2_P428824,Legal,Legal,1
+atae-ctn2_P428831,Administrative,Administrative,1
+atae-ctn2_P471627,Letter,Letter,1
+atae-ctn3_P224660,Administrative,Administrative,4
+atae-ctn3_P224663,Administrative,Administrative,1
+atae-ctn3_P224676,Administrative,Administrative,1
+atae-ctn3_P225151,Letter,Letter,1
+atae-ctn3_P225155,Legal,Legal,1
+atae-ctn3_P225159,Legal,Legal,1
+atae-ctn3_P225176,Legal,Legal,1
+atae-ctn3_P225209,Legal,Legal,1
+atae-ctn3_P225212,Legal,Legal,1
+atae-ctn3_P225213,Legal,Legal,1
+atae-ctn3_P225240,Administrative,Administrative,1
+atae-ctn3_P370875,Administrative,Administrative,4
+atae-ctn3_P429090,Administrative,Administrative,2
+atae-ctn3_P429096,Administrative,Administrative,1
+atae-ctn6_P412281,Legal,Legal,1
+atae-ctn6_P428993,Legal,Legal,1
+atae-ctn6_P429042,Legal,Legal,1
+atae-ctn6_P429044,Legal,Administrative,2
+atae-ctn6_P464299,Legal,Legal,1
+atae-ctn6_P491307,Legal,Legal,1
+atae-ctn6_P491309,Legal,Legal,1
+atae-ctn6_P491310,Legal,Legal,1
+atae-ctn6_P517136,Legal,Legal,1
+atae-ctn6_P517143,Legal,Legal,1
+atae-ctn6_P517147,Legal,Legal,1
+atae-ctn6_P517149,Legal,Legal,1
+atae-ctn6_P517151,Legal,Legal,1
+atae-ctn6_P517154,Legal,Administrative,1
+atae-ctn6_P517170,Legal,Letter,1
+atae-ctn6_P517177,Legal,Legal,1
+atae-durkatlimmu_P527129,Legal,Legal,1
+atae-durkatlimmu_P527166,Legal,Legal,1
+atae-durkatlimmu_P527198,Legal,Legal,1
+atae-durkatlimmu_P527213,Legal,Legal,2
+atae-durkatlimmu_P527216,Legal,Legal,1
+atae-durkatlimmu_P527222,Legal,Legal,1
+atae-durkatlimmu_P527239,Legal,Legal,1
+atae-durkatlimmu_P527267,Legal,Administrative,1
+atae-durkatlimmu_P527269,Legal,Legal,1
+atae-durkatlimmu_P527272,Legal,Legal,1
+atae-durkatlimmu_P527282,Legal,Legal,1
+atae-durkatlimmu_P527283,Legal,Legal,1
+atae-edubba10_P522499,Legal,Legal,1
+atae-edubba10_P522513,Legal,Legal,1
+atae-edubba10_P522515,Legal,Legal,3
+atae-edubba10_P522516,Legal,Legal,2
+atae-edubba10_P522521,Legal,Legal,2
+atae-edubba10_P522532,Legal,Legal,2
+atae-edubba10_P522539,Administrative,Legal,1
+atae-edubba10_P522542,Legal,Legal,2
+atae-guzana_P527344,Letter,Administrative,1
+atae-guzana_P527366,Administrative,Administrative,1
+atae-guzana_P527374,Administrative,Administrative,1
+atae-guzana_P527428,Legal,Legal,1
+atae-imgurenlil_P522828,Legal,Legal,1
+atae-imgurenlil_P522836,Legal,Administrative,2
+atae-imgurenlil_P522848,Legal,Legal,1
+atae-mallanate_P522851,Legal,Legal,2
+atae-mallanate_P522861,Legal,Legal,2
+atae-mallanate_P522866,Administrative,Administrative,1
+atae-mallanate_P522875,Legal,Legal,1
+atae-marqasu_P522556,Legal,Legal,1
+atae-marqasu_P522563,Legal,Legal,2
+atae-marqasu_P522578,Legal,Legal,1
+atae-saab0509_P528225,Legal,Legal,1
+atae-saab0509_P528247,Legal,Legal,1
+atae-saab0509_P528266,Legal,Legal,1
+atae-saab0509_P528272,Legal,Legal,1
+atae-saab0509_P528275,Legal,Legal,2
+atae-saab0509_P528285,Legal,Legal,1
+atae-saab0509_P528299,Legal,Legal,1
+atae-saab0509_P528311,Legal,Legal,1
+atae-saab0509_P528322,Legal,Legal,1
+atae-stat1_P514477,Legal,Legal,1
+atae-stat1_P514481,Legal,Legal,1
+atae-stat1_P514510,Administrative,Administrative,1
+atae-stat3_P514247,Legal,Administrative,2
+atae-stat3_P514259,Legal,Legal,1
+atae-stat3_P514292,Legal,Legal,3
+atae-stat3_P514316,Legal,Legal,1
+atae-stat3_P514329,Legal,Legal,2
+atae-stat3_P514333,Legal,Legal,1
+atae-szibaniba_P282751,Administrative,Administrative,1
+atae-tilbarsip_P522604,Legal,Legal,1
+atae-wvdog152_P514142,Legal,Legal,2
+atae-wvdog152_P514144,Legal,Legal,1
+atae-wvdog152_P514156,Legal,Legal,1
+atae-wvdog152_P514171,Administrative,Administrative,2
+atae-wvdog152_P514196,Administrative,Administrative,1
+atae-wvdog152_P514215,Legal,Legal,1
+atae-wvdog152_P514217,Legal,Legal,1
+babcity_P367210,Administrative,Administrative,1
+babcity_P367212,Administrative,Administrative,1
+babcity_P367214,Administrative,Administrative,1
+babcity_P367215,Administrative,Administrative,1
+babcity_P371615,Legal,Administrative,1
+babcity_P371798,Legal,Legal,2
+babcity_P371801,Legal,Legal,1
+babcity_P432901,Legal,Legal,1
+babcity_P493141,Legal,Legal,3
+babcity_P521858,Legal,Legal,3
+babcity_P521873,Legal,Legal,3
+babcity_P522429,Legal,Legal,2
+babcity_P530983,Administrative,Administrative,1
+babcity_P531001,Legal,Legal,1
+babcity_P531016,Legal,Administrative,1
+babcity_P531069,Legal,Administrative,2
+balt_P248173,Administrative,Administrative,1
+balt_P248180,Administrative,Administrative,1
+balt_P248187,Administrative,Administrative,1
+balt_P248210,Administrative,Administrative,1
+balt_P248215,Administrative,Administrative,1
+balt_P248219,Administrative,Administrative,1
+balt_P248225,Administrative,Administrative,1
+balt_P248236,Administrative,Administrative,1
+balt_P248239,Administrative,Administrative,1
+balt_P248270,Administrative,Administrative,1
+balt_P248273,Administrative,Administrative,1
+balt_P248299,Administrative,Administrative,1
+balt_P248306,Administrative,Administrative,1
+balt_P248312,Administrative,Legal,2
+balt_P248319,Administrative,Administrative,1
+balt_P291445,Letter,Letter,2
+balt_P291469,Letter,Letter,1
+balt_P291478,Letter,Letter,1
+balt_P293941,Administrative,Administrative,1
+balt_P293943,Administrative,Administrative,1
+balt_P293951,Administrative,Administrative,1
+balt_P293957,Administrative,Administrative,1
+balt_P293958,Administrative,Legal,1
+balt_P293959,Administrative,Administrative,1
+balt_P293966,Administrative,Administrative,1
+balt_P293974,Administrative,Administrative,1
+balt_P293977,Administrative,Administrative,1
+balt_P294002,Administrative,Administrative,1
+balt_P294018,Administrative,Administrative,1
+balt_P294022,Administrative,Administrative,1
+balt_P294023,Administrative,Administrative,1
+balt_P294033,Administrative,Administrative,1
+balt_P294060,Administrative,Administrative,1
+balt_P294067,Administrative,Administrative,1
+balt_P294070,Administrative,Administrative,1
+balt_P294073,Administrative,Administrative,1
+balt_P294089,Administrative,Administrative,1
+balt_P294093,Administrative,Administrative,1
+balt_P294095,Administrative,Administrative,1
+balt_P294111,Administrative,Administrative,1
+balt_P294117,Administrative,Administrative,1
+balt_P294124,Administrative,Administrative,1
+balt_P294135,Administrative,Administrative,1
+balt_P294145,Administrative,Administrative,1
+balt_P294150,Administrative,Administrative,1
+balt_P294153,Administrative,Administrative,1
+balt_P294171,Administrative,Administrative,1
+balt_P294173,Administrative,Administrative,1
+balt_P294174,Administrative,Administrative,1
+balt_P294190,Administrative,Administrative,1
+balt_P294198,Administrative,Administrative,1
+balt_P294200,Administrative,Administrative,1
+balt_P294204,Administrative,Administrative,1
+balt_P294216,Administrative,Administrative,1
+balt_P294286,Administrative,Administrative,1
+balt_P294289,Administrative,Administrative,1
+balt_P294292,Administrative,Administrative,1
+balt_P294304,Administrative,Administrative,1
+balt_P294307,Administrative,Administrative,1
+balt_P294309,Administrative,Administrative,1
+balt_P294323,Administrative,Legal,2
+balt_P294340,Administrative,Administrative,1
+balt_P294347,Administrative,Administrative,1
+balt_P294348,Administrative,Administrative,1
+balt_P294352,Administrative,Administrative,1
+balt_P294353,Administrative,Legal,1
+balt_P294377,Administrative,Administrative,1
+balt_P294383,Administrative,Legal,1
+balt_P294394,Administrative,Administrative,1
+balt_P294397,Administrative,Administrative,1
+balt_P294401,Administrative,Administrative,1
+balt_P294408,Administrative,Administrative,1
+balt_P294409,Administrative,Administrative,1
+balt_P294413,Administrative,Administrative,1
+balt_P294424,Administrative,Administrative,1
+balt_P294452,Administrative,Administrative,1
+balt_P294455,Administrative,Administrative,2
+balt_P294462,Administrative,Administrative,2
+balt_P294463,Administrative,Administrative,1
+balt_P294476,Administrative,Administrative,1
+balt_P294482,Administrative,Administrative,1
+balt_P294487,Administrative,Administrative,1
+balt_P294488,Administrative,Administrative,1
+balt_P294489,Administrative,Administrative,1
+balt_P294490,Administrative,Administrative,1
+balt_P294520,Administrative,Administrative,1
+balt_P294543,Administrative,Administrative,1
+balt_P294554,Administrative,Administrative,1
+balt_P294558,Administrative,Administrative,1
+balt_P294562,Administrative,Administrative,1
+balt_P294570,Administrative,Administrative,1
+balt_P294571,Administrative,Administrative,1
+balt_P294595,Administrative,Administrative,1
+balt_P294620,Administrative,Administrative,1
+balt_P294632,Administrative,Administrative,1
+balt_P294640,Administrative,Legal,1
+balt_P294659,Administrative,Legal,1
+balt_P294661,Administrative,Legal,2
+balt_P294666,Administrative,Legal,2
+balt_P294672,Administrative,Administrative,1
+balt_P294801,Administrative,Administrative,2
+balt_P294803,Administrative,Administrative,1
+balt_P297662,Administrative,Administrative,1
+balt_P297666,Administrative,Legal,1
+balt_P297701,Administrative,Administrative,1
+balt_P297736,Administrative,Legal,1
+balt_P297742,Administrative,Administrative,1
+balt_P297773,Administrative,Administrative,1
+balt_P297782,Administrative,Administrative,1
+balt_P297944,Administrative,Administrative,1
+balt_P298281,Administrative,Administrative,1
+balt_P298282,Administrative,Legal,1
+balt_P302054,Letter,Letter,1
+balt_P302084,Letter,Letter,1
+balt_P302089,Letter,Letter,2
+balt_P303213,Letter,Letter,1
+balt_P303222,Letter,Letter,1
+balt_P303235,Letter,Letter,1
+balt_P304861,Administrative,Administrative,1
+balt_P305357,Administrative,Administrative,2
+balt_P305383,Administrative,Administrative,1
+balt_P305420,Administrative,Administrative,1
+balt_P305435,Administrative,Legal,2
+balt_P305437,Administrative,Administrative,2
+balt_P307890,Administrative,Administrative,1
+balt_P307920,Administrative,Administrative,1
+balt_P308399,Letter,Letter,1
+balt_P308408,Letter,Letter,1
+balt_P309615,Administrative,Administrative,1
+balt_P309622,Administrative,Administrative,1
+balt_P309637,Administrative,Administrative,1
+balt_P309660,Letter,Letter,2
+balt_P309782,Administrative,Administrative,1
+balt_P309797,Administrative,Administrative,1
+balt_P309984,Administrative,Administrative,1
+balt_P309997,Administrative,Administrative,1
+balt_P310001,Administrative,Administrative,1
+balt_P310056,Administrative,Administrative,1
+balt_P310081,Administrative,Administrative,1
+balt_P310143,Administrative,Administrative,1
+balt_P310161,Administrative,Administrative,1
+balt_P310181,Administrative,Legal,1
+balt_P310187,Administrative,Administrative,1
+balt_P310190,Administrative,Administrative,1
+balt_P310222,Administrative,Administrative,1
+balt_P310226,Administrative,Administrative,1
+balt_P310256,Administrative,Administrative,1
+balt_P310271,Administrative,Administrative,1
+balt_P310275,Administrative,Administrative,1
+balt_P310278,Administrative,Administrative,1
+balt_P310281,Administrative,Administrative,1
+balt_P310297,Administrative,Administrative,1
+balt_P310302,Administrative,Administrative,1
+balt_P310315,Administrative,Administrative,1
+balt_P310337,Administrative,Administrative,1
+balt_P310346,Administrative,Administrative,1
+balt_P311491,Administrative,Legal,1
+balt_P311517,Letter,Letter,1
+balt_P311605,Letter,Letter,1
+balt_P311607,Letter,Letter,1
+balt_P311669,Administrative,Administrative,1
+balt_P365541,Letter,Letter,1
+balt_P365568,Letter,Letter,1
+balt_P365632,Letter,Letter,1
+balt_P365663,Letter,Letter,1
+balt_P371302,Legal,Administrative,2
+balt_P371305,Legal,Legal,1
+balt_P371306,Legal,Administrative,1
+balt_P371319,Legal,Legal,1
+balt_P371320,Legal,Legal,1
+balt_P371321,Legal,Administrative,1
+balt_P371324,Legal,Legal,1
+balt_P371332,Legal,Legal,1
+balt_P371340,Legal,Legal,1
+balt_P371351,Legal,Legal,1
+balt_P371360,Legal,Legal,1
+balt_P371370,Legal,Administrative,1
+balt_P371397,Legal,Legal,1
+balt_P371398,Legal,Legal,2
+balt_P371418,Legal,Legal,1
+balt_P371419,Legal,Legal,1
+balt_P371430,Legal,Legal,1
+balt_P371434,Legal,Legal,2
+balt_P371437,Legal,Legal,1
+balt_P371452,Legal,Legal,2
+balt_P371455,Legal,Legal,1
+balt_P371456,Legal,Legal,2
+balt_P371466,Legal,Legal,1
+balt_P371470,Legal,Legal,2
+balt_P371477,Legal,Legal,2
+balt_P371486,Legal,Legal,1
+balt_P371505,Administrative,Administrative,1
+balt_P371510,Legal,Legal,1
+balt_P371512,Legal,Legal,2
+balt_P371518,Legal,Administrative,1
+balt_P386772,Letter,Letter,2
+balt_P386787,Letter,Legal,4
+balt_P386809,Letter,Letter,1
+balt_P405098,Legal,Administrative,2
+balt_P470098,Letter,Letter,2
+balt_P472696,Administrative,Administrative,1
+balt_P472697,Administrative,Administrative,1
+balt_P479937,Administrative,Administrative,1
+balt_P479946,Administrative,Administrative,1
+balt_P479951,Administrative,Administrative,2
+balt_P479953,Administrative,Administrative,1
+balt_P479973,Administrative,Administrative,1
+balt_P479986,Administrative,Administrative,1
+balt_P480010,Administrative,Administrative,1
+balt_P481993,Administrative,Administrative,2
+balt_P482004,Administrative,Administrative,2
+balt_P482012,Administrative,Administrative,1
+balt_P507749,Legal,Administrative,1
+balt_P507761,Legal,Administrative,1
+balt_P507762,Legal,Legal,2
+balt_P507771,Legal,Administrative,1
+balt_P550496,Legal,Legal,3
+balt_P550515,Legal,Legal,2
+balt_P550544,Legal,Legal,2
+balt_P550580,Legal,Legal,2
+balt_P550582,Legal,Legal,1
+balt_P550585,Legal,Legal,2
+balt_P550587,Legal,Legal,1
+balt_P550607,Legal,Legal,2
+balt_P550615,Legal,Legal,1
+balt_P550617,Legal,Legal,1
+balt_P550625,Legal,Legal,1
+balt_P550626,Legal,Legal,1
+balt_P550636,Legal,Legal,1
+balt_P550642,Legal,Legal,2
+balt_P550650,Legal,Legal,1
+balt_P550663,Legal,Legal,1
+balt_P550674,Legal,Legal,1
+balt_P550682,Legal,Legal,2
+balt_P550692,Legal,Legal,2
+balt_P550704,Legal,Legal,1
+balt_P550709,Legal,Administrative,1
+balt_P550723,Legal,Legal,2
+balt_P550726,Legal,Legal,2
+balt_P550742,Legal,Legal,1
+balt_P550746,Letter,Letter,1
+balt_P550769,Legal,Administrative,1
+balt_P550770,Legal,Administrative,1
+balt_P550772,Legal,Administrative,1
+balt_P550796,Legal,Legal,1
+balt_P550800,Legal,Legal,1
+balt_P550811,Administrative,Administrative,1
+balt_P550818,Legal,Administrative,1
+balt_P550825,Legal,Administrative,1
+balt_P550832,Legal,Legal,1
+balt_P550835,Legal,Legal,1
+balt_P550838,Legal,Legal,1
+balt_P550855,Legal,Legal,1
+balt_P550857,Legal,Legal,1
+balt_P550867,Legal,Administrative,1
+balt_P550893,Legal,Administrative,1
+balt_P550907,Legal,Legal,1
+balt_P550916,Legal,Legal,1
+balt_P550923,Legal,Legal,1
+balt_P550928,Legal,Administrative,1
+balt_P550931,Legal,Administrative,1
+balt_P550939,Legal,Administrative,1
+balt_P550945,Legal,Legal,1
+balt_P550949,Legal,Administrative,1
+balt_P550957,Legal,Administrative,1
+balt_P550959,Legal,Administrative,1
+balt_P550971,Legal,Legal,1
+balt_P550992,Legal,Legal,2
+balt_P550996,Legal,Administrative,1
+balt_P551000,Legal,Legal,1
+balt_P551008,Legal,Administrative,1
+balt_P551011,Legal,Legal,1
+balt_P551013,Legal,Administrative,1
+balt_P551021,Legal,Scholarly,2
+balt_P551022,Legal,Administrative,2
+balt_P551023,Legal,Administrative,1
+balt_P551052,Legal,Legal,1
+balt_P551066,Legal,Administrative,1
+balt_P551073,Legal,Legal,1
+balt_P551075,Legal,Legal,1
+balt_P551077,Legal,Administrative,1
+balt_P551082,Legal,Legal,2
+balt_P551089,Legal,Legal,2
+balt_P551090,Legal,Legal,2
+balt_P551093,Legal,Legal,1
+balt_P551098,Legal,Legal,1
+balt_P551116,Legal,Legal,2
+balt_P551139,Legal,Legal,1
+balt_P551146,Legal,Administrative,1
+balt_P551156,Administrative,Administrative,1
+balt_P551167,Legal,Legal,2
+balt_P551204,Legal,Legal,1
+balt_P551217,Legal,Legal,1
+balt_P551224,Legal,Legal,1
+balt_P551226,Legal,Legal,1
+balt_P551233,Legal,Legal,1
+balt_P551241,Legal,Legal,1
+balt_P551245,Legal,Legal,1
+balt_P551257,Legal,Legal,1
+balt_P551260,Legal,Legal,1
+balt_P551278,Legal,Legal,2
+balt_P551283,Legal,Legal,1
+balt_P551288,Legal,Legal,1
+balt_P551296,Legal,Legal,2
+balt_P551316,Legal,Legal,1
+balt_P551430,Legal,Legal,1
+blms_P258974,Literary,Literary,1
+blms_P274223,Literary,Literary,2
+blms_P274259,Literary,Literary,2
+blms_P395493,Literary,Literary,10
+blms_P397648,Literary,Literary,2
+blms_P412181,Ritual/Incantation,Ritual/Incantation,7
+blms_P414302,Ritual/Incantation,Ritual/Incantation,2
+blms_P414303,Ritual/Incantation,Ritual/Incantation,2
+blms_P414319,Ritual/Incantation,Ritual/Incantation,6
+blms_P414363,Ritual/Incantation,Ritual/Incantation,22
+blms_P425366,Ritual/Incantation,Ritual/Incantation,2
+blms_P452402,Literary,Literary,1
+blms_X000003,Ritual/Incantation,Ritual/Incantation,1
+borsippa_P202111,Legal,Legal,2
+borsippa_P375274,Legal,Legal,1
+borsippa_P404844,Legal,Legal,2
+borsippa_P404847,Legal,Legal,1
+borsippa_P521506,Legal,Legal,4
+borsippa_P521526,Legal,Legal,3
+borsippa_P521528,Legal,Legal,3
+borsippa_P521537,Legal,Legal,2
+borsippa_P521542,Legal,Legal,1
+borsippa_P521562,Legal,Legal,2
+borsippa_P521578,Legal,Legal,2
+borsippa_P521585,Legal,Legal,1
+borsippa_P521599,Administrative,Legal,1
+borsippa_P521605,Administrative,Administrative,2
+borsippa_P521616,Legal,Legal,1
+borsippa_P521620,Legal,Legal,2
+borsippa_P521621,Legal,Legal,1
+borsippa_P521630,Legal,Legal,1
+borsippa_P521637,Administrative,Administrative,1
+borsippa_P521641,Legal,Legal,1
+borsippa_P521650,Legal,Legal,2
+borsippa_P521668,Administrative,Administrative,1
+btto_P239213,Lexical,Lexical,2
+btto_P450797,Lexical,Lexical,2
+btto_P479204,Lexical,Lexical,2
+btto_P479208,Lexical,Lexical,2
+btto_Q004801,Lexical,Lexical,4
+btto_Q004805,Lexical,Lexical,3
+btto_Q007944,Lexical,Lexical,2
+btto_Q007954,Lexical,Lexical,3
+cams-gkab_P273249,Literary,Literary,3
+cams-gkab_P296512,Scholarly,Scholarly,6
+cams-gkab_P338324,Literary,Literary,1
+cams-gkab_P338325,Literary,Literary,6
+cams-gkab_P338628,Astronomical,Laws,1
+cams-gkab_P338644,Scholarly,Astronomical,2
+cams-gkab_P338646,Astronomical,Astronomical,7
+cams-gkab_P342185,Legal,Legal,1
+cams-gkab_P348461,Scholarly,Scholarly,1
+cams-gkab_P348485,Scholarly,Scholarly,2
+cams-gkab_P348512,Scholarly,Astronomical,1
+cams-gkab_P348555,Scholarly,Lexical,2
+cams-gkab_P348625,Ritual/Incantation,Ritual/Incantation,4
+cams-gkab_P348627,Ritual/Incantation,Ritual/Incantation,22
+cams-gkab_P348629,Ritual/Incantation,Scholarly,3
+cams-gkab_P348647,Scholarly,Scholarly,2
+cams-gkab_P348696,Scholarly,Scholarly,3
+cams-gkab_P348699,Scholarly,Scholarly,2
+cams-gkab_P348768,Scholarly,Scholarly,12
+cams-gkab_P348834,Ritual/Incantation,Ritual/Incantation,7
+cams-gkab_P348854,Astronomical,Astronomical,1
+cams-gkab_P348866,Legal,Legal,2
+cams-gkab_P348868,Legal,Legal,3
+cams-gkab_P348876,Legal,Legal,3
+cams-gkab_P348879,Legal,Administrative,2
+cams-gkab_P363278,Ritual/Incantation,Royal Inscription,1
+cams-gkab_P363431,Scholarly,Astronomical,3
+cams-gkab_P363455,Scholarly,Administrative,1
+cams-gkab_P363459,Scholarly,Scholarly,3
+cams-gkab_P363463,Scholarly,Scholarly,1
+cams-gkab_P363470,Scholarly,Legal,2
+cams-gkab_P363487,Scholarly,Scholarly,5
+cams-gkab_P363523,Ritual/Incantation,Ritual/Incantation,2
+cams-gkab_P363581,Ritual/Incantation,Ritual/Incantation,2
+cams-gkab_P363702,Astronomical,Astronomical,4
+cams-gkab_P363722,Ritual/Incantation,Ritual/Incantation,4
+ccpo_P237754,Scholarly,Scholarly,4
+ccpo_P346934,Literary,Scholarly,2
+ccpo_P348473,Scholarly,Literary,2
+ccpo_P369075,Literary,Scholarly,4
+ccpo_P393842,Scholarly,Scholarly,3
+ccpo_P394184,Scholarly,Scholarly,1
+ccpo_P399217,Scholarly,Astronomical,1
+ccpo_P430865,Scholarly,Ritual/Incantation,2
+ccpo_P459066,Scholarly,Scholarly,5
+ccpo_P461113,Scholarly,Scholarly,2
+ccpo_P461162,Scholarly,Ritual/Incantation,1
+ccpo_P461177,Scholarly,Scholarly,4
+ccpo_P461204,Scholarly,Scholarly,3
+ccpo_P470044,Scholarly,Letter,1
+cmawro-cmawr1_Q004208,Ritual/Incantation,Ritual/Incantation,1
+cmawro-cmawr1_Q004221,Ritual/Incantation,Laws,1
+cmawro-cmawr2_Q005039,Ritual/Incantation,Ritual/Incantation,1
+cmawro-cmawr2_Q005068,Ritual/Incantation,Ritual/Incantation,1
+cmawro-cmawr2_Q005070,Ritual/Incantation,Ritual/Incantation,1
+cmawro-cmawr2_Q005073,Ritual/Incantation,Scholarly,1
+cmawro-cmawr2_Q005074,Ritual/Incantation,Lexical,1
+cmawro-cmawr3_Q007461,Ritual/Incantation,Ritual/Incantation,1
+cmawro-cmawr3_Q007467,Ritual/Incantation,Ritual/Incantation,1
+cmawro-maqlu_Q002711,Ritual/Incantation,Ritual/Incantation,1
+ctij_P261335,Legal,Administrative,2
+ctij_P261405,Legal,Administrative,1
+ctij_P267437,Legal,Legal,2
+ctij_P267454,Legal,Legal,4
+ctij_P267459,Legal,Legal,2
+ctij_P268174,Legal,Legal,2
+ctij_P293066,Legal,Legal,1
+ctij_P367339,Administrative,Administrative,1
+ctij_P372050,Legal,Legal,2
+ctij_X000522,Legal,Legal,2
+ctij_X000523,Legal,Legal,1
+ctij_X000537,Legal,Administrative,2
+ctij_X000544,Legal,Legal,2
+ctij_X453549,Legal,Legal,2
+ctij_X453568,Legal,Legal,1
+glass_P398181,Scholarly,Administrative,1
+hbtin_P296681,Legal,Legal,2
+hbtin_P296688,Legal,Legal,4
+hbtin_P296698,Legal,Legal,4
+hbtin_P296707,Legal,Legal,4
+hbtin_P296726,Legal,Legal,4
+hbtin_P296734,Legal,Legal,3
+hbtin_P296735,Legal,Legal,4
+hbtin_P296741,Legal,Legal,4
+hbtin_P296743,Legal,Legal,5
+hbtin_P296752,Legal,Legal,3
+hbtin_P296763,Legal,Legal,6
+hbtin_P296766,Legal,Administrative,2
+hbtin_P296772,Legal,Legal,2
+hbtin_P303984,Legal,Legal,2
+hbtin_P303986,Legal,Legal,3
+hbtin_P303995,Legal,Legal,5
+hbtin_P304000,Legal,Legal,3
+hbtin_P342143,Legal,Letter,2
+hbtin_P342165,Legal,Legal,3
+hbtin_P342207,Legal,Legal,4
+hbtin_P342215,Legal,Legal,2
+hbtin_P342230,Legal,Legal,3
+hbtin_P342259,Legal,Legal,1
+hbtin_P342262,Legal,Legal,3
+hbtin_P342268,Legal,Legal,4
+hbtin_P342270,Legal,Legal,4
+hbtin_P342290,Legal,Legal,4
+hbtin_P342293,Legal,Legal,4
+hbtin_P342295,Legal,Legal,4
+hbtin_P342300,Legal,Legal,3
+hbtin_P342308,Legal,Legal,1
+hbtin_P342342,Legal,Legal,4
+hbtin_P342343,Legal,Legal,3
+hbtin_P342366,Legal,Legal,2
+hbtin_P342389,Legal,Legal,2
+hbtin_P342419,Legal,Legal,4
+hbtin_P342421,Legal,Legal,4
+hbtin_P342436,Legal,Legal,4
+hbtin_P342438,Legal,Legal,4
+hbtin_P342468,Legal,Legal,5
+hbtin_P342485,Legal,Legal,4
+hbtin_P342486,Legal,Legal,3
+hbtin_P342489,Legal,Legal,3
+nere_Q009326,Literary,Literary,8
+obabat-atletters_P258723,Letter,Letter,1
+obabat-atletters_P313329,Letter,Letter,1
+obabat-atletters_P365957,Letter,Letter,1
+obabat-atletters_P510534,Letter,Letter,2
+obabat-atletters_P510551,Letter,Letter,1
+obabat-atletters_P510557,Letter,Letter,1
+obabat-atletters_P510601,Letter,Letter,1
+obabat-atletters_P510647,Letter,Letter,1
+obabat-atletters_P510857,Letter,Scholarly,1
+obta_P347477,Administrative,Administrative,10
+obta_P412470,Administrative,Royal Inscription,1
+obta_P412473,Administrative,Administrative,1
+riao-ria1_Q005628,Royal Inscription,Royal Inscription,1
+riao-ria1_Q005702,Royal Inscription,Royal Inscription,1
+riao-ria1_Q005732,Royal Inscription,Royal Inscription,1
+riao-ria2_Q005748,Royal Inscription,Royal Inscription,2
+riao-ria2_Q005759,Royal Inscription,Royal Inscription,1
+riao-ria2_Q005763,Royal Inscription,Royal Inscription,1
+riao-ria2_Q005772,Royal Inscription,Royal Inscription,1
+riao-ria2_Q005774,Royal Inscription,Royal Inscription,1
+riao-ria2_Q005777,Royal Inscription,Royal Inscription,1
+riao-ria2_Q005802,Royal Inscription,Royal Inscription,1
+riao-ria2_Q005808,Royal Inscription,Royal Inscription,1
+riao-ria2_Q005822,Royal Inscription,Royal Inscription,1
+riao-ria2_Q005839,Royal Inscription,Royal Inscription,2
+riao-ria2_Q005873,Royal Inscription,Royal Inscription,1
+riao-ria2_Q005897,Royal Inscription,Royal Inscription,1
+riao-ria2_Q005899,Royal Inscription,Royal Inscription,3
+riao-ria2_Q009242,Royal Inscription,Royal Inscription,5
+riao-ria3_Q005926,Royal Inscription,Royal Inscription,34
+riao-ria3_Q005936,Royal Inscription,Royal Inscription,2
+riao-ria3_Q005948,Royal Inscription,Royal Inscription,1
+riao-ria3_Q005958,Royal Inscription,Royal Inscription,1
+riao-ria3_Q005981,Royal Inscription,Lexical,1
+riao-ria3_Q005982,Royal Inscription,Royal Inscription,3
+riao-ria3_Q006027,Royal Inscription,Royal Inscription,1
+riao-ria3_Q006033,Royal Inscription,Royal Inscription,5
+riao-ria3_Q006041,Royal Inscription,Royal Inscription,1
+riao-ria4_Q004471,Royal Inscription,Royal Inscription,35
+riao-ria4_Q004497,Royal Inscription,Royal Inscription,2
+riao-ria4_Q004498,Royal Inscription,Royal Inscription,1
+riao-ria4_Q004518,Royal Inscription,Literary,1
+riao-ria4_Q004542,Royal Inscription,Royal Inscription,1
+riao-ria4_Q004560,Royal Inscription,Royal Inscription,1
+riao-ria4_Q004563,Royal Inscription,Royal Inscription,1
+riao-ria4_Q004575,Royal Inscription,Royal Inscription,1
+riao-ria5_Q004611,Royal Inscription,Royal Inscription,18
+riao-ria5_Q004614,Royal Inscription,Royal Inscription,2
+riao-ria5_Q004615,Royal Inscription,Royal Inscription,13
+riao-ria5_Q004619,Royal Inscription,Royal Inscription,18
+riao-ria5_Q004642,Royal Inscription,Royal Inscription,1
+riao-ria5_Q004645,Royal Inscription,Royal Inscription,3
+riao-ria5_Q004661,Royal Inscription,Royal Inscription,1
+riao-ria5_Q004687,Royal Inscription,Royal Inscription,1
+riao-ria5_Q004694,Royal Inscription,Royal Inscription,1
+riao-ria5_Q004748,Royal Inscription,Royal Inscription,1
+riao-ria5_Q004796,Royal Inscription,Royal Inscription,1
+ribo-babylon6_Q003813,Royal Inscription,Royal Inscription,4
+ribo-babylon6_Q006296,Royal Inscription,Royal Inscription,6
+ribo-babylon6_Q006304,Royal Inscription,Royal Inscription,2
+ribo-babylon6_Q006305,Royal Inscription,Royal Inscription,4
+ribo-babylon6_Q006309,Royal Inscription,Royal Inscription,1
+ribo-babylon6_Q006317,Royal Inscription,Royal Inscription,2
+ribo-babylon6_Q006325,Royal Inscription,Royal Inscription,4
+ribo-babylon6_Q006328,Royal Inscription,Royal Inscription,1
+ribo-babylon7_Q005361,Royal Inscription,Royal Inscription,1
+ribo-babylon7_Q005385,Royal Inscription,Administrative,1
+ribo-babylon7_Q005409,Royal Inscription,Royal Inscription,1
+ribo-babylon7_Q005414,Royal Inscription,Literary,2
+ribo-babylon7_Q005466,Royal Inscription,Administrative,1
+ribo-babylon7_Q005497,Royal Inscription,Royal Inscription,1
+ribo-babylon7_Q005525,Royal Inscription,Royal Inscription,1
+ribo-babylon7_Q005531,Royal Inscription,Royal Inscription,1
+ribo-babylon7_Q005538,Royal Inscription,Royal Inscription,1
+ribo-babylon7_Q005540,Royal Inscription,Royal Inscription,1
+ribo-babylon7_Q005560,Royal Inscription,Royal Inscription,15
+ribo-babylon7_Q005567,Royal Inscription,Royal Inscription,6
+ribo-babylon7_Q005571,Royal Inscription,Royal Inscription,8
+ribo-babylon7_Q005576,Royal Inscription,Royal Inscription,1
+ribo-babylon7_Q009931,Royal Inscription,Royal Inscription,1
+ribo-babylon7_Q009932,Royal Inscription,Royal Inscription,1
+rimanum_P296047,Administrative,Administrative,1
+rimanum_P368396,Administrative,Administrative,1
+rimanum_P372806,Administrative,Administrative,1
+rimanum_P405124,Administrative,Administrative,1
+rimanum_P405178,Administrative,Administrative,1
+rimanum_P405190,Administrative,Administrative,1
+rimanum_P405194,Administrative,Administrative,1
+rimanum_P405205,Administrative,Administrative,1
+rimanum_P405223,Administrative,Administrative,1
+rimanum_P405267,Administrative,Administrative,1
+rimanum_P405275,Administrative,Administrative,1
+rimanum_P405278,Administrative,Administrative,1
+rimanum_P405284,Administrative,Administrative,1
+rimanum_P405286,Administrative,Administrative,1
+rimanum_P405302,Administrative,Administrative,1
+rimanum_P405305,Administrative,Administrative,1
+rimanum_P405325,Administrative,Administrative,1
+rimanum_P405343,Administrative,Administrative,1
+rimanum_P405352,Administrative,Administrative,1
+rimanum_P405365,Administrative,Administrative,1
+rimanum_P405389,Administrative,Administrative,1
+rimanum_P405393,Administrative,Administrative,1
+rimanum_P405418,Administrative,Administrative,1
+rimanum_P405420,Administrative,Administrative,1
+rimanum_P405426,Administrative,Administrative,1
+rimanum_P405431,Administrative,Administrative,1
+rimanum_P450702,Administrative,Administrative,1
+rinap-rinap1_Q003422,Royal Inscription,Royal Inscription,2
+rinap-rinap1_Q003426,Royal Inscription,Royal Inscription,3
+rinap-rinap1_Q003429,Royal Inscription,Royal Inscription,2
+rinap-rinap1_Q003431,Royal Inscription,Royal Inscription,2
+rinap-rinap1_Q003435,Royal Inscription,Royal Inscription,1
+rinap-rinap1_Q003462,Royal Inscription,Royal Inscription,8
+rinap-rinap2_Q006485,Royal Inscription,Royal Inscription,6
+rinap-rinap2_Q006492,Royal Inscription,Royal Inscription,3
+rinap-rinap2_Q006503,Royal Inscription,Royal Inscription,1
+rinap-rinap2_Q006525,Royal Inscription,Royal Inscription,4
+rinap-rinap2_Q006597,Royal Inscription,Royal Inscription,11
+rinap-rinap2_Q006608,Royal Inscription,Royal Inscription,1
+rinap-rinap2_Q006645,Royal Inscription,Royal Inscription,1
+rinap-rinap2_Q006650,Royal Inscription,Royal Inscription,1
+rinap-rinap3_Q003486,Royal Inscription,Royal Inscription,1
+rinap-rinap3_Q003492,Royal Inscription,Royal Inscription,21
+rinap-rinap3_Q003510,Royal Inscription,Royal Inscription,3
+rinap-rinap3_Q003513,Royal Inscription,Royal Inscription,5
+rinap-rinap3_Q003514,Royal Inscription,Royal Inscription,4
+rinap-rinap3_Q003515,Royal Inscription,Royal Inscription,3
+rinap-rinap3_Q003516,Royal Inscription,Royal Inscription,10
+rinap-rinap3_Q003525,Royal Inscription,Royal Inscription,1
+rinap-rinap3_Q003557,Royal Inscription,Royal Inscription,1
+rinap-rinap3_Q003560,Royal Inscription,Royal Inscription,1
+rinap-rinap3_Q003922,Royal Inscription,Royal Inscription,1
+rinap-rinap3_Q003943,Royal Inscription,Royal Inscription,4
+rinap-rinap3_Q003954,Royal Inscription,Scholarly,1
+rinap-rinap3_Q003955,Royal Inscription,Royal Inscription,1
+rinap-rinap3_Q003957,Royal Inscription,Royal Inscription,2
+rinap-rinap3_Q003958,Royal Inscription,Royal Inscription,3
+rinap-rinap3_Q003959,Royal Inscription,Royal Inscription,1
+rinap-rinap3_Q003960,Royal Inscription,Royal Inscription,2
+rinap-rinap3_Q003974,Royal Inscription,Royal Inscription,1
+rinap-rinap3_Q003999,Royal Inscription,Royal Inscription,1
+rinap-rinap3_Q004009,Royal Inscription,Royal Inscription,1
+rinap-rinap3_Q004014,Royal Inscription,Royal Inscription,2
+rinap-rinap3_Q004021,Royal Inscription,Royal Inscription,1
+rinap-rinap4_Q003277,Royal Inscription,Royal Inscription,15
+rinap-rinap4_Q003289,Royal Inscription,Royal Inscription,6
+rinap-rinap4_Q003316,Royal Inscription,Royal Inscription,2
+rinap-rinap4_Q003347,Royal Inscription,Royal Inscription,1
+rinap-rinap4_Q003350,Royal Inscription,Royal Inscription,1
+rinap-rinap4_Q003351,Royal Inscription,Royal Inscription,1
+rinap-rinap4_Q003356,Royal Inscription,Royal Inscription,2
+rinap-rinap4_Q003365,Royal Inscription,Royal Inscription,2
+rinap-rinap4_Q003390,Royal Inscription,Royal Inscription,1
+rinap-rinap4_Q003408,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q003702,Royal Inscription,Royal Inscription,41
+rinap-rinap5_Q003749,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q003761,Royal Inscription,Royal Inscription,2
+rinap-rinap5_Q003772,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q003782,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q003783,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q003786,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q003809,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q003827,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q003859,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q003863,Royal Inscription,Royal Inscription,2
+rinap-rinap5_Q003869,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q003873,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q007540,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q007547,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q007552,Royal Inscription,Scholarly,1
+rinap-rinap5_Q007561,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q007568,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q007574,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q007589,Royal Inscription,Royal Inscription,1
+rinap-rinap5_Q007595,Royal Inscription,Royal Inscription,2
+rinap-rinap5_Q007612,Royal Inscription,Royal Inscription,2
+rinap-rinap5_Q007614,Royal Inscription,Royal Inscription,2
+rinap-rinap5_Q007616,Royal Inscription,Royal Inscription,4
+rinap-rinap5_Q007620,Royal Inscription,Royal Inscription,4
+rinap-rinap5_Q007621,Royal Inscription,Royal Inscription,2
+rinap-rinap5p1_Q003857,Royal Inscription,Royal Inscription,2
+rinap-rinap5p1_Q003878,Royal Inscription,Royal Inscription,2
+saao-saa01_P224395,Letter,Letter,2
+saao-saa01_P313523,Letter,Letter,1
+saao-saa01_P313626,Letter,Letter,1
+saao-saa01_P313684,Letter,Letter,1
+saao-saa01_P313755,Letter,Letter,1
+saao-saa01_P313762,Letter,Letter,1
+saao-saa01_P314001,Letter,Letter,1
+saao-saa01_P314026,Letter,Letter,2
+saao-saa01_P314257,Letter,Letter,2
+saao-saa01_P314297,Letter,Letter,2
+saao-saa01_P334047,Letter,Letter,2
+saao-saa01_P334174,Letter,Letter,1
+saao-saa01_P334194,Letter,Letter,1
+saao-saa01_P334272,Letter,Letter,1
+saao-saa01_P334359,Letter,Letter,1
+saao-saa01_P334384,Letter,Letter,1
+saao-saa01_P334394,Letter,Letter,1
+saao-saa01_P334397,Letter,Letter,1
+saao-saa01_P334587,Letter,Letter,2
+saao-saa01_P334727,Letter,Letter,1
+saao-saa01_P334739,Letter,Letter,1
+saao-saa01_P334826,Letter,Letter,1
+saao-saa01_P393855,Letter,Letter,1
+saao-saa02_P237185,Treaty,Letter,10
+saao-saa02_P296062,Treaty,Literary,2
+saao-saa03_P336151,Literary,Scholarly,2
+saao-saa03_P336609,Literary,Literary,1
+saao-saa03_P337164,Literary,Royal Inscription,25
+saao-saa04_P236928,Scholarly,Scholarly,1
+saao-saa04_P237119,Scholarly,Scholarly,1
+saao-saa04_P237173,Scholarly,Scholarly,1
+saao-saa04_P237190,Scholarly,Scholarly,2
+saao-saa04_P237355,Scholarly,Scholarly,1
+saao-saa04_P237364,Scholarly,Scholarly,3
+saao-saa04_P237373,Scholarly,Scholarly,1
+saao-saa04_P238938,Scholarly,Scholarly,2
+saao-saa04_P238941,Scholarly,Scholarly,1
+saao-saa04_P238963,Scholarly,Scholarly,2
+saao-saa04_P238966,Scholarly,Scholarly,3
+saao-saa04_P238968,Scholarly,Scholarly,2
+saao-saa04_P238973,Scholarly,Scholarly,3
+saao-saa04_P238975,Scholarly,Scholarly,2
+saao-saa04_P238982,Scholarly,Scholarly,2
+saao-saa04_P238990,Scholarly,Scholarly,1
+saao-saa04_P238991,Scholarly,Scholarly,2
+saao-saa04_P240393,Scholarly,Scholarly,2
+saao-saa04_P336066,Scholarly,Scholarly,4
+saao-saa04_P336074,Scholarly,Scholarly,3
+saao-saa04_P336085,Scholarly,Scholarly,2
+saao-saa04_P336115,Scholarly,Scholarly,3
+saao-saa04_P336162,Scholarly,Scholarly,2
+saao-saa04_P336343,Scholarly,Scholarly,1
+saao-saa04_P336349,Scholarly,Scholarly,1
+saao-saa04_P336358,Scholarly,Scholarly,1
+saao-saa04_P336359,Scholarly,Scholarly,1
+saao-saa04_P336610,Scholarly,Scholarly,1
+saao-saa04_P336619,Scholarly,Scholarly,1
+saao-saa04_P336621,Scholarly,Letter,1
+saao-saa04_P336632,Scholarly,Scholarly,1
+saao-saa04_P336634,Scholarly,Scholarly,1
+saao-saa05_P313457,Letter,Letter,2
+saao-saa05_P313469,Letter,Letter,1
+saao-saa05_P313514,Letter,Letter,1
+saao-saa05_P313529,Letter,Letter,1
+saao-saa05_P313552,Letter,Letter,2
+saao-saa05_P313619,Letter,Letter,1
+saao-saa05_P313758,Letter,Letter,1
+saao-saa05_P313840,Letter,Letter,1
+saao-saa05_P313858,Letter,Letter,1
+saao-saa05_P314281,Letter,Letter,2
+saao-saa05_P314283,Letter,Letter,2
+saao-saa05_P334093,Letter,Letter,2
+saao-saa05_P334182,Letter,Letter,1
+saao-saa05_P334197,Letter,Letter,1
+saao-saa05_P334200,Letter,Letter,2
+saao-saa05_P334257,Letter,Letter,1
+saao-saa05_P334312,Letter,Letter,1
+saao-saa05_P334338,Letter,Letter,1
+saao-saa05_P334347,Letter,Letter,2
+saao-saa05_P334497,Letter,Letter,1
+saao-saa05_P334518,Letter,Letter,1
+saao-saa05_P334529,Letter,Letter,1
+saao-saa05_P334646,Letter,Letter,1
+saao-saa05_P334694,Letter,Letter,1
+saao-saa05_P334782,Letter,Letter,2
+saao-saa05_P334825,Letter,Letter,3
+saao-saa05_P337150,Letter,Letter,2
+saao-saa06_P334995,Legal,Legal,1
+saao-saa06_P335004,Legal,Legal,1
+saao-saa06_P335027,Legal,Legal,1
+saao-saa06_P335041,Legal,Legal,1
+saao-saa06_P335064,Legal,Legal,1
+saao-saa06_P335067,Legal,Legal,2
+saao-saa06_P335077,Legal,Legal,1
+saao-saa06_P335130,Legal,Legal,2
+saao-saa06_P335131,Legal,Legal,2
+saao-saa06_P335136,Legal,Legal,1
+saao-saa06_P335149,Legal,Legal,1
+saao-saa06_P335162,Legal,Legal,1
+saao-saa06_P335172,Legal,Legal,1
+saao-saa06_P335211,Legal,Legal,1
+saao-saa06_P335304,Legal,Legal,2
+saao-saa06_P335363,Legal,Legal,2
+saao-saa06_P335371,Legal,Legal,2
+saao-saa06_P335376,Legal,Laws,2
+saao-saa06_P335394,Legal,Legal,2
+saao-saa06_P335395,Legal,Legal,1
+saao-saa06_P335403,Legal,Laws,1
+saao-saa06_P335409,Legal,Legal,2
+saao-saa06_P335414,Legal,Legal,2
+saao-saa06_P335419,Legal,Legal,1
+saao-saa06_P335439,Legal,Legal,1
+saao-saa06_P335597,Legal,Legal,1
+saao-saa06_P335940,Legal,Legal,1
+saao-saa07_P335630,Administrative,Administrative,1
+saao-saa07_P335771,Administrative,Administrative,2
+saao-saa07_P335774,Administrative,Administrative,2
+saao-saa07_P335795,Administrative,Administrative,1
+saao-saa07_P335834,Administrative,Administrative,2
+saao-saa07_P335840,Administrative,Administrative,1
+saao-saa07_P335846,Administrative,Administrative,1
+saao-saa07_P335858,Administrative,Administrative,2
+saao-saa07_P335861,Administrative,Administrative,2
+saao-saa07_P335872,Administrative,Administrative,1
+saao-saa07_P335883,Administrative,Administrative,1
+saao-saa07_P335890,Administrative,Administrative,1
+saao-saa07_P335891,Administrative,Administrative,1
+saao-saa07_P335912,Administrative,Administrative,2
+saao-saa07_P336210,Administrative,Administrative,1
+saao-saa07_P336644,Administrative,Administrative,1
+saao-saa07_P336649,Administrative,Administrative,2
+saao-saa07_P336650,Administrative,Administrative,1
+saao-saa08_P236919,Astronomical,Astronomical,1
+saao-saa08_P236966,Astronomical,Astronomical,1
+saao-saa08_P237074,Astronomical,Astronomical,1
+saao-saa08_P237166,Astronomical,Astronomical,1
+saao-saa08_P237287,Astronomical,Astronomical,1
+saao-saa08_P237291,Astronomical,Astronomical,1
+saao-saa08_P237310,Astronomical,Astronomical,1
+saao-saa08_P237315,Astronomical,Astronomical,1
+saao-saa08_P237319,Astronomical,Astronomical,1
+saao-saa08_P237661,Astronomical,Astronomical,1
+saao-saa08_P237856,Astronomical,Astronomical,1
+saao-saa08_P237860,Astronomical,Astronomical,1
+saao-saa08_P237875,Astronomical,Astronomical,1
+saao-saa08_P237884,Astronomical,Astronomical,1
+saao-saa08_P237886,Astronomical,Astronomical,1
+saao-saa08_P237892,Astronomical,Astronomical,1
+saao-saa08_P237899,Astronomical,Astronomical,1
+saao-saa08_P237909,Astronomical,Astronomical,1
+saao-saa08_P238045,Astronomical,Astronomical,1
+saao-saa08_P238060,Astronomical,Astronomical,1
+saao-saa08_P238068,Astronomical,Astronomical,1
+saao-saa08_P238070,Astronomical,Astronomical,1
+saao-saa08_P240143,Astronomical,Astronomical,1
+saao-saa08_P334570,Astronomical,Astronomical,1
+saao-saa08_P334901,Astronomical,Astronomical,1
+saao-saa08_P336237,Astronomical,Scholarly,1
+saao-saa08_P336395,Astronomical,Astronomical,1
+saao-saa08_P336423,Astronomical,Astronomical,1
+saao-saa08_P336426,Astronomical,Astronomical,2
+saao-saa08_P336431,Astronomical,Astronomical,1
+saao-saa08_P336443,Astronomical,Astronomical,1
+saao-saa08_P336464,Astronomical,Astronomical,2
+saao-saa08_P336470,Astronomical,Astronomical,1
+saao-saa08_P336479,Astronomical,Astronomical,1
+saao-saa08_P336481,Astronomical,Astronomical,1
+saao-saa08_P336482,Astronomical,Astronomical,1
+saao-saa08_P336490,Astronomical,Astronomical,1
+saao-saa08_P336500,Astronomical,Astronomical,1
+saao-saa08_P336516,Astronomical,Astronomical,1
+saao-saa08_P336525,Astronomical,Astronomical,1
+saao-saa08_P336537,Astronomical,Astronomical,1
+saao-saa08_P336552,Astronomical,Astronomical,1
+saao-saa08_P336558,Astronomical,Astronomical,1
+saao-saa08_P336559,Astronomical,Astronomical,1
+saao-saa08_P336568,Astronomical,Astronomical,1
+saao-saa08_P336569,Astronomical,Scholarly,2
+saao-saa08_P336576,Astronomical,Astronomical,1
+saao-saa08_P336587,Astronomical,Astronomical,1
+saao-saa08_P336665,Astronomical,Astronomical,1
+saao-saa08_P336673,Astronomical,Astronomical,1
+saao-saa09_P334828,Scholarly,Letter,1
+saao-saa10_P236964,Letter,Letter,2
+saao-saa10_P237462,Letter,Letter,3
+saao-saa10_P237694,Letter,Letter,1
+saao-saa10_P237822,Letter,Letter,1
+saao-saa10_P237926,Letter,Letter,2
+saao-saa10_P237969,Letter,Letter,2
+saao-saa10_P238025,Letter,Letter,1
+saao-saa10_P240176,Letter,Letter,1
+saao-saa10_P313436,Letter,Letter,3
+saao-saa10_P313446,Letter,Letter,3
+saao-saa10_P313490,Letter,Letter,4
+saao-saa10_P313558,Letter,Letter,1
+saao-saa10_P313592,Letter,Letter,2
+saao-saa10_P313611,Letter,Letter,1
+saao-saa10_P313752,Letter,Letter,1
+saao-saa10_P314015,Letter,Letter,1
+saao-saa10_P314020,Letter,Letter,1
+saao-saa10_P314170,Letter,Letter,1
+saao-saa10_P314341,Letter,Scholarly,1
+saao-saa10_P333953,Letter,Letter,1
+saao-saa10_P333956,Letter,Letter,1
+saao-saa10_P333958,Letter,Letter,3
+saao-saa10_P333962,Letter,Legal,1
+saao-saa10_P333992,Letter,Letter,1
+saao-saa10_P333993,Letter,Letter,1
+saao-saa10_P334007,Letter,Letter,1
+saao-saa10_P334025,Letter,Letter,1
+saao-saa10_P334065,Letter,Letter,3
+saao-saa10_P334217,Letter,Letter,2
+saao-saa10_P334235,Letter,Letter,1
+saao-saa10_P334326,Letter,Letter,4
+saao-saa10_P334404,Letter,Letter,1
+saao-saa10_P334426,Letter,Letter,1
+saao-saa10_P334448,Letter,Letter,1
+saao-saa10_P334473,Letter,Letter,1
+saao-saa10_P334475,Letter,Letter,1
+saao-saa10_P334476,Letter,Letter,1
+saao-saa10_P334478,Letter,Letter,1
+saao-saa10_P334479,Letter,Letter,1
+saao-saa10_P334582,Letter,Letter,1
+saao-saa10_P334619,Letter,Letter,1
+saao-saa10_P334767,Letter,Letter,2
+saao-saa10_P334797,Letter,Letter,4
+saao-saa10_P334827,Letter,Letter,2
+saao-saa10_P334881,Letter,Letter,1
+saao-saa10_P334911,Letter,Astronomical,1
+saao-saa10_P334933,Letter,Astronomical,3
+saao-saa10_P336238,Letter,Letter,2
+saao-saa10_P336515,Letter,Letter,1
+saao-saa11_P313842,Administrative,Letter,2
+saao-saa11_P335618,Administrative,Laws,1
+saao-saa11_P335634,Administrative,Laws,1
+saao-saa11_P335655,Administrative,Administrative,2
+saao-saa11_P335656,Administrative,Administrative,1
+saao-saa11_P335685,Administrative,Administrative,1
+saao-saa11_P335714,Administrative,Legal,1
+saao-saa11_P336181,Administrative,Administrative,1
+saao-saa11_P336204,Administrative,Administrative,1
+saao-saa11_P336689,Administrative,Administrative,1
+saao-saa12_P335635,Laws,Administrative,1
+saao-saa12_P336125,Laws,Literary,3
+saao-saa12_P336256,Laws,Laws,4
+saao-saa12_P336260,Laws,Laws,7
+saao-saa12_P336272,Laws,Laws,2
+saao-saa12_P336277,Laws,Literary,2
+saao-saa12_P336727,Laws,Letter,1
+saao-saa13_P237235,Letter,Letter,1
+saao-saa13_P237678,Letter,Letter,1
+saao-saa13_P313847,Letter,Letter,1
+saao-saa13_P313933,Letter,Letter,1
+saao-saa13_P334062,Letter,Letter,1
+saao-saa13_P334067,Letter,Letter,2
+saao-saa13_P334096,Letter,Letter,1
+saao-saa13_P334098,Letter,Letter,1
+saao-saa13_P334248,Letter,Letter,2
+saao-saa13_P334395,Letter,Letter,1
+saao-saa13_P334450,Letter,Royal Inscription,1
+saao-saa13_P334484,Letter,Letter,1
+saao-saa13_P334611,Letter,Letter,1
+saao-saa13_P334641,Letter,Letter,6
+saao-saa13_P334657,Letter,Letter,1
+saao-saa13_P334669,Letter,Letter,2
+saao-saa13_P334730,Letter,Letter,2
+saao-saa13_P334732,Letter,Letter,1
+saao-saa13_P334746,Letter,Letter,3
+saao-saa13_P334755,Letter,Royal Inscription,1
+saao-saa13_P334787,Letter,Letter,1
+saao-saa13_P334800,Letter,Letter,1
+saao-saa13_P334801,Letter,Letter,3
+saao-saa13_P334871,Letter,Letter,3
+saao-saa14_P335000,Legal,Legal,1
+saao-saa14_P335008,Legal,Legal,1
+saao-saa14_P335038,Legal,Legal,1
+saao-saa14_P335110,Legal,Legal,1
+saao-saa14_P335123,Legal,Legal,2
+saao-saa14_P335155,Legal,Legal,2
+saao-saa14_P335156,Legal,Legal,2
+saao-saa14_P335158,Legal,Legal,2
+saao-saa14_P335196,Legal,Legal,1
+saao-saa14_P335207,Legal,Legal,2
+saao-saa14_P335236,Legal,Legal,1
+saao-saa14_P335252,Legal,Legal,2
+saao-saa14_P335258,Legal,Legal,1
+saao-saa14_P335280,Legal,Legal,1
+saao-saa14_P335291,Legal,Legal,1
+saao-saa14_P335295,Legal,Legal,1
+saao-saa14_P335341,Legal,Legal,2
+saao-saa14_P335391,Legal,Legal,2
+saao-saa14_P335411,Legal,Legal,2
+saao-saa14_P335436,Legal,Legal,2
+saao-saa14_P335443,Legal,Legal,1
+saao-saa14_P335447,Legal,Legal,1
+saao-saa14_P335507,Legal,Legal,1
+saao-saa14_P335518,Legal,Legal,1
+saao-saa14_P335584,Legal,Legal,1
+saao-saa14_P335654,Legal,Legal,1
+saao-saa14_P335965,Legal,Legal,3
+saao-saa14_P335975,Legal,Legal,2
+saao-saa14_P336018,Legal,Administrative,1
+saao-saa14_P336196,Legal,Legal,2
+saao-saa14_P336202,Legal,Legal,1
+saao-saa15_P238649,Letter,Letter,1
+saao-saa15_P313508,Letter,Letter,2
+saao-saa15_P313622,Letter,Letter,1
+saao-saa15_P313673,Letter,Letter,1
+saao-saa15_P313725,Letter,Letter,2
+saao-saa15_P313733,Letter,Letter,1
+saao-saa15_P313753,Letter,Letter,1
+saao-saa15_P313810,Letter,Letter,2
+saao-saa15_P313859,Letter,Letter,1
+saao-saa15_P313952,Letter,Letter,1
+saao-saa15_P313980,Letter,Letter,1
+saao-saa15_P314008,Letter,Letter,1
+saao-saa15_P314018,Letter,Letter,1
+saao-saa15_P314042,Letter,Letter,1
+saao-saa15_P314153,Letter,Letter,1
+saao-saa15_P314244,Letter,Letter,2
+saao-saa15_P314290,Letter,Administrative,1
+saao-saa15_P334103,Letter,Letter,1
+saao-saa15_P334264,Letter,Letter,1
+saao-saa15_P334346,Letter,Letter,1
+saao-saa15_P334375,Letter,Letter,1
+saao-saa15_P334504,Letter,Letter,2
+saao-saa15_P334609,Letter,Letter,2
+saao-saa15_P334696,Letter,Letter,2
+saao-saa15_P334781,Letter,Letter,1
+saao-saa15_P334847,Letter,Letter,5
+saao-saa15_P334858,Letter,Letter,2
+saao-saa16_P313563,Letter,Letter,4
+saao-saa16_P313597,Letter,Letter,1
+saao-saa16_P314035,Letter,Letter,1
+saao-saa16_P314050,Letter,Royal Inscription,1
+saao-saa16_P334191,Letter,Letter,1
+saao-saa16_P334225,Letter,Letter,2
+saao-saa16_P334325,Letter,Letter,2
+saao-saa16_P334545,Letter,Letter,1
+saao-saa16_P334589,Letter,Letter,2
+saao-saa16_P334590,Letter,Letter,1
+saao-saa16_P334640,Letter,Letter,1
+saao-saa16_P334742,Letter,Letter,2
+saao-saa16_P334765,Letter,Letter,1
+saao-saa16_P334853,Letter,Letter,2
+saao-saa16_P336215,Letter,Letter,2
+saao-saa16_P336780,Letter,Letter,1
+saao-saa17_P237075,Letter,Letter,2
+saao-saa17_P237076,Letter,Letter,2
+saao-saa17_P237833,Letter,Letter,2
+saao-saa17_P237905,Letter,Letter,3
+saao-saa17_P237907,Letter,Letter,2
+saao-saa17_P237927,Letter,Letter,2
+saao-saa17_P238011,Letter,Letter,1
+saao-saa17_P238056,Letter,Letter,1
+saao-saa17_P238385,Letter,Letter,4
+saao-saa17_P239161,Letter,Letter,1
+saao-saa17_P239182,Letter,Letter,1
+saao-saa17_P239346,Letter,Letter,1
+saao-saa17_P239878,Letter,Letter,1
+saao-saa17_P240149,Letter,Letter,1
+saao-saa17_P334701,Letter,Letter,1
+saao-saa17_P334717,Letter,Letter,2
+saao-saa17_P396013,Letter,Letter,1
+saao-saa18_P236908,Letter,Letter,2
+saao-saa18_P236911,Letter,Letter,2
+saao-saa18_P236914,Letter,Letter,2
+saao-saa18_P237026,Letter,Letter,1
+saao-saa18_P237196,Letter,Letter,1
+saao-saa18_P237241,Letter,Letter,1
+saao-saa18_P237266,Letter,Letter,1
+saao-saa18_P237327,Letter,Letter,2
+saao-saa18_P237368,Letter,Letter,2
+saao-saa18_P237421,Letter,Letter,2
+saao-saa18_P237429,Letter,Letter,1
+saao-saa18_P237652,Letter,Letter,3
+saao-saa18_P237965,Letter,Letter,2
+saao-saa18_P237970,Letter,Letter,1
+saao-saa18_P238460,Letter,Letter,1
+saao-saa18_P238496,Letter,Letter,2
+saao-saa18_P238646,Letter,Letter,4
+saao-saa18_P240331,Letter,Letter,1
+saao-saa19_P224389,Letter,Letter,1
+saao-saa19_P224401,Letter,Letter,1
+saao-saa19_P224404,Letter,Administrative,1
+saao-saa19_P224405,Letter,Letter,3
+saao-saa19_P224409,Letter,Legal,1
+saao-saa19_P224412,Letter,Letter,2
+saao-saa19_P224414,Letter,Letter,1
+saao-saa19_P224418,Letter,Letter,1
+saao-saa19_P224434,Letter,Letter,1
+saao-saa19_P224438,Letter,Letter,1
+saao-saa19_P224474,Letter,Letter,5
+saao-saa19_P224479,Letter,Letter,1
+saao-saa19_P224488,Letter,Letter,2
+saao-saa19_P224495,Letter,Letter,1
+saao-saa19_P393604,Letter,Letter,2
+saao-saa19_P393611,Letter,Letter,2
+saao-saa19_P393619,Letter,Letter,1
+saao-saa19_P393630,Letter,Letter,2
+saao-saa19_P393658,Letter,Astronomical,1
+saao-saa19_P393696,Letter,Letter,1
+saao-saa19_X190191,Letter,Letter,4
+saao-saa20_P285525,Ritual/Incantation,Ritual/Incantation,1
+saao-saa20_P336141,Ritual/Incantation,Ritual/Incantation,2
+saao-saa20_P336231,Ritual/Incantation,Ritual/Incantation,5
+saao-saa20_P398228,Ritual/Incantation,Ritual/Incantation,7
+saao-saa20_P451849,Ritual/Incantation,Ritual/Incantation,10
+saao-saa21_P236923,Letter,Letter,5
+saao-saa21_P237045,Letter,Letter,1
+saao-saa21_P237246,Letter,Letter,2
+saao-saa21_P237902,Letter,Letter,2
+saao-saa21_P237984,Letter,Letter,2
+saao-saa21_P238684,Letter,Letter,1
+saao-saa21_P238687,Letter,Letter,1
+saao-saa21_P239185,Letter,Letter,1
+saao-saa21_P239277,Letter,Letter,1
+saao-saa21_P313786,Letter,Letter,1
+saao-saa21_P314340,Letter,Letter,2
+saao-saa21_P393750,Letter,Letter,1
+saao-saa21_P393751,Letter,Letter,1
+saao-saa21_P393823,Letter,Letter,3
+saao-saa21_P393904,Letter,Ritual/Incantation,1
+saao-saa21_P393916,Letter,Letter,2
+saao-saa21_P394734,Letter,Letter,2
+saao-saa21_P395471,Letter,Administrative,4
+saao-saa21_P422081,Letter,Letter,2
+saao-saa21_P452718,Letter,Letter,2
+saao-saa21_X210106,Letter,Letter,4
+saao-saas2_P285503,Scholarly,Scholarly,3
+suhu_Q006211,Royal Inscription,Royal Inscription,6
+tcma-ali1_P543047,Administrative,Administrative,1
+tcma-ali1_P543050,Administrative,Administrative,1
+tcma-amarna_P270976,Letter,Letter,3
+tcma-assur_P281737,Letter,Letter,1
+tcma-assur_P281740,Letter,Letter,1
+tcma-assur_P281741,Letter,Letter,2
+tcma-assur_P281747,Administrative,Administrative,1
+tcma-assur_P281756,Letter,Letter,1
+tcma-assur_P281757,Administrative,Administrative,1
+tcma-assur_P281856,Administrative,Administrative,2
+tcma-assur_P281886,Administrative,Administrative,1
+tcma-assur_P281908,Administrative,Administrative,1
+tcma-assur_P281910,Administrative,Administrative,3
+tcma-assur_P281935,Administrative,Administrative,1
+tcma-assur_P281948,Administrative,Administrative,5
+tcma-assur_P281957,Administrative,Administrative,1
+tcma-assur_P281958,Administrative,Administrative,1
+tcma-assur_P281992,Administrative,Administrative,2
+tcma-assur_P282006,Administrative,Administrative,1
+tcma-assur_P282007,Administrative,Administrative,1
+tcma-assur_P282014,Administrative,Administrative,2
+tcma-assur_P282019,Legal,Legal,2
+tcma-assur_P282056,Legal,Legal,1
+tcma-assur_P282081,Legal,Legal,2
+tcma-assur_P282083,Legal,Legal,1
+tcma-assur_P282101,Legal,Legal,1
+tcma-assur_P282122,Administrative,Administrative,1
+tcma-assur_P282131,Administrative,Administrative,1
+tcma-assur_P282132,Administrative,Administrative,1
+tcma-assur_P282145,Administrative,Administrative,1
+tcma-assur_P282148,Legal,Legal,1
+tcma-assur_P282158,Administrative,Legal,1
+tcma-assur_P282159,Legal,Legal,1
+tcma-assur_P282165,Legal,Legal,2
+tcma-assur_P282168,Legal,Legal,2
+tcma-assur_P282173,Legal,Legal,1
+tcma-assur_P282183,Legal,Legal,1
+tcma-assur_P282188,Legal,Legal,2
+tcma-assur_P282223,Administrative,Administrative,1
+tcma-assur_P282229,Administrative,Administrative,1
+tcma-assur_P282234,Administrative,Administrative,1
+tcma-assur_P282239,Administrative,Administrative,1
+tcma-assur_P282258,Administrative,Administrative,1
+tcma-assur_P282293,Administrative,Administrative,1
+tcma-assur_P282304,Administrative,Administrative,1
+tcma-assur_P282306,Administrative,Administrative,1
+tcma-assur_P282307,Administrative,Legal,1
+tcma-assur_P282313,Administrative,Legal,1
+tcma-assur_P282332,Administrative,Administrative,1
+tcma-assur_P282341,Administrative,Administrative,1
+tcma-assur_P282344,Administrative,Administrative,1
+tcma-assur_P282345,Administrative,Administrative,1
+tcma-assur_P282371,Administrative,Administrative,1
+tcma-assur_P282382,Administrative,Administrative,2
+tcma-assur_P282393,Administrative,Administrative,1
+tcma-assur_P282401,Administrative,Administrative,1
+tcma-assur_P282423,Administrative,Administrative,1
+tcma-assur_P282440,Scholarly,Scholarly,1
+tcma-assur_P282443,Scholarly,Scholarly,1
+tcma-assur_P282447,Scholarly,Scholarly,1
+tcma-assur_P282453,Scholarly,Scholarly,2
+tcma-assur_P282455,Scholarly,Administrative,1
+tcma-assur_P282527,Administrative,Administrative,1
+tcma-assur_P282528,Administrative,Administrative,1
+tcma-assur_P282590,Administrative,Administrative,1
+tcma-assur_P282592,Legal,Legal,1
+tcma-assur_P282613,Scholarly,Scholarly,1
+tcma-assur_P282627,Scholarly,Scholarly,1
+tcma-assur_P282946,Lexical,Ritual/Incantation,1
+tcma-assur_P282956,Administrative,Administrative,1
+tcma-assur_P282963,Administrative,Administrative,1
+tcma-assur_P282975,Administrative,Administrative,1
+tcma-assur_P282980,Administrative,Administrative,1
+tcma-assur_P283018,Administrative,Legal,1
+tcma-assur_P283063,Administrative,Administrative,2
+tcma-assur_P283064,Administrative,Administrative,2
+tcma-assur_P283092,Administrative,Administrative,1
+tcma-assur_P283190,Legal,Legal,1
+tcma-assur_P283223,Administrative,Administrative,1
+tcma-assur_P283229,Administrative,Administrative,1
+tcma-assur_P283253,Administrative,Administrative,1
+tcma-assur_P283258,Administrative,Administrative,1
+tcma-assur_P283260,Administrative,Administrative,1
+tcma-assur_P283269,Administrative,Administrative,1
+tcma-assur_P283270,Administrative,Administrative,1
+tcma-assur_P283280,Administrative,Administrative,1
+tcma-assur_P283296,Administrative,Administrative,1
+tcma-assur_P283310,Legal,Legal,1
+tcma-assur_P283316,Administrative,Administrative,1
+tcma-assur_P283347,Administrative,Administrative,1
+tcma-assur_P283423,Administrative,Administrative,2
+tcma-assur_P283510,Administrative,Administrative,1
+tcma-assur_P283562,Administrative,Administrative,1
+tcma-assur_P283564,Administrative,Administrative,2
+tcma-assur_P288741,Administrative,Administrative,1
+tcma-assur_P288797,Administrative,Administrative,1
+tcma-assur_P288860,Administrative,Administrative,1
+tcma-assur_P307782,Administrative,Administrative,1
+tcma-assur_P312847,Administrative,Administrative,1
+tcma-assur_P312943,Administrative,Administrative,1
+tcma-assur_P381757,Lexical,Lexical,1
+tcma-assur_P413279,Administrative,Administrative,1
+tcma-assur_P416688,Legal,Administrative,1
+tcma-assur_P416689,Administrative,Administrative,2
+tcma-assur_P416690,Administrative,Administrative,2
+tcma-assur_P416698,Administrative,Administrative,1
+tcma-assur_P416769,Administrative,Administrative,1
+tcma-assur_P416790,Administrative,Administrative,1
+tcma-assur_P416796,Administrative,Administrative,1
+tcma-assur_P417679,Letter,Letter,1
+tcma-assur_P430867,Administrative,Administrative,1
+tcma-assur_P466631,Royal Inscription,Royal Inscription,1
+tcma-assur_P467530,Royal Inscription,Royal Inscription,2
+tcma-assur_P522674,Administrative,Administrative,1
+tcma-assur_P522689,Administrative,Administrative,1
+tcma-assur_P522695,Administrative,Administrative,1
+tcma-assur_P522700,Administrative,Administrative,1
+tcma-assur_P522706,Administrative,Legal,1
+tcma-assur_P522707,Administrative,Administrative,2
+tcma-assur_P522709,Legal,Administrative,1
+tcma-assur_P522714,Administrative,Administrative,1
+tcma-assur_P522718,Administrative,Administrative,1
+tcma-assur_P522721,Administrative,Administrative,1
+tcma-assur_P522729,Administrative,Administrative,1
+tcma-assur_P522735,Administrative,Administrative,1
+tcma-assur_P522752,Administrative,Administrative,1
+tcma-assur_P522756,Administrative,Administrative,2
+tcma-assur_P522782,Administrative,Administrative,1
+tcma-assur_P522798,Administrative,Administrative,2
+tcma-assur_P522805,Administrative,Administrative,1
+tcma-assur_P522814,Legal,Administrative,1
+tcma-assur_P531228,Administrative,Legal,1
+tcma-assur_P543027,Administrative,Administrative,1
+tcma-assur_X000972,Royal Inscription,Administrative,1
+tcma-assur_X001031,Legal,Legal,1
+tcma-assur_X001370,Royal Inscription,Administrative,1
+tcma-assur_X001374,Royal Inscription,Administrative,1
+tcma-assur_X550402,Letter,Royal Inscription,1
+tcma-assur_X557641,Letter,Letter,1
+tcma-barri_P532071,Administrative,Administrative,1
+tcma-billa_P282687,Legal,Administrative,1
+tcma-billa_P282707,Legal,Administrative,1
+tcma-billa_P282709,Administrative,Administrative,1
+tcma-billa_P282722,Administrative,Administrative,1
+tcma-chuera_P430720,Letter,Letter,1
+tcma-chuera_P430750,Administrative,Administrative,1
+tcma-chuera_P430753,Administrative,Administrative,1
+tcma-chuera_P430770,Administrative,Administrative,2
+tcma-chuera_P430783,Administrative,Letter,1
+tcma-emar_P531203,Legal,Legal,2
+tcma-giricano_P283938,Legal,Legal,1
+tcma-giricano_P283950,Legal,Legal,2
+tcma-giricano_P283951,Administrative,Administrative,1
+tcma-kalhu_P282433,Ritual/Incantation,Scholarly,7
+tcma-kartn_P283013,Letter,Letter,1
+tcma-kartn_P283361,Administrative,Administrative,2
+tcma-kartn_P283458,Laws,Legal,2
+tcma-kartn_P313051,Administrative,Administrative,5
+tcma-kartn_P313070,Letter,Letter,1
+tcma-miscellaneous_P453269,Letter,Letter,1
+tcma-miscellaneous_P531198,Legal,Legal,2
+tcma-miscellaneous_P531249,Letter,Letter,1
+tcma-rimah_P282776,Administrative,Administrative,1
+tcma-rimah_P282795,Administrative,Administrative,1
+tcma-rimah_P282803,Administrative,Administrative,1
+tcma-rimah_P282814,Administrative,Administrative,1
+tcma-rimah_P282834,Legal,Legal,1
+tcma-rimah_P282841,Administrative,Administrative,1
+tcma-rimah_P282842,Administrative,Legal,1
+tcma-rimah_P282845,Legal,Administrative,1
+tcma-rimah_P282847,Legal,Legal,1
+tcma-rimah_P282860,Administrative,Administrative,1
+tcma-rimah_P282861,Administrative,Legal,1
+tcma-rimah_P282878,Legal,Legal,1
+tcma-rimah_P282881,Legal,Legal,1
+tcma-taban_P532049,Administrative,Administrative,2
+tcma-tsa1_P532063,Letter,Letter,1
+tcma-tsh1_P282637,Letter,Letter,2
+tcma-tsh1_P282641,Letter,Letter,4
+tcma-tsh1_P282655,Letter,Letter,1
+tcma-tsh1_P417736,Administrative,Administrative,1
+tcma-tsh1_P417767,Administrative,Administrative,2
+tcma-tsh1_P417770,Administrative,Administrative,1
+tcma-tsh1_P417785,Administrative,Administrative,3
+tcma-tsh1_P417801,Administrative,Administrative,1
+tcma-tsh1_P417803,Administrative,Administrative,1
+tcma-tsh1_P417811,Administrative,Letter,1
+tcma-tsh1_P417817,Administrative,Administrative,1
+tcma-tsh1_P531098,Administrative,Administrative,1
+tcma-tsh1_P531099,Administrative,Administrative,1
+tcma-tsh1_P531113,Administrative,Administrative,1
+tcma-tsh1_P531118,Administrative,Administrative,2
+tcma-tsh1_P531160,Administrative,Administrative,1
+tcma-tsh1_P531164,Administrative,Administrative,1
+tcma-tsh1_P531170,Administrative,Administrative,3
+tcma-tsh1_P531174,Administrative,Administrative,1
+tcma-tsh1_P531176,Administrative,Administrative,2
+tcma-tsh1_P531186,Administrative,Administrative,1
+tcma-tsh1_P531188,Administrative,Administrative,1
+tcma-tsh1_P531204,Administrative,Administrative,1
+tcma-tsh1_P531246,Administrative,Administrative,1
+urap_P523916,Letter,Letter,1
+urap_P523922,Administrative,Administrative,1
+urap_P523953,Administrative,Administrative,2
+urap_P523956,Administrative,Administrative,1
+urap_P523964,Administrative,Administrative,1

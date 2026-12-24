@@ -1,0 +1,8 @@
+﻿cdli_id,cdli_provenience,match,cities,class_involved,merged_texts,reaches_cutoff
+131,Ugarit (mod. Ras Shamra),"exact,fuzzy","Terqa [Other, 1] | Ugarit [Ugarit, 677]",True,678,True
+250,Terqa (mod. Ashara),"exact,fuzzy","Terqa [Other, 1] | Ugarit [Ugarit, 677]",True,678,True
+26,Tuttul (mod. Tell Bi'a),fuzzy,"Tell Billa [Tell Billa, 24] | Šibaniba [Šibaniba, 59]",True,83,True
+176,Shibaniba (mod. Tell Billa),exact,"Tell Billa [Tell Billa, 24] | Šibaniba [Šibaniba, 59]",True,83,True
+526,Šibaniba (mod. Tell Billa),exact,"Tell Billa [Tell Billa, 24] | Šibaniba [Šibaniba, 59]",True,83,True
+23,Kutha (mod. Tell Ibrahim),exact,"Cutha [Other, 1] | Kutha [Kutha, 36]",True,37,True
+846,Meturant (mod. Tall al-Sīb),fuzzy,"Me-Turran [Other, 3] | Tell 'Ali [Tell 'Ali, 24]",True,27,True

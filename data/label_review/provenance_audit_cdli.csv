@@ -1,0 +1,207 @@
+﻿city,label,raw,n_texts,cdli_id,cdli_provenience,match,keys
+Al-Yahudu,Other,Al-Yahudu,4,406,Yāhūdu (mod. uncertain),fuzzy,alyahudu~yahudu
+Alalakh,Other,Alalakh,1,162,Alalakh (mod. Tell Açana/Atshana),exact,alalakh
+Ana,Other,Ana,4,194,uncertain (mod. 'Ana),exact,ana
+Arslan Tash,Other,Arslan Tash (Ḫadatu),2,35,Ḫadatu (mod. Arslan Tash),exact,"arslantash,hadatu"
+Ashdod,Other,Ashdod (Asdūdu),1,364,Asdūdu (mod. Ashdod),exact,"asdudu,ashdod"
+Ashkelon,Other,Ashkelon,15,251,Isqalluna (mod. Ashkelon),exact,ashkelon
+Assur,Assur,Assur,17,211,Assur (mod. Qalat Sherqat),exact,asur
+Assur,Assur,Assur (mod. Qalat Sherqat),12,211,Assur (mod. Qalat Sherqat),exact,"asur,qalatsherqat"
+Assur,Assur,Aššur (mod. Qalʿat Sherqat),1204,211,Assur (mod. Qalat Sherqat),exact,"asur,qalatsherqat"
+Assur,Assur,Qalat Sherqat (Assur),674,211,Assur (mod. Qalat Sherqat),exact,"asur,qalatsherqat"
+Babylon,Babylon,Babil,1,200,Babylon (mod. Bābil),exact,"babil,babylon"
+Babylon,Babylon,Babil,1,66,"uncertain (mod. Babil, Turkey)",exact,babil
+Babylon,Babylon,Babili (mod. Babylon),1,200,Babylon (mod. Bābil),exact,babylon
+Babylon,Babylon,Babili (mod. Babylon),1,66,"uncertain (mod. Babil, Turkey)",fuzzy,babili~babil
+Babylon,Babylon,Babylon,601,200,Babylon (mod. Bābil),exact,babylon
+Babylon,Babylon,Babylon (Bābili),27,200,Babylon (mod. Bābil),exact,babylon
+Babylon,Babylon,Babylon (Bābili),27,66,"uncertain (mod. Babil, Turkey)",fuzzy,babili~babil
+Babylon,Babylon,Babylon (mod. Bābil),275,200,Babylon (mod. Bābil),exact,"babil,babylon"
+Babylon,Babylon,Babylon (mod. Bābil),275,66,"uncertain (mod. Babil, Turkey)",exact,babil
+Babylon,Babylon,Bābili (mod. Babylon),73,200,Babylon (mod. Bābil),exact,babylon
+Babylon,Babylon,Bābili (mod. Babylon),73,66,"uncertain (mod. Babil, Turkey)",fuzzy,babili~babil
+Balāwāt,Balāwāt,Balawat (Imgur-Enlil),44,275,Imgur-Enlil (mod. Balawat),exact,"balawat,imgurenlil"
+Balāwāt,Balāwāt,Imgur-Enlil (mod. Balawat),1,275,Imgur-Enlil (mod. Balawat),exact,"balawat,imgurenlil"
+Bavian,Other,Bavian,1,240,uncertain (mod. Bavian),exact,bavian
+Borsippa,Borsippa,Birs Nimrud (Borsippa),3,83,Borsippa (mod. Birs Nimrud),exact,"birsnimrud,borsipa"
+Borsippa,Borsippa,Borsippa,21,83,Borsippa (mod. Birs Nimrud),exact,borsipa
+Borsippa,Borsippa,Borsippa (mod. Birs Nimrud),244,83,Borsippa (mod. Birs Nimrud),exact,"birsnimrud,borsipa"
+Brissa,Other,Brissa,2,408,uncertain (mod. Brissa),exact,brisa
+Burmarina,Other,Tell Shiukh Fawqani (Burmarina),7,365,Burmarina (mod. Tell Shiukh Fawqani),exact,"burmarina,telshiukhfawqani"
+Byblos,Byblos,Byblos,71,47,Gubla (mod. Byblos),exact,byblos
+Byblos,Byblos,Byblos (Gubla),1,47,Gubla (mod. Byblos),exact,"byblos,gubla"
+Carchemish,Other,Europos (Carchemish),2,270,Karkemish (mod. Djerabis),fuzzy,karkhemish~karkemish
+Cutha,Other,Cutha,1,23,Kutha (mod. Tell Ibrahim),exact,kutha
+Dawali,Other,Dawali,1,277,uncertain (mod. Dawali),exact,dawali
+Der,Other,Tell Aqar (Der),1,178,Der (mod. Tell Aqar),exact,"der,telaqar"
+Dilbat,Other,Deilam (Dilbat),1,253,Dilbat (mod. Deilam),exact,"deilam,dilbat"
+Dilbat,Other,Dilbat,1,253,Dilbat (mod. Deilam),exact,dilbat
+Dohuk,Other,Dohok,1,164,uncertain (mod. Dohuk),exact,dohuk
+Dur-Katlimmu,Dur-Katlimmu,Dur-Katlimmu (mod. Tall Shekh Hamad),1,135,Dur-Katlimmu (mod. Tall Shekh Hamad),exact,"durkatlimu,telshekhamad"
+Dur-Katlimmu,Dur-Katlimmu,Dūr-Katlimmu (mod. Tell Sheikh Hamad),234,135,Dur-Katlimmu (mod. Tall Shekh Hamad),exact,durkatlimu
+Dur-Katlimmu,Dur-Katlimmu,Tall Shekh Hamad (Dur-Katlimmu),1,135,Dur-Katlimmu (mod. Tall Shekh Hamad),exact,"durkatlimu,telshekhamad"
+Dur-Katlimmu,Dur-Katlimmu,Tell Sheikh Hamad (Dur-Katlimmu),141,135,Dur-Katlimmu (mod. Tall Shekh Hamad),exact,durkatlimu
+Dur-Katlimmu,Dur-Katlimmu,Tell Shekh Hamad (Dur-Katlimmu),1,135,Dur-Katlimmu (mod. Tall Shekh Hamad),exact,"durkatlimu,telshekhamad"
+Dur-Kurigalzu,Other,Dur-Kurigalzu,1,13,Dur-Kurigalzu (mod. Aqar Quf),exact,durkurigalzu
+Dur-Sharrukin,Dur-Sharrukin,Dur-Šarrukin,1,290,Dur-Šarrukin (mod. Khorsabad),exact,dursarukin
+Dur-Sharrukin,Dur-Sharrukin,Khorsabad (Dur-Šarrukin),44,290,Dur-Šarrukin (mod. Khorsabad),exact,"dursarukin,khorsabad"
+Ecbatana,Other,Ecbatana,8,147,Ecbatana (mod. uncertain),exact,ekbatana
+Emar,Other,Emar? (mod. Tell Meskene?),2,143,Emar (mod. Tell Meskene),exact,"emar,telmeskene"
+Gezer,Other,Gezer,13,763,uncertain (mod. Gezer),exact,gezer
+Giricano,Other,Dunnu-ša-Uzībi (mod. Giricano),14,150,uncertain (mod. Giricano),exact,girikano
+Girnavaz,Other,Girnavaz,1,756,uncertain (mod. Girnavaz),exact,girnavaz
+Guzana,Guzana,Guzana (mod. Tell Halaf),1,637,Guzana (mod. Tell Halaf),exact,"guzana,telhalaf"
+Guzana,Guzana,Tell Halaf (Guzana),74,637,Guzana (mod. Tell Halaf),exact,"guzana,telhalaf"
+Haradum,Other,Haradum (modern Khirbit ed-Diniye),2,276,Harradum (mod. Khirbet ed-Diniye),exact,haradum
+Harran/Carrhae,Other,Harran,7,202,Harran (mod. Harran),exact,haran
+Harran/Carrhae,Other,Harran,7,106,uncertain (mod. Dharan),fuzzy,haran~dharan
+Hattusa,Other,Hattuša,1,171,Ḫattusa (mod. Boğazkale),exact,hatusa
+Hattusa,Other,Ḫattusa (mod. Boğazkale),8,171,Ḫattusa (mod. Boğazkale),exact,"bogazkale,hatusa"
+Hazor,Other,Hazor,2,46,uncertain (mod. Hazor),exact,hazor
+Huzirina,Huzirina,Huzirina,59,263,Huzirina (mod. Sultantepe),exact,huzirina
+Huzirina,Huzirina,Huzirina (Sultantepe),8,263,Huzirina (mod. Sultantepe),exact,"huzirina,sultantepe"
+Huzirina,Huzirina,Sultantepe (Huzirina),16,263,Huzirina (mod. Sultantepe),exact,"huzirina,sultantepe"
+Isin,Other,Isin,2,303,Isin (mod. Bahriyat),exact,isin
+Isin,Other,Isin (mod. Bahriyat),1,303,Isin (mod. Bahriyat),exact,"bahriyat,isin"
+Jerwan,Other,Jerwan Aqueduct,3,142,uncertain (mod. Jerwan),exact,jerwan
+Judi Dagh,Other,Judi Dagh,1,224,uncertain (mod. Judi Dagh),exact,judidagh
+Kalmākarra,Other,Cave Kalm-karra,1,65,uncertain (mod. Cave Kalm-karra),exact,kavekalmkara
+Kanesh,Other,Kültepe (Kanesh),1,291,Kanesh (mod. Kültepe),exact,"kanesh,kultepe"
+Kenk Boǧazı,Other,Kenk Boǧazı,1,806,uncertain (mod. Kenk Boǧazı),exact,kenkbogaz
+Kilizu,Other,Qasr Shamamuk (Kilizu),3,302,Kilizu (mod. Qasr Shamamuk),exact,"kilizu,qasrshamamuk"
+Kish,Kish,Hursagkalama (mod. Ingharra),1,281,Hursagkalama (mod. Ingharra),exact,"hursagkalama,inghara"
+Kish,Kish,Hursagkalama (mod. Ingharra),1,833,Kiš (mod. Kīsh) (dup.),exact,kish
+Kish,Kish,Hursagkalama (mod. Ingharra),1,391,Kish (mod. Tell el-Bender),exact,kish
+Kish,Kish,Hursagkalama (mod. Ingharra),1,85,Kish (mod. Tell Ingharra),exact,kish
+Kish,Kish,Hursagkalama (mod. Ingharra),1,184,Kish (mod. Tell Uhaimir),exact,kish
+Kish,Kish,Kish,14,833,Kiš (mod. Kīsh) (dup.),exact,kish
+Kish,Kish,Kish,14,391,Kish (mod. Tell el-Bender),exact,kish
+Kish,Kish,Kish,14,85,Kish (mod. Tell Ingharra),exact,kish
+Kish,Kish,Kish,14,184,Kish (mod. Tell Uhaimir),exact,kish
+Kish,Kish,Kish (mod. Tell Ingharra),2,833,Kiš (mod. Kīsh) (dup.),exact,kish
+Kish,Kish,Kish (mod. Tell Ingharra),2,391,Kish (mod. Tell el-Bender),exact,kish
+Kish,Kish,Kish (mod. Tell Ingharra),2,85,Kish (mod. Tell Ingharra),exact,"kish,telinghara"
+Kish,Kish,Kish (mod. Tell Ingharra),2,184,Kish (mod. Tell Uhaimir),exact,kish
+Kish,Kish,Kiš,6,833,Kiš (mod. Kīsh) (dup.),exact,"kis,kish"
+Kish,Kish,Kiš,6,391,Kish (mod. Tell el-Bender),exact,kish
+Kish,Kish,Kiš,6,85,Kish (mod. Tell Ingharra),exact,kish
+Kish,Kish,Kiš,6,184,Kish (mod. Tell Uhaimir),exact,kish
+Kizkapanlı,Other,Kizkapanlı,2,20,uncertain (mod. Kizkapanlı),exact,kizkapanl
+Kulišhinaš,Other,Kulišhinaš (mod. (mod. Amuda?),15,179,Kulišhinaš (mod. Amuda),exact,"amuda,kulishinas"
+Kurkh,Other,Kurkh,2,230,uncertain (mod. Kurkh),exact,kurkh
+Kutha,Kutha,Kutha (mod. Tell Ibrahim),36,23,Kutha (mod. Tell Ibrahim),exact,"kutha,telibrahim"
+Kār-Tukultī-Ninurta,Kār-Tukultī-Ninurta,Kār-Tukultī-Ninurta (mod. Tulul ul-Aqar),63,234,Kar-Tukulti-Ninurta (mod. Tulul al-ʿAqir),exact,kartukultininurta
+Kār-Tukultī-Ninurta,Kār-Tukultī-Ninurta,Tulul al-ʿAqir (Kar-Tukulti-Ninurta),6,234,Kar-Tukulti-Ninurta (mod. Tulul al-ʿAqir),exact,"kartukultininurta,tululalaqir"
+Lachish,Other,Lachish,5,643,Lachish (mod. Tell ed-Duweir),exact,lakhish
+Larsa,Larsa,Larsa,44,168,Larsa (mod. Tell as-Senkereh),exact,larsa
+Larsa,Larsa,Larsa (mod. Tell as-Senkereh),2,168,Larsa (mod. Tell as-Senkereh),exact,"larsa,telasenkereh"
+Ma'allanate,Ma'allanate,unknown (Ma'allanate),50,393,Ma'allanate (mod. uncertain),exact,malanate
+Marad,Other,Marad,4,223,Marad (mod. Wanna-wa-Sadum),exact,marad
+Mardin,Other,Mardin,1,867,uncertain (mod. Mardin),exact,mardin
+Mari,Other,Mari,1,161,Mari (mod. Tell Hariri),exact,mari
+Mari,Other,Tell Hariri (Mari),4,161,Mari (mod. Tell Hariri),exact,"mari,telhariri"
+Marqasu,Marqasu,Kahramanmaraş  (Marqasu),41,394,Marqasu (mod. Kahramanmaraş),exact,"kahramanmaras,marqasu"
+Me-Turran,Other,Me-Turran,1,149,Me-Turran (mod. Tell Haddad),exact,meturan
+Me-Turran,Other,Me-Turran,1,846,Meturant (mod. Tall al-Sīb),fuzzy,meturan~meturant
+Me-Turran,Other,Tell Haddad (Me-Turan),2,149,Me-Turran (mod. Tell Haddad),exact,"meturan,telhadad"
+Me-Turran,Other,Tell Haddad (Me-Turan),2,846,Meturant (mod. Tall al-Sīb),fuzzy,meturan~meturant
+Me-Turran,Other,Tell Haddad (Me-Turan),2,962,uncertain (mod. Tel Hadid),fuzzy,telhadad~telhadid
+Megiddo,Other,Megiddo,7,272,uncertain (mod. Megiddo),exact,megido
+Melid,Other,Arslantepe (Melidu),4,395,Melidu (mod. Arslantepe),exact,"arslantepe,melidu"
+Mila Mergi,Other,Mila Mergi,1,62,uncertain (mod. Mila Mergi),exact,milamergi
+Nahr el-Kelb,Other,Nahr el-Kelb,3,292,uncertain (mod. Nahr el-Kelb),exact,nahrelkelb
+Najafabad,Other,Najafabad (Kišesim),1,392,Kišesim (mod. Najafabad),exact,"kisesim,najafabad"
+Naqsh-I Rustam,Other,Naqsh-I Rustam,3,422,uncertain (mod. Naqš-i-Rustam),fuzzy,naqshirustam~naqsirustam
+Negub Tunnel,Other,Negub Tunnel,1,273,uncertain (mod. Negub tunnel),exact,negubtunel
+Nimrud,Nimrud,Kalhu,70,81,Kalhu (mod. Nimrūd),exact,"kalhu,nimrud"
+Nimrud,Nimrud,Kalhu (mod. Nimrud),5,81,Kalhu (mod. Nimrūd),exact,"kalhu,nimrud"
+Nimrud,Nimrud,Nimrud,4,81,Kalhu (mod. Nimrūd),exact,nimrud
+Nimrud,Nimrud,Nimrud (Kalhu),884,81,Kalhu (mod. Nimrūd),exact,"kalhu,nimrud"
+Nineveh,Nineveh,Kuyunjik (Nineveh),4582,279,Nineveh (mod. Kuyunjik),exact,"kuyunjik,nineveh"
+Nineveh,Nineveh,Kuyunjik (Nineveh),4582,86,Nineveh (mod. Nebi Yunus),exact,nineveh
+Nineveh,Nineveh,Kuyunjik (Nineveh),4582,881,Nineveh (mod. Nīnūa),exact,nineveh
+Nineveh,Nineveh,Nineveh,70,279,Nineveh (mod. Kuyunjik),exact,nineveh
+Nineveh,Nineveh,Nineveh,70,86,Nineveh (mod. Nebi Yunus),exact,nineveh
+Nineveh,Nineveh,Nineveh,70,881,Nineveh (mod. Nīnūa),exact,nineveh
+Nineveh,Nineveh,Nineveh (mod. Kuyunjik),44,279,Nineveh (mod. Kuyunjik),exact,"kuyunjik,nineveh"
+Nineveh,Nineveh,Nineveh (mod. Kuyunjik),44,86,Nineveh (mod. Nebi Yunus),exact,nineveh
+Nineveh,Nineveh,Nineveh (mod. Kuyunjik),44,881,Nineveh (mod. Nīnūa),exact,nineveh
+Nineveh,Nineveh,Ninua (mod. Nineveh),8,279,Nineveh (mod. Kuyunjik),exact,nineveh
+Nineveh,Nineveh,Ninua (mod. Nineveh),8,86,Nineveh (mod. Nebi Yunus),exact,nineveh
+Nineveh,Nineveh,Ninua (mod. Nineveh),8,881,Nineveh (mod. Nīnūa),exact,"nineveh,ninua"
+Nippur,Nippur,Nippur,11,22,Nippur (mod. Nuffar),exact,nipur
+Nippur,Nippur,Nippur (mod. Nuffar),101,22,Nippur (mod. Nuffar),exact,"nipur,nufar"
+Nippur,Nippur,Nippur (mod. Nuffar)?,1,22,Nippur (mod. Nuffar),exact,"nipur,nufar"
+Nippur,Nippur,Nuffar (Nippur),6,22,Nippur (mod. Nuffar),exact,"nipur,nufar"
+Nuzi,Other,Nuzi? (mod. Yorghan Tepe?),1,222,Gasur/Nuzi (mod. Yorgan Tepe),exact,nuzi
+Opis,Other,Upi (mod. Opis),7,55,Upi (mod. Opis),exact,"opis,upi"
+Padakku,Other,Padakku,1,112,Padakku (mod. Al-Ḥāīṭ),exact,padaku
+Padakku,Other,Padakku,1,890,Padakku (mod. Al-Ḥāīṭ),exact,padaku
+Persepolis,Other,Persepolis,19,92,Pārśa (mod. Persepolis),exact,persepolis
+Pāra,Other,Pāra,1,27,uncertain (mod. Pāra),exact,para
+Qadesh,Other,Qadesh,1,899,Qadeš (mod. Tall al-Nabī Mandū),fuzzy,qadesh~qades
+Qaṭna,Other,Qaṭna,6,904,Qaṭnā (mod. Tall al-Mishrifah),exact,qatna
+Qaṭna,Other,Qaṭna,6,61,Qatuna (mod. uncertain),fuzzy,qatna~qatuna
+Sabaʾa,Other,Sabaʾa,1,308,uncertain (mod. Saba'a),exact,saba
+Samarra,Other,Samarra (Sur-marrati),1,398,Samerina (mod. Samaria),fuzzy,samara~samaria
+Samarra,Other,Samarra (Sur-marrati),1,282,uncertain (mod. Samarra),exact,samara
+Selaʾ,Other,Selaʾ,1,424,uncertain (mod. Sela),exact,sela
+Shikaft-i Gulgul,Other,Shikaft-i Gulgul,1,762,uncertain (mod. Shiqāft-i Gulgul),fuzzy,shikaftigulgul~shiqaftigulgul
+Sidon,Other,Sidon,2,144,uncertain (mod. Sidon),exact,sidon
+Sippar,Sippar,Sippar (mod. Tell Abu Habbah),14,25,Sippar-Yahrurum (mod. Tell Abu Habbah),exact,telabuhabah
+Sippar,Sippar,Sippar-Yahrurum (mod. Tell Abu Habbah),335,25,Sippar-Yahrurum (mod. Tell Abu Habbah),exact,"siparyahrurum,telabuhabah"
+Sippar,Sippar,Tell Abu Habbah (Sippar-Yahrurum),6,25,Sippar-Yahrurum (mod. Tell Abu Habbah),exact,"siparyahrurum,telabuhabah"
+Suez,Other,Suez,2,427,uncertain (mod. Suez),exact,suez
+Susa,Susa,Susa,24,12,Susa (mod. Shush),exact,susa
+Susa,Susa,Susa (mod. Shush),2,12,Susa (mod. Shush),exact,"shush,susa"
+Tang-i Var,Other,Tang-i Var,1,429,uncertain (mod. Tang-i Var),exact,tangivar
+Tarbisu,Other,Tell Sherif Khan (Tarbisu),9,84,Tarbisu (mod. Tell Sherif Khan),exact,"tarbisu,telsherifkhan"
+Tayma,Other,Tayma,1,402,Tema (mod. Tayma),exact,tayma
+Tell 'Ali,Tell 'Ali,Atmannu (mod. Tell Ali),24,731,Admannu (mod. Tall ‘Ali),exact,telali
+Tell 'Ali,Tell 'Ali,Atmannu (mod. Tell Ali),24,846,Meturant (mod. Tall al-Sīb),fuzzy,telali~telalsib
+Tell Abta,Other,Tell Abta (Dūr-Bēl-Ḫarrān-bēlī-uṣur),1,257,uncertain (mod. Tell Abta),exact,telabta
+Tell Abta,Other,Tell Abta (Dūr-Bēl-Ḫarrān-bēlī-uṣur),1,126,uncertain (mod. Tell Sabaa),fuzzy,telabta~telsaba
+Tell Baradan,Other,Tell Baradan,1,431,uncertain (mod. Tell Baradan),exact,telbaradan
+Tell Barri,Other,Kahat (Mod. Tell Barri),4,300,Kahat (mod. Tell Barri),exact,"kahat,telbari"
+Tell Barri,Other,Kahat (Mod. Tell Barri),4,1025,uncertain (mod. Tall Bazi),fuzzy,telbari~telbazi
+Tell Barri,Other,Tell Barri (Kahat),1,300,Kahat (mod. Tell Barri),exact,"kahat,telbari"
+Tell Barri,Other,Tell Barri (Kahat),1,1025,uncertain (mod. Tall Bazi),fuzzy,telbari~telbazi
+Tell Bazmusian,Other,Mod. Tell Bazmusian,3,712,uncertain (mod. Tall Bāz Musiyān),fuzzy,telbazmusian~telbazmusiyan
+Tell Billa,Tell Billa,Tell Billa (Šibaniba),24,176,Shibaniba (mod. Tell Billa),exact,telbila
+Tell Billa,Tell Billa,Tell Billa (Šibaniba),24,526,Šibaniba (mod. Tell Billa),exact,"sibaniba,telbila"
+Tell Billa,Tell Billa,Tell Billa (Šibaniba),24,26,Tuttul (mod. Tell Bi'a),fuzzy,telbila~telbia
+Tell Brak,Other,Nagar (Mod. Tell Brak),1,217,Nagar (mod. Tell Brak),exact,"nagar,telbrak"
+Tell Chuera,Tell Chuera,Ḫarbe (mod. Tell Chuera),65,204,Ḫarbe (mod. Tell Chuera),exact,"harbe,telkhuera"
+Tell Fakhariyah,Other,Tell Fakhariyah (Sikāni),1,32,uncertain (mod. Tell Fakhariyah),exact,telfakhariyah
+Tell Rimah,Tell Rimah,Qaṭṭara (mod. Tell Rimah),98,242,Qattara (mod. Tell al Rimah),exact,qatara
+Tell Rimah,Tell Rimah,Tell al Rimah (Qatara),1,242,Qattara (mod. Tell al Rimah),exact,"qatara,telalrimah"
+Tell Sabi Abyad,Other,Dunni-Aššur (mod. Tell Sabi Abyad),16,640,uncertain (mod. Tell Sabi Abyad),exact,telsabiabyad
+Tell Taban,Other,Ṭabete (mod. Tell Taban),13,34,Ṭābetu (mod. Tell Taban),exact,teltaban
+Tell Tayinat,Other,Tell Tayinat (Kunalia),1,90,Unqi (mod. Tell Ta'ynat),fuzzy,teltayinat~teltaynat
+Tell Tayinat,Other,Tell Tayinat (Unqi),2,90,Unqi (mod. Tell Ta'ynat),exact,unqi
+Tell al-Hawa,Other,Tell al-Hawa,2,293,uncertain (mod. Tell al-Hawa),exact,telalhawa
+Terqa,Other,Ashara (Terqa),1,250,Terqa (mod. Ashara),exact,"ashara,terqa"
+Terqa,Other,Ashara (Terqa),1,131,Ugarit (mod. Ras Shamra),fuzzy,ashara~rashamra
+Tikrit,Other,Tikrit,1,183,uncertain (mod. Tikrit),exact,tikrit
+Til Barsip,Other,Tell Ahmar (Til Barsip),18,91,Ešnunna (mod. Tell Asmar),fuzzy,telahmar~telasmar
+Til Barsip,Other,Tell Ahmar (Til Barsip),18,304,Til Barsip (mod. Tell Ahmar),exact,"telahmar,tilbarsip"
+Tunip,Other,Acharneh (Tunip),1,405,Tunip (mod. Acharneh),exact,"akharneh,tunip"
+Tunip,Other,Tunip,1,405,Tunip (mod. Acharneh),exact,tunip
+Turlu Höyük,Other,Turlu Höyük,1,441,uncertain (mod. Turlu Höyük),exact,turluhoyuk
+Tušhan,Other,Ziyaret Tepe (Tušhan),18,244,Tushhan (mod. Ziyaret Tepe),exact,"tushan,ziyaretepe"
+Ugarit,Ugarit,Ugarit,5,131,Ugarit (mod. Ras Shamra),exact,ugarit
+Ugarit,Ugarit,Ugarit (mod. Ras Shamra),672,250,Terqa (mod. Ashara),fuzzy,rashamra~ashara
+Ugarit,Ugarit,Ugarit (mod. Ras Shamra),672,131,Ugarit (mod. Ras Shamra),exact,"rashamra,ugarit"
+Ur,Ur,Ur (mod. Tell Muqayyar),1,21,Ur (mod. Tell Muqayyar),exact,telmuqayar
+Uruk,Uruk,Probably Uruk,1,105,Uruk (mod. Warka),exact,uruk
+Uruk,Uruk,Uruk,684,105,Uruk (mod. Warka),exact,uruk
+Uruk,Uruk,Uruk (mod. Warka),1823,105,Uruk (mod. Warka),exact,"uruk,warka"
+Uruk,Uruk,Warka (Uruk),14,105,Uruk (mod. Warka),exact,"uruk,warka"
+Yoncali,Other,Yoncali,1,78,uncertain (mod. Yoncali),exact,yonkali
+Zincirli,Other,Zinčirli (Samal),3,14,Samal (mod. Zinčirli),exact,"samal,zinkirli"
+el-Amarna,Other,Akhetaten (Mod. Amarna),2,266,Akhetaten (mod. el-Amarna),exact,"akhetaten,elamarna"
+Šibaniba,Šibaniba,Šibaniba (mod. Tell Billa),59,176,Shibaniba (mod. Tell Billa),exact,telbila
+Šibaniba,Šibaniba,Šibaniba (mod. Tell Billa),59,526,Šibaniba (mod. Tell Billa),exact,"sibaniba,telbila"
+Šibaniba,Šibaniba,Šibaniba (mod. Tell Billa),59,26,Tuttul (mod. Tell Bi'a),fuzzy,telbila~telbia
+Šūru,Other,Šūru (mod. Savur?),5,29,Surru (mod. uncertain),exact,suru
+Šūru,Other,Šūru (mod. Savur?),5,644,Šūru (mod. uncertain),exact,suru

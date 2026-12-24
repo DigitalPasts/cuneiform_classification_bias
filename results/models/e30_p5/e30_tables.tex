@@ -1,0 +1,50 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Task & Level & mmBERT & CAMeLBERT & mDeBERTa & CANINE \\
+\midrule
+Genre & Translit. & .816 (+.014) & .755 ($-$.025) & .790 ($-$.003) & .762 ($-$.022) \\
+ & Lemma. & .808 ($-$.018) & .756 ($-$.030) & .793 (+.025) & .756 ($-$.027) \\
+ & Normal. & .850 ($-$.001) & .804 ($-$.025) & .816 ($-$.001) & .810 (+.007) \\
+ & Unicode & .762 ($-$.048) & .726 ($-$.002) & .737 (+.049) & .708 (+.004) \\
+\addlinespace
+Provenience & Translit. & .600 ($-$.011) & .566 (+.036) & .515 (+.056) & .549 (+.007) \\
+ & Lemma. & .533 ($-$.068) & .490 ($-$.030) & .478 (+.053) & .487 (+.046) \\
+ & Normal. & .570 ($-$.047) & .519 ($-$.022) & .452 ($-$.006) & .542 (+.046) \\
+ & Unicode & .515 ($-$.004) & .456 ($-$.006) & .396 (+.154) & .510 (+.041) \\
+\addlinespace
+Period & Translit. & .867 ($-$.024) & .857 (+.009) & .825 ($-$.014) & .827 ($-$.037) \\
+ & Lemma. & .834 ($-$.022) & .829 ($-$.007) & .796 (+.042) & .828 (+.014) \\
+ & Normal. & .860 ($-$.012) & .835 ($-$.010) & .836 ($-$.012) & .837 ($-$.020) \\
+ & Unicode & .848 (+.019) & .824 ($-$.020) & .829 (+.028) & .826 ($-$.010) \\
+\addlinespace
+\midrule
+Genre & best epoch & 13.5 & 10 & 18 & 14.5 \\
+Provenience & best epoch & 11 & 23.5 & 24 & 23 \\
+Period & best epoch & 6 & 13 & 14 & 11.5 \\
+\bottomrule
+\end{tabular}
+\caption{The 30-epoch re-sweep (patience 5, learning rate re-selected on genre validation with 5e-6 added to each sweep). Test macro-F1 per text, mean over three seeds at the re-selected rate; in parentheses, the change from the 10-epoch grid of Table~\ref{tab:main}. Bottom: median best epoch over the 12 runs of each model and task. ByT5 was not re-run.}
+\label{tab:e30}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Translit. & Lemma. & Normal. & Unicode \\
+\midrule
+mmBERT & 1e-5$\to$5e-5 & 1e-5$\to$5e-5 & 3e-5$\to$1e-5 & 3e-5$\to$5e-5 \\
+CAMeLBERT & 2e-5$\to$1e-5 & 5e-5$\to$2e-5 & 2e-5$\to$5e-5 & 5e-5 \\
+mDeBERTa & 5e-5 & 5e-5 & 2e-5$\to$5e-6 & 5e-5$\to$2e-5 \\
+CANINE & 5e-5$\to$1e-5 & 2e-5$\to$5e-5 & 5e-5 & 2e-5 \\
+\bottomrule
+\end{tabular}
+\caption{Selected learning rates at 10 and 30 epochs (genre validation macro-F1, seed 42). One value: unchanged.}
+\label{tab:e30-lr}
+\end{table}

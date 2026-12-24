@@ -1,0 +1,400 @@
+{
+ "_about": "Manual review of the hard test texts (2026-12-13). notes: the reviewer's notes, verbatim. genre: verdict and corrected label derived from the notes; corrected_label = label used for the corrected-label evaluation ('' = keep gold; 'Uncertain' = drop from the genre task). 2026-12-13 (2): texts in legal form about temple matters are Legal (reviewer). 2026-12-23: the six texts that became hard after the relabel retrain reviewed; gold label correct for all six (reviewer); their notes are the label the reviewer entered.",
+ "notes": {
+  "genre|saao-saa09_P334828": "it's a prophecy that does resemble the structure of a letter",
+  "genre|tcma-assur_P413279": "mapping mistake - delivery note should be mapped to administrative",
+  "genre|tcma-assur_P543027": "same",
+  "genre|balt_P550931": "very broken, looks more like admin",
+  "genre|cams-gkab_P338628": "very broken, could be astronomical but from what's preserved scholarly is indeed a safer bet (astronomical is more of a subgenre of scholarly)",
+  "genre|tcma-assur_P522814": "subgenre testimony, it is legal",
+  "genre|saao-saa02_P296062": "is treaty",
+  "genre|tcma-assur_P283310": "is legal",
+  "genre|saao-saa12_P336272": "is Laws",
+  "genre|balt_P551013": "is admin",
+  "genre|tcma-tsh1_P531113": "is admin",
+  "genre|saao-saa12_P336125": "is laws. a better mistake would be legal",
+  "genre|balt_P550959": "is admin",
+  "genre|tcma-assur_P416688": "is legal",
+  "genre|saao-saa12_P335635": "is laws, but so broken all that's left does look like admin",
+  "genre|tcma-assur_P281908": "is admin",
+  "genre|cams-gkab_P348555": "is scholarly",
+  "genre|tcma-assur_P282307": "is legal",
+  "genre|saao-saa21_P395471": "is letter, that includes many lists which look admin",
+  "genre|tcma-assur_P283347": "is admin",
+  "genre|tcma-billa_P282709": "is admin",
+  "genre|saao-saa04_P336621": "is scholarly, very broken",
+  "genre|saao-saa12_P336727": "is laws, very broken",
+  "genre|tcma-kartn_P283458": "is laws, very broken",
+  "genre|tcma-assur_P282132": "content is admin, but structure looks legal",
+  "genre|tcma-billa_P282687": "is legal",
+  "genre|balt_P371370": "wrong rule, is admin",
+  "genre|saao-saa12_P336277": "is laws, but key sections to identify as such are missing",
+  "genre|saao-saa03_P336151": "too broken to definitely decide between the two based on text alone",
+  "genre|atae-ctn6_P429044": "is admin",
+  "genre|atae-ctn6_P517170": "is letter",
+  "genre|balt_P294353": "is legal",
+  "genre|balt_P294640": "is legal",
+  "genre|balt_P298282": "is legal",
+  "genre|balt_P305435": "is legal",
+  "genre|balt_P550769": "is admin",
+  "genre|balt_P550818": "is admin",
+  "genre|balt_P550928": "unclear, probably admin",
+  "genre|borsippa_P521599": "is legal",
+  "genre|saao-saa19_P224404": "key features of letters broken, looks like admin",
+  "genre|aemw-ugarit_P503390": "not a treaty, uncertain genre",
+  "genre|saao-saa10_P334911": "is letter, with astronomical content",
+  "genre|aemw-ugarit_P503324": "looks like letter, I'm a bit uncertain, less familiar with legal texts from Ugarit",
+  "genre|balt_P294659": "form is legal, content is to do with a temple",
+  "genre|balt_P294323": "form is legal, content is to do with a temple",
+  "genre|balt_P551021": "is admin",
+  "genre|cams-gkab_P363470": "is scholarly",
+  "genre|aemw-ugarit_P503766": "is admin",
+  "genre|balt_P550825": "is admin",
+  "genre|balt_P550923": "is admin",
+  "genre|hbtin_P296766": "is admin",
+  "genre|aemw-ugarit_P503608": "looks legal, but broken",
+  "genre|balt_P294666": "form is legal, content is to do with a temple",
+  "genre|balt_P305420": "form is legal, content is to do with a temple",
+  "genre|balt_P550939": "is admin",
+  "genre|saao-saa13_P313847": "key sections for letter identification broken",
+  "genre|aemw-ugarit_P503354": "too broken to decide",
+  "genre|balt_P550893": "is admin",
+  "genre|balt_P550949": "is admin",
+  "genre|tcma-rimah_P282845": "is legal",
+  "genre|ccpo_P346934": "is scholarly, but commentary on literary texts with citations from it, ergo the confusion",
+  "genre|ccpo_P430865": "is scholarly, but commentary on a ritual/incantation text with quotes",
+  "genre|balt_P507761": "is admin",
+  "genre|saao-saa10_P334933": "is letter with astronomical content",
+  "genre|ccpo_P461162": "is scholarly, but commentary on a ritual/incantation text with quotes",
+  "genre|ccpo_P369075": "is scholarly, but commentary on a ritual/incantation text with quotes",
+  "genre|balt_P550709": "too broken to decide",
+  "genre|tcma-rimah_P282795": "is legal",
+  "genre|tcma-assur_P282946": "is lexical",
+  "genre|balt_P371505": "is admin",
+  "genre|balt_P551008": "is admin",
+  "period|balt_P551294": "Neo-Assyrian period texts from Babylonia in form and vocabulary are practically identical. With the king's name masked, there's no way to know",
+  "period|csik_P478585": "mentions tashmetum, who is better known from the Neo-Assyrian period. Her name should be masked in the data, but I wonder if her epithets were a give-away",
+  "period|ribo-babylon6_Q006314": "at this point in time, the Neo-Babylonian and Neo-Assyrian periods overlap. Distinction is more geographical than period",
+  "period|ribo-babylon2_Q006251": "Inscription of Nebuchadnezzar I, interesting confusion indicating potential influence of his royal inscriptions on Neo-Assyrian ones",
+  "period|ribo-babylon6_Q006295": "at this point in time, the Neo-Babylonian and Neo-Assyrian periods overlap. Distinction is more geographical than period",
+  "period|ribo-babylon6_Q006316": "at this point in time, the Neo-Babylonian and Neo-Assyrian periods overlap. Distinction is more geographical than period",
+  "period|ribo-babylon7_Q005465": "Nabonidus was influenced by Neo-Assyrian royal inscriptions",
+  "period|tcma-assur_X001066": "this text may have received a P number, please check this is the same: https://oracc.museum.upenn.edu/tcma/P545392?srch=s.KTIqDG",
+  "genre|saao-saa02_P237185": "treaty",
+  "genre|aemw-alalakh-idrimi_P500443": "royal inscription",
+  "genre|tcma-assur_P522709": "legal",
+  "genre|saao-saa08_P336673": "astronomical",
+  "genre|tcma-kalhu_P282433": "ritual/incantation",
+  "genre|cmawro-cmawr2_Q005074": "ritual/incantation"
+ },
+ "genre": {
+  "saao-saa09_P334828": [
+   "correct: form of another genre",
+   ""
+  ],
+  "tcma-assur_P413279": [
+   "wrong: genre map",
+   "Administrative"
+  ],
+  "tcma-assur_P543027": [
+   "wrong: genre map",
+   "Administrative"
+  ],
+  "balt_P550931": [
+   "wrong (probable): catalogue",
+   "Administrative"
+  ],
+  "cams-gkab_P338628": [
+   "uncertain: broken, overlapping classes",
+   ""
+  ],
+  "tcma-assur_P522814": [
+   "correct",
+   ""
+  ],
+  "saao-saa02_P296062": [
+   "correct",
+   ""
+  ],
+  "tcma-assur_P283310": [
+   "correct",
+   ""
+  ],
+  "saao-saa12_P336272": [
+   "correct",
+   ""
+  ],
+  "balt_P551013": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "tcma-tsh1_P531113": [
+   "wrong: genre map",
+   "Administrative"
+  ],
+  "saao-saa12_P336125": [
+   "correct",
+   ""
+  ],
+  "balt_P550959": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "tcma-assur_P416688": [
+   "correct",
+   ""
+  ],
+  "saao-saa12_P335635": [
+   "correct: broken",
+   ""
+  ],
+  "tcma-assur_P281908": [
+   "wrong: genre map",
+   "Administrative"
+  ],
+  "cams-gkab_P348555": [
+   "correct",
+   ""
+  ],
+  "tcma-assur_P282307": [
+   "wrong: catalogue (generic subgenre)",
+   "Legal"
+  ],
+  "saao-saa21_P395471": [
+   "correct: mixed content",
+   ""
+  ],
+  "tcma-assur_P283347": [
+   "wrong: genre map",
+   "Administrative"
+  ],
+  "tcma-billa_P282709": [
+   "wrong: genre map",
+   "Administrative"
+  ],
+  "saao-saa04_P336621": [
+   "correct: broken",
+   ""
+  ],
+  "saao-saa12_P336727": [
+   "correct: broken",
+   ""
+  ],
+  "tcma-kartn_P283458": [
+   "correct: broken",
+   ""
+  ],
+  "tcma-assur_P282132": [
+   "correct: mixed content",
+   ""
+  ],
+  "tcma-billa_P282687": [
+   "correct",
+   ""
+  ],
+  "balt_P371370": [
+   "wrong: publication rule",
+   "Administrative"
+  ],
+  "saao-saa12_P336277": [
+   "correct: broken",
+   ""
+  ],
+  "saao-saa03_P336151": [
+   "uncertain: broken",
+   ""
+  ],
+  "atae-ctn6_P429044": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "atae-ctn6_P517170": [
+   "wrong: catalogue",
+   "Letter"
+  ],
+  "balt_P294353": [
+   "wrong: catalogue",
+   "Legal"
+  ],
+  "balt_P294640": [
+   "wrong: catalogue",
+   "Legal"
+  ],
+  "balt_P298282": [
+   "wrong: catalogue",
+   "Legal"
+  ],
+  "balt_P305435": [
+   "wrong: catalogue",
+   "Legal"
+  ],
+  "balt_P550769": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "balt_P550818": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "balt_P550928": [
+   "wrong (probable): catalogue",
+   "Administrative"
+  ],
+  "borsippa_P521599": [
+   "wrong: catalogue",
+   "Legal"
+  ],
+  "saao-saa19_P224404": [
+   "correct: broken",
+   ""
+  ],
+  "aemw-ugarit_P503390": [
+   "wrong: catalogue",
+   "Uncertain"
+  ],
+  "saao-saa10_P334911": [
+   "correct: mixed content",
+   ""
+  ],
+  "aemw-ugarit_P503324": [
+   "correct",
+   ""
+  ],
+  "balt_P294659": [
+   "wrong: catalogue (legal form)",
+   "Legal"
+  ],
+  "balt_P294323": [
+   "wrong: catalogue (legal form)",
+   "Legal"
+  ],
+  "balt_P551021": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "cams-gkab_P363470": [
+   "correct",
+   ""
+  ],
+  "aemw-ugarit_P503766": [
+   "correct",
+   ""
+  ],
+  "balt_P550825": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "balt_P550923": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "hbtin_P296766": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "aemw-ugarit_P503608": [
+   "wrong (probable): catalogue",
+   "Legal"
+  ],
+  "balt_P294666": [
+   "wrong: catalogue (legal form)",
+   "Legal"
+  ],
+  "balt_P305420": [
+   "wrong: catalogue (legal form)",
+   "Legal"
+  ],
+  "balt_P550939": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "saao-saa13_P313847": [
+   "correct: broken",
+   ""
+  ],
+  "aemw-ugarit_P503354": [
+   "uncertain: broken",
+   ""
+  ],
+  "balt_P550893": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "balt_P550949": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "tcma-rimah_P282845": [
+   "correct",
+   ""
+  ],
+  "ccpo_P346934": [
+   "wrong: catalogue",
+   "Scholarly"
+  ],
+  "ccpo_P430865": [
+   "correct: mixed content",
+   ""
+  ],
+  "balt_P507761": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "saao-saa10_P334933": [
+   "correct: mixed content",
+   ""
+  ],
+  "ccpo_P461162": [
+   "correct: mixed content",
+   ""
+  ],
+  "ccpo_P369075": [
+   "wrong: catalogue",
+   "Scholarly"
+  ],
+  "balt_P550709": [
+   "uncertain: broken",
+   ""
+  ],
+  "tcma-rimah_P282795": [
+   "wrong: catalogue (generic subgenre)",
+   "Legal"
+  ],
+  "tcma-assur_P282946": [
+   "correct",
+   ""
+  ],
+  "balt_P371505": [
+   "correct",
+   ""
+  ],
+  "balt_P551008": [
+   "wrong: catalogue",
+   "Administrative"
+  ],
+  "saao-saa02_P237185": [
+   "correct",
+   ""
+  ],
+  "aemw-alalakh-idrimi_P500443": [
+   "correct",
+   ""
+  ],
+  "tcma-assur_P522709": [
+   "correct",
+   ""
+  ],
+  "saao-saa08_P336673": [
+   "correct",
+   ""
+  ],
+  "tcma-kalhu_P282433": [
+   "correct",
+   ""
+  ],
+  "cmawro-cmawr2_Q005074": [
+   "correct",
+   ""
+  ]
+ }
+}

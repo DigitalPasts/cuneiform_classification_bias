@@ -1,0 +1,12 @@
+# Data pipeline, n-gram baselines, and every analysis, table, and figure (CPU only).
+# Python 3.12. Exact versions used for the paper; full lock file: envs/analysis.lock.txt
+oracc-parser==0.1.7      # downloads + parses ORACC (only needed to rebuild the dataset)
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+fonttools==4.68.0        # pinned: other versions subset the fonts in the PDF figures differently
+pyarrow==26.0.1
+tqdm==4.70.1
+requests==2.34.2         # Common Crawl index lookups (scripts/analysis/cc_contamination.py)

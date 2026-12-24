@@ -1,0 +1,1576 @@
+id,gold,pred,n_units
+adsd-adart1_X102630,Hellenistic,Hellenistic,2
+adsd-adart1_X102731,Hellenistic,Hellenistic,1
+adsd-adart1_X102782,Hellenistic,Hellenistic,4
+adsd-adart1_X102831,Hellenistic,Hellenistic,2
+adsd-adart1_X102890,Hellenistic,Hellenistic,10
+adsd-adart1_X103072,Hellenistic,Hellenistic,2
+adsd-adart1_X103322,Achaemenid,Hellenistic,4
+adsd-adart1_X103690,Achaemenid,Achaemenid,2
+adsd-adart1_X103700,Achaemenid,Hellenistic,3
+adsd-adart1_X103801,Achaemenid,Hellenistic,2
+adsd-adart1_X103820,Achaemenid,Achaemenid,5
+adsd-adart1_X103910,Achaemenid,Achaemenid,1
+adsd-adart2_X201671,Hellenistic,Hellenistic,1
+adsd-adart2_X201681,Hellenistic,Hellenistic,20
+adsd-adart2_X201705,Hellenistic,Hellenistic,2
+adsd-adart2_X201712,Hellenistic,Parthian,2
+adsd-adart2_X201751,Hellenistic,Parthian,1
+adsd-adart2_X201762,Hellenistic,Parthian,2
+adsd-adart2_X201794,Hellenistic,Hellenistic,1
+adsd-adart2_X201823,Hellenistic,Hellenistic,10
+adsd-adart2_X201932,Hellenistic,Hellenistic,18
+adsd-adart2_X201951,Hellenistic,Hellenistic,7
+adsd-adart2_X201983,Hellenistic,Hellenistic,2
+adsd-adart2_X202001,Hellenistic,Hellenistic,4
+adsd-adart2_X202012,Hellenistic,Hellenistic,4
+adsd-adart2_X202021,Hellenistic,Hellenistic,5
+adsd-adart2_X202093,Hellenistic,Hellenistic,3
+adsd-adart2_X202180,Hellenistic,Hellenistic,9
+adsd-adart2_X202262,Hellenistic,Hellenistic,4
+adsd-adart2_X202304,Hellenistic,Hellenistic,2
+adsd-adart2_X202480,Hellenistic,Hellenistic,3
+adsd-adart2_X202530,Hellenistic,Hellenistic,10
+adsd-adart2_X202560,Hellenistic,Hellenistic,7
+adsd-adart3_X300853,Parthian,Parthian,9
+adsd-adart3_X300881,Parthian,Parthian,2
+adsd-adart3_X300951,Parthian,Parthian,2
+adsd-adart3_X300962,Parthian,Parthian,2
+adsd-adart3_X301051,Parthian,Parthian,50
+adsd-adart3_X301060,Parthian,Parthian,2
+adsd-adart3_X301120,Parthian,Parthian,5
+adsd-adart3_X301231,Parthian,Parthian,15
+adsd-adart3_X301291,Parthian,Parthian,18
+adsd-adart3_X301362,Parthian,Parthian,7
+adsd-adart3_X301402,Parthian,Parthian,5
+adsd-adart3_X301433,Hellenistic,Hellenistic,3
+adsd-adart3_X301530,Hellenistic,Parthian,3
+adsd-adart3_X301542,Hellenistic,Hellenistic,4
+adsd-adart3_X301581,Hellenistic,Hellenistic,1
+adsd-adart3_X301611,Hellenistic,Hellenistic,14
+adsd-adart6_X600006,Hellenistic,Hellenistic,2
+adsd-adart6_X600020,Hellenistic,Hellenistic,14
+adsd-adart6_X600030,Hellenistic,Hellenistic,1
+adsd-adart6_X600036,Hellenistic,Hellenistic,4
+adsd-adart6_X600039,Hellenistic,Hellenistic,12
+adsd-adart6_X600052,Hellenistic,Hellenistic,5
+adsd-adart6_X600074,Hellenistic,Hellenistic,13
+adsd-adart6_X600077,Hellenistic,Hellenistic,3
+adsd-adart6_X600096,Hellenistic,Hellenistic,1
+adsd-adart6_X600114,Hellenistic,Hellenistic,1
+adsd-adart6_X600127,Hellenistic,Hellenistic,1
+adsd-adart6_X600138,Hellenistic,Hellenistic,1
+adsd-adart6_X600143,Hellenistic,Hellenistic,1
+adsd-adart6_X600148,Hellenistic,Hellenistic,1
+adsd-adart6_X600154,Hellenistic,Parthian,1
+adsd-adart6_X600170,Hellenistic,Hellenistic,1
+aemw-amarna_P270901,Middle Babylonian,Middle Babylonian,2
+aemw-amarna_P270927,Middle Babylonian,Middle Babylonian,2
+aemw-amarna_P270934,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P270946,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P270950,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P270964,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P270990,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271026,Middle Babylonian,Middle Babylonian,2
+aemw-amarna_P271030,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271048,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271058,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271062,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271064,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271074,Middle Babylonian,Middle Babylonian,3
+aemw-amarna_P271086,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271094,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271106,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271108,Middle Babylonian,Middle Babylonian,2
+aemw-amarna_P271115,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271147,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271162,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271164,Middle Babylonian,Middle Babylonian,2
+aemw-amarna_P271175,Middle Babylonian,Middle Assyrian,1
+aemw-amarna_P271198,Middle Babylonian,Middle Babylonian,2
+aemw-amarna_P271199,Middle Babylonian,Middle Babylonian,1
+aemw-amarna_P271215,Middle Babylonian,Middle Babylonian,2
+aemw-amarna_P271218,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P347843,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P347844,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P347852,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P347855,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P347916,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503257,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503295,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503302,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503303,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503314,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503320,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503322,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503327,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503353,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503359,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503387,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503388,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503389,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503394,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503401,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503433,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P503444,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503448,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P503457,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503458,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503471,Middle Babylonian,Middle Babylonian,3
+aemw-ugarit_P503522,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P503523,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503548,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503551,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503553,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503575,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503576,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P503586,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503590,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503597,Middle Babylonian,Neo-Babylonian,1
+aemw-ugarit_P503642,Middle Babylonian,Neo-Assyrian,1
+aemw-ugarit_P503647,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503648,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P503657,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P503664,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P503701,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503711,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P503715,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503721,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503813,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503819,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503821,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503822,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503847,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503866,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503880,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503889,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503910,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P503916,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P504031,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P504044,Middle Babylonian,Old Assyrian,1
+aemw-ugarit_P504051,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P504053,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P504107,Middle Babylonian,Middle Assyrian,2
+aemw-ugarit_P504122,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P504161,Middle Babylonian,Middle Assyrian,1
+aemw-ugarit_P504163,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P504169,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P504175,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P504183,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P504214,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P504241,Middle Babylonian,Middle Babylonian,2
+aemw-ugarit_P504243,Middle Babylonian,Middle Babylonian,1
+aemw-ugarit_P504246,Middle Babylonian,Middle Babylonian,1
+akklove_P429343,Old Babylonian,Old Babylonian,1
+akklove_X001001,Old Babylonian,Old Babylonian,2
+akklove_X001013,Old Babylonian,Old Babylonian,4
+ario_Q006654,Achaemenid,Neo-Babylonian,1
+ario_Q007143,Achaemenid,Achaemenid,1
+ario_Q007164,Achaemenid,Achaemenid,2
+ario_Q007176,Achaemenid,Achaemenid,1
+ario_Q007194,Achaemenid,Achaemenid,2
+ario_Q007211,Achaemenid,Achaemenid,1
+ario_Q007262,Achaemenid,Achaemenid,1
+ario_Q007273,Achaemenid,Achaemenid,1
+ario_Q007277,Achaemenid,Achaemenid,1
+asbp-ninmed_P394104,Neo-Assyrian,Neo-Assyrian,20
+asbp-ninmed_P394414,Neo-Assyrian,Neo-Assyrian,6
+asbp-ninmed_P394471,Neo-Assyrian,Neo-Assyrian,4
+asbp-ninmed_P394520,Neo-Assyrian,Neo-Assyrian,16
+asbp-ninmed_P397353,Neo-Assyrian,Neo-Assyrian,1
+asbp-ninmed_P397529,Neo-Assyrian,Neo-Assyrian,7
+asbp-ninmed_P397531,Neo-Assyrian,Neo-Assyrian,1
+asbp-ninmed_P397747,Neo-Assyrian,Neo-Assyrian,2
+asbp-ninmed_P399048,Neo-Assyrian,Neo-Assyrian,1
+asbp-ninmed_P419937,Neo-Assyrian,Neo-Assyrian,1
+asbp-ninmed_P425022,Neo-Assyrian,Neo-Assyrian,3
+asbp-ninmed_P425356,Neo-Assyrian,Neo-Assyrian,1
+asbp-ninmed_P425685,Neo-Assyrian,Neo-Assyrian,1
+asbp-ninmed_P425814,Neo-Assyrian,Neo-Assyrian,1
+atae-assurmisc_P250905,Neo-Assyrian,Neo-Assyrian,1
+atae-assurmisc_P342657,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn1_P224673,Neo-Assyrian,Neo-Assyrian,4
+atae-ctn1_P370848,Neo-Assyrian,Neo-Assyrian,2
+atae-ctn2_P224509,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P224519,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P224552,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P224553,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P224556,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P224579,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P224596,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P224597,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P224628,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P224630,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P224638,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P428788,Neo-Assyrian,Neo-Assyrian,2
+atae-ctn2_P428789,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P428790,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P428796,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P428816,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P428817,Neo-Assyrian,Neo-Assyrian,2
+atae-ctn2_P428833,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P428862,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P428866,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P428869,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn2_P471625,Neo-Assyrian,Neo-Assyrian,2
+atae-ctn2_P471629,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P224664,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P225148,Neo-Assyrian,Middle Assyrian,1
+atae-ctn3_P225149,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P225154,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P225161,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P225163,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P225176,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P225194,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P225209,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P225211,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P225212,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P429091,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn3_P429093,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn6_P412281,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn6_P428990,Neo-Assyrian,Neo-Assyrian,2
+atae-ctn6_P429007,Neo-Assyrian,Neo-Assyrian,2
+atae-ctn6_P429044,Neo-Assyrian,Neo-Assyrian,2
+atae-ctn6_P429050,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn6_P464299,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn6_P491305,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn6_P517140,Neo-Assyrian,Neo-Assyrian,2
+atae-ctn6_P517145,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn6_P517148,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn6_P517164,Neo-Assyrian,Neo-Assyrian,1
+atae-ctn6_P517177,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P254045,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P527128,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P527138,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P527139,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P527155,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P527162,Neo-Assyrian,Neo-Assyrian,2
+atae-durkatlimmu_P527169,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P527173,Neo-Assyrian,Neo-Assyrian,2
+atae-durkatlimmu_P527190,Neo-Assyrian,Neo-Assyrian,2
+atae-durkatlimmu_P527199,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P527205,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P527206,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P527212,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P527244,Neo-Assyrian,Neo-Assyrian,2
+atae-durkatlimmu_P527301,Neo-Assyrian,Neo-Assyrian,1
+atae-durkatlimmu_P527324,Neo-Assyrian,Neo-Assyrian,1
+atae-edubba10_P522490,Neo-Assyrian,Neo-Assyrian,1
+atae-edubba10_P522516,Neo-Assyrian,Neo-Assyrian,2
+atae-edubba10_P522539,Neo-Assyrian,Neo-Assyrian,1
+atae-guzana_P527341,Neo-Assyrian,Neo-Assyrian,1
+atae-guzana_P527344,Neo-Assyrian,Neo-Assyrian,1
+atae-guzana_P527351,Neo-Assyrian,Neo-Assyrian,1
+atae-guzana_P527377,Neo-Assyrian,Neo-Assyrian,1
+atae-guzana_P527419,Neo-Assyrian,Neo-Assyrian,1
+atae-guzana_P527422,Neo-Assyrian,Neo-Assyrian,1
+atae-guzana_P527426,Neo-Assyrian,Neo-Assyrian,1
+atae-guzana_P527433,Neo-Assyrian,Neo-Assyrian,1
+atae-huzirina_P338364,Neo-Assyrian,Neo-Assyrian,6
+atae-huzirina_P338404,Neo-Assyrian,Neo-Assyrian,4
+atae-imgurenlil_P522827,Neo-Assyrian,Neo-Assyrian,1
+atae-imgurenlil_P522842,Neo-Assyrian,Neo-Assyrian,1
+atae-imgurenlil_P522848,Neo-Assyrian,Neo-Assyrian,1
+atae-mallanate_P522850,Neo-Assyrian,Neo-Assyrian,1
+atae-mallanate_P522853,Neo-Assyrian,Neo-Assyrian,1
+atae-mallanate_P522856,Neo-Assyrian,Neo-Assyrian,1
+atae-mallanate_P522861,Neo-Assyrian,Neo-Assyrian,2
+atae-mallanate_P522864,Neo-Assyrian,Neo-Assyrian,1
+atae-mallanate_P522872,Neo-Assyrian,Neo-Assyrian,1
+atae-mallanate_P522878,Neo-Assyrian,Neo-Assyrian,1
+atae-mallanate_P522880,Neo-Assyrian,Neo-Assyrian,1
+atae-mallanate_P522890,Neo-Assyrian,Neo-Assyrian,1
+atae-mallanate_P522919,Neo-Assyrian,Neo-Assyrian,1
+atae-marqasu_P522547,Neo-Assyrian,Neo-Assyrian,1
+atae-marqasu_P522552,Neo-Assyrian,Neo-Assyrian,1
+atae-marqasu_P522561,Neo-Assyrian,Neo-Assyrian,1
+atae-marqasu_P522566,Neo-Assyrian,Neo-Assyrian,2
+atae-marqasu_P522569,Neo-Assyrian,Neo-Assyrian,1
+atae-marqasu_P522577,Neo-Assyrian,Neo-Assyrian,1
+atae-saab0509_P528250,Neo-Assyrian,Neo-Assyrian,2
+atae-saab0509_P528254,Neo-Assyrian,Neo-Assyrian,1
+atae-saab0509_P528268,Neo-Assyrian,Neo-Assyrian,1
+atae-saab0509_P528272,Neo-Assyrian,Neo-Assyrian,1
+atae-saab0509_P528274,Neo-Assyrian,Neo-Assyrian,2
+atae-saab0509_P528298,Neo-Assyrian,Neo-Assyrian,2
+atae-saab0509_P528299,Neo-Assyrian,Neo-Assyrian,1
+atae-saab0509_P528311,Neo-Assyrian,Neo-Assyrian,1
+atae-saab0509_P528354,Neo-Assyrian,Neo-Assyrian,1
+atae-stat1_P514482,Neo-Assyrian,Hellenistic,1
+atae-stat3_P514235,Neo-Assyrian,Neo-Assyrian,1
+atae-stat3_P514254,Neo-Assyrian,Neo-Assyrian,1
+atae-stat3_P514260,Neo-Assyrian,Neo-Assyrian,1
+atae-stat3_P514262,Neo-Assyrian,Neo-Assyrian,1
+atae-stat3_P514272,Neo-Assyrian,Neo-Assyrian,1
+atae-stat3_P514273,Neo-Assyrian,Neo-Assyrian,1
+atae-stat3_P514285,Neo-Assyrian,Neo-Assyrian,1
+atae-stat3_P514298,Neo-Assyrian,Middle Assyrian,1
+atae-stat3_P514302,Neo-Assyrian,Neo-Assyrian,1
+atae-stat3_P514306,Neo-Assyrian,Neo-Assyrian,1
+atae-stat3_P514322,Neo-Assyrian,Neo-Assyrian,2
+atae-stat3_P514324,Neo-Assyrian,Neo-Assyrian,1
+atae-stat3_P514327,Neo-Assyrian,Neo-Assyrian,1
+atae-stat3_P514332,Neo-Assyrian,Neo-Assyrian,1
+atae-szibaniba_P282770,Neo-Assyrian,Neo-Assyrian,1
+atae-tuszhan_P481167,Neo-Assyrian,Neo-Assyrian,1
+atae-tuszhan_P509068,Neo-Assyrian,Neo-Assyrian,2
+atae-wvdog152_P514150,Neo-Assyrian,Neo-Assyrian,1
+atae-wvdog152_P514178,Neo-Assyrian,Neo-Assyrian,1
+atae-wvdog152_P514188,Neo-Assyrian,Neo-Assyrian,1
+atae-wvdog152_P514206,Neo-Assyrian,Neo-Assyrian,1
+babcity_P367217,Neo-Babylonian,Neo-Babylonian,1
+babcity_P521866,Neo-Assyrian,Neo-Assyrian,3
+babcity_P521874,Neo-Assyrian,Neo-Assyrian,3
+babcity_P522422,Achaemenid,Achaemenid,3
+babcity_P522448,Achaemenid,Achaemenid,1
+babcity_P522452,Achaemenid,Achaemenid,4
+babcity_P522453,Achaemenid,Achaemenid,1
+babcity_P530982,Achaemenid,Neo-Babylonian,1
+babcity_P531003,Achaemenid,Achaemenid,1
+babcity_P531010,Neo-Babylonian,Neo-Babylonian,1
+babcity_P531022,Neo-Babylonian,Neo-Babylonian,1
+babcity_P531047,Neo-Babylonian,Neo-Babylonian,1
+babcity_P531065,Achaemenid,Achaemenid,2
+babcity_P531089,Neo-Babylonian,Neo-Babylonian,2
+balt_P248199,Neo-Babylonian,Neo-Babylonian,1
+balt_P248217,Neo-Babylonian,Neo-Babylonian,1
+balt_P248218,Neo-Babylonian,Neo-Babylonian,1
+balt_P248224,Neo-Babylonian,Neo-Babylonian,1
+balt_P248231,Neo-Babylonian,Neo-Babylonian,2
+balt_P248239,Neo-Babylonian,Neo-Babylonian,1
+balt_P248240,Neo-Babylonian,Neo-Babylonian,1
+balt_P248242,Neo-Babylonian,Neo-Babylonian,1
+balt_P248250,Neo-Babylonian,Neo-Babylonian,1
+balt_P248267,Neo-Babylonian,Neo-Babylonian,1
+balt_P248283,Neo-Babylonian,Neo-Babylonian,1
+balt_P248318,Neo-Babylonian,Neo-Babylonian,1
+balt_P248319,Neo-Babylonian,Neo-Babylonian,1
+balt_P291401,Neo-Babylonian,Neo-Babylonian,2
+balt_P291474,Neo-Babylonian,Neo-Babylonian,1
+balt_P291482,Neo-Babylonian,Neo-Babylonian,1
+balt_P291484,Neo-Babylonian,Neo-Babylonian,2
+balt_P291503,Neo-Babylonian,Neo-Babylonian,2
+balt_P293919,Neo-Babylonian,Neo-Babylonian,1
+balt_P293925,Neo-Babylonian,Neo-Babylonian,1
+balt_P293927,Neo-Babylonian,Neo-Babylonian,1
+balt_P293958,Neo-Babylonian,Neo-Babylonian,1
+balt_P293985,Neo-Babylonian,Neo-Babylonian,1
+balt_P293995,Neo-Babylonian,Neo-Babylonian,1
+balt_P294023,Neo-Babylonian,Neo-Babylonian,1
+balt_P294043,Neo-Babylonian,Neo-Babylonian,1
+balt_P294044,Neo-Babylonian,Neo-Babylonian,1
+balt_P294050,Neo-Babylonian,Neo-Babylonian,1
+balt_P294071,Neo-Babylonian,Neo-Babylonian,1
+balt_P294081,Neo-Babylonian,Neo-Babylonian,1
+balt_P294083,Neo-Babylonian,Neo-Babylonian,1
+balt_P294097,Neo-Babylonian,Neo-Babylonian,1
+balt_P294100,Neo-Babylonian,Neo-Babylonian,1
+balt_P294101,Neo-Babylonian,Neo-Babylonian,1
+balt_P294113,Neo-Babylonian,Neo-Babylonian,1
+balt_P294116,Neo-Babylonian,Neo-Babylonian,1
+balt_P294129,Neo-Babylonian,Neo-Babylonian,1
+balt_P294158,Neo-Babylonian,Neo-Babylonian,1
+balt_P294173,Neo-Babylonian,Neo-Babylonian,1
+balt_P294175,Neo-Babylonian,Neo-Babylonian,1
+balt_P294178,Neo-Babylonian,Neo-Babylonian,1
+balt_P294186,Neo-Babylonian,Neo-Babylonian,1
+balt_P294197,Neo-Babylonian,Neo-Babylonian,1
+balt_P294198,Neo-Babylonian,Neo-Babylonian,1
+balt_P294199,Neo-Babylonian,Neo-Babylonian,1
+balt_P294212,Neo-Babylonian,Neo-Babylonian,1
+balt_P294213,Neo-Babylonian,Neo-Babylonian,1
+balt_P294221,Neo-Babylonian,Neo-Babylonian,1
+balt_P294223,Neo-Babylonian,Neo-Babylonian,1
+balt_P294227,Achaemenid,Achaemenid,1
+balt_P294241,Neo-Babylonian,Old Babylonian,1
+balt_P294242,Neo-Babylonian,Neo-Babylonian,1
+balt_P294247,Neo-Babylonian,Neo-Babylonian,1
+balt_P294264,Neo-Babylonian,Neo-Babylonian,1
+balt_P294289,Neo-Babylonian,Neo-Babylonian,1
+balt_P294290,Neo-Babylonian,Neo-Babylonian,1
+balt_P294292,Neo-Babylonian,Neo-Babylonian,1
+balt_P294296,Neo-Babylonian,Neo-Babylonian,1
+balt_P294312,Neo-Babylonian,Neo-Babylonian,1
+balt_P294317,Neo-Babylonian,Neo-Babylonian,1
+balt_P294323,Neo-Babylonian,Neo-Babylonian,2
+balt_P294328,Neo-Babylonian,Neo-Babylonian,1
+balt_P294366,Neo-Babylonian,Neo-Babylonian,1
+balt_P294374,Neo-Babylonian,Neo-Babylonian,1
+balt_P294375,Neo-Babylonian,Neo-Assyrian,1
+balt_P294377,Neo-Babylonian,Neo-Babylonian,1
+balt_P294388,Neo-Babylonian,Neo-Babylonian,1
+balt_P294401,Neo-Babylonian,Neo-Babylonian,1
+balt_P294405,Neo-Babylonian,Neo-Babylonian,1
+balt_P294410,Neo-Babylonian,Neo-Babylonian,1
+balt_P294414,Neo-Babylonian,Neo-Babylonian,1
+balt_P294415,Neo-Babylonian,Neo-Babylonian,1
+balt_P294425,Neo-Babylonian,Neo-Babylonian,1
+balt_P294428,Neo-Babylonian,Neo-Babylonian,2
+balt_P294430,Neo-Babylonian,Neo-Babylonian,1
+balt_P294437,Neo-Babylonian,Neo-Babylonian,1
+balt_P294440,Neo-Babylonian,Neo-Babylonian,1
+balt_P294441,Neo-Babylonian,Neo-Babylonian,1
+balt_P294443,Neo-Babylonian,Neo-Babylonian,1
+balt_P294447,Achaemenid,Achaemenid,1
+balt_P294448,Achaemenid,Neo-Babylonian,1
+balt_P294456,Achaemenid,Achaemenid,2
+balt_P294458,Achaemenid,Achaemenid,1
+balt_P294472,Neo-Babylonian,Neo-Babylonian,1
+balt_P294479,Neo-Babylonian,Neo-Babylonian,1
+balt_P294486,Neo-Babylonian,Neo-Babylonian,1
+balt_P294490,Neo-Babylonian,Neo-Babylonian,1
+balt_P294506,Neo-Babylonian,Neo-Babylonian,1
+balt_P294508,Neo-Babylonian,Neo-Babylonian,1
+balt_P294522,Neo-Babylonian,Neo-Babylonian,1
+balt_P294541,Neo-Babylonian,Neo-Babylonian,1
+balt_P294550,Neo-Babylonian,Neo-Babylonian,1
+balt_P294558,Neo-Babylonian,Neo-Babylonian,1
+balt_P294570,Neo-Babylonian,Neo-Babylonian,1
+balt_P294573,Neo-Babylonian,Neo-Babylonian,1
+balt_P294580,Neo-Babylonian,Neo-Babylonian,1
+balt_P294582,Neo-Babylonian,Neo-Assyrian,1
+balt_P294586,Neo-Babylonian,Neo-Babylonian,1
+balt_P294600,Neo-Babylonian,Neo-Babylonian,1
+balt_P294635,Neo-Babylonian,Neo-Babylonian,1
+balt_P294637,Neo-Babylonian,Neo-Babylonian,1
+balt_P294639,Achaemenid,Achaemenid,2
+balt_P294685,Neo-Babylonian,Neo-Babylonian,1
+balt_P294691,Neo-Babylonian,Neo-Babylonian,1
+balt_P294712,Neo-Babylonian,Neo-Babylonian,1
+balt_P294717,Neo-Babylonian,Hellenistic,1
+balt_P294803,Neo-Babylonian,Neo-Babylonian,1
+balt_P294812,Neo-Babylonian,Neo-Babylonian,3
+balt_P296417,Achaemenid,Achaemenid,2
+balt_P297792,Neo-Babylonian,Neo-Babylonian,1
+balt_P297810,Neo-Babylonian,Neo-Babylonian,1
+balt_P297847,Neo-Babylonian,Neo-Babylonian,2
+balt_P297924,Neo-Babylonian,Neo-Babylonian,1
+balt_P297953,Neo-Babylonian,Neo-Babylonian,1
+balt_P298282,Neo-Babylonian,Neo-Babylonian,1
+balt_P302054,Neo-Babylonian,Neo-Babylonian,1
+balt_P302060,Neo-Babylonian,Neo-Babylonian,1
+balt_P302077,Neo-Babylonian,Neo-Babylonian,1
+balt_P303235,Neo-Babylonian,Neo-Babylonian,1
+balt_P304876,Neo-Babylonian,Neo-Babylonian,1
+balt_P304878,Neo-Babylonian,Neo-Babylonian,1
+balt_P305212,Neo-Babylonian,Neo-Babylonian,2
+balt_P305383,Neo-Babylonian,Neo-Babylonian,1
+balt_P305435,Neo-Babylonian,Neo-Babylonian,2
+balt_P305487,Neo-Babylonian,Neo-Babylonian,2
+balt_P307869,Neo-Babylonian,Neo-Babylonian,1
+balt_P307915,Neo-Babylonian,Neo-Babylonian,1
+balt_P307954,Neo-Babylonian,Neo-Babylonian,3
+balt_P309620,Neo-Babylonian,Neo-Babylonian,1
+balt_P309632,Neo-Babylonian,Neo-Babylonian,1
+balt_P309637,Neo-Babylonian,Neo-Babylonian,1
+balt_P309638,Neo-Babylonian,Neo-Babylonian,1
+balt_P309666,Neo-Babylonian,Neo-Babylonian,1
+balt_P309667,Neo-Babylonian,Neo-Babylonian,1
+balt_P309861,Neo-Babylonian,Neo-Babylonian,1
+balt_P309956,Neo-Babylonian,Neo-Babylonian,1
+balt_P310098,Neo-Babylonian,Neo-Babylonian,1
+balt_P310104,Neo-Babylonian,Neo-Babylonian,1
+balt_P310112,Neo-Babylonian,Neo-Babylonian,1
+balt_P310137,Neo-Babylonian,Neo-Babylonian,1
+balt_P310143,Neo-Babylonian,Neo-Babylonian,1
+balt_P310157,Neo-Babylonian,Neo-Babylonian,1
+balt_P310206,Neo-Babylonian,Neo-Babylonian,1
+balt_P310323,Neo-Babylonian,Neo-Babylonian,1
+balt_P310326,Neo-Babylonian,Neo-Babylonian,1
+balt_P310338,Neo-Babylonian,Neo-Babylonian,1
+balt_P310339,Neo-Babylonian,Neo-Babylonian,1
+balt_P310350,Neo-Babylonian,Neo-Babylonian,1
+balt_P311422,Neo-Babylonian,Middle Babylonian,1
+balt_P311430,Neo-Babylonian,Neo-Babylonian,2
+balt_P311544,Neo-Babylonian,Neo-Babylonian,1
+balt_P314528,Neo-Babylonian,Neo-Babylonian,1
+balt_P365632,Neo-Babylonian,Neo-Babylonian,1
+balt_P365682,Neo-Babylonian,Neo-Babylonian,1
+balt_P370923,Hellenistic,Neo-Babylonian,1
+balt_P371301,Neo-Babylonian,Neo-Babylonian,1
+balt_P371316,Neo-Babylonian,Neo-Babylonian,1
+balt_P371321,Neo-Babylonian,Neo-Babylonian,1
+balt_P371322,Neo-Babylonian,Neo-Babylonian,1
+balt_P371328,Neo-Babylonian,Neo-Babylonian,1
+balt_P371343,Neo-Babylonian,Neo-Babylonian,1
+balt_P371344,Neo-Babylonian,Neo-Babylonian,1
+balt_P371347,Neo-Babylonian,Neo-Babylonian,1
+balt_P371349,Neo-Babylonian,Neo-Babylonian,1
+balt_P371365,Achaemenid,Achaemenid,2
+balt_P371375,Achaemenid,Achaemenid,1
+balt_P371386,Neo-Babylonian,Neo-Babylonian,2
+balt_P371387,Neo-Babylonian,Achaemenid,1
+balt_P371441,Neo-Babylonian,Achaemenid,1
+balt_P371443,Neo-Babylonian,Neo-Babylonian,1
+balt_P371447,Neo-Babylonian,Neo-Babylonian,1
+balt_P371458,Neo-Babylonian,Neo-Babylonian,2
+balt_P371463,Achaemenid,Achaemenid,1
+balt_P371471,Neo-Babylonian,Neo-Babylonian,2
+balt_P371472,Neo-Babylonian,Neo-Babylonian,2
+balt_P371477,Neo-Babylonian,Neo-Babylonian,2
+balt_P371479,Neo-Babylonian,Neo-Babylonian,1
+balt_P371493,Neo-Babylonian,Achaemenid,1
+balt_P371506,Neo-Babylonian,Neo-Babylonian,1
+balt_P371512,Neo-Babylonian,Neo-Babylonian,2
+balt_P371523,Neo-Babylonian,Neo-Babylonian,1
+balt_P386743,Neo-Babylonian,Neo-Babylonian,1
+balt_P386762,Neo-Babylonian,Neo-Babylonian,1
+balt_P386763,Neo-Babylonian,Neo-Babylonian,1
+balt_P386812,Neo-Babylonian,Neo-Babylonian,1
+balt_P429707,Neo-Babylonian,Neo-Babylonian,1
+balt_P462177,Neo-Babylonian,Neo-Babylonian,1
+balt_P479927,Hellenistic,Hellenistic,1
+balt_P479945,Hellenistic,Hellenistic,1
+balt_P479970,Hellenistic,Hellenistic,1
+balt_P479996,Hellenistic,Hellenistic,1
+balt_P479999,Hellenistic,Hellenistic,1
+balt_P480010,Hellenistic,Hellenistic,1
+balt_P481974,Hellenistic,Hellenistic,1
+balt_P481982,Hellenistic,Neo-Assyrian,1
+balt_P481989,Hellenistic,Hellenistic,2
+balt_P482009,Hellenistic,Neo-Babylonian,1
+balt_P482013,Hellenistic,Hellenistic,1
+balt_P507758,Neo-Babylonian,Neo-Babylonian,1
+balt_P507760,Neo-Babylonian,Neo-Babylonian,1
+balt_P512048,Neo-Babylonian,Achaemenid,1
+balt_P550488,Neo-Babylonian,Neo-Babylonian,2
+balt_P550506,Neo-Babylonian,Neo-Babylonian,2
+balt_P550519,Achaemenid,Neo-Babylonian,2
+balt_P550526,Achaemenid,Neo-Babylonian,2
+balt_P550528,Achaemenid,Achaemenid,1
+balt_P550534,Achaemenid,Achaemenid,1
+balt_P550564,Neo-Babylonian,Neo-Babylonian,1
+balt_P550575,Achaemenid,Achaemenid,1
+balt_P550581,Achaemenid,Achaemenid,2
+balt_P550588,Achaemenid,Achaemenid,1
+balt_P550592,Achaemenid,Achaemenid,1
+balt_P550595,Achaemenid,Achaemenid,1
+balt_P550604,Achaemenid,Achaemenid,2
+balt_P550609,Achaemenid,Achaemenid,1
+balt_P550661,Achaemenid,Achaemenid,1
+balt_P550662,Achaemenid,Achaemenid,2
+balt_P550663,Achaemenid,Achaemenid,1
+balt_P550664,Achaemenid,Achaemenid,2
+balt_P550674,Achaemenid,Achaemenid,1
+balt_P550677,Achaemenid,Neo-Babylonian,1
+balt_P550678,Achaemenid,Achaemenid,1
+balt_P550687,Achaemenid,Achaemenid,2
+balt_P550692,Achaemenid,Achaemenid,2
+balt_P550695,Achaemenid,Achaemenid,1
+balt_P550705,Achaemenid,Neo-Babylonian,2
+balt_P550708,Achaemenid,Achaemenid,1
+balt_P550712,Achaemenid,Neo-Babylonian,1
+balt_P550724,Achaemenid,Achaemenid,1
+balt_P550728,Achaemenid,Achaemenid,1
+balt_P550759,Achaemenid,Neo-Babylonian,1
+balt_P550804,Neo-Babylonian,Neo-Babylonian,1
+balt_P550813,Neo-Babylonian,Neo-Babylonian,1
+balt_P550820,Neo-Babylonian,Neo-Babylonian,1
+balt_P550822,Neo-Babylonian,Neo-Babylonian,1
+balt_P550825,Neo-Babylonian,Neo-Babylonian,1
+balt_P550832,Neo-Babylonian,Neo-Babylonian,1
+balt_P550851,Neo-Babylonian,Neo-Babylonian,1
+balt_P550855,Neo-Babylonian,Neo-Babylonian,1
+balt_P550881,Neo-Babylonian,Neo-Babylonian,1
+balt_P550915,Neo-Babylonian,Neo-Babylonian,1
+balt_P550924,Neo-Babylonian,Neo-Babylonian,1
+balt_P550925,Neo-Babylonian,Neo-Babylonian,1
+balt_P550928,Neo-Babylonian,Neo-Babylonian,1
+balt_P550931,Neo-Babylonian,Neo-Babylonian,1
+balt_P550933,Neo-Babylonian,Neo-Babylonian,1
+balt_P550940,Neo-Babylonian,Neo-Babylonian,1
+balt_P550943,Neo-Babylonian,Neo-Babylonian,1
+balt_P550951,Neo-Babylonian,Neo-Babylonian,1
+balt_P550956,Neo-Babylonian,Neo-Babylonian,2
+balt_P550973,Neo-Babylonian,Neo-Babylonian,1
+balt_P550984,Neo-Babylonian,Neo-Babylonian,1
+balt_P550987,Neo-Babylonian,Neo-Babylonian,1
+balt_P551008,Neo-Babylonian,Neo-Babylonian,1
+balt_P551012,Neo-Babylonian,Neo-Babylonian,1
+balt_P551038,Neo-Babylonian,Neo-Babylonian,2
+balt_P551040,Neo-Babylonian,Neo-Babylonian,1
+balt_P551048,Neo-Babylonian,Neo-Babylonian,1
+balt_P551052,Neo-Babylonian,Neo-Babylonian,1
+balt_P551072,Neo-Babylonian,Neo-Babylonian,1
+balt_P551073,Neo-Babylonian,Neo-Babylonian,1
+balt_P551074,Neo-Babylonian,Neo-Babylonian,1
+balt_P551078,Neo-Babylonian,Neo-Babylonian,1
+balt_P551088,Neo-Babylonian,Neo-Babylonian,1
+balt_P551089,Neo-Babylonian,Neo-Babylonian,2
+balt_P551092,Neo-Babylonian,Neo-Babylonian,1
+balt_P551095,Neo-Babylonian,Neo-Babylonian,1
+balt_P551096,Neo-Babylonian,Achaemenid,5
+balt_P551097,Neo-Babylonian,Neo-Babylonian,1
+balt_P551111,Neo-Babylonian,Neo-Babylonian,1
+balt_P551123,Neo-Babylonian,Neo-Babylonian,1
+balt_P551148,Neo-Babylonian,Neo-Babylonian,1
+balt_P551155,Neo-Babylonian,Achaemenid,1
+balt_P551163,Neo-Babylonian,Achaemenid,1
+balt_P551167,Achaemenid,Neo-Babylonian,2
+balt_P551176,Achaemenid,Neo-Babylonian,2
+balt_P551177,Achaemenid,Middle Assyrian,1
+balt_P551198,Neo-Assyrian,Achaemenid,1
+balt_P551210,Neo-Babylonian,Neo-Babylonian,1
+balt_P551213,Neo-Babylonian,Neo-Babylonian,1
+balt_P551216,Achaemenid,Achaemenid,1
+balt_P551223,Achaemenid,Achaemenid,1
+balt_P551224,Achaemenid,Achaemenid,1
+balt_P551235,Neo-Babylonian,Neo-Babylonian,1
+balt_P551247,Neo-Babylonian,Neo-Babylonian,1
+balt_P551252,Achaemenid,Neo-Babylonian,1
+balt_P551284,Achaemenid,Achaemenid,1
+balt_P551294,Neo-Assyrian,Neo-Babylonian,1
+balt_P551316,Neo-Babylonian,Neo-Babylonian,1
+balt_P551324,Achaemenid,Neo-Babylonian,1
+balt_P551326,Achaemenid,Neo-Babylonian,1
+balt_P551361,Achaemenid,Neo-Babylonian,1
+balt_P551365,Achaemenid,Achaemenid,2
+balt_P551427,Achaemenid,Neo-Babylonian,2
+balt_P551430,Neo-Babylonian,Neo-Babylonian,1
+blms_P237717,Neo-Assyrian,Neo-Assyrian,3
+blms_P278493,Neo-Babylonian,Neo-Babylonian,1
+blms_P338471,Neo-Assyrian,Neo-Assyrian,5
+blms_P345480,Neo-Assyrian,Neo-Assyrian,1
+blms_P348608,Hellenistic,Neo-Assyrian,3
+blms_P357098,Neo-Assyrian,Neo-Assyrian,6
+blms_P357137,Neo-Assyrian,Middle Babylonian,1
+blms_P363723,Hellenistic,Hellenistic,8
+blms_P373832,Neo-Assyrian,Neo-Assyrian,2
+blms_P373838,Neo-Assyrian,Neo-Assyrian,1
+blms_P394144,Neo-Assyrian,Neo-Assyrian,4
+blms_P414289,Hellenistic,Hellenistic,4
+blms_P414305,Hellenistic,Hellenistic,3
+blms_P414314,Hellenistic,Hellenistic,5
+blms_P429681,Neo-Babylonian,Neo-Babylonian,1
+blms_P452027,Neo-Assyrian,Neo-Assyrian,3
+blms_P452169,Neo-Assyrian,Neo-Assyrian,1
+blms_X000013,Neo-Babylonian,Neo-Assyrian,1
+borsippa_P521506,Neo-Babylonian,Achaemenid,4
+borsippa_P521534,Achaemenid,Achaemenid,2
+borsippa_P521536,Achaemenid,Achaemenid,1
+borsippa_P521558,Neo-Babylonian,Achaemenid,1
+borsippa_P521562,Achaemenid,Neo-Babylonian,2
+borsippa_P521568,Achaemenid,Achaemenid,1
+borsippa_P521585,Achaemenid,Neo-Babylonian,1
+borsippa_P521591,Achaemenid,Neo-Babylonian,1
+borsippa_P521601,Neo-Babylonian,Neo-Babylonian,2
+borsippa_P521603,Neo-Babylonian,Neo-Babylonian,2
+borsippa_P521623,Achaemenid,Neo-Babylonian,1
+borsippa_P521624,Achaemenid,Achaemenid,1
+borsippa_P521631,Achaemenid,Achaemenid,1
+borsippa_P521634,Achaemenid,Achaemenid,1
+borsippa_P521649,Achaemenid,Achaemenid,2
+cams-gkab_P274560,Neo-Assyrian,Neo-Assyrian,1
+cams-gkab_P338322,Neo-Assyrian,Neo-Assyrian,1
+cams-gkab_P338358,Neo-Assyrian,Neo-Assyrian,4
+cams-gkab_P338425,Neo-Assyrian,Neo-Assyrian,1
+cams-gkab_P338442,Neo-Assyrian,Neo-Assyrian,1
+cams-gkab_P338492,Neo-Assyrian,Neo-Assyrian,4
+cams-gkab_P338564,Neo-Assyrian,Neo-Assyrian,1
+cams-gkab_P342172,Hellenistic,Hellenistic,2
+cams-gkab_P342173,Hellenistic,Achaemenid,1
+cams-gkab_P342426,Hellenistic,Hellenistic,2
+cams-gkab_P348448,Achaemenid,Hellenistic,6
+cams-gkab_P348456,Achaemenid,Achaemenid,1
+cams-gkab_P348484,Achaemenid,Neo-Assyrian,1
+cams-gkab_P348513,Achaemenid,Neo-Babylonian,1
+cams-gkab_P348621,Hellenistic,Neo-Assyrian,5
+cams-gkab_P348706,Hellenistic,Hellenistic,2
+cams-gkab_P348713,Hellenistic,Neo-Assyrian,1
+cams-gkab_P348717,Achaemenid,Neo-Assyrian,2
+cams-gkab_P348729,Hellenistic,Hellenistic,2
+cams-gkab_P348736,Achaemenid,Neo-Assyrian,6
+cams-gkab_P348737,Hellenistic,Neo-Assyrian,4
+cams-gkab_P348759,Hellenistic,Neo-Assyrian,1
+cams-gkab_P348761,Hellenistic,Neo-Babylonian,3
+cams-gkab_P348808,Neo-Babylonian,Achaemenid,2
+cams-gkab_P348809,Achaemenid,Achaemenid,3
+cams-gkab_P348845,Hellenistic,Hellenistic,3
+cams-gkab_P348850,Achaemenid,Achaemenid,2
+cams-gkab_P348856,Hellenistic,Neo-Assyrian,2
+cams-gkab_P348872,Achaemenid,Achaemenid,1
+cams-gkab_P348876,Achaemenid,Neo-Assyrian,3
+cams-gkab_P348878,Achaemenid,Hellenistic,1
+cams-gkab_P348880,Achaemenid,Achaemenid,1
+cams-gkab_P363360,Hellenistic,Achaemenid,1
+cams-gkab_P363425,Neo-Assyrian,Achaemenid,9
+cams-gkab_P363426,Neo-Assyrian,Neo-Assyrian,2
+cams-gkab_P363429,Neo-Assyrian,Neo-Assyrian,3
+cams-gkab_P363462,Neo-Assyrian,Achaemenid,1
+cams-gkab_P363465,Neo-Assyrian,Achaemenid,6
+cams-gkab_P363547,Neo-Assyrian,Neo-Assyrian,1
+cams-gkab_P363686,Hellenistic,Hellenistic,9
+cams-gkab_P363694,Hellenistic,Achaemenid,6
+cams-gkab_P363695,Hellenistic,Hellenistic,16
+cams-tlab_X800001,Neo-Babylonian,Neo-Assyrian,2
+cams-tlab_X800002,Neo-Babylonian,Neo-Babylonian,2
+cams-tlab_X800004,Neo-Babylonian,Neo-Assyrian,10
+ccpo_P238552,Neo-Assyrian,Neo-Assyrian,4
+ccpo_P238616,Neo-Assyrian,Neo-Assyrian,1
+ccpo_P240195,Neo-Assyrian,Neo-Assyrian,2
+ccpo_P348705,Hellenistic,Neo-Assyrian,5
+ccpo_P373895,Neo-Assyrian,Neo-Assyrian,3
+ccpo_P459066,Neo-Babylonian,Neo-Babylonian,5
+ccpo_P470014,Neo-Assyrian,Neo-Assyrian,1
+ccpo_P470057,Neo-Assyrian,Middle Assyrian,1
+ccpo_P497442,Neo-Assyrian,Neo-Assyrian,2
+csik_P478585,Middle Babylonian,Old Assyrian,1
+ctij_P267429,Achaemenid,Achaemenid,4
+ctij_P267470,Achaemenid,Achaemenid,2
+ctij_P417501,Achaemenid,Achaemenid,1
+ctij_X000503,Neo-Assyrian,Neo-Assyrian,1
+ctij_X000534,Neo-Babylonian,Neo-Babylonian,1
+ctij_X000542,Achaemenid,Achaemenid,1
+ctij_X000544,Achaemenid,Achaemenid,2
+glass_P394484,Neo-Assyrian,Neo-Assyrian,10
+glass_P396928,Neo-Assyrian,Neo-Assyrian,3
+hbtin_P296719,Hellenistic,Hellenistic,5
+hbtin_P296730,Hellenistic,Hellenistic,3
+hbtin_P296732,Hellenistic,Hellenistic,4
+hbtin_P296757,Hellenistic,Hellenistic,4
+hbtin_P296768,Hellenistic,Neo-Assyrian,1
+hbtin_P297040,Hellenistic,Hellenistic,3
+hbtin_P297124,Hellenistic,Hellenistic,7
+hbtin_P303980,Hellenistic,Hellenistic,2
+hbtin_P303986,Hellenistic,Hellenistic,3
+hbtin_P303988,Hellenistic,Hellenistic,4
+hbtin_P303997,Hellenistic,Hellenistic,4
+hbtin_P303999,Hellenistic,Hellenistic,3
+hbtin_P304003,Hellenistic,Hellenistic,2
+hbtin_P304012,Hellenistic,Hellenistic,3
+hbtin_P304013,Hellenistic,Hellenistic,3
+hbtin_P311794,Hellenistic,Hellenistic,3
+hbtin_P342152,Hellenistic,Hellenistic,1
+hbtin_P342207,Hellenistic,Hellenistic,4
+hbtin_P342233,Hellenistic,Hellenistic,4
+hbtin_P342243,Hellenistic,Hellenistic,3
+hbtin_P342244,Hellenistic,Hellenistic,2
+hbtin_P342254,Hellenistic,Hellenistic,3
+hbtin_P342262,Hellenistic,Hellenistic,3
+hbtin_P342264,Hellenistic,Hellenistic,4
+hbtin_P342273,Hellenistic,Hellenistic,5
+hbtin_P342288,Hellenistic,Hellenistic,3
+hbtin_P342294,Hellenistic,Hellenistic,4
+hbtin_P342305,Hellenistic,Hellenistic,4
+hbtin_P342307,Hellenistic,Hellenistic,1
+hbtin_P342308,Hellenistic,Hellenistic,1
+hbtin_P342316,Hellenistic,Hellenistic,4
+hbtin_P342340,Hellenistic,Hellenistic,2
+hbtin_P342376,Hellenistic,Hellenistic,4
+hbtin_P342378,Hellenistic,Hellenistic,4
+hbtin_P342385,Hellenistic,Hellenistic,4
+hbtin_P342397,Hellenistic,Hellenistic,5
+hbtin_P342417,Hellenistic,Hellenistic,7
+hbtin_P342442,Hellenistic,Hellenistic,3
+hbtin_P342456,Hellenistic,Hellenistic,3
+hbtin_P342468,Hellenistic,Hellenistic,5
+hbtin_P342471,Hellenistic,Hellenistic,3
+hbtin_P342476,Hellenistic,Hellenistic,5
+hbtin_P388064,Hellenistic,Hellenistic,3
+obabat-atletters_P258699,Old Babylonian,Old Babylonian,1
+obabat-atletters_P313364,Old Babylonian,Old Babylonian,1
+obabat-atletters_P365950,Old Babylonian,Old Babylonian,1
+obabat-atletters_P365957,Old Babylonian,Old Babylonian,1
+obabat-atletters_P386490,Old Babylonian,Old Babylonian,2
+obabat-atletters_P481769,Old Babylonian,Old Babylonian,1
+obabat-atletters_P481786,Old Babylonian,Old Babylonian,1
+obabat-atletters_P510576,Old Babylonian,Old Babylonian,2
+obabat-atletters_P510656,Old Babylonian,Old Babylonian,1
+obabat-atletters_P510687,Old Babylonian,Old Babylonian,1
+obta_P386966,Old Babylonian,Old Babylonian,3
+obta_P412466,Old Babylonian,Old Babylonian,3
+obta_P412468,Old Babylonian,Old Babylonian,2
+obta_P412475,Old Babylonian,Old Babylonian,1
+riao-ria1_Q005634,Old Assyrian,Old Assyrian,1
+riao-ria1_Q005644,Old Assyrian,Old Assyrian,1
+riao-ria1_Q005705,Old Assyrian,Old Assyrian,1
+riao-ria1_Q005709,Old Assyrian,Middle Assyrian,1
+riao-ria1_Q005737,Middle Assyrian,Middle Assyrian,3
+riao-ria1_Q007686,Old Assyrian,Old Assyrian,1
+riao-ria2_Q005745,Middle Assyrian,Middle Assyrian,1
+riao-ria2_Q005755,Middle Assyrian,Middle Assyrian,1
+riao-ria2_Q005758,Middle Assyrian,Neo-Assyrian,1
+riao-ria2_Q005799,Middle Assyrian,Neo-Assyrian,1
+riao-ria2_Q005809,Middle Assyrian,Neo-Assyrian,1
+riao-ria2_Q005841,Middle Assyrian,Middle Assyrian,4
+riao-ria2_Q005844,Middle Assyrian,Neo-Assyrian,2
+riao-ria2_Q005865,Middle Assyrian,Middle Assyrian,1
+riao-ria2_Q005881,Middle Assyrian,Middle Assyrian,1
+riao-ria2_Q005885,Middle Assyrian,Middle Assyrian,1
+riao-ria2_Q005890,Middle Assyrian,Middle Assyrian,1
+riao-ria2_Q005896,Middle Assyrian,Middle Assyrian,1
+riao-ria3_Q005926,Middle Assyrian,Middle Assyrian,34
+riao-ria3_Q005936,Middle Assyrian,Middle Assyrian,2
+riao-ria3_Q005947,Middle Assyrian,Middle Assyrian,1
+riao-ria3_Q005952,Middle Assyrian,Neo-Assyrian,1
+riao-ria3_Q005984,Middle Assyrian,Middle Assyrian,2
+riao-ria3_Q005991,Middle Assyrian,Middle Assyrian,1
+riao-ria3_Q005997,Middle Assyrian,Middle Assyrian,1
+riao-ria3_Q006006,Middle Assyrian,Neo-Assyrian,1
+riao-ria3_Q006014,Neo-Assyrian,Neo-Assyrian,2
+riao-ria3_Q006033,Neo-Assyrian,Neo-Assyrian,5
+riao-ria4_Q004455,Neo-Assyrian,Neo-Assyrian,73
+riao-ria4_Q004471,Neo-Assyrian,Neo-Assyrian,35
+riao-ria4_Q004487,Neo-Assyrian,Neo-Assyrian,3
+riao-ria4_Q004499,Neo-Assyrian,Neo-Assyrian,1
+riao-ria4_Q004504,Neo-Assyrian,Neo-Assyrian,3
+riao-ria4_Q004558,Neo-Assyrian,Neo-Assyrian,1
+riao-ria4_Q004561,Neo-Assyrian,Neo-Assyrian,1
+riao-ria4_Q004570,Neo-Assyrian,Neo-Assyrian,1
+riao-ria4_Q004577,Neo-Assyrian,Neo-Assyrian,1
+riao-ria4_Q004582,Neo-Assyrian,Neo-Assyrian,1
+riao-ria4_Q007295,Neo-Assyrian,Neo-Assyrian,4
+riao-ria5_Q004610,Neo-Assyrian,Neo-Assyrian,10
+riao-ria5_Q004624,Neo-Assyrian,Neo-Assyrian,1
+riao-ria5_Q004625,Neo-Assyrian,Neo-Assyrian,2
+riao-ria5_Q004633,Neo-Assyrian,Neo-Assyrian,6
+riao-ria5_Q004636,Neo-Assyrian,Neo-Assyrian,2
+riao-ria5_Q004698,Neo-Assyrian,Middle Assyrian,1
+riao-ria5_Q004699,Neo-Assyrian,Middle Assyrian,1
+riao-ria5_Q004704,Neo-Assyrian,Neo-Assyrian,1
+riao-ria5_Q004719,Neo-Assyrian,Neo-Assyrian,1
+riao-ria5_Q004723,Neo-Assyrian,Middle Assyrian,1
+riao-ria5_Q004735,Neo-Assyrian,Neo-Assyrian,1
+riao-ria5_Q004744,Neo-Assyrian,Neo-Assyrian,1
+riao-ria5_Q004748,Neo-Assyrian,Neo-Assyrian,1
+riao-ria5_Q004754,Neo-Assyrian,Neo-Assyrian,3
+riao-ria5_Q004756,Neo-Assyrian,Neo-Assyrian,3
+riao-ria5_Q004769,Neo-Assyrian,Neo-Assyrian,1
+riao-ria5_Q004796,Neo-Assyrian,Neo-Assyrian,1
+ribo-babylon2_Q006251,Middle Babylonian,Neo-Assyrian,3
+ribo-babylon2_Q006271,Middle Babylonian,Neo-Assyrian,1
+ribo-babylon6_Q003820,Neo-Assyrian,Neo-Assyrian,1
+ribo-babylon6_Q006295,Neo-Babylonian,Middle Babylonian,1
+ribo-babylon6_Q006314,Neo-Babylonian,Neo-Assyrian,4
+ribo-babylon6_Q006316,Neo-Babylonian,Middle Babylonian,1
+ribo-babylon7_Q005422,Neo-Babylonian,Neo-Babylonian,8
+ribo-babylon7_Q005430,Neo-Babylonian,Neo-Babylonian,2
+ribo-babylon7_Q005465,Neo-Babylonian,Neo-Babylonian,1
+ribo-babylon7_Q005470,Neo-Babylonian,Neo-Babylonian,1
+ribo-babylon7_Q005473,Neo-Babylonian,Neo-Babylonian,17
+ribo-babylon7_Q005476,Neo-Babylonian,Neo-Babylonian,1
+ribo-babylon7_Q005570,Neo-Babylonian,Neo-Babylonian,4
+ribo-babylon7_Q005577,Neo-Babylonian,Neo-Babylonian,1
+ribo-babylon7_Q005582,Neo-Babylonian,Neo-Babylonian,1
+ribo-babylon7_Q009932,Neo-Babylonian,Old Babylonian,1
+ribo-babylon7_Q009965,Neo-Babylonian,Neo-Babylonian,1
+rimanum_P297038,Old Babylonian,Old Babylonian,1
+rimanum_P372794,Old Babylonian,Old Babylonian,1
+rimanum_P372805,Old Babylonian,Old Babylonian,1
+rimanum_P405128,Old Babylonian,Old Babylonian,1
+rimanum_P405136,Old Babylonian,Old Babylonian,1
+rimanum_P405146,Old Babylonian,Old Babylonian,1
+rimanum_P405147,Old Babylonian,Old Babylonian,1
+rimanum_P405185,Old Babylonian,Middle Assyrian,1
+rimanum_P405189,Old Babylonian,Middle Assyrian,1
+rimanum_P405219,Old Babylonian,Old Babylonian,1
+rimanum_P405230,Old Babylonian,Old Babylonian,1
+rimanum_P405238,Old Babylonian,Old Babylonian,1
+rimanum_P405246,Old Babylonian,Old Babylonian,1
+rimanum_P405270,Old Babylonian,Old Babylonian,1
+rimanum_P405275,Old Babylonian,Old Babylonian,1
+rimanum_P405281,Old Babylonian,Old Babylonian,1
+rimanum_P405284,Old Babylonian,Old Babylonian,1
+rimanum_P405291,Old Babylonian,Old Babylonian,1
+rimanum_P405296,Old Babylonian,Old Babylonian,1
+rimanum_P405313,Old Babylonian,Old Babylonian,1
+rimanum_P405317,Old Babylonian,Old Babylonian,1
+rimanum_P405321,Old Babylonian,Old Babylonian,1
+rimanum_P405374,Old Babylonian,Old Babylonian,1
+rimanum_P405390,Old Babylonian,Old Babylonian,1
+rimanum_P405409,Old Babylonian,Old Babylonian,1
+rimanum_P405413,Old Babylonian,Old Babylonian,1
+rimanum_P405428,Old Babylonian,Old Babylonian,1
+rinap-rinap1_Q003426,Neo-Assyrian,Neo-Assyrian,3
+rinap-rinap1_Q003452,Neo-Assyrian,Neo-Assyrian,5
+rinap-rinap1_Q003461,Neo-Assyrian,Neo-Assyrian,4
+rinap-rinap2_Q006491,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap2_Q006494,Neo-Assyrian,Neo-Assyrian,6
+rinap-rinap2_Q006498,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap2_Q006528,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap2_Q006535,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap2_Q006538,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap2_Q006545,Neo-Assyrian,Neo-Assyrian,4
+rinap-rinap2_Q006554,Neo-Assyrian,Neo-Assyrian,4
+rinap-rinap2_Q006561,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap2_Q006565,Neo-Assyrian,Neo-Assyrian,5
+rinap-rinap2_Q006572,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap2_Q006590,Neo-Assyrian,Neo-Assyrian,5
+rinap-rinap2_Q006594,Neo-Assyrian,Neo-Assyrian,4
+rinap-rinap2_Q006603,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap2_Q006645,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap2_Q006651,Neo-Assyrian,Neo-Assyrian,2
+rinap-rinap3_Q003492,Neo-Assyrian,Neo-Assyrian,21
+rinap-rinap3_Q003498,Neo-Assyrian,Neo-Assyrian,3
+rinap-rinap3_Q003549,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap3_Q003569,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap3_Q003573,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap3_Q003918,Neo-Assyrian,Middle Assyrian,1
+rinap-rinap3_Q003938,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap3_Q003944,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap3_Q003947,Neo-Assyrian,Neo-Assyrian,3
+rinap-rinap3_Q003959,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap3_Q004001,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap3_Q004009,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap3_Q004015,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap3_Q004020,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap3_Q004034,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap3_Q004071,Neo-Assyrian,Neo-Assyrian,3
+rinap-rinap3_Q004073,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap4_Q003232,Neo-Assyrian,Neo-Assyrian,10
+rinap-rinap4_Q003257,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap4_Q003272,Neo-Assyrian,Neo-Assyrian,2
+rinap-rinap4_Q003276,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap4_Q003283,Neo-Assyrian,Neo-Assyrian,6
+rinap-rinap4_Q003323,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap4_Q003324,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap4_Q003330,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap4_Q003336,Neo-Assyrian,Neo-Assyrian,3
+rinap-rinap4_Q003348,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap4_Q003351,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap4_Q003358,Neo-Assyrian,Neo-Assyrian,4
+rinap-rinap4_Q003365,Neo-Assyrian,Neo-Assyrian,2
+rinap-rinap4_Q003368,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap4_Q003390,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap5_Q003703,Neo-Assyrian,Neo-Assyrian,36
+rinap-rinap5_Q003708,Neo-Assyrian,Neo-Assyrian,28
+rinap-rinap5_Q003725,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap5_Q003775,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap5_Q003778,Neo-Assyrian,Neo-Assyrian,6
+rinap-rinap5_Q003856,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap5_Q007547,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap5_Q007551,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap5_Q007574,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap5_Q007598,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap5_Q007603,Neo-Assyrian,Neo-Assyrian,3
+rinap-rinap5_Q007605,Neo-Assyrian,Neo-Assyrian,8
+rinap-rinap5_Q007622,Neo-Assyrian,Neo-Assyrian,5
+rinap-rinap5_Q007623,Neo-Assyrian,Neo-Assyrian,6
+rinap-rinap5_Q008330,Neo-Assyrian,Neo-Assyrian,3
+rinap-rinap5_Q008339,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap5_Q009294,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap5p1_Q003871,Neo-Assyrian,Neo-Assyrian,5
+rinap-rinap5p1_Q003876,Neo-Assyrian,Neo-Assyrian,1
+rinap-rinap5p1_Q003878,Neo-Assyrian,Neo-Assyrian,2
+saao-saa01_P224485,Neo-Assyrian,Neo-Assyrian,5
+saao-saa01_P224487,Neo-Assyrian,Neo-Assyrian,3
+saao-saa01_P313437,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P313458,Neo-Assyrian,Neo-Assyrian,2
+saao-saa01_P313684,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P313904,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P314030,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P334037,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P334048,Neo-Assyrian,Neo-Assyrian,3
+saao-saa01_P334124,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P334135,Neo-Assyrian,Neo-Assyrian,3
+saao-saa01_P334136,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P334193,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P334273,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P334314,Neo-Assyrian,Neo-Assyrian,2
+saao-saa01_P334359,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P334403,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P334567,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P334586,Neo-Assyrian,Neo-Assyrian,4
+saao-saa01_P334588,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P334693,Neo-Assyrian,Neo-Assyrian,2
+saao-saa01_P334727,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P334903,Neo-Assyrian,Neo-Assyrian,3
+saao-saa01_P334923,Neo-Assyrian,Neo-Assyrian,1
+saao-saa01_P336595,Neo-Assyrian,Neo-Assyrian,1
+saao-saa03_P336144,Neo-Assyrian,Neo-Assyrian,5
+saao-saa03_P336161,Neo-Assyrian,Neo-Assyrian,1
+saao-saa03_P336225,Neo-Assyrian,Neo-Assyrian,4
+saao-saa03_P336242,Neo-Assyrian,Neo-Assyrian,3
+saao-saa04_P236929,Neo-Assyrian,Neo-Assyrian,1
+saao-saa04_P237027,Neo-Assyrian,Neo-Assyrian,1
+saao-saa04_P237369,Neo-Assyrian,Neo-Assyrian,3
+saao-saa04_P237461,Neo-Assyrian,Neo-Assyrian,4
+saao-saa04_P238979,Neo-Assyrian,Neo-Assyrian,2
+saao-saa04_P238981,Neo-Assyrian,Neo-Assyrian,3
+saao-saa04_P238982,Neo-Assyrian,Neo-Assyrian,2
+saao-saa04_P238987,Neo-Assyrian,Neo-Assyrian,1
+saao-saa04_P239002,Neo-Assyrian,Neo-Assyrian,1
+saao-saa04_P240161,Neo-Assyrian,Neo-Assyrian,1
+saao-saa04_P336059,Neo-Assyrian,Neo-Assyrian,2
+saao-saa04_P336068,Neo-Assyrian,Neo-Assyrian,1
+saao-saa04_P336078,Neo-Assyrian,Neo-Assyrian,4
+saao-saa04_P336084,Neo-Assyrian,Neo-Assyrian,2
+saao-saa04_P336092,Neo-Assyrian,Neo-Assyrian,4
+saao-saa04_P336098,Neo-Assyrian,Neo-Assyrian,1
+saao-saa04_P336106,Neo-Assyrian,Neo-Assyrian,1
+saao-saa04_P336108,Neo-Assyrian,Neo-Assyrian,1
+saao-saa04_P336114,Neo-Assyrian,Neo-Assyrian,3
+saao-saa04_P336346,Neo-Assyrian,Neo-Assyrian,2
+saao-saa04_P336347,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P224439,Neo-Assyrian,Neo-Assyrian,2
+saao-saa05_P313445,Neo-Assyrian,Neo-Assyrian,2
+saao-saa05_P313450,Neo-Assyrian,Neo-Assyrian,2
+saao-saa05_P313455,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P313462,Neo-Assyrian,Neo-Assyrian,4
+saao-saa05_P313510,Neo-Assyrian,Neo-Assyrian,5
+saao-saa05_P313516,Neo-Assyrian,Neo-Assyrian,5
+saao-saa05_P313672,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P313803,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P313812,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P313922,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P314249,Neo-Assyrian,Neo-Assyrian,2
+saao-saa05_P314268,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P314281,Neo-Assyrian,Neo-Assyrian,2
+saao-saa05_P314327,Neo-Assyrian,Neo-Assyrian,2
+saao-saa05_P334137,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P334180,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P334281,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P334308,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P334339,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P334498,Neo-Assyrian,Neo-Assyrian,2
+saao-saa05_P334642,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P334694,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P334839,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P334921,Neo-Assyrian,Neo-Assyrian,1
+saao-saa05_P393858,Neo-Assyrian,Neo-Assyrian,4
+saao-saa06_P237807,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P334992,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335035,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335051,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335056,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335070,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335087,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335092,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335124,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335159,Neo-Assyrian,Neo-Assyrian,2
+saao-saa06_P335170,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335179,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335233,Neo-Assyrian,Neo-Assyrian,2
+saao-saa06_P335368,Neo-Assyrian,Neo-Assyrian,4
+saao-saa06_P335370,Neo-Assyrian,Neo-Assyrian,2
+saao-saa06_P335375,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335515,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335516,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335575,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335945,Neo-Assyrian,Neo-Assyrian,1
+saao-saa06_P335976,Neo-Assyrian,Neo-Assyrian,3
+saao-saa06_P336188,Neo-Assyrian,Neo-Assyrian,2
+saao-saa06_P393825,Neo-Assyrian,Neo-Assyrian,1
+saao-saa07_P335621,Neo-Assyrian,Neo-Assyrian,1
+saao-saa07_P335659,Neo-Assyrian,Neo-Assyrian,2
+saao-saa07_P335699,Neo-Assyrian,Neo-Assyrian,6
+saao-saa07_P335759,Neo-Assyrian,Neo-Assyrian,2
+saao-saa07_P335764,Neo-Assyrian,Neo-Assyrian,3
+saao-saa07_P335790,Neo-Assyrian,Neo-Assyrian,2
+saao-saa07_P335798,Neo-Assyrian,Neo-Assyrian,2
+saao-saa07_P335826,Neo-Assyrian,Neo-Assyrian,2
+saao-saa07_P335833,Neo-Assyrian,Neo-Assyrian,1
+saao-saa07_P335837,Neo-Assyrian,Neo-Assyrian,2
+saao-saa07_P335842,Neo-Assyrian,Neo-Assyrian,1
+saao-saa07_P335844,Neo-Assyrian,Neo-Assyrian,2
+saao-saa07_P335845,Neo-Assyrian,Neo-Assyrian,1
+saao-saa07_P335857,Neo-Assyrian,Neo-Assyrian,1
+saao-saa07_P335859,Neo-Assyrian,Neo-Assyrian,1
+saao-saa07_P335872,Neo-Assyrian,Neo-Assyrian,1
+saao-saa07_P335894,Neo-Assyrian,Neo-Assyrian,2
+saao-saa07_P335914,Neo-Assyrian,Neo-Assyrian,2
+saao-saa07_P335921,Neo-Assyrian,Neo-Assyrian,3
+saao-saa07_P335924,Neo-Assyrian,Neo-Assyrian,3
+saao-saa07_P336649,Neo-Assyrian,Neo-Assyrian,2
+saao-saa07_P336651,Neo-Assyrian,Middle Assyrian,1
+saao-saa08_P236907,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P236933,Neo-Assyrian,Neo-Assyrian,3
+saao-saa08_P236957,Neo-Assyrian,Neo-Assyrian,2
+saao-saa08_P236968,Neo-Assyrian,Hellenistic,1
+saao-saa08_P236970,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P236980,Neo-Assyrian,Neo-Babylonian,1
+saao-saa08_P237019,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237206,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237296,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237310,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237313,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237338,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237447,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237510,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237668,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237861,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237863,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237913,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P237949,Neo-Assyrian,Neo-Assyrian,3
+saao-saa08_P238009,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P238023,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P238031,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P238044,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P238059,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P238060,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P238063,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P238067,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P238123,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P238124,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P238771,Neo-Assyrian,Neo-Assyrian,2
+saao-saa08_P334570,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P334575,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336146,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336304,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336374,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336415,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336418,Neo-Assyrian,Neo-Assyrian,3
+saao-saa08_P336439,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336455,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336457,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336459,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336475,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336478,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336508,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336509,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336517,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336520,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336521,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336524,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336527,Neo-Assyrian,Neo-Assyrian,2
+saao-saa08_P336550,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336560,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336570,Neo-Assyrian,Neo-Assyrian,4
+saao-saa08_P336573,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336574,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336581,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336582,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336588,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336653,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336657,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336669,Neo-Assyrian,Neo-Assyrian,1
+saao-saa08_P336671,Neo-Assyrian,Neo-Assyrian,3
+saao-saa08_P365898,Neo-Assyrian,Neo-Assyrian,1
+saao-saa09_P333952,Neo-Assyrian,Neo-Assyrian,7
+saao-saa09_P336678,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P236973,Neo-Assyrian,Neo-Assyrian,2
+saao-saa10_P237348,Neo-Assyrian,Neo-Assyrian,2
+saao-saa10_P237686,Neo-Assyrian,Neo-Assyrian,2
+saao-saa10_P237694,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P313446,Neo-Assyrian,Neo-Assyrian,3
+saao-saa10_P313463,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P313771,Neo-Assyrian,Neo-Assyrian,2
+saao-saa10_P313994,Neo-Assyrian,Neo-Assyrian,2
+saao-saa10_P314020,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P314178,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P314341,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P314352,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P333953,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P333962,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P333973,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P333974,Neo-Assyrian,Neo-Assyrian,2
+saao-saa10_P334024,Neo-Assyrian,Neo-Assyrian,2
+saao-saa10_P334025,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334030,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334148,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334218,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334227,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334234,Neo-Assyrian,Neo-Assyrian,4
+saao-saa10_P334261,Neo-Assyrian,Neo-Assyrian,2
+saao-saa10_P334267,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334313,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334440,Neo-Assyrian,Neo-Babylonian,1
+saao-saa10_P334452,Neo-Assyrian,Neo-Assyrian,2
+saao-saa10_P334487,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334509,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334690,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334734,Neo-Assyrian,Neo-Assyrian,2
+saao-saa10_P334832,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334856,Neo-Assyrian,Neo-Assyrian,1
+saao-saa10_P334872,Neo-Assyrian,Neo-Assyrian,2
+saao-saa10_P334908,Neo-Assyrian,Neo-Assyrian,1
+saao-saa11_P334935,Neo-Assyrian,Neo-Assyrian,5
+saao-saa11_P334937,Neo-Assyrian,Neo-Assyrian,4
+saao-saa11_P334947,Neo-Assyrian,Neo-Assyrian,1
+saao-saa11_P335577,Neo-Assyrian,Neo-Assyrian,1
+saao-saa11_P335604,Neo-Assyrian,Neo-Assyrian,1
+saao-saa11_P335729,Neo-Assyrian,Neo-Assyrian,1
+saao-saa11_P335749,Neo-Assyrian,Neo-Assyrian,2
+saao-saa11_P335807,Neo-Assyrian,Neo-Assyrian,1
+saao-saa11_P335907,Neo-Assyrian,Neo-Assyrian,1
+saao-saa11_P336207,Neo-Assyrian,Neo-Assyrian,1
+saao-saa12_P336255,Neo-Assyrian,Neo-Assyrian,4
+saao-saa12_P336283,Neo-Assyrian,Neo-Assyrian,4
+saao-saa12_P336284,Neo-Assyrian,Neo-Assyrian,2
+saao-saa13_P237672,Neo-Assyrian,Neo-Assyrian,1
+saao-saa13_P285573,Neo-Assyrian,Neo-Assyrian,1
+saao-saa13_P313638,Neo-Assyrian,Neo-Assyrian,1
+saao-saa13_P313731,Neo-Assyrian,Neo-Assyrian,1
+saao-saa13_P313847,Neo-Assyrian,Neo-Assyrian,1
+saao-saa13_P313865,Neo-Assyrian,Neo-Assyrian,2
+saao-saa13_P313929,Neo-Assyrian,Neo-Assyrian,1
+saao-saa13_P334098,Neo-Assyrian,Neo-Assyrian,1
+saao-saa13_P334121,Neo-Assyrian,Neo-Assyrian,1
+saao-saa13_P334250,Neo-Assyrian,Neo-Assyrian,1
+saao-saa13_P334269,Neo-Assyrian,Neo-Assyrian,1
+saao-saa13_P334362,Neo-Assyrian,Neo-Assyrian,2
+saao-saa13_P334418,Neo-Assyrian,Neo-Assyrian,1
+saao-saa13_P334611,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P224977,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P334991,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335020,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335034,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335049,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335065,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335088,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335123,Neo-Assyrian,Neo-Assyrian,2
+saao-saa14_P335161,Neo-Assyrian,Neo-Assyrian,2
+saao-saa14_P335222,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335227,Neo-Assyrian,Neo-Assyrian,2
+saao-saa14_P335236,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335254,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335263,Neo-Assyrian,Neo-Assyrian,2
+saao-saa14_P335285,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335305,Neo-Assyrian,Neo-Assyrian,2
+saao-saa14_P335317,Neo-Assyrian,Neo-Assyrian,2
+saao-saa14_P335333,Neo-Assyrian,Neo-Assyrian,2
+saao-saa14_P335346,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335354,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335360,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335411,Neo-Assyrian,Neo-Assyrian,2
+saao-saa14_P335422,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335432,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335436,Neo-Assyrian,Neo-Assyrian,2
+saao-saa14_P335458,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335488,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335489,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335526,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335537,Neo-Assyrian,Neo-Assyrian,2
+saao-saa14_P335584,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335596,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P335962,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P336006,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P336025,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P336202,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P336203,Neo-Assyrian,Neo-Assyrian,1
+saao-saa14_P336247,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P224449,Neo-Assyrian,Neo-Assyrian,4
+saao-saa15_P237089,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P313477,Neo-Assyrian,Neo-Assyrian,4
+saao-saa15_P313632,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P313754,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P313769,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P313772,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P313783,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P313810,Neo-Assyrian,Neo-Assyrian,2
+saao-saa15_P313902,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P314018,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P314128,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P314171,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P314188,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P314242,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P314301,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P314302,Neo-Assyrian,Neo-Assyrian,2
+saao-saa15_P334116,Neo-Assyrian,Neo-Assyrian,2
+saao-saa15_P334163,Neo-Assyrian,Neo-Assyrian,2
+saao-saa15_P334201,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P334360,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P334386,Neo-Assyrian,Neo-Assyrian,2
+saao-saa15_P334565,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P334583,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P334703,Neo-Assyrian,Neo-Assyrian,2
+saao-saa15_P334710,Neo-Assyrian,Neo-Assyrian,2
+saao-saa15_P334779,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P334846,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P334907,Neo-Assyrian,Neo-Assyrian,1
+saao-saa15_P334917,Neo-Assyrian,Neo-Assyrian,3
+saao-saa16_P313495,Neo-Assyrian,Neo-Assyrian,2
+saao-saa16_P313528,Neo-Assyrian,Neo-Assyrian,1
+saao-saa16_P313577,Neo-Assyrian,Neo-Assyrian,1
+saao-saa16_P313597,Neo-Assyrian,Neo-Assyrian,1
+saao-saa16_P313805,Neo-Assyrian,Neo-Assyrian,1
+saao-saa16_P313869,Neo-Assyrian,Neo-Assyrian,1
+saao-saa16_P314367,Neo-Assyrian,Neo-Assyrian,1
+saao-saa16_P314370,Neo-Assyrian,Neo-Assyrian,1
+saao-saa16_P314379,Neo-Assyrian,Neo-Assyrian,3
+saao-saa16_P334161,Neo-Assyrian,Neo-Assyrian,1
+saao-saa16_P334162,Neo-Assyrian,Neo-Assyrian,1
+saao-saa16_P334225,Neo-Assyrian,Neo-Assyrian,2
+saao-saa16_P334407,Neo-Assyrian,Neo-Assyrian,1
+saao-saa16_P334495,Neo-Assyrian,Neo-Assyrian,1
+saao-saa16_P334602,Neo-Assyrian,Neo-Assyrian,2
+saao-saa16_P334623,Neo-Assyrian,Neo-Assyrian,2
+saao-saa16_P334742,Neo-Assyrian,Neo-Assyrian,2
+saao-saa17_P236891,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P236894,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P236913,Neo-Assyrian,Neo-Assyrian,4
+saao-saa17_P237076,Neo-Assyrian,Neo-Assyrian,2
+saao-saa17_P237259,Neo-Assyrian,Neo-Assyrian,3
+saao-saa17_P237326,Neo-Assyrian,Neo-Assyrian,2
+saao-saa17_P237783,Neo-Assyrian,Neo-Assyrian,3
+saao-saa17_P237836,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P237843,Neo-Assyrian,Neo-Assyrian,2
+saao-saa17_P237907,Neo-Assyrian,Neo-Assyrian,2
+saao-saa17_P237989,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P238347,Neo-Assyrian,Neo-Assyrian,4
+saao-saa17_P238437,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P238449,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P238483,Neo-Assyrian,Neo-Assyrian,2
+saao-saa17_P238519,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P239178,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P239191,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P239346,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P239352,Neo-Assyrian,Neo-Assyrian,2
+saao-saa17_P239428,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P239878,Neo-Assyrian,Neo-Assyrian,1
+saao-saa17_P240217,Neo-Assyrian,Neo-Assyrian,2
+saao-saa17_P334717,Neo-Assyrian,Neo-Assyrian,2
+saao-saa17_P396013,Neo-Assyrian,Neo-Assyrian,1
+saao-saa18_P236871,Neo-Assyrian,Neo-Assyrian,4
+saao-saa18_P236914,Neo-Assyrian,Neo-Assyrian,2
+saao-saa18_P236985,Neo-Assyrian,Neo-Assyrian,1
+saao-saa18_P237452,Neo-Assyrian,Neo-Assyrian,5
+saao-saa18_P237528,Neo-Assyrian,Neo-Assyrian,3
+saao-saa18_P237682,Neo-Assyrian,Neo-Assyrian,2
+saao-saa18_P237692,Neo-Assyrian,Neo-Assyrian,1
+saao-saa18_P237705,Neo-Assyrian,Neo-Assyrian,1
+saao-saa18_P237817,Neo-Assyrian,Neo-Assyrian,1
+saao-saa18_P237824,Neo-Assyrian,Neo-Assyrian,2
+saao-saa18_P237828,Neo-Assyrian,Neo-Assyrian,1
+saao-saa18_P237947,Neo-Assyrian,Neo-Assyrian,1
+saao-saa18_P237977,Neo-Assyrian,Neo-Assyrian,1
+saao-saa18_P237997,Neo-Assyrian,Neo-Assyrian,1
+saao-saa18_P238248,Neo-Assyrian,Neo-Assyrian,2
+saao-saa18_P238496,Neo-Assyrian,Neo-Assyrian,2
+saao-saa18_P238499,Neo-Assyrian,Neo-Assyrian,1
+saao-saa18_P239303,Neo-Assyrian,Neo-Assyrian,1
+saao-saa18_P239328,Neo-Assyrian,Neo-Assyrian,1
+saao-saa19_P224402,Neo-Assyrian,Middle Assyrian,1
+saao-saa19_P224413,Neo-Assyrian,Neo-Assyrian,2
+saao-saa19_P224421,Neo-Assyrian,Neo-Assyrian,2
+saao-saa19_P224429,Neo-Assyrian,Neo-Assyrian,2
+saao-saa19_P224432,Neo-Assyrian,Neo-Assyrian,2
+saao-saa19_P224451,Neo-Assyrian,Neo-Assyrian,1
+saao-saa19_P224480,Neo-Assyrian,Neo-Assyrian,1
+saao-saa19_P224481,Neo-Assyrian,Neo-Assyrian,1
+saao-saa19_P224484,Neo-Assyrian,Neo-Assyrian,1
+saao-saa19_P224492,Neo-Assyrian,Neo-Assyrian,1
+saao-saa19_P224502,Neo-Assyrian,Neo-Assyrian,1
+saao-saa19_P393604,Neo-Assyrian,Neo-Assyrian,2
+saao-saa19_P393607,Neo-Assyrian,Neo-Assyrian,2
+saao-saa19_P393619,Neo-Assyrian,Neo-Assyrian,1
+saao-saa19_P393627,Neo-Assyrian,Neo-Assyrian,2
+saao-saa19_P393630,Neo-Assyrian,Neo-Assyrian,2
+saao-saa19_P393641,Neo-Assyrian,Neo-Assyrian,1
+saao-saa19_P393646,Neo-Assyrian,Neo-Assyrian,1
+saao-saa19_P393658,Neo-Assyrian,Neo-Assyrian,1
+saao-saa19_P393660,Neo-Assyrian,Neo-Assyrian,4
+saao-saa19_P393709,Neo-Assyrian,Neo-Assyrian,2
+saao-saa19_X190161,Neo-Assyrian,Neo-Assyrian,1
+saao-saa20_P336311,Neo-Assyrian,Neo-Assyrian,5
+saao-saa20_P336321,Neo-Assyrian,Neo-Assyrian,3
+saao-saa20_P393809,Neo-Assyrian,Neo-Assyrian,10
+saao-saa20_P425166,Neo-Assyrian,Neo-Assyrian,1
+saao-saa21_P236935,Neo-Assyrian,Neo-Assyrian,1
+saao-saa21_P236974,Neo-Assyrian,Neo-Assyrian,3
+saao-saa21_P237040,Neo-Assyrian,Neo-Assyrian,1
+saao-saa21_P237555,Neo-Assyrian,Neo-Assyrian,1
+saao-saa21_P237567,Neo-Assyrian,Neo-Assyrian,2
+saao-saa21_P237573,Neo-Assyrian,Neo-Assyrian,1
+saao-saa21_P237683,Neo-Assyrian,Neo-Assyrian,1
+saao-saa21_P237690,Neo-Assyrian,Neo-Assyrian,2
+saao-saa21_P313909,Neo-Assyrian,Neo-Assyrian,1
+saao-saa21_P313914,Neo-Assyrian,Neo-Assyrian,1
+saao-saa21_P314377,Neo-Assyrian,Neo-Assyrian,3
+saao-saa21_P393751,Neo-Assyrian,Neo-Assyrian,1
+saao-saa21_P393853,Neo-Assyrian,Neo-Assyrian,4
+saao-saa21_P395150,Neo-Assyrian,Neo-Assyrian,2
+saao-saa21_P395621,Neo-Assyrian,Neo-Assyrian,1
+saao-saas2_P394868,Neo-Assyrian,Neo-Assyrian,1
+saao-saas2_P395522,Neo-Assyrian,Neo-Assyrian,2
+saao-saas2_P395555,Neo-Assyrian,Neo-Assyrian,3
+saao-saas2_X000015,Neo-Assyrian,Neo-Assyrian,1
+suhu_Q006209,Neo-Babylonian,Neo-Assyrian,1
+tcma-assur_P281732,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P281739,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281744,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281765,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P281787,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P281838,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281849,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281916,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281937,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281939,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P281948,Middle Assyrian,Middle Assyrian,5
+tcma-assur_P281951,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281954,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281956,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281967,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281970,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281977,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281981,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281985,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P281991,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P282003,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282008,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282020,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282023,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P282035,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282051,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282057,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282062,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282072,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282080,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282082,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282096,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282097,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282105,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282114,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282124,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282137,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282138,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282155,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282164,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P282172,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P282180,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282182,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282192,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282198,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282219,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282248,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282275,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282280,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282296,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282313,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282317,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282329,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282332,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282347,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282358,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282391,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282393,Middle Assyrian,Middle Babylonian,1
+tcma-assur_P282400,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282402,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282409,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P282411,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P282421,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282423,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282425,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282438,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P282441,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282448,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282451,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P282528,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282633,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282950,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P282963,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283018,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283027,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283069,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283093,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283218,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283222,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283232,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P283237,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283246,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283259,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283266,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283286,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P283291,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283292,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283305,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283327,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283474,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P283562,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P296061,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P307280,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P308155,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P312953,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P416690,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P416749,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P416769,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P430857,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P431253,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522682,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522686,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522692,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522707,Middle Assyrian,Middle Assyrian,2
+tcma-assur_P522708,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522709,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522713,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522719,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522735,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522748,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522749,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522777,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522782,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P522814,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P531217,Middle Assyrian,Middle Assyrian,1
+tcma-assur_P531227,Middle Assyrian,Middle Assyrian,1
+tcma-assur_X001066,Old Assyrian,Old Assyrian,2
+tcma-assur_X001371,Middle Assyrian,Neo-Assyrian,1
+tcma-assur_X282612,Middle Assyrian,Middle Assyrian,1
+tcma-barri_P532074,Middle Assyrian,Middle Assyrian,1
+tcma-bazmusian_P282576,Middle Assyrian,Middle Assyrian,1
+tcma-billa_P282682,Middle Assyrian,Middle Assyrian,1
+tcma-billa_P282700,Middle Assyrian,Middle Assyrian,1
+tcma-billa_P282701,Middle Assyrian,Middle Assyrian,1
+tcma-billa_P282713,Middle Assyrian,Middle Assyrian,1
+tcma-chuera_P430704,Middle Assyrian,Middle Assyrian,1
+tcma-chuera_P430707,Middle Assyrian,Middle Assyrian,1
+tcma-chuera_P430708,Middle Assyrian,Middle Assyrian,1
+tcma-chuera_P430730,Middle Assyrian,Middle Assyrian,1
+tcma-chuera_P430732,Middle Assyrian,Middle Assyrian,1
+tcma-chuera_P430743,Middle Assyrian,Middle Assyrian,1
+tcma-chuera_P430756,Middle Assyrian,Middle Assyrian,1
+tcma-chuera_P430761,Middle Assyrian,Middle Assyrian,1
+tcma-chuera_P430796,Middle Assyrian,Middle Assyrian,1
+tcma-giricano_P283941,Middle Assyrian,Middle Assyrian,1
+tcma-giricano_P283947,Middle Assyrian,Middle Assyrian,1
+tcma-hatti_P282483,Middle Assyrian,Middle Assyrian,1
+tcma-hatti_P437518,Middle Assyrian,Middle Assyrian,1
+tcma-hatti_P437524,Middle Assyrian,Middle Assyrian,1
+tcma-kartn_P281933,Middle Assyrian,Middle Assyrian,3
+tcma-kartn_P283054,Middle Assyrian,Middle Assyrian,1
+tcma-kartn_P283057,Middle Assyrian,Middle Assyrian,1
+tcma-kartn_P313046,Middle Assyrian,Middle Assyrian,1
+tcma-kartn_P313076,Middle Assyrian,Middle Assyrian,4
+tcma-kartn_P416713,Middle Assyrian,Middle Assyrian,1
+tcma-kulishinas_P286215,Middle Assyrian,Middle Assyrian,1
+tcma-kulishinas_P286563,Middle Assyrian,Middle Assyrian,1
+tcma-miscellaneous_P250585,Middle Assyrian,Middle Assyrian,1
+tcma-miscellaneous_P250809,Middle Assyrian,Middle Assyrian,1
+tcma-miscellaneous_P273603,Middle Assyrian,Middle Assyrian,1
+tcma-miscellaneous_P273604,Middle Assyrian,Middle Assyrian,1
+tcma-miscellaneous_P282587,Middle Assyrian,Middle Assyrian,1
+tcma-miscellaneous_P531092,Middle Assyrian,Middle Assyrian,1
+tcma-miscellaneous_P531197,Middle Assyrian,Middle Assyrian,1
+tcma-nineveh_P422417,Middle Assyrian,Middle Assyrian,3
+tcma-rimah_P282804,Middle Assyrian,Middle Assyrian,1
+tcma-rimah_P282841,Middle Assyrian,Middle Assyrian,1
+tcma-rimah_P282843,Middle Assyrian,Middle Assyrian,1
+tcma-rimah_P282851,Middle Assyrian,Middle Assyrian,1
+tcma-rimah_P282871,Middle Assyrian,Middle Assyrian,1
+tcma-rimah_P282897,Middle Assyrian,Middle Assyrian,1
+tcma-taban_P532042,Middle Assyrian,Middle Assyrian,1
+tcma-taban_P532048,Middle Assyrian,Middle Assyrian,1
+tcma-tsa1_P532056,Middle Assyrian,Middle Assyrian,1
+tcma-tsa1_P532060,Middle Assyrian,Middle Assyrian,1
+tcma-tsa1_P532066,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P282656,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P282661,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P417715,Middle Assyrian,Middle Assyrian,2
+tcma-tsh1_P417717,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P417722,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P417738,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P417747,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P417757,Middle Assyrian,Middle Assyrian,2
+tcma-tsh1_P417760,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P417764,Middle Assyrian,Middle Assyrian,3
+tcma-tsh1_P417765,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P417793,Middle Assyrian,Middle Assyrian,4
+tcma-tsh1_P417796,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P417807,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P417809,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P417815,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P531126,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P531143,Middle Assyrian,Middle Assyrian,4
+tcma-tsh1_P531160,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P531185,Middle Assyrian,Middle Assyrian,1
+tcma-tsh1_P531246,Middle Assyrian,Middle Assyrian,1
+urap_P523875,Old Babylonian,Old Babylonian,2
+urap_P523878,Old Babylonian,Old Babylonian,1
+urap_P523895,Old Babylonian,Old Babylonian,1
+urap_P523903,Old Babylonian,Old Babylonian,1
+urap_P523931,Old Babylonian,Old Babylonian,1
+urap_P523949,Old Babylonian,Old Babylonian,2
+urap_P523951,Old Babylonian,Old Babylonian,1
+urap_P523962,Old Babylonian,Old Babylonian,1
+urap_P523969,Old Babylonian,Old Babylonian,1
+urap_P523976,Old Babylonian,Old Babylonian,1
+urap_P523992,Old Babylonian,Old Babylonian,1

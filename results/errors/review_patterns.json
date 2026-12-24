@@ -1,0 +1,61 @@
+{
+  "period": {
+    "hard": 59,
+    "chain_NB_Ach_Hel": 26,
+    "chain_pairs": {
+      "Achaemenid -> Hellenistic": 12,
+      "Achaemenid -> Neo-Babylonian": 6,
+      "Neo-Babylonian -> Achaemenid": 6,
+      "Hellenistic -> Neo-Babylonian": 1,
+      "Hellenistic -> Achaemenid": 1
+    },
+    "NA_NB": 10,
+    "MA_NA": 6,
+    "rest": 33,
+    "rest_canonical": 28,
+    "rest_canonical_by_genre": {
+      "Royal Inscription": 13,
+      "Scholarly": 8,
+      "Literary": 3,
+      "Ritual/Incantation": 3,
+      "Astronomical": 1
+    },
+    "rest_noncanonical_pairs": {
+      "Achaemenid -> Neo-Assyrian": 2,
+      "Neo-Assyrian -> Achaemenid": 1,
+      "Neo-Assyrian -> Neo-Babylonian": 1,
+      "Old Assyrian -> Middle Assyrian": 1
+    },
+    "chain_canonical": 11,
+    "all_canonical": 39,
+    "test_canonical_share": 0.2615873015873016
+  },
+  "provenance": {
+    "hard": 158,
+    "same_region": 125,
+    "same_region_by_region": {
+      "Assyria": 94,
+      "Babylonia": 31
+    },
+    "same_site_billa": 0,
+    "cross_region": 33,
+    "cross_region_pairs": {
+      "Babylonia -> Assyria": 15,
+      "Assyria -> Babylonia": 12,
+      "Babylonia -> other": 4,
+      "other -> Assyria": 1,
+      "other -> Babylonia": 1
+    },
+    "cross_region_canonical": 24,
+    "cross_region_canonical_by_genre": {
+      "Scholarly": 11,
+      "Literary": 7,
+      "Royal Inscription": 3,
+      "Ritual/Incantation": 2,
+      "Astronomical": 1
+    },
+    "same_region_canonical": 36,
+    "all_canonical": 60,
+    "test_canonical_share": 0.2521551724137931
+  }
+}

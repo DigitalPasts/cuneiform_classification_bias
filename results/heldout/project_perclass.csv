@@ -1,0 +1,561 @@
+task,level,group,scheme,model,label,f1,support
+genre,transliteration,project,random,nb,Administrative,0.8236196319018405,3946
+genre,transliteration,project,random,nb,Astronomical,0.8066825775656324,1234
+genre,transliteration,project,random,nb,Laws,0.16666666666666666,84
+genre,transliteration,project,random,nb,Legal,0.8168870803662258,4192
+genre,transliteration,project,random,nb,Letter,0.8863506567675614,3499
+genre,transliteration,project,random,nb,Lexical,0.7821782178217822,100
+genre,transliteration,project,random,nb,Literary,0.36209813874788493,204
+genre,transliteration,project,random,nb,Ritual/Incantation,0.36585365853658536,310
+genre,transliteration,project,random,nb,Royal Inscription,0.8812050667579596,1587
+genre,transliteration,project,random,nb,Scholarly,0.622397298818233,885
+genre,transliteration,project,random,nb,Treaty,0.2932692307692308,90
+genre,transliteration,project,random,lr,Administrative,0.8740197318492284,3946
+genre,transliteration,project,random,lr,Astronomical,0.9197080291970803,1234
+genre,transliteration,project,random,lr,Laws,0.046511627906976744,84
+genre,transliteration,project,random,lr,Legal,0.8948754789272031,4192
+genre,transliteration,project,random,lr,Letter,0.9043222266827244,3499
+genre,transliteration,project,random,lr,Lexical,0.6790123456790124,100
+genre,transliteration,project,random,lr,Literary,0.46864686468646866,204
+genre,transliteration,project,random,lr,Ritual/Incantation,0.5842696629213483,310
+genre,transliteration,project,random,lr,Royal Inscription,0.9260509358698987,1587
+genre,transliteration,project,random,lr,Scholarly,0.7626728110599078,885
+genre,transliteration,project,random,lr,Treaty,0.4918032786885246,90
+genre,transliteration,project,grouped,nb,Administrative,0.6590976113240932,3946
+genre,transliteration,project,grouped,nb,Astronomical,0.71740233384069,1234
+genre,transliteration,project,grouped,nb,Laws,0.01694915254237288,84
+genre,transliteration,project,grouped,nb,Legal,0.7392141320348772,4192
+genre,transliteration,project,grouped,nb,Letter,0.8388732394366197,3499
+genre,transliteration,project,grouped,nb,Lexical,0.07936507936507936,100
+genre,transliteration,project,grouped,nb,Literary,0.22551928783382788,204
+genre,transliteration,project,grouped,nb,Ritual/Incantation,0.18248712288447388,310
+genre,transliteration,project,grouped,nb,Royal Inscription,0.8069125955466933,1587
+genre,transliteration,project,grouped,nb,Scholarly,0.31733021077283374,885
+genre,transliteration,project,grouped,nb,Treaty,0.0,90
+genre,transliteration,project,grouped,lr,Administrative,0.7994719471947195,3946
+genre,transliteration,project,grouped,lr,Astronomical,0.7125185551707076,1234
+genre,transliteration,project,grouped,lr,Laws,0.018867924528301886,84
+genre,transliteration,project,grouped,lr,Legal,0.8358314646524253,4192
+genre,transliteration,project,grouped,lr,Letter,0.8441161487519103,3499
+genre,transliteration,project,grouped,lr,Lexical,0.0,100
+genre,transliteration,project,grouped,lr,Literary,0.17567567567567569,204
+genre,transliteration,project,grouped,lr,Ritual/Incantation,0.17218543046357615,310
+genre,transliteration,project,grouped,lr,Royal Inscription,0.834142163859549,1587
+genre,transliteration,project,grouped,lr,Scholarly,0.3880764904386952,885
+genre,transliteration,project,grouped,lr,Treaty,0.0,90
+genre,lemmatization,project,random,nb,Administrative,0.8405833542871511,3946
+genre,lemmatization,project,random,nb,Astronomical,0.8145695364238411,1234
+genre,lemmatization,project,random,nb,Laws,0.2222222222222222,84
+genre,lemmatization,project,random,nb,Legal,0.8385376999238385,4192
+genre,lemmatization,project,random,nb,Letter,0.9275486827033219,3499
+genre,lemmatization,project,random,nb,Lexical,0.8140703517587939,100
+genre,lemmatization,project,random,nb,Literary,0.3735632183908046,204
+genre,lemmatization,project,random,nb,Ritual/Incantation,0.4860392967942089,310
+genre,lemmatization,project,random,nb,Royal Inscription,0.8638562543192813,1587
+genre,lemmatization,project,random,nb,Scholarly,0.6816720257234726,885
+genre,lemmatization,project,random,nb,Treaty,0.3885350318471338,90
+genre,lemmatization,project,random,lr,Administrative,0.8767330476430552,3946
+genre,lemmatization,project,random,lr,Astronomical,0.9272030651340997,1234
+genre,lemmatization,project,random,lr,Laws,0.13333333333333333,84
+genre,lemmatization,project,random,lr,Legal,0.8997969664397468,4192
+genre,lemmatization,project,random,lr,Letter,0.9341960352422908,3499
+genre,lemmatization,project,random,lr,Lexical,0.7380952380952381,100
+genre,lemmatization,project,random,lr,Literary,0.4148148148148148,204
+genre,lemmatization,project,random,lr,Ritual/Incantation,0.6451612903225806,310
+genre,lemmatization,project,random,lr,Royal Inscription,0.9226602467649714,1587
+genre,lemmatization,project,random,lr,Scholarly,0.7904656319290465,885
+genre,lemmatization,project,random,lr,Treaty,0.5271317829457365,90
+genre,lemmatization,project,grouped,nb,Administrative,0.7233328673283936,3946
+genre,lemmatization,project,grouped,nb,Astronomical,0.7211296016137166,1234
+genre,lemmatization,project,grouped,nb,Laws,0.014018691588785047,84
+genre,lemmatization,project,grouped,nb,Legal,0.7823870220162225,4192
+genre,lemmatization,project,grouped,nb,Letter,0.8981206726013847,3499
+genre,lemmatization,project,grouped,nb,Lexical,0.08,100
+genre,lemmatization,project,grouped,nb,Literary,0.21571238348868177,204
+genre,lemmatization,project,grouped,nb,Ritual/Incantation,0.2600671140939597,310
+genre,lemmatization,project,grouped,nb,Royal Inscription,0.7768037761294673,1587
+genre,lemmatization,project,grouped,nb,Scholarly,0.3463497453310696,885
+genre,lemmatization,project,grouped,nb,Treaty,0.021052631578947368,90
+genre,lemmatization,project,grouped,lr,Administrative,0.8200537153088631,3946
+genre,lemmatization,project,grouped,lr,Astronomical,0.7178464606181456,1234
+genre,lemmatization,project,grouped,lr,Laws,0.0449438202247191,84
+genre,lemmatization,project,grouped,lr,Legal,0.854251012145749,4192
+genre,lemmatization,project,grouped,lr,Letter,0.8873927392739274,3499
+genre,lemmatization,project,grouped,lr,Lexical,0.0,100
+genre,lemmatization,project,grouped,lr,Literary,0.05263157894736842,204
+genre,lemmatization,project,grouped,lr,Ritual/Incantation,0.273542600896861,310
+genre,lemmatization,project,grouped,lr,Royal Inscription,0.8185584092792046,1587
+genre,lemmatization,project,grouped,lr,Scholarly,0.43473628129994674,885
+genre,lemmatization,project,grouped,lr,Treaty,0.0,90
+genre,normalization,project,random,nb,Administrative,0.8409090909090909,3946
+genre,normalization,project,random,nb,Astronomical,0.8273584905660377,1234
+genre,normalization,project,random,nb,Laws,0.2554347826086957,84
+genre,normalization,project,random,nb,Legal,0.8393742846241893,4192
+genre,normalization,project,random,nb,Letter,0.9120276896452264,3499
+genre,normalization,project,random,nb,Lexical,0.8181818181818182,100
+genre,normalization,project,random,nb,Literary,0.3337969401947149,204
+genre,normalization,project,random,nb,Ritual/Incantation,0.3752244165170557,310
+genre,normalization,project,random,nb,Royal Inscription,0.8696551724137931,1587
+genre,normalization,project,random,nb,Scholarly,0.7060830017055145,885
+genre,normalization,project,random,nb,Treaty,0.33242506811989103,90
+genre,normalization,project,random,lr,Administrative,0.8770554009612952,3946
+genre,normalization,project,random,lr,Astronomical,0.9251817015818726,1234
+genre,normalization,project,random,lr,Laws,0.17391304347826086,84
+genre,normalization,project,random,lr,Legal,0.9007252407561527,4192
+genre,normalization,project,random,lr,Letter,0.9249692496924969,3499
+genre,normalization,project,random,lr,Lexical,0.7272727272727273,100
+genre,normalization,project,random,lr,Literary,0.4483985765124555,204
+genre,normalization,project,random,lr,Ritual/Incantation,0.6321626617375231,310
+genre,normalization,project,random,lr,Royal Inscription,0.9202047576031316,1587
+genre,normalization,project,random,lr,Scholarly,0.8059023836549376,885
+genre,normalization,project,random,lr,Treaty,0.5511811023622047,90
+genre,normalization,project,grouped,nb,Administrative,0.6668573062625107,3946
+genre,normalization,project,grouped,nb,Astronomical,0.714867617107943,1234
+genre,normalization,project,grouped,nb,Laws,0.02680965147453083,84
+genre,normalization,project,grouped,nb,Legal,0.7421167297328288,4192
+genre,normalization,project,grouped,nb,Letter,0.878000284050561,3499
+genre,normalization,project,grouped,nb,Lexical,0.06451612903225806,100
+genre,normalization,project,grouped,nb,Literary,0.1662531017369727,204
+genre,normalization,project,grouped,nb,Ritual/Incantation,0.19767441860465115,310
+genre,normalization,project,grouped,nb,Royal Inscription,0.7793333333333333,1587
+genre,normalization,project,grouped,nb,Scholarly,0.32653061224489793,885
+genre,normalization,project,grouped,nb,Treaty,0.030456852791878174,90
+genre,normalization,project,grouped,lr,Administrative,0.8174993528345845,3946
+genre,normalization,project,grouped,lr,Astronomical,0.714214463840399,1234
+genre,normalization,project,grouped,lr,Laws,0.06896551724137931,84
+genre,normalization,project,grouped,lr,Legal,0.8504086225275376,4192
+genre,normalization,project,grouped,lr,Letter,0.8699165797705943,3499
+genre,normalization,project,grouped,lr,Lexical,0.0,100
+genre,normalization,project,grouped,lr,Literary,0.16,204
+genre,normalization,project,grouped,lr,Ritual/Incantation,0.18097447795823665,310
+genre,normalization,project,grouped,lr,Royal Inscription,0.8194558944765046,1587
+genre,normalization,project,grouped,lr,Scholarly,0.4212860310421286,885
+genre,normalization,project,grouped,lr,Treaty,0.0,90
+genre,unseg_unicode,project,random,nb,Administrative,0.8528122259802079,3946
+genre,unseg_unicode,project,random,nb,Astronomical,0.769682151589242,1234
+genre,unseg_unicode,project,random,nb,Laws,0.30601092896174864,84
+genre,unseg_unicode,project,random,nb,Legal,0.8449062341611758,4192
+genre,unseg_unicode,project,random,nb,Letter,0.9386138613861386,3499
+genre,unseg_unicode,project,random,nb,Lexical,0.8210526315789474,100
+genre,unseg_unicode,project,random,nb,Literary,0.45799011532125206,204
+genre,unseg_unicode,project,random,nb,Ritual/Incantation,0.5274725274725275,310
+genre,unseg_unicode,project,random,nb,Royal Inscription,0.8955427015991834,1587
+genre,unseg_unicode,project,random,nb,Scholarly,0.6804123711340206,885
+genre,unseg_unicode,project,random,nb,Treaty,0.40625,90
+genre,unseg_unicode,project,random,lr,Administrative,0.8857429215735405,3946
+genre,unseg_unicode,project,random,lr,Astronomical,0.9210413999146394,1234
+genre,unseg_unicode,project,random,lr,Laws,0.09090909090909091,84
+genre,unseg_unicode,project,random,lr,Legal,0.9073053892215569,4192
+genre,unseg_unicode,project,random,lr,Letter,0.9391640226238102,3499
+genre,unseg_unicode,project,random,lr,Lexical,0.7590361445783133,100
+genre,unseg_unicode,project,random,lr,Literary,0.4714285714285714,204
+genre,unseg_unicode,project,random,lr,Ritual/Incantation,0.6568807339449542,310
+genre,unseg_unicode,project,random,lr,Royal Inscription,0.9333740831295844,1587
+genre,unseg_unicode,project,random,lr,Scholarly,0.789049919484702,885
+genre,unseg_unicode,project,random,lr,Treaty,0.532258064516129,90
+genre,unseg_unicode,project,grouped,nb,Administrative,0.7135621834552617,3946
+genre,unseg_unicode,project,grouped,nb,Astronomical,0.7109533468559838,1234
+genre,unseg_unicode,project,grouped,nb,Laws,0.030303030303030304,84
+genre,unseg_unicode,project,grouped,nb,Legal,0.7698939764651055,4192
+genre,unseg_unicode,project,grouped,nb,Letter,0.8957260197688988,3499
+genre,unseg_unicode,project,grouped,nb,Lexical,0.08403361344537816,100
+genre,unseg_unicode,project,grouped,nb,Literary,0.2970760233918129,204
+genre,unseg_unicode,project,grouped,nb,Ritual/Incantation,0.16229923922231615,310
+genre,unseg_unicode,project,grouped,nb,Royal Inscription,0.7928870292887029,1587
+genre,unseg_unicode,project,grouped,nb,Scholarly,0.3327749860413177,885
+genre,unseg_unicode,project,grouped,nb,Treaty,0.0,90
+genre,unseg_unicode,project,grouped,lr,Administrative,0.8254819354015065,3946
+genre,unseg_unicode,project,grouped,lr,Astronomical,0.7079207920792079,1234
+genre,unseg_unicode,project,grouped,lr,Laws,0.023529411764705882,84
+genre,unseg_unicode,project,grouped,lr,Legal,0.8536527514231499,4192
+genre,unseg_unicode,project,grouped,lr,Letter,0.8910891089108911,3499
+genre,unseg_unicode,project,grouped,lr,Lexical,0.0,100
+genre,unseg_unicode,project,grouped,lr,Literary,0.13178294573643412,204
+genre,unseg_unicode,project,grouped,lr,Ritual/Incantation,0.1839080459770115,310
+genre,unseg_unicode,project,grouped,lr,Royal Inscription,0.847045191193511,1587
+genre,unseg_unicode,project,grouped,lr,Scholarly,0.4200913242009132,885
+genre,unseg_unicode,project,grouped,lr,Treaty,0.0,90
+provenance,transliteration,project,random,nb,Assur,0.6753731343283582,1907
+provenance,transliteration,project,random,nb,Babylon,0.5855354659248957,978
+provenance,transliteration,project,random,nb,Balāwāt,0.14782608695652175,45
+provenance,transliteration,project,random,nb,Borsippa,0.4759916492693111,268
+provenance,transliteration,project,random,nb,Dur-Katlimmu,0.5454545454545454,378
+provenance,transliteration,project,random,nb,Huzirina,0.16883116883116883,83
+provenance,transliteration,project,random,nb,Kish,0.03125,23
+provenance,transliteration,project,random,nb,Kār-Tukultī-Ninurta,0.17804154302670624,69
+provenance,transliteration,project,random,nb,Larsa,0.4909090909090909,46
+provenance,transliteration,project,random,nb,Nimrud,0.4005681818181818,963
+provenance,transliteration,project,random,nb,Nineveh,0.8171927178713778,4704
+provenance,transliteration,project,random,nb,Nippur,0.671875,119
+provenance,transliteration,project,random,nb,Sippar,0.3346844238563984,411
+provenance,transliteration,project,random,nb,Ugarit,0.8608365019011407,677
+provenance,transliteration,project,random,nb,Ur,0.45692883895131087,106
+provenance,transliteration,project,random,nb,Uruk,0.6489553778694868,2522
+provenance,transliteration,project,random,lr,Assur,0.7906265919510953,1907
+provenance,transliteration,project,random,lr,Babylon,0.7827426810477658,978
+provenance,transliteration,project,random,lr,Balāwāt,0.0,45
+provenance,transliteration,project,random,lr,Borsippa,0.7791666666666667,268
+provenance,transliteration,project,random,lr,Dur-Katlimmu,0.625,378
+provenance,transliteration,project,random,lr,Huzirina,0.06818181818181818,83
+provenance,transliteration,project,random,lr,Kish,0.0,23
+provenance,transliteration,project,random,lr,Kār-Tukultī-Ninurta,0.0,69
+provenance,transliteration,project,random,lr,Larsa,0.5970149253731343,46
+provenance,transliteration,project,random,lr,Nimrud,0.42428571428571427,963
+provenance,transliteration,project,random,lr,Nineveh,0.8572247158819597,4704
+provenance,transliteration,project,random,lr,Nippur,0.7628865979381443,119
+provenance,transliteration,project,random,lr,Sippar,0.4524236983842011,411
+provenance,transliteration,project,random,lr,Ugarit,0.8646496815286624,677
+provenance,transliteration,project,random,lr,Ur,0.5625,106
+provenance,transliteration,project,random,lr,Uruk,0.8588168588168588,2522
+provenance,transliteration,project,grouped,nb,Assur,0.10698365527488855,1907
+provenance,transliteration,project,grouped,nb,Babylon,0.553337921541638,978
+provenance,transliteration,project,grouped,nb,Balāwāt,0.0,45
+provenance,transliteration,project,grouped,nb,Borsippa,0.01866251944012442,268
+provenance,transliteration,project,grouped,nb,Dur-Katlimmu,0.005123825789923143,378
+provenance,transliteration,project,grouped,nb,Huzirina,0.03763440860215054,83
+provenance,transliteration,project,grouped,nb,Kish,0.06451612903225806,23
+provenance,transliteration,project,grouped,nb,Kār-Tukultī-Ninurta,0.0,69
+provenance,transliteration,project,grouped,nb,Larsa,0.0,46
+provenance,transliteration,project,grouped,nb,Nimrud,0.2368306486721811,963
+provenance,transliteration,project,grouped,nb,Nineveh,0.7263798441336607,4704
+provenance,transliteration,project,grouped,nb,Nippur,0.017964071856287425,119
+provenance,transliteration,project,grouped,nb,Sippar,0.1822950819672131,411
+provenance,transliteration,project,grouped,nb,Ugarit,0.014268727705112961,677
+provenance,transliteration,project,grouped,nb,Ur,0.0,106
+provenance,transliteration,project,grouped,nb,Uruk,0.30551459746387494,2522
+provenance,transliteration,project,grouped,lr,Assur,0.18315018315018314,1907
+provenance,transliteration,project,grouped,lr,Babylon,0.5256764218663722,978
+provenance,transliteration,project,grouped,lr,Balāwāt,0.0,45
+provenance,transliteration,project,grouped,lr,Borsippa,0.03138373751783167,268
+provenance,transliteration,project,grouped,lr,Dur-Katlimmu,0.0,378
+provenance,transliteration,project,grouped,lr,Huzirina,0.02127659574468085,83
+provenance,transliteration,project,grouped,lr,Kish,0.0,23
+provenance,transliteration,project,grouped,lr,Kār-Tukultī-Ninurta,0.0,69
+provenance,transliteration,project,grouped,lr,Larsa,0.0,46
+provenance,transliteration,project,grouped,lr,Nimrud,0.19288645690834474,963
+provenance,transliteration,project,grouped,lr,Nineveh,0.7554994590695997,4704
+provenance,transliteration,project,grouped,lr,Nippur,0.017543859649122806,119
+provenance,transliteration,project,grouped,lr,Sippar,0.18337408312958436,411
+provenance,transliteration,project,grouped,lr,Ugarit,0.007033997655334115,677
+provenance,transliteration,project,grouped,lr,Ur,0.0,106
+provenance,transliteration,project,grouped,lr,Uruk,0.41362763915547024,2522
+provenance,lemmatization,project,random,nb,Assur,0.6883514039477342,1907
+provenance,lemmatization,project,random,nb,Babylon,0.5639943741209564,978
+provenance,lemmatization,project,random,nb,Balāwāt,0.1897810218978102,45
+provenance,lemmatization,project,random,nb,Borsippa,0.4572025052192067,268
+provenance,lemmatization,project,random,nb,Dur-Katlimmu,0.4834558823529412,378
+provenance,lemmatization,project,random,nb,Huzirina,0.13858267716535433,83
+provenance,lemmatization,project,random,nb,Kish,0.028169014084507043,23
+provenance,lemmatization,project,random,nb,Kār-Tukultī-Ninurta,0.23711340206185566,69
+provenance,lemmatization,project,random,nb,Larsa,0.5,46
+provenance,lemmatization,project,random,nb,Nimrud,0.3735663571818678,963
+provenance,lemmatization,project,random,nb,Nineveh,0.8088800967139246,4704
+provenance,lemmatization,project,random,nb,Nippur,0.6171875,119
+provenance,lemmatization,project,random,nb,Sippar,0.34642627173213136,411
+provenance,lemmatization,project,random,nb,Ugarit,0.8247422680412371,677
+provenance,lemmatization,project,random,nb,Ur,0.49814126394052044,106
+provenance,lemmatization,project,random,nb,Uruk,0.6625186660029866,2522
+provenance,lemmatization,project,random,lr,Assur,0.785297845373891,1907
+provenance,lemmatization,project,random,lr,Babylon,0.7934392619169657,978
+provenance,lemmatization,project,random,lr,Balāwāt,0.0,45
+provenance,lemmatization,project,random,lr,Borsippa,0.73568281938326,268
+provenance,lemmatization,project,random,lr,Dur-Katlimmu,0.6267123287671232,378
+provenance,lemmatization,project,random,lr,Huzirina,0.023529411764705882,83
+provenance,lemmatization,project,random,lr,Kish,0.0,23
+provenance,lemmatization,project,random,lr,Kār-Tukultī-Ninurta,0.05555555555555555,69
+provenance,lemmatization,project,random,lr,Larsa,0.6086956521739131,46
+provenance,lemmatization,project,random,lr,Nimrud,0.4233900814211695,963
+provenance,lemmatization,project,random,lr,Nineveh,0.8529076396807298,4704
+provenance,lemmatization,project,random,lr,Nippur,0.7150259067357513,119
+provenance,lemmatization,project,random,lr,Sippar,0.43399638336347196,411
+provenance,lemmatization,project,random,lr,Ugarit,0.8821170809943866,677
+provenance,lemmatization,project,random,lr,Ur,0.6031746031746031,106
+provenance,lemmatization,project,random,lr,Uruk,0.854884246188594,2522
+provenance,lemmatization,project,grouped,nb,Assur,0.13762551683402244,1907
+provenance,lemmatization,project,grouped,nb,Babylon,0.5541666666666667,978
+provenance,lemmatization,project,grouped,nb,Balāwāt,0.0,45
+provenance,lemmatization,project,grouped,nb,Borsippa,0.012235817575083427,268
+provenance,lemmatization,project,grouped,nb,Dur-Katlimmu,0.006339144215530904,378
+provenance,lemmatization,project,grouped,nb,Huzirina,0.033003300330033,83
+provenance,lemmatization,project,grouped,nb,Kish,0.07142857142857142,23
+provenance,lemmatization,project,grouped,nb,Kār-Tukultī-Ninurta,0.0,69
+provenance,lemmatization,project,grouped,nb,Larsa,0.0,46
+provenance,lemmatization,project,grouped,nb,Nimrud,0.2033898305084746,963
+provenance,lemmatization,project,grouped,nb,Nineveh,0.7020041616471361,4704
+provenance,lemmatization,project,grouped,nb,Nippur,0.012578616352201259,119
+provenance,lemmatization,project,grouped,nb,Sippar,0.13688212927756654,411
+provenance,lemmatization,project,grouped,nb,Ugarit,0.010810810810810811,677
+provenance,lemmatization,project,grouped,nb,Ur,0.0,106
+provenance,lemmatization,project,grouped,nb,Uruk,0.17483609116453325,2522
+provenance,lemmatization,project,grouped,lr,Assur,0.20879979172090601,1907
+provenance,lemmatization,project,grouped,lr,Babylon,0.48998946259220233,978
+provenance,lemmatization,project,grouped,lr,Balāwāt,0.0,45
+provenance,lemmatization,project,grouped,lr,Borsippa,0.016057091882247992,268
+provenance,lemmatization,project,grouped,lr,Dur-Katlimmu,0.0,378
+provenance,lemmatization,project,grouped,lr,Huzirina,0.0,83
+provenance,lemmatization,project,grouped,lr,Kish,0.0,23
+provenance,lemmatization,project,grouped,lr,Kār-Tukultī-Ninurta,0.0,69
+provenance,lemmatization,project,grouped,lr,Larsa,0.0,46
+provenance,lemmatization,project,grouped,lr,Nimrud,0.18205461638491546,963
+provenance,lemmatization,project,grouped,lr,Nineveh,0.7301501663519467,4704
+provenance,lemmatization,project,grouped,lr,Nippur,0.013793103448275862,119
+provenance,lemmatization,project,grouped,lr,Sippar,0.16298342541436464,411
+provenance,lemmatization,project,grouped,lr,Ugarit,0.012547051442910916,677
+provenance,lemmatization,project,grouped,lr,Ur,0.0,106
+provenance,lemmatization,project,grouped,lr,Uruk,0.2541954590325765,2522
+provenance,normalization,project,random,nb,Assur,0.7203087885985748,1907
+provenance,normalization,project,random,nb,Babylon,0.5696022727272727,978
+provenance,normalization,project,random,nb,Balāwāt,0.125,45
+provenance,normalization,project,random,nb,Borsippa,0.4389782403027436,268
+provenance,normalization,project,random,nb,Dur-Katlimmu,0.5988439306358382,378
+provenance,normalization,project,random,nb,Huzirina,0.14564831261101244,83
+provenance,normalization,project,random,nb,Kish,0.029411764705882353,23
+provenance,normalization,project,random,nb,Kār-Tukultī-Ninurta,0.23529411764705882,69
+provenance,normalization,project,random,nb,Larsa,0.48598130841121495,46
+provenance,normalization,project,random,nb,Nimrud,0.4557457212713936,963
+provenance,normalization,project,random,nb,Nineveh,0.8261860818586473,4704
+provenance,normalization,project,random,nb,Nippur,0.46900269541778977,119
+provenance,normalization,project,random,nb,Sippar,0.3291428571428571,411
+provenance,normalization,project,random,nb,Ugarit,0.8430493273542601,677
+provenance,normalization,project,random,nb,Ur,0.46206896551724136,106
+provenance,normalization,project,random,nb,Uruk,0.6090884932234919,2522
+provenance,normalization,project,random,lr,Assur,0.8116916709777547,1907
+provenance,normalization,project,random,lr,Babylon,0.7889447236180904,978
+provenance,normalization,project,random,lr,Balāwāt,0.0,45
+provenance,normalization,project,random,lr,Borsippa,0.7964989059080962,268
+provenance,normalization,project,random,lr,Dur-Katlimmu,0.6554054054054054,378
+provenance,normalization,project,random,lr,Huzirina,0.1111111111111111,83
+provenance,normalization,project,random,lr,Kish,0.0,23
+provenance,normalization,project,random,lr,Kār-Tukultī-Ninurta,0.0821917808219178,69
+provenance,normalization,project,random,lr,Larsa,0.6086956521739131,46
+provenance,normalization,project,random,lr,Nimrud,0.4845505617977528,963
+provenance,normalization,project,random,lr,Nineveh,0.868632707774799,4704
+provenance,normalization,project,random,lr,Nippur,0.680161943319838,119
+provenance,normalization,project,random,lr,Sippar,0.39245283018867927,411
+provenance,normalization,project,random,lr,Ugarit,0.8878281622911695,677
+provenance,normalization,project,random,lr,Ur,0.6030150753768844,106
+provenance,normalization,project,random,lr,Uruk,0.8586545729402872,2522
+provenance,normalization,project,grouped,nb,Assur,0.11990407673860912,1907
+provenance,normalization,project,grouped,nb,Babylon,0.5581071677105081,978
+provenance,normalization,project,grouped,nb,Balāwāt,0.0,45
+provenance,normalization,project,grouped,nb,Borsippa,0.012358393408856848,268
+provenance,normalization,project,grouped,nb,Dur-Katlimmu,0.0036529680365296802,378
+provenance,normalization,project,grouped,nb,Huzirina,0.03816793893129771,83
+provenance,normalization,project,grouped,nb,Kish,0.06451612903225806,23
+provenance,normalization,project,grouped,nb,Kār-Tukultī-Ninurta,0.0,69
+provenance,normalization,project,grouped,nb,Larsa,0.0,46
+provenance,normalization,project,grouped,nb,Nimrud,0.27181208053691275,963
+provenance,normalization,project,grouped,nb,Nineveh,0.7213222416812609,4704
+provenance,normalization,project,grouped,nb,Nippur,0.0,119
+provenance,normalization,project,grouped,nb,Sippar,0.12823397075365578,411
+provenance,normalization,project,grouped,nb,Ugarit,0.009280742459396751,677
+provenance,normalization,project,grouped,nb,Ur,0.0,106
+provenance,normalization,project,grouped,nb,Uruk,0.27602070155261643,2522
+provenance,normalization,project,grouped,lr,Assur,0.1922064244339126,1907
+provenance,normalization,project,grouped,lr,Babylon,0.5397562391178178,978
+provenance,normalization,project,grouped,lr,Balāwāt,0.0,45
+provenance,normalization,project,grouped,lr,Borsippa,0.01910828025477707,268
+provenance,normalization,project,grouped,lr,Dur-Katlimmu,0.0,378
+provenance,normalization,project,grouped,lr,Huzirina,0.022988505747126436,83
+provenance,normalization,project,grouped,lr,Kish,0.0,23
+provenance,normalization,project,grouped,lr,Kār-Tukultī-Ninurta,0.0,69
+provenance,normalization,project,grouped,lr,Larsa,0.0,46
+provenance,normalization,project,grouped,lr,Nimrud,0.2754569190600522,963
+provenance,normalization,project,grouped,lr,Nineveh,0.7451473759884975,4704
+provenance,normalization,project,grouped,lr,Nippur,0.0,119
+provenance,normalization,project,grouped,lr,Sippar,0.16054421768707483,411
+provenance,normalization,project,grouped,lr,Ugarit,0.01045751633986928,677
+provenance,normalization,project,grouped,lr,Ur,0.0,106
+provenance,normalization,project,grouped,lr,Uruk,0.26466009340944474,2522
+provenance,unseg_unicode,project,random,nb,Assur,0.7384877771461057,1907
+provenance,unseg_unicode,project,random,nb,Babylon,0.5660639777468707,978
+provenance,unseg_unicode,project,random,nb,Balāwāt,0.16393442622950818,45
+provenance,unseg_unicode,project,random,nb,Borsippa,0.43258426966292135,268
+provenance,unseg_unicode,project,random,nb,Dur-Katlimmu,0.5708622398414271,378
+provenance,unseg_unicode,project,random,nb,Huzirina,0.14733542319749215,83
+provenance,unseg_unicode,project,random,nb,Kish,0.0,23
+provenance,unseg_unicode,project,random,nb,Kār-Tukultī-Ninurta,0.2962962962962963,69
+provenance,unseg_unicode,project,random,nb,Larsa,0.6521739130434783,46
+provenance,unseg_unicode,project,random,nb,Nimrud,0.4669786791471659,963
+provenance,unseg_unicode,project,random,nb,Nineveh,0.8348088965666163,4704
+provenance,unseg_unicode,project,random,nb,Nippur,0.6995884773662552,119
+provenance,unseg_unicode,project,random,nb,Sippar,0.3688639551192146,411
+provenance,unseg_unicode,project,random,nb,Ugarit,0.8960244648318043,677
+provenance,unseg_unicode,project,random,nb,Ur,0.5630252100840336,106
+provenance,unseg_unicode,project,random,nb,Uruk,0.7131027764247443,2522
+provenance,unseg_unicode,project,random,lr,Assur,0.8015564202334631,1907
+provenance,unseg_unicode,project,random,lr,Babylon,0.8080402010050252,978
+provenance,unseg_unicode,project,random,lr,Balāwāt,0.0,45
+provenance,unseg_unicode,project,random,lr,Borsippa,0.7272727272727273,268
+provenance,unseg_unicode,project,random,lr,Dur-Katlimmu,0.6871961102106969,378
+provenance,unseg_unicode,project,random,lr,Huzirina,0.046511627906976744,83
+provenance,unseg_unicode,project,random,lr,Kish,0.0,23
+provenance,unseg_unicode,project,random,lr,Kār-Tukultī-Ninurta,0.027777777777777776,69
+provenance,unseg_unicode,project,random,lr,Larsa,0.6086956521739131,46
+provenance,unseg_unicode,project,random,lr,Nimrud,0.5383077948034644,963
+provenance,unseg_unicode,project,random,lr,Nineveh,0.8755787037037037,4704
+provenance,unseg_unicode,project,random,lr,Nippur,0.7368421052631579,119
+provenance,unseg_unicode,project,random,lr,Sippar,0.4411764705882353,411
+provenance,unseg_unicode,project,random,lr,Ugarit,0.9043887147335423,677
+provenance,unseg_unicode,project,random,lr,Ur,0.59375,106
+provenance,unseg_unicode,project,random,lr,Uruk,0.8583270535041447,2522
+provenance,unseg_unicode,project,grouped,nb,Assur,0.14679415073115862,1907
+provenance,unseg_unicode,project,grouped,nb,Babylon,0.5508241758241759,978
+provenance,unseg_unicode,project,grouped,nb,Balāwāt,0.0,45
+provenance,unseg_unicode,project,grouped,nb,Borsippa,0.013008130081300813,268
+provenance,unseg_unicode,project,grouped,nb,Dur-Katlimmu,0.00528169014084507,378
+provenance,unseg_unicode,project,grouped,nb,Huzirina,0.02671118530884808,83
+provenance,unseg_unicode,project,grouped,nb,Kish,0.0,23
+provenance,unseg_unicode,project,grouped,nb,Kār-Tukultī-Ninurta,0.0,69
+provenance,unseg_unicode,project,grouped,nb,Larsa,0.0,46
+provenance,unseg_unicode,project,grouped,nb,Nimrud,0.262780269058296,963
+provenance,unseg_unicode,project,grouped,nb,Nineveh,0.7149768842059994,4704
+provenance,unseg_unicode,project,grouped,nb,Nippur,0.013729977116704805,119
+provenance,unseg_unicode,project,grouped,nb,Sippar,0.1047008547008547,411
+provenance,unseg_unicode,project,grouped,nb,Ugarit,0.018979833926453145,677
+provenance,unseg_unicode,project,grouped,nb,Ur,0.0,106
+provenance,unseg_unicode,project,grouped,nb,Uruk,0.15351941747572814,2522
+provenance,unseg_unicode,project,grouped,lr,Assur,0.2090500132310135,1907
+provenance,unseg_unicode,project,grouped,lr,Babylon,0.5458612975391499,978
+provenance,unseg_unicode,project,grouped,lr,Balāwāt,0.0,45
+provenance,unseg_unicode,project,grouped,lr,Borsippa,0.020682523267838676,268
+provenance,unseg_unicode,project,grouped,lr,Dur-Katlimmu,0.0,378
+provenance,unseg_unicode,project,grouped,lr,Huzirina,0.0,83
+provenance,unseg_unicode,project,grouped,lr,Kish,0.0,23
+provenance,unseg_unicode,project,grouped,lr,Kār-Tukultī-Ninurta,0.0,69
+provenance,unseg_unicode,project,grouped,lr,Larsa,0.0,46
+provenance,unseg_unicode,project,grouped,lr,Nimrud,0.3266078184110971,963
+provenance,unseg_unicode,project,grouped,lr,Nineveh,0.7523314203730272,4704
+provenance,unseg_unicode,project,grouped,lr,Nippur,0.008547008547008548,119
+provenance,unseg_unicode,project,grouped,lr,Sippar,0.11053540587219343,411
+provenance,unseg_unicode,project,grouped,lr,Ugarit,0.013714285714285714,677
+provenance,unseg_unicode,project,grouped,lr,Ur,0.0,106
+provenance,unseg_unicode,project,grouped,lr,Uruk,0.39569187543900725,2522
+period,transliteration,project,random,nb,Achaemenid,0.6905876235049402,999
+period,transliteration,project,random,nb,Hellenistic,0.8093971631205674,1246
+period,transliteration,project,random,nb,Middle Assyrian,0.8815305371596762,2068
+period,transliteration,project,random,nb,Middle Babylonian,0.8687179487179487,994
+period,transliteration,project,random,nb,Neo-Assyrian,0.9259259259259259,7068
+period,transliteration,project,random,nb,Neo-Babylonian,0.855352865303114,2642
+period,transliteration,project,random,nb,Old Assyrian,0.5263157894736842,60
+period,transliteration,project,random,nb,Old Babylonian,0.8091844813935075,556
+period,transliteration,project,random,lr,Achaemenid,0.7765607886089814,999
+period,transliteration,project,random,lr,Hellenistic,0.8803630363036303,1246
+period,transliteration,project,random,lr,Middle Assyrian,0.9135,2068
+period,transliteration,project,random,lr,Middle Babylonian,0.8793009284543966,994
+period,transliteration,project,random,lr,Neo-Assyrian,0.9396662387676509,7068
+period,transliteration,project,random,lr,Neo-Babylonian,0.8922075435573426,2642
+period,transliteration,project,random,lr,Old Assyrian,0.5617977528089888,60
+period,transliteration,project,random,lr,Old Babylonian,0.9104477611940298,556
+period,transliteration,project,grouped,nb,Achaemenid,0.34558286687758577,999
+period,transliteration,project,grouped,nb,Hellenistic,0.5008008542445275,1246
+period,transliteration,project,grouped,nb,Middle Assyrian,0.771286231884058,2068
+period,transliteration,project,grouped,nb,Middle Babylonian,0.6698872785829307,994
+period,transliteration,project,grouped,nb,Neo-Assyrian,0.8938384679433805,7068
+period,transliteration,project,grouped,nb,Neo-Babylonian,0.2811594202898551,2642
+period,transliteration,project,grouped,nb,Old Assyrian,0.0,60
+period,transliteration,project,grouped,nb,Old Babylonian,0.3591331269349845,556
+period,transliteration,project,grouped,lr,Achaemenid,0.4654873395768297,999
+period,transliteration,project,grouped,lr,Hellenistic,0.5364238410596026,1246
+period,transliteration,project,grouped,lr,Middle Assyrian,0.7332596685082873,2068
+period,transliteration,project,grouped,lr,Middle Babylonian,0.50480109739369,994
+period,transliteration,project,grouped,lr,Neo-Assyrian,0.8678621391326465,7068
+period,transliteration,project,grouped,lr,Neo-Babylonian,0.47297297297297297,2642
+period,transliteration,project,grouped,lr,Old Assyrian,0.0,60
+period,transliteration,project,grouped,lr,Old Babylonian,0.15644171779141106,556
+period,lemmatization,project,random,nb,Achaemenid,0.6684210526315789,999
+period,lemmatization,project,random,nb,Hellenistic,0.7780821917808219,1246
+period,lemmatization,project,random,nb,Middle Assyrian,0.7982083922677982,2068
+period,lemmatization,project,random,nb,Middle Babylonian,0.8300395256916996,994
+period,lemmatization,project,random,nb,Neo-Assyrian,0.896021635470785,7068
+period,lemmatization,project,random,nb,Neo-Babylonian,0.8025276461295419,2642
+period,lemmatization,project,random,nb,Old Assyrian,0.30952380952380953,60
+period,lemmatization,project,random,nb,Old Babylonian,0.8163592622293504,556
+period,lemmatization,project,random,lr,Achaemenid,0.7678958785249458,999
+period,lemmatization,project,random,lr,Hellenistic,0.8585858585858586,1246
+period,lemmatization,project,random,lr,Middle Assyrian,0.8803184871858671,2068
+period,lemmatization,project,random,lr,Middle Babylonian,0.8828729281767956,994
+period,lemmatization,project,random,lr,Neo-Assyrian,0.9312966825920194,7068
+period,lemmatization,project,random,lr,Neo-Babylonian,0.8870533999231656,2642
+period,lemmatization,project,random,lr,Old Assyrian,0.3466666666666667,60
+period,lemmatization,project,random,lr,Old Babylonian,0.9079069767441861,556
+period,lemmatization,project,grouped,nb,Achaemenid,0.34751087481875303,999
+period,lemmatization,project,grouped,nb,Hellenistic,0.48520710059171596,1246
+period,lemmatization,project,grouped,nb,Middle Assyrian,0.6968130921619293,2068
+period,lemmatization,project,grouped,nb,Middle Babylonian,0.5648535564853556,994
+period,lemmatization,project,grouped,nb,Neo-Assyrian,0.8635437881873728,7068
+period,lemmatization,project,grouped,nb,Neo-Babylonian,0.13780375269147954,2642
+period,lemmatization,project,grouped,nb,Old Assyrian,0.0,60
+period,lemmatization,project,grouped,nb,Old Babylonian,0.45703493862134087,556
+period,lemmatization,project,grouped,lr,Achaemenid,0.4280180761781795,999
+period,lemmatization,project,grouped,lr,Hellenistic,0.47604485219164117,1246
+period,lemmatization,project,grouped,lr,Middle Assyrian,0.6616117850953206,2068
+period,lemmatization,project,grouped,lr,Middle Babylonian,0.36585365853658536,994
+period,lemmatization,project,grouped,lr,Neo-Assyrian,0.8442663995993991,7068
+period,lemmatization,project,grouped,lr,Neo-Babylonian,0.3568855638681075,2642
+period,lemmatization,project,grouped,lr,Old Assyrian,0.0,60
+period,lemmatization,project,grouped,lr,Old Babylonian,0.0641025641025641,556
+period,normalization,project,random,nb,Achaemenid,0.6122672508214677,999
+period,normalization,project,random,nb,Hellenistic,0.7923671058609723,1246
+period,normalization,project,random,nb,Middle Assyrian,0.8925786163522013,2068
+period,normalization,project,random,nb,Middle Babylonian,0.8574277168494516,994
+period,normalization,project,random,nb,Neo-Assyrian,0.9180304839502704,7068
+period,normalization,project,random,nb,Neo-Babylonian,0.8404558404558404,2642
+period,normalization,project,random,nb,Old Assyrian,0.35374149659863946,60
+period,normalization,project,random,nb,Old Babylonian,0.8060413354531002,556
+period,normalization,project,random,lr,Achaemenid,0.7596730245231608,999
+period,normalization,project,random,lr,Hellenistic,0.8653605669028762,1246
+period,normalization,project,random,lr,Middle Assyrian,0.9160190523940838,2068
+period,normalization,project,random,lr,Middle Babylonian,0.8941048034934498,994
+period,normalization,project,random,lr,Neo-Assyrian,0.937609723160027,7068
+period,normalization,project,random,lr,Neo-Babylonian,0.8964858670741024,2642
+period,normalization,project,random,lr,Old Assyrian,0.5681818181818182,60
+period,normalization,project,random,lr,Old Babylonian,0.9192200557103064,556
+period,normalization,project,grouped,nb,Achaemenid,0.2683585313174946,999
+period,normalization,project,grouped,nb,Hellenistic,0.4811471056824217,1246
+period,normalization,project,grouped,nb,Middle Assyrian,0.7648776105995958,2068
+period,normalization,project,grouped,nb,Middle Babylonian,0.6423280423280423,994
+period,normalization,project,grouped,nb,Neo-Assyrian,0.8836661120354964,7068
+period,normalization,project,grouped,nb,Neo-Babylonian,0.3251179863660199,2642
+period,normalization,project,grouped,nb,Old Assyrian,0.0,60
+period,normalization,project,grouped,nb,Old Babylonian,0.210989010989011,556
+period,normalization,project,grouped,lr,Achaemenid,0.34263209714473253,999
+period,normalization,project,grouped,lr,Hellenistic,0.49777777777777776,1246
+period,normalization,project,grouped,lr,Middle Assyrian,0.7550056242969628,2068
+period,normalization,project,grouped,lr,Middle Babylonian,0.510548523206751,994
+period,normalization,project,grouped,lr,Neo-Assyrian,0.8443915873810716,7068
+period,normalization,project,grouped,lr,Neo-Babylonian,0.39285714285714285,2642
+period,normalization,project,grouped,lr,Old Assyrian,0.0,60
+period,normalization,project,grouped,lr,Old Babylonian,0.11674347158218126,556
+period,unseg_unicode,project,random,nb,Achaemenid,0.6807076663858467,999
+period,unseg_unicode,project,random,nb,Hellenistic,0.7950089126559715,1246
+period,unseg_unicode,project,random,nb,Middle Assyrian,0.8862707381582111,2068
+period,unseg_unicode,project,random,nb,Middle Babylonian,0.9023498694516972,994
+period,unseg_unicode,project,random,nb,Neo-Assyrian,0.929143821172501,7068
+period,unseg_unicode,project,random,nb,Neo-Babylonian,0.8128828294803399,2642
+period,unseg_unicode,project,random,nb,Old Assyrian,0.6938775510204082,60
+period,unseg_unicode,project,random,nb,Old Babylonian,0.913372582001682,556
+period,unseg_unicode,project,random,lr,Achaemenid,0.7877795962902346,999
+period,unseg_unicode,project,random,lr,Hellenistic,0.8794326241134752,1246
+period,unseg_unicode,project,random,lr,Middle Assyrian,0.9143998003493886,2068
+period,unseg_unicode,project,random,lr,Middle Babylonian,0.905558553696708,994
+period,unseg_unicode,project,random,lr,Neo-Assyrian,0.9424275264156056,7068
+period,unseg_unicode,project,random,lr,Neo-Babylonian,0.8937308868501529,2642
+period,unseg_unicode,project,random,lr,Old Assyrian,0.6067415730337079,60
+period,unseg_unicode,project,random,lr,Old Babylonian,0.9275893675527039,556
+period,unseg_unicode,project,grouped,nb,Achaemenid,0.34681288553803974,999
+period,unseg_unicode,project,grouped,nb,Hellenistic,0.49840595111583424,1246
+period,unseg_unicode,project,grouped,nb,Middle Assyrian,0.7814145113298238,2068
+period,unseg_unicode,project,grouped,nb,Middle Babylonian,0.6817691477885652,994
+period,unseg_unicode,project,grouped,nb,Neo-Assyrian,0.8878856282919488,7068
+period,unseg_unicode,project,grouped,nb,Neo-Babylonian,0.11376492771841609,2642
+period,unseg_unicode,project,grouped,nb,Old Assyrian,0.0,60
+period,unseg_unicode,project,grouped,nb,Old Babylonian,0.39635535307517084,556
+period,unseg_unicode,project,grouped,lr,Achaemenid,0.4436339522546419,999
+period,unseg_unicode,project,grouped,lr,Hellenistic,0.5274949083503055,1246
+period,unseg_unicode,project,grouped,lr,Middle Assyrian,0.7224231464737794,2068
+period,unseg_unicode,project,grouped,lr,Middle Babylonian,0.4333087693441415,994
+period,unseg_unicode,project,grouped,lr,Neo-Assyrian,0.8509867599300525,7068
+period,unseg_unicode,project,grouped,lr,Neo-Babylonian,0.3813312118801379,2642
+period,unseg_unicode,project,grouped,lr,Old Assyrian,0.0,60
+period,unseg_unicode,project,grouped,lr,Old Babylonian,0.18456883509833585,556

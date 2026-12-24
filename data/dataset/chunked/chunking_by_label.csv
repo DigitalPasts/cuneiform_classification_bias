@@ -1,0 +1,49 @@
+task,label,n_texts,n_split_texts,pct_texts_split,share_of_all_split_texts,n_units_after_chunking
+genre,Administrative,3991,601,15.1,10.8,4958
+genre,Astronomical,1234,593,48.1,10.7,3963
+genre,Laws,84,50,59.5,0.9,264
+genre,Legal,4152,1455,35.0,26.2,6383
+genre,Letter,3499,1275,36.4,22.9,5106
+genre,Lexical,100,45,45.0,0.8,200
+genre,Literary,204,137,67.2,2.5,605
+genre,Ritual/Incantation,310,216,69.7,3.9,966
+genre,Royal Inscription,1587,635,40.0,11.4,4409
+genre,Scholarly,880,503,57.2,9.1,2409
+genre,Treaty,90,46,51.1,0.8,261
+provenance,Assur,1907,419,22.0,8.9,2893
+provenance,Babylon,978,563,57.6,11.9,3378
+provenance,Balāwāt,45,6,13.3,0.1,61
+provenance,Borsippa,268,126,47.0,2.7,441
+provenance,Byblos,72,59,81.9,1.2,165
+provenance,Dur-Katlimmu,378,109,28.8,2.3,542
+provenance,Dur-Sharrukin,45,19,42.2,0.4,238
+provenance,Guzana,75,3,4.0,0.1,78
+provenance,Huzirina,83,51,61.4,1.1,253
+provenance,Kish,23,9,39.1,0.2,47
+provenance,Kutha,37,31,83.8,0.7,91
+provenance,Kār-Tukultī-Ninurta,69,32,46.4,0.7,186
+provenance,Larsa,46,23,50.0,0.5,99
+provenance,Ma'allanate,50,18,36.0,0.4,69
+provenance,Marqasu,41,10,24.4,0.2,51
+provenance,Nimrud,963,354,36.8,7.5,1860
+provenance,Nineveh,4704,1815,38.6,38.4,8067
+provenance,Nippur,119,77,64.7,1.6,235
+provenance,Sippar,411,84,20.4,1.8,585
+provenance,Susa,26,5,19.2,0.1,34
+provenance,Tell 'Ali,24,1,4.2,0.0,25
+provenance,Tell Chuera,65,12,18.5,0.3,81
+provenance,Tell Khaiber,85,21,24.7,0.4,126
+provenance,Tell Rimah,99,4,4.0,0.1,104
+provenance,Ugarit,677,118,17.4,2.5,832
+provenance,Ur,21,9,42.9,0.2,45
+provenance,Uruk,2522,733,29.1,15.5,4242
+provenance,Šibaniba,83,11,13.3,0.2,94
+period,Achaemenid,999,494,49.4,9.2,1782
+period,Hellenistic,1246,879,70.5,16.4,4166
+period,Middle Assyrian,2068,408,19.7,7.6,2888
+period,Middle Babylonian,994,247,24.8,4.6,1346
+period,Neo-Assyrian,7068,2683,38.0,50.2,13230
+period,Neo-Babylonian,2642,445,16.8,8.3,3494
+period,Old Assyrian,60,7,11.7,0.1,72
+period,Old Babylonian,556,81,14.6,1.5,700
+period,Parthian,110,105,95.5,2.0,847

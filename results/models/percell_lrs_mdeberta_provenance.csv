@@ -1,0 +1,5 @@
+model,task,level,lr,sweep_val_f1_macro,genre_lr
+mdeberta,provenance,transliteration,2e-05,0.47214141747263605,5e-05
+mdeberta,provenance,lemmatization,5e-05,0.40518126433360874,5e-05
+mdeberta,provenance,normalization,2e-05,0.46242053348774015,2e-05
+mdeberta,provenance,unseg_unicode,2e-05,0.31800055881614225,5e-05

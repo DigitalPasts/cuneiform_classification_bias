@@ -1,0 +1,19 @@
+# Transformer grid (scripts/models/) for mmBERT, CAMeLBERT, CANINE, and ByT5. Python 3.12.
+# Exact versions used for the paper; full lock file: envs/models.lock.txt
+# Install the CUDA build of torch first, e.g.
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+# then: pip install -r requirements-models.txt
+torch==2.11.0
+transformers==5.23.0
+tokenizers==0.23.3
+huggingface_hub==2.4.0
+datasets==5.2.0
+accelerate==1.16.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+protobuf==7.36.2
+scikit-learn==1.9.1
+pandas==3.1.1
+numpy==2.5.5
+pyarrow==26.0.1
+nvidia-ml-py==13.615.71  # GPU energy (NVML); harmless without an NVIDIA GPU
