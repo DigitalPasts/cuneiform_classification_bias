@@ -113,6 +113,23 @@ BF16 = True                      # used only on CUDA devices that support bf16
 EXTEND_VOCAB = True
 MAX_NEW_TOKENS = 3000            # cap on added tokens per (model, level)
 MIN_TOKEN_FREQ = 10              # only add tokens seen >= this many times in TRAIN
+# Initialization of the added embeddings (modeling.init_new_embeddings); the main grid
+# uses "mean". The others are the follow-up of 2026-12-23 (run_grid.py --init):
+#   mean      every added token = the mean of all pretrained embeddings (all identical)
+#   readings  cuneiform signs only: the unweighted mean over the sign's readings in the
+#             sign list (SIGN_LIST), homophone indices stripped (dur₅ -> dur) and forms
+#             that become identical counted once, each embedded as the mean of its pieces under
+#             the ORIGINAL tokenizer (as Zwebner et al. 2026, Eq. 1), ignoring the
+#             word-boundary marker and UNK; every other added token (tags such as NUM)
+#             keeps "mean", so only the signs differ
+# (Eq. 1 on the sign itself is not an option: its pieces are UNK for mDeBERTa/CAMeLBERT
+# and its UTF-8 bytes for mmBERT, which carry nothing about the sign.)
+EMB_INIT = "mean"
+SIGN_LIST = REPO_ROOT / "data" / "sign_list" / "sign_readings.csv"   # from oracc-parser 0.1.7
+# Save the added tokens' embeddings (and a fixed sample of pretrained rows) before and
+# after training, to <RUNS_DIR>/<tag>_emb.pt, for scripts/analysis/embedding_drift.py.
+SAVE_EMB = False
+N_BASE_SAMPLE = 1000             # pretrained rows saved alongside, as the reference
 
 # Runtime + GPU energy per run (worklog §9.1). Energy comes from the NVML
 # total-energy counter (needs `nvidia-ml-py`); it covers the WHOLE GPU, so don't run

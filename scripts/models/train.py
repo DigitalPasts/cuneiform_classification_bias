@@ -17,6 +17,7 @@ import json
 import os
 import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -115,6 +116,21 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
 
     ds = {p: make_ds(p).map(tok, batched=True, remove_columns=["text"])
           for p in ("train", "val", "test")}
+
+    emb_snap = None
+    if C.SAVE_EMB and n_added:
+        # added rows + a fixed sample of pretrained rows, before training
+        n_vocab = len(tokenizer)
+        new_ids = torch.arange(n_vocab - n_added, n_vocab)
+        g = torch.Generator().manual_seed(0)
+        base_ids = torch.randperm(n_vocab - n_added, generator=g)[:C.N_BASE_SAMPLE].sort().values
+        w = model.get_input_embeddings().weight.detach()
+        freq = Counter(i for ids in ds["train"]["input_ids"] for i in ids if i >= n_vocab - n_added)
+        emb_snap = {"tokens": tokenizer.convert_ids_to_tokens(new_ids.tolist()),
+                    "new_ids": new_ids, "base_ids": base_ids,
+                    "new_init": w[new_ids].float().cpu().clone(),
+                    "base_init": w[base_ids].float().cpu().clone(),
+                    "train_freq": torch.tensor([freq.get(int(i), 0) for i in new_ids])}
     collator = DataCollatorWithPadding(tokenizer)
 
     use_bf16 = bool(C.BF16 and device == "cuda" and torch.cuda.is_bf16_supported())
@@ -162,6 +178,10 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
         test_out = trainer.predict(ds["test"])
         val_out = trainer.predict(ds["val"], metric_key_prefix="val")
     cost = meter.result()
+    if emb_snap is not None:   # after the best-epoch reload: the weights that were tested
+        w = trainer.model.get_input_embeddings().weight.detach()
+        emb_snap["new_final"] = w[emb_snap["new_ids"].to(w.device)].float().cpu()
+        emb_snap["base_final"] = w[emb_snap["base_ids"].to(w.device)].float().cpu()
     # per-epoch VAL macro-F1 (what early stopping / best-epoch reload use), for the
     # epoch-budget analysis (worklog §9.5): where each run peaked and whether it was still rising
     val_curve = [round(float(h["eval_f1_macro"]), 4) for h in trainer.state.log_history
@@ -197,6 +217,8 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
         "eval_batch": spec.get("eval_batch", C.EVAL_BATCH),
         "n_classes": len(classes), "max_len": spec["max_len"],
         "vocab_added": n_added,
+        "emb_init": C.EMB_INIT if n_added else None,
+        "emb_init_stats": dict(M.LAST_INIT_STATS) if C.EMB_INIT != "mean" else None,
         "n_train": len(splits["train"][0]), "n_test": len(splits["test"][0]),
         "epochs_max": epochs or C.EPOCHS,
         "epochs_run": float(trainer.state.epoch or 0),
@@ -222,6 +244,8 @@ def train_one(model_key: str, task: str, level: str, lr: float, seed: int, *,
     pd.DataFrame({"id": tid, "gold": [classes[i] for i in tg],
                   "pred": [classes[i] for i in tp], "n_units": tn}).to_csv(
         out_dir / f"{tag}_test_text_preds.csv", index=False, encoding="utf-8")
+    if emb_snap is not None:
+        torch.save(emb_snap, out_dir / f"{tag}_emb.pt")
     # JSON last: its existence marks the run as complete (run_grid.py resumes on it).
     (out_dir / f"{tag}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     if not C.KEEP_CHECKPOINTS and ckpt_dir.exists():

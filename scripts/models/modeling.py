@@ -10,10 +10,12 @@ optional subword vocab extension.
 """
 from __future__ import annotations
 
+import functools
 import sys
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
 import torch
 import torch.nn as nn
 
@@ -127,7 +129,98 @@ def maybe_extend_vocab(model_key: str, model, tokenizer, train_texts: list[str])
     emb = model.get_input_embeddings().weight
     with torch.no_grad():
         emb[old_len:len(tokenizer)] = emb[:old_len].mean(0, keepdim=True)
+        if C.EMB_INIT != "mean":
+            init_new_embeddings(model_key, emb, tokenizer, old_len)
     return len(tokenizer) - old_len
+
+
+# Filled by init_new_embeddings: how many added tokens got which initialization
+# (train.py copies it into the run JSON).
+LAST_INIT_STATS: dict = {}
+
+
+def _is_cuneiform(ch: str) -> bool:
+    # Cuneiform (U+12000-123FF), Cuneiform Numbers and Punctuation (U+12400-1247F),
+    # Early Dynastic Cuneiform (U+12480-1254F)
+    return 0x12000 <= ord(ch) <= 0x1254F
+
+
+_INDEX = str.maketrans("", "", "₀₁₂₃₄₅₆₇₈₉ₓ")
+
+
+@functools.lru_cache(maxsize=1)
+def sign_readings() -> dict[str, list[str]]:
+    """Single cuneiform codepoint -> its distinct reading FORMS in the sign list
+    (unweighted: no corpus frequencies). The homophone index is stripped (dur₅ -> dur,
+    barₓ -> bar), since it only tells homophones apart; tokenized, it became digits that
+    dominated the signs with many indexed readings (measured 2026-12-23). Readings of one
+    sign that become identical count once. Multi-sign entries (compounds, logogram
+    sequences) are left out: the Unicode level is fed one codepoint per token
+    (data.unsegment)."""
+    import pandas as pd
+    sl = pd.read_csv(C.SIGN_LIST, dtype=str, keep_default_na=False)
+    out: dict[str, list[str]] = {}
+    for reading, cun in zip(sl["reading"], sl["cuneiform"]):
+        form = reading.translate(_INDEX)
+        if len(cun) == 1 and form and form not in out.setdefault(cun, []):
+            out[cun].append(form)
+    return out
+
+
+def _piece_ids(orig_tok, text: str) -> list[int]:
+    """Ids of `text`'s pieces under the original tokenizer, without the word-boundary
+    marker pieces ('▁', 'Ġ', or empty) and without UNK."""
+    ids = orig_tok(text, add_special_tokens=False)["input_ids"]
+    unk = orig_tok.unk_token_id
+    toks = orig_tok.convert_ids_to_tokens(ids)
+    return [i for i, t in zip(ids, toks)
+            if i != unk and t.strip("▁Ġ ").strip() != ""]
+
+
+def init_new_embeddings(model_key: str, emb, tokenizer, old_len: int) -> None:
+    """Re-initialize the added rows emb[old_len:] per config.EMB_INIT (rows that get no
+    other value keep the global mean already written there). Embeds text with a fresh
+    copy of the ORIGINAL tokenizer, so added tokens never embed themselves."""
+    import unicodedata
+    from transformers import AutoTokenizer
+    orig = AutoTokenizer.from_pretrained(C.MODELS[model_key]["hf"])
+    base = emb[:old_len]
+    added = {i: t for t, i in tokenizer.get_added_vocab().items() if i >= old_len}
+
+    def mean_of_pieces(text: str):
+        ids = _piece_ids(orig, unicodedata.normalize("NFKC", text))
+        return base[ids].mean(0) if ids else None
+
+    stats = {"init": C.EMB_INIT, "added": len(added), "from_init": 0, "kept_mean": 0,
+             "signs": 0, "readings_per_sign_median": None}
+    n_readings = []
+    for i, tok in sorted(added.items()):
+        tok = tok.strip()
+        vec = None
+        if C.EMB_INIT == "readings":
+            if tok and all(_is_cuneiform(ch) for ch in tok):
+                stats["signs"] += 1
+                per_sign = []
+                for ch in tok:
+                    vs = [v for v in (mean_of_pieces(r) for r in sign_readings().get(ch, []))
+                          if v is not None]
+                    if vs:
+                        per_sign.append(torch.stack(vs).mean(0))
+                        n_readings.append(len(vs))
+                if len(per_sign) == len(tok):          # every sign of the token covered
+                    vec = torch.stack(per_sign).mean(0)
+        else:
+            raise ValueError(f"unknown EMB_INIT {C.EMB_INIT!r}")
+        if vec is None:
+            stats["kept_mean"] += 1
+        else:
+            emb[i] = vec.to(emb.dtype)
+            stats["from_init"] += 1
+    if n_readings:
+        stats["readings_per_sign_median"] = float(np.median(n_readings))
+    LAST_INIT_STATS.clear()
+    LAST_INIT_STATS.update(stats)
+    print(f"[init {C.EMB_INIT}] {stats}", flush=True)
 
 
 def extend_tokenizer(tokenizer, train_texts: list[str]) -> int:

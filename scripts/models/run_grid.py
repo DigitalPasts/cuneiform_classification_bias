@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
 import traceback
 from pathlib import Path
@@ -273,6 +274,23 @@ def set_budget(epochs: int | None, patience: int | None,
         spec["lrs"] = sorted(set(spec["lrs"]) | set(meta["extra_lrs"]))
 
 
+def set_init(init: str | None) -> None:
+    """Embedding-initialization follow-up (2026-12-23): set config.EMB_INIT, save the
+    embeddings (config.SAVE_EMB), and move all outputs to results/models/init_<init>/,
+    so the main grid's files are never touched. The frozen LR table is copied there, so
+    summaries select the same LRs as the main grid."""
+    if init is None:
+        return
+    base = C.OUT_DIR
+    C.EMB_INIT, C.SAVE_EMB = init, True
+    C.OUT_DIR = base / f"init_{init}"
+    C.RUNS_DIR = C.OUT_DIR / "runs"
+    C.RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    src, dst = base / C.FIXED_LRS_NAME, C.OUT_DIR / C.FIXED_LRS_NAME
+    if src.exists() and not dst.exists():
+        shutil.copyfile(src, dst)
+
+
 def fixed_lr_runs(csv: Path, models, tasks, levels, seeds) -> list[tuple]:
     """Runs still to do for a fixed (model, task, level) -> LR list (no sweep)."""
     want = pd.read_csv(csv)
@@ -312,10 +330,16 @@ def main() -> None:
     ap.add_argument("--extra-lrs", nargs="*", type=float, default=None,
                     help="add these LRs to every model's sweep, for the --epochs/--patience "
                          "budget only (remembered in its budget.json)")
+    ap.add_argument("--init", choices=["mean", "readings"], default=None,
+                    help="embedding initialization of the added tokens (config.EMB_INIT); "
+                         "saves the embeddings and writes to results/models/init_<init>/")
     args = ap.parse_args()
     if args.sweep_scope:
         C.SWEEP_SCOPE = args.sweep_scope
+    if args.init and (args.epochs is not None or args.patience is not None):
+        sys.exit("--init cannot be combined with --epochs/--patience (both move OUT_DIR)")
     set_budget(args.epochs, args.patience, args.extra_lrs)
+    set_init(args.init)
 
     if args.summary_only:
         write_summary()
