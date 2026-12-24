@@ -157,3 +157,14 @@ logs/
 # Appendix app:init table (scripts/analysis/init_compare.py)
 !results/models/init_followup/
 !results/models/init_followup/compare.csv
+# n-gram baseline outputs on the chunked corpus (per-text predictions read by the analyses)
+!results/baselines/chunked/
+!results/baselines/chunked/**
+# Common Crawl lookups (cc_contamination.py; needs network to redo) and their scores
+!results/contamination/
+!results/contamination/**
+# length bands and per-class scores (Appendix app:results)
+!results/extra/
+!results/extra/*.csv
+!results/perclass/
+!results/perclass/*.csv
