@@ -1,18 +1,19 @@
-# Dependencies for the transformer grid (scripts/models/). Separate from the core
-# requirements.txt so the data-prep pipeline stays lightweight. See README.md.
-#
-# CUDA (RTX 4090): install the CUDA build of torch FIRST (https://pytorch.org/get-started/),
-# then `pip install -r requirements-models.txt`. Apple Silicon: the default torch wheel
-# ships the MPS backend.
-
-torch>=2.2            # CUDA / MPS / CPU
-transformers>=5,<6    # v5 API (warmup_steps as ratio, safetensors-only saves); has ModernBERT (mmBERT)
-datasets>=2.19
-accelerate>=0.30      # required by transformers.Trainer
-sentencepiece>=0.1.99 # mDeBERTa-v3 tokenizer
-protobuf>=3.20        # some SentencePiece tokenizers need it
-scikit-learn>=1.3     # metrics
-pandas>=2.0
-pyarrow>=14           # read the frozen parquet
-numpy>=1.24
-nvidia-ml-py>=12      # GPU energy logging (pynvml); harmless without an NVIDIA GPU
+# Transformer grid (scripts/models/) for mmBERT, CAMeLBERT, CANINE, and ByT5. Python 3.12.
+# Exact versions used for the paper; full lock file: envs/models.lock.txt
+# Install the CUDA build of torch first, e.g.
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+# then: pip install -r requirements-models.txt
+torch==2.11.0
+transformers==5.23.0
+tokenizers==0.23.3
+huggingface_hub==2.4.0
+datasets==5.2.0
+accelerate==1.16.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+protobuf==7.36.2
+scikit-learn==1.9.1
+pandas==3.1.1
+numpy==2.5.5
+pyarrow==26.0.1
+nvidia-ml-py==13.615.71  # GPU energy (NVML); harmless without an NVIDIA GPU

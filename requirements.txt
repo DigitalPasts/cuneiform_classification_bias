@@ -1,26 +1,11 @@
-# Core data handling & analysis (needed now, for dataset build + validation + stats)
-# NOTE: oracc-parser requires Python >=3.10; use the conda env `oracc_bias` (3.12).
-oracc-parser>=0.1.7    # downloads + parses ORACC texts (the study's data source); corpus = Zenodo record 24462772 (pinned in scripts/download/project_slugs.json)
-pandas>=2.0
-numpy>=1.24
-scipy>=1.10
-scikit-learn>=1.3      # baselines (NB, LogReg) + mutual information / MI estimators
-tqdm>=4.66
-
-# Plotting / figures
-matplotlib>=3.7
-seaborn>=0.13
-
-# Notebooks
-jupyterlab>=4.0
-ipykernel>=6.25
-
-# --- Modeling stack (install when you start the classification grid) ---
-# Torch: install the build matching your CUDA/CPU from https://pytorch.org/get-started/
-torch>=2.2
-transformers>=4.40     # mDeBERTa-v3, XLM-R, CAMeLBERT, CANINE, ByT5
-datasets>=2.18
-tokenizers>=0.19
-sentencepiece>=0.2     # required by mDeBERTa / XLM-R / CAMeLBERT tokenizers
-accelerate>=0.29
-evaluate>=0.4
+# Data pipeline, n-gram baselines, and every analysis, table, and figure (CPU only).
+# Python 3.12. Exact versions used for the paper; full lock file: envs/analysis.lock.txt
+oracc-parser==0.1.7      # downloads + parses ORACC (only needed to rebuild the dataset)
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pyarrow==26.0.1
+tqdm==4.70.1
+requests==2.34.2         # Common Crawl index lookups (scripts/analysis/cc_contamination.py)

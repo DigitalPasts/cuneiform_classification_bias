@@ -1,0 +1,20 @@
+# Transformer grid for mDeBERTa-v3 only: under transformers 5 its training diverges to NaN,
+# so it is trained with transformers 4.57.6 (scripts/models/config.py). Python 3.12.
+# Exact versions used for the paper; full lock file: envs/models-mdeberta.lock.txt
+# Install the CUDA build of torch first, e.g.
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+# then: pip install -r requirements-models-mdeberta.txt
+torch==2.11.0
+transformers==4.57.6
+tokenizers==0.22.2
+huggingface_hub==0.36.2
+datasets==5.0.1
+accelerate==1.16.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+protobuf==7.36.2
+scikit-learn==1.9.1
+pandas==3.1.1
+numpy==2.5.5
+pyarrow==26.0.1
+nvidia-ml-py==13.615.71
