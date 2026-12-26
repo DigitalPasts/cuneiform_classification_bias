@@ -1,0 +1,23 @@
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Logistic regression} & \multicolumn{4}{c}{Naive Bayes} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Row (seen / unseen texts) & Task & Tr. & Le. & No. & Uni. & Tr. & Le. & No. & Uni. \\
+\midrule
+A: Different team (460 / 160) & genre & \textbf{+6} & \textbf{+6} & \textbf{+10} & \textbf{+9} & \textbf{+8} & +4 & +4 & \textbf{+12} \\
+ & period & \textbf{+9} & \textbf{+10} & \textbf{+5} & \textbf{+4} & \textbf{+20} & \textbf{+8} & \textbf{+15} & \textbf{+8} \\
+ & provenience & \textbf{+28} & \textbf{+25} & \textbf{+20} & \textbf{+15} & \textbf{+45} & \textbf{+39} & \textbf{+36} & \textbf{+28} \\
+\addlinespace
+B: Same lemm., diff.\ umbrella (136 / 35) & genre & +2 & +3 & +3 & +5 & +1 & $-$2 & \textbf{$-$4} & +2 \\
+ & period & 0 & +2 & 0 & +3 & +5 & \textbf{+17} & 0 & \textbf{+13} \\
+ & provenience & \textbf{$-$16} & \textbf{$-$16} & \textbf{$-$17} & \textbf{$-$40} & \textbf{$-$16} & $-$14 & \textbf{$-$19} & \textbf{$-$42} \\
+\addlinespace
+C: Same lemm., diff.\ edition (1,473 / 1,446) & genre & +1 & $-$1 & 0 & $-$1 & $-$1 & \textbf{$-$3} & 0 & \textbf{$-$3} \\
+ & period & \textbf{$-$1} & \textbf{$-$1} & \textbf{$-$2} & 0 & \textbf{$-$5} & \textbf{$-$4} & \textbf{$-$4} & \textbf{$-$2} \\
+ & provenience & +2 & $-$2 & \textbf{$-$3} & \textbf{$-$3} & \textbf{$-$5} & \textbf{$-$3} & \textbf{$-$3} & \textbf{$-$5} \\
+\addlinespace
+D: Same edition, diff.\ lemm. (202 / 80) & genre & +1 & $-$1 & +2 & +4 & \textbf{$-$11} & \textbf{$-$14} & \textbf{$-$12} & \textbf{$-$26} \\
+ & period & +4 & +2 & +5 & +4 & +1 & +2 & +2 & 0 \\
+ & provenience & +7 & \textbf{+13} & \textbf{+15} & +3 & \textbf{+21} & \textbf{+18} & \textbf{+15} & \textbf{+33} \\
+\bottomrule
+\end{tabular}

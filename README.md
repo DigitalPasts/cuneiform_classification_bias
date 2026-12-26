@@ -34,7 +34,7 @@ the ORACC project, and compare five pretrained encoders with two n-gram baseline
 ```bash
 conda create -n oracc_bias python=3.12 -y && conda activate oracc_bias
 pip install -r requirements.txt
-python scripts/reproduce.py              # ~20 min on one CPU; --skip-slow: ~10 min
+python scripts/reproduce.py              # ~35 min (cross-editor test on 12 cores); --skip-slow: ~10 min
 ```
 
 This reads the committed run outputs and rewrites `results/` and `docs/figures/`; `git
@@ -62,6 +62,8 @@ python scripts/reproduce.py --dry-run    # list the commands without running the
 | Figure fig:classes (class sizes) | `analysis/class_figure.py` | `docs/figures/class_sizes.pdf` |
 | Table tab:mi (label information per level) | `analysis/level_information.py` | `results/information/` |
 | Overlap between classes and projects | `analysis/project_overlap.py` | `results/information/` |
+| Table tab:project-controls (project-majority baseline, label information given the project) | `analysis/project_controls.py` | `results/information/project_*`, `label_information_given_project.csv` |
+| Tables tab:editor-cells, tab:editors (cross-editor test) | `analysis/cross_editor.py`, `analysis/cross_editor_stats.py` | `results/heldout/cross_editor_*` |
 | Table tab:main (macro-F1 per text) | `analysis/results_table.py` | `results/results_tables.tex`, `results/results_all.csv` |
 | Figure fig:shares-gp, fig:shares-prov | `analysis/project_label_shares.py` | `docs/figures/shares_*.pdf` |
 | Table tab:sensitivity (real-token threshold) | `analysis/sensitivity_real_tokens.py`, `analysis/sensitivity_table.py` | `results/sensitivity/` |
