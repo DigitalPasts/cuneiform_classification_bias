@@ -123,26 +123,38 @@ def label_info_given_project(pos: pd.DataFrame, df: pd.DataFrame, perms: int) ->
     return pd.DataFrame(rows)
 
 
+CHUNKED = REPO_ROOT / "data" / "dataset" / "chunked" / "corpus_chunked.parquet"
+
+
 def project_majority(df: pd.DataFrame) -> pd.DataFrame:
+    """Majority label of the project's training TEXTS, scored per test text and per test
+    chunk (each chunk of the chunked corpus inherits its text's prediction), as the models
+    are scored in Table 2 (text) and the per-chunk appendix table (chunk)."""
+    chunks = pd.read_parquet(CHUNKED)
     rows = []
     for task, col in TASKS.items():
         s = f"split_{task}"
-        tr, te = df[df[s] == "train"], df[df[s] == "test"]
+        tr = df[df[s] == "train"]
         overall = tr[col].value_counts().idxmax()
+        tests = {"text": df[df[s] == "test"], "chunk": chunks[chunks[s] == "test"]}
         for unit in UNITS:
             maj = tr.groupby(unit)[col].agg(lambda x: x.value_counts().idxmax())
-            pred = te[unit].map(maj)
-            unseen = pred.isna()
-            pred = pred.fillna(overall)
-            rows.append({"task": task, "unit": unit, "n_test": len(te),
-                         "n_test_project_unseen": int(unseen.sum()),
-                         "accuracy": accuracy_score(te[col], pred),
-                         "f1_macro": f1_score(te[col], pred, average="macro", zero_division=0),
-                         "gold_differs_from_project_majority": float((te[col] != pred).mean())})
-        rows.append({"task": task, "unit": "overall_majority", "n_test": len(te),
-                     "accuracy": float((te[col] == overall).mean()),
-                     "f1_macro": f1_score(te[col], [overall] * len(te), average="macro",
-                                          zero_division=0)})
+            for scored, te in tests.items():
+                pred = te[unit].map(maj)
+                unseen = pred.isna()
+                pred = pred.fillna(overall)
+                rows.append({"task": task, "unit": unit, "scored": scored, "n_test": len(te),
+                             "n_test_project_unseen": int(unseen.sum()),
+                             "accuracy": accuracy_score(te[col], pred),
+                             "f1_macro": f1_score(te[col], pred, average="macro",
+                                                  zero_division=0),
+                             "gold_differs_from_project_majority":
+                                 float((te[col] != pred).mean())})
+        for scored, te in tests.items():
+            rows.append({"task": task, "unit": "overall_majority", "scored": scored,
+                         "n_test": len(te), "accuracy": float((te[col] == overall).mean()),
+                         "f1_macro": f1_score(te[col], [overall] * len(te), average="macro",
+                                              zero_division=0)})
     return pd.DataFrame(rows)
 
 
