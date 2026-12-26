@@ -49,6 +49,9 @@ BASELINES = [
 ]
 
 ANALYSES = [
+    # first: results_table.py and results_figure.py read its project-majority scores
+    ("scripts/analysis/project_controls.py", [], "Table tab:project-controls (project-majority baseline, "
+     "label information given the project) -> results/information/"),
     ("scripts/analysis/results_table.py", [], "Table tab:main, tab:chunk -> results/results_tables.tex"),
     ("scripts/analysis/results_figure.py", [], "Figure fig:results"),
     ("scripts/analysis/bootstrap_ci.py", [], "Appendix test-sampling CIs -> results/bootstrap/"),
@@ -68,8 +71,6 @@ ANALYSES = [
     ("scripts/analysis/chunking_figure.py", [], "Figure fig:chunking"),
     ("scripts/analysis/project_label_shares.py", [], "Figures fig:shares-gp, fig:shares-prov"),
     ("scripts/analysis/level_information.py", [], "Table tab:mi (label information per level)"),
-    ("scripts/analysis/project_controls.py", [], "Table tab:project-controls (project-majority baseline, "
-     "label information given the project) -> results/information/"),
 ]
 
 SLOW = [
