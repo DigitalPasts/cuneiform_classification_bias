@@ -63,9 +63,12 @@ python scripts/reproduce.py --dry-run    # list the commands without running the
 | Table tab:mi (label information per level) | `analysis/level_information.py` | `results/information/` |
 | Overlap between classes and projects | `analysis/project_overlap.py` | `results/information/` |
 | Table tab:project-controls (project-majority baseline, label information given the project) | `analysis/project_controls.py` | `results/information/project_*`, `label_information_given_project.csv` |
+| Table tab:heldout-information (label information on unseen texts) | `analysis/heldout_information.py` | `results/information/heldout_information.csv` |
+| Accuracy against the project majority; encoders' lead on Unicode; classes missing from resamples | `analysis/prediction_checks.py` | `results/bootstrap/{accuracy_vs_majority,unicode_lead,missing_classes}.csv` |
+| Near-duplicates across the splits (Limitations) | `analysis/near_duplicates.py` | `results/information/near_duplicates.csv` |
 | Tables tab:editor-cells, tab:editors (cross-editor test) | `analysis/cross_editor.py`, `analysis/cross_editor_stats.py` | `results/heldout/cross_editor_*` |
 | Table tab:main (macro-F1 per text) | `analysis/results_table.py` | `results/results_tables.tex`, `results/results_all.csv` |
-| Figure fig:shares-gp, fig:shares-prov | `analysis/project_label_shares.py` | `docs/figures/shares_*.pdf` |
+| Figure fig:shares (classes by umbrella project) | `analysis/project_label_shares.py` | `docs/figures/shares_umbrella.pdf` |
 | Table tab:sensitivity (real-token threshold) | `analysis/sensitivity_real_tokens.py`, `analysis/sensitivity_table.py` | `results/sensitivity/` |
 | Table tab:cap (chunk caps) | `models/calibrate_chunk_cap.py` | `data/dataset/chunked/cap_calibration.csv` |
 | Figure fig:chunking | `analysis/chunking_figure.py` | `docs/figures/chunking_class_shift.pdf` |

@@ -69,8 +69,12 @@ ANALYSES = [
     ("scripts/analysis/contamination_scores.py", [], "Appendix pretraining data"),
     ("scripts/analysis/class_figure.py", [], "Figure fig:classes"),
     ("scripts/analysis/chunking_figure.py", [], "Figure fig:chunking"),
-    ("scripts/analysis/project_label_shares.py", [], "Figures fig:shares-gp, fig:shares-prov"),
+    ("scripts/analysis/project_label_shares.py", [], "Figure fig:shares"),
     ("scripts/analysis/level_information.py", [], "Table tab:mi (label information per level)"),
+    ("scripts/analysis/heldout_information.py", [], "Table tab:heldout-information (label information on unseen texts)"),
+    ("scripts/analysis/prediction_checks.py", [], "accuracy against the project majority, encoders' lead on Unicode, "
+     "classes missing from resamples -> results/bootstrap/"),
+    ("scripts/analysis/near_duplicates.py", [], "near-duplicates across the splits (Limitations)"),
 ]
 
 SLOW = [
