@@ -1,0 +1,5 @@
+model,task,level,lr
+byt5,genre,lemmatization,3e-05
+byt5,genre,normalization,3e-05
+byt5,genre,transliteration,3e-05
+byt5,genre,unseg_unicode,3e-05

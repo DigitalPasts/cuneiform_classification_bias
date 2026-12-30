@@ -198,9 +198,10 @@ def _panel(ax, ct: pd.DataFrame, title: str, fs: float):
 
 
 def shares_figures(d: pd.DataFrame) -> None:
-    """Paper figures (Appendix A): umbrella projects x classes. Rows are the umbrellas in
-    one order (by corpus size) for every task; columns are classes by size. Writes
-    shares_genre_period.pdf and shares_provenance.pdf to results/projects and docs/figures."""
+    """Paper figure (Appendix A, fig:shares): umbrella projects x classes, one page. Top:
+    genre and period, sharing the rows (umbrellas in one order, by corpus size); bottom:
+    provenience over the full width (umbrellas with provenience texts). Columns are
+    classes by size. Writes shares_umbrella.pdf/.png to results/projects and docs/figures."""
     order = d.umbrella.value_counts().index.tolist()
     cts = {}
     for task, lab in TASKS:
@@ -208,33 +209,31 @@ def shares_figures(d: pd.DataFrame) -> None:
         ct = t.groupby(["umbrella", lab]).size().unstack(fill_value=0)
         ct = ct[ct.sum().sort_values(ascending=False).index]
         cts[task] = ct.reindex(order, fill_value=0)
-    ylab = [f"{u} ({(d.umbrella == u).sum():,})" for u in order]
-    outs = [OUT, REPO / "docs" / "figures"]
+    ylab = lambda us: [f"{u} ({(d.umbrella == u).sum():,})" for u in us]
+    prov = cts["provenance"]
+    prov = prov[prov.sum(axis=1) > 0]
 
-    fig, axes = plt.subplots(1, 2, figsize=(6.3, 5.0), sharey=True,
-                             gridspec_kw=dict(width_ratios=[11, 9], wspace=0.04))
-    _panel(axes[0], cts["genre"], "Genre", 4.6)
-    im = _panel(axes[1], cts["period"], "Period", 4.6)
-    axes[0].set_yticks(range(len(order)), ylab, fontsize=6.5)
-    cb = fig.colorbar(im, ax=axes, fraction=0.025, pad=0.015, aspect=40)
+    fig = plt.figure(figsize=(6.3, 8.6))
+    gs = fig.add_gridspec(2, 2, height_ratios=[len(order), len(prov)],
+                          width_ratios=[cts["genre"].shape[1], cts["period"].shape[1]],
+                          hspace=0.36, wspace=0.04)
+    ag = fig.add_subplot(gs[0, 0])
+    ap = fig.add_subplot(gs[0, 1], sharey=ag)
+    av = fig.add_subplot(gs[1, :])
+    _panel(ag, cts["genre"], "Genre", 4.1)
+    _panel(ap, cts["period"], "Period", 4.1)
+    im = _panel(av, prov, "Provenience", 4.1)
+    ag.set_yticks(range(len(order)), ylab(order), fontsize=6)
+    ap.tick_params(axis="y", labelleft=False)
+    av.set_yticks(range(len(prov)), ylab(prov.index), fontsize=6)
+    for ax in (ag, ap, av):
+        ax.tick_params(axis="x", labelsize=6)
+    cb = fig.colorbar(im, ax=[ag, ap, av], fraction=0.025, pad=0.015, aspect=60)
     cb.set_label("share of the class's texts", fontsize=6.5)
     cb.ax.tick_params(labelsize=6)
-    for o in outs:
+    for o in (OUT, REPO / "docs" / "figures"):
         for ext in ("pdf", "png"):
-            fig.savefig(o / f"shares_genre_period.{ext}", dpi=200, bbox_inches="tight")
-    plt.close(fig)
-
-    ct = cts["provenance"]
-    ct = ct[ct.sum(axis=1) > 0]
-    fig, ax = plt.subplots(figsize=(6.3, 4.1))
-    im = _panel(ax, ct, "Provenience", 4.3)
-    ax.set_yticks(range(len(ct)), [f"{u} ({(d.umbrella == u).sum():,})" for u in ct.index], fontsize=6.5)
-    cb = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.015, aspect=40)
-    cb.set_label("share of the class's texts", fontsize=6.5)
-    cb.ax.tick_params(labelsize=6)
-    for o in outs:
-        for ext in ("pdf", "png"):
-            fig.savefig(o / f"shares_provenance.{ext}", dpi=200, bbox_inches="tight")
+            fig.savefig(o / f"shares_umbrella.{ext}", dpi=200, bbox_inches="tight")
     plt.close(fig)
 
 

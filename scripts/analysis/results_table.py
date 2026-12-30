@@ -27,6 +27,9 @@ OUT_MD = REPO / "results" / "RESULTS.md"
 OUT_CSV = REPO / "results" / "results_all.csv"
 OUT_TEX = REPO / "results" / "results_tables.tex"   # paper tables (table*), generated
 BASELINES = REPO / "results" / "baselines" / "chunked" / "summary.csv"
+# project-majority baseline (scripts/analysis/project_controls.py): reads no text, so one
+# score per task, shown in the task's header row and not marked as best
+PROJECT_MAJORITY = REPO / "results" / "information" / "project_majority_baseline.csv"
 TRANSFORMERS = ["mmbert", "camelbert", "mdeberta", "canine", "byt5"]
 NAMES = {"nb": "NB", "lr": "LR", "mmbert": "mmBERT", "camelbert": "CAMeLBERT",
          "mdeberta": "mDeBERTa", "canine": "CANINE", "byt5": "ByT5"}
@@ -225,6 +228,15 @@ def latex_table_split(df: pd.DataFrame, unit: str, caption: str, label: str) -> 
                      + [rf"\caption{{{caption}}}", rf"\label{{{label}}}", r"\end{table*}"])
 
 
+def project_majority(unit: str) -> dict[str, float]:
+    """task -> macro-F1 of the project-majority baseline, scored per `unit` (text/chunk)."""
+    if not PROJECT_MAJORITY.exists():
+        return {}
+    pm = pd.read_csv(PROJECT_MAJORITY)
+    pm = pm[(pm["unit"] == "project") & (pm["scored"] == unit)]
+    return dict(zip(pm["task"], pm["f1_macro"]))
+
+
 def latex_table_f1(df: pd.DataFrame, unit: str, caption: str, label: str) -> str:
     """A one-column table of macro-F1 (means only; the seed ranges are in the figure). Rows
     task x level, columns NB, LR, the transformers; model names rotated and level names
@@ -235,6 +247,7 @@ def latex_table_f1(df: pd.DataFrame, unit: str, caption: str, label: str) -> str
     sub = df[df["unit"] == unit]
     fmt = lambda v: f"{v:.3f}".lstrip("0")
     ncol = 1 + len(models)
+    pm = project_majority(unit)
     out = [r"\begin{table}[t]", r"\centering", r"\small", r"\setlength{\tabcolsep}{3.5pt}",
            r"\begin{tabular}{@{}l" + "c" * len(models) + "@{}}", r"\toprule",
            " & ".join(["Level"] + [rf"\rotatebox{{90}}{{{NAMES[m]}}}" for m in models])
@@ -242,7 +255,10 @@ def latex_table_f1(df: pd.DataFrame, unit: str, caption: str, label: str) -> str
     for task in C.TASKS:
         t = sub[sub["task"] == task]
         task_best = round(t["f1_macro"].max(), 3)
-        out += [r"\midrule", rf"\multicolumn{{{ncol}}}{{@{{}}l}}{{\textit{{{TEX_TASKS[task]}}}}} \\"]
+        head = rf"\textit{{{TEX_TASKS[task]}}}"
+        if task in pm:
+            head += rf" \quad (project majority: {fmt(pm[task])})"
+        out += [r"\midrule", rf"\multicolumn{{{ncol}}}{{@{{}}l}}{{{head}}} \\"]
         for lv in LEVELS:
             here = t[t["level"] == lv].set_index("model")
             row_best = round(here["f1_macro"].max(), 3)
@@ -292,13 +308,17 @@ def main() -> None:
     for unit, title in (("chunk", "per chunk"), ("text", "per text (chunk probabilities averaged)")):
         md.append(f"## Scored {title}")
         md.append("")
+        pm = project_majority(unit)
         for task in C.TASKS:
             md += [f"### {task}", "", table(df, task, unit), ""]
+            if task in pm:
+                md += [f"Project majority (reads no text): {pm[task]:.3f}", ""]
     OUT_MD.write_text("\n".join(md), encoding="utf-8")
     seeds = (r"Transformers: mean over three seeds at the selected learning rate (the range "
              r"over seeds is shown in Figure~\ref{fig:results}); NB and LR: one deterministic "
              r"run. Bold: the best model for each word level; bold and underlined: the best "
-             r"score in the task.")
+             r"score in the task. Project majority: the majority training label of the text's project, "
+             r"which reads no text (\S\ref{sec:overlap}); not marked as best.")
     tex = [f"% Generated {datetime.now():%Y-%m-%d %H:%M} by scripts/analysis/results_table.py "
            "-- paste into docs/ACL_article.tex; do not edit by hand.", "",
            latex_table_f1(df, "text",

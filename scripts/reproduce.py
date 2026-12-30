@@ -6,7 +6,7 @@ Stages (run from the repository root, in the analysis environment, requirements.
     python scripts/reproduce.py                  # analyses: every table and figure from the
                                                  # committed run outputs (CPU, no training)
     python scripts/reproduce.py --skip-slow      # the same without the class-project
-                                                 # overlap analysis (~10 min)
+                                                 # overlap analysis and the cross-editor test
     python scripts/reproduce.py baselines        # refit the n-gram baselines, then analyses
     python scripts/reproduce.py data             # rebuild the dataset from ORACC (network,
                                                  # ~1 h), then the real-token sensitivity check
@@ -49,6 +49,9 @@ BASELINES = [
 ]
 
 ANALYSES = [
+    # first: results_table.py and results_figure.py read its project-majority scores
+    ("scripts/analysis/project_controls.py", [], "Table tab:project-controls (project-majority baseline, "
+     "label information given the project) -> results/information/"),
     ("scripts/analysis/results_table.py", [], "Table tab:main, tab:chunk -> results/results_tables.tex"),
     ("scripts/analysis/results_figure.py", [], "Figure fig:results"),
     ("scripts/analysis/bootstrap_ci.py", [], "Appendix test-sampling CIs -> results/bootstrap/"),
@@ -66,12 +69,20 @@ ANALYSES = [
     ("scripts/analysis/contamination_scores.py", [], "Appendix pretraining data"),
     ("scripts/analysis/class_figure.py", [], "Figure fig:classes"),
     ("scripts/analysis/chunking_figure.py", [], "Figure fig:chunking"),
-    ("scripts/analysis/project_label_shares.py", [], "Figures fig:shares-gp, fig:shares-prov"),
+    ("scripts/analysis/project_label_shares.py", [], "Figure fig:shares"),
     ("scripts/analysis/level_information.py", [], "Table tab:mi (label information per level)"),
+    ("scripts/analysis/heldout_information.py", [], "Table tab:heldout-information (label information on unseen texts)"),
+    ("scripts/analysis/prediction_checks.py", [], "accuracy against the project majority, encoders' lead on Unicode, "
+     "classes missing from resamples -> results/bootstrap/"),
+    ("scripts/analysis/near_duplicates.py", [], "near-duplicates across the splits (Limitations)"),
 ]
 
 SLOW = [
-    ("scripts/analysis/project_overlap.py", [], "class-project overlap (~10 min)"),
+    ("scripts/analysis/project_overlap.py", [], "class-project overlap (~12 min)"),
+    ("scripts/analysis/cross_editor.py", [], "cross-editor test, n-gram baselines; cells of tab:editor-cells (~20 min on 12 cores) "
+     "-> results/heldout/"),
+    ("scripts/analysis/cross_editor_stats.py", [], "Table tab:editors "
+     "-> results/heldout/cross_editor_table.tex"),
 ]
 
 
@@ -94,7 +105,7 @@ def main() -> None:
     ap.add_argument("stage", nargs="?", choices=["analyses", "baselines", "data"], default="analyses",
                     help="analyses (default); baselines = refit baselines + analyses; "
                          "data = rebuild the dataset + sensitivity check, then baselines + analyses")
-    ap.add_argument("--skip-slow", action="store_true", help="skip the ~10 min class-project overlap analysis")
+    ap.add_argument("--skip-slow", action="store_true", help="skip the class-project overlap analysis (~12 min) and the cross-editor test (~20 min)")
     ap.add_argument("--cuneiform-font", type=Path, default=None,
                     help="cuneiform font for Figure 1 (scripts/analysis/word_levels_figure.py)")
     ap.add_argument("--dry-run", action="store_true", help="print the commands only")

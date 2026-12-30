@@ -14,7 +14,7 @@ Texts whose catalogue has no credits (adsd, ccpo, cmawro, csik, ctij, obabat, ob
 rimanum, aemw-ugarit, most of hbtin) get lemmatizer = source = "" and
 editor_unit = "[<sub-project>]" (the finest unit we know for them).
 
-    PYTHONUTF8=1 python scripts/extra/editor_credits.py
+    PYTHONUTF8=1 python scripts/analysis/editor_credits.py
 
 Writes results/projects/text_editors.csv (id, project, umbrella, has_credits, source,
 lemmatizer, editor_unit, rule) and prints coverage and the editors per umbrella.

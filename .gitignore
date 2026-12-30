@@ -42,6 +42,11 @@ results/**
 !results/models/e30_p5/*.csv
 !results/models/e30_p5/budget.json
 !results/models/e30_p5/e30_tables.tex
+# ByT5 at a lower learning rate (3e-5, genre, seed 42; Appendix app:hyper); per-run JSONs
+# stay ignored (runs/ below), runs.csv has their scores
+!results/models/e10_p3/
+!results/models/e10_p3/byt5_lr3e-5.csv
+!results/models/e10_p3/runs.csv
 # tokenizer statistics after vocabulary extension (Appendix app:tokenizers)
 !results/models/tokenizer_audit_extended.csv
 # the frozen learning rate of every cell (run_grid.select_lr)
@@ -52,6 +57,11 @@ results/**
 !results/heldout/*_summary.csv
 !results/heldout/*_perclass.csv
 !results/heldout/*.tex
+# cross-editor test (Appendix app:editors): cells, per-cell CIs, level contrasts
+!results/heldout/cross_editor_cells.csv
+!results/heldout/cross_editor_cell_ci.csv
+!results/heldout/cross_editor_level_contrasts.csv
+!results/heldout/cross_editor_percell.csv
 !results/errors/
 !results/errors/*.csv
 !results/errors/*.json
@@ -168,3 +178,7 @@ logs/
 !results/extra/*.csv
 !results/perclass/
 !results/perclass/*.csv
+# per-text editors from the ORACC catalogue credits (editor_credits.py needs oracc_data/);
+# read by the cross-editor test (cross_editor.py)
+!results/projects/
+!results/projects/text_editors.csv
