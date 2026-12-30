@@ -178,3 +178,7 @@ logs/
 !results/extra/*.csv
 !results/perclass/
 !results/perclass/*.csv
+# per-text editors from the ORACC catalogue credits (editor_credits.py needs oracc_data/);
+# read by the cross-editor test (cross_editor.py)
+!results/projects/
+!results/projects/text_editors.csv

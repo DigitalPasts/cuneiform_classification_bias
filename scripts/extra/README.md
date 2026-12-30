@@ -10,7 +10,6 @@ the docstring at the top of each script gives its usage, inputs, and outputs.
 | `heldout_projects.py` | n-gram baselines evaluated on ORACC projects (or umbrella projects) held out of training | `results/heldout/` |
 | `heldout_projects_mmbert.py` | the same held-out-project folds for mmBERT on genre (GPU) | `results/heldout/mmbert/` |
 | `heldout_table.py` | tables for the held-out-project evaluation | `results/heldout/*.tex` |
-| `editor_credits.py` | per-text editors (print source and lemmatizer) from the ORACC catalogue `credits` field; needs `oracc_data/` | `results/projects/text_editors.csv` |
 | `editor_probe.py` | can the editor be identified within cells of fixed genre, period, and provenience? | `results/editors/` |
 | `editor_swap.py` | does seeing a text's editor in training help, with its content covered by other editors? | `results/editors/` |
 | `baseline_granularity.py` | does the n-gram baselines' gain on Unicode come from the script or from the n-gram granularity? Baselines on transliteration signs and characters and on normalization characters | `results/baselines/granularity/` |

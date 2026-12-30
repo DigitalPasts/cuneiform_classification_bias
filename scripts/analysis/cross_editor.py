@@ -10,7 +10,7 @@ the value held fixed):
   C  same lemmatizer, different edition:     fix lemmatizer, vary the print edition
   D  same edition, different lemmatizer:     fix edition, vary lemmatizer
 Lemmatizer and edition come from the ORACC credits (results/projects/text_editors.csv,
-scripts/extra/editor_credits.py). Editions were checked by hand (2026-12-25): SAA 21's two
+scripts/analysis/editor_credits.py). Editions were checked by hand (2026-12-25): SAA 21's two
 spellings are merged, RINAP editions are its sub-projects (credits do not name the volume;
 rinap5p1 -> rinap5).
 

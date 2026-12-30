@@ -66,7 +66,7 @@ python scripts/reproduce.py --dry-run    # list the commands without running the
 | Table tab:heldout-information (label information on unseen texts) | `analysis/heldout_information.py` | `results/information/heldout_information.csv` |
 | Accuracy against the project majority; encoders' lead on Unicode; classes missing from resamples | `analysis/prediction_checks.py` | `results/bootstrap/{accuracy_vs_majority,unicode_lead,missing_classes}.csv` |
 | Near-duplicates across the splits (Limitations) | `analysis/near_duplicates.py` | `results/information/near_duplicates.csv` |
-| Tables tab:editor-cells, tab:editors (cross-editor test) | `analysis/cross_editor.py`, `analysis/cross_editor_stats.py` | `results/heldout/cross_editor_*` |
+| Tables tab:editor-cells, tab:editors (cross-editor test) | `analysis/editor_credits.py` (needs `oracc_data/`; its output is committed), `analysis/cross_editor.py`, `analysis/cross_editor_stats.py` | `results/projects/text_editors.csv`, `results/heldout/cross_editor_*` |
 | Table tab:main (macro-F1 per text) | `analysis/results_table.py` | `results/results_tables.tex`, `results/results_all.csv` |
 | Figure fig:shares (classes by umbrella project) | `analysis/project_label_shares.py` | `docs/figures/shares_umbrella.pdf` |
 | Table tab:sensitivity (real-token threshold) | `analysis/sensitivity_real_tokens.py`, `analysis/sensitivity_table.py` | `results/sensitivity/` |
