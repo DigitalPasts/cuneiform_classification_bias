@@ -78,8 +78,8 @@ ANALYSES = [
 ]
 
 SLOW = [
-    ("scripts/analysis/project_overlap.py", [], "class-project overlap (~10 min)"),
-    ("scripts/analysis/cross_editor.py", [], "cross-editor test, n-gram baselines; cells of tab:editor-cells (~15 min on 12 cores) "
+    ("scripts/analysis/project_overlap.py", [], "class-project overlap (~12 min)"),
+    ("scripts/analysis/cross_editor.py", [], "cross-editor test, n-gram baselines; cells of tab:editor-cells (~20 min on 12 cores) "
      "-> results/heldout/"),
     ("scripts/analysis/cross_editor_stats.py", [], "Table tab:editors "
      "-> results/heldout/cross_editor_table.tex"),
@@ -105,7 +105,7 @@ def main() -> None:
     ap.add_argument("stage", nargs="?", choices=["analyses", "baselines", "data"], default="analyses",
                     help="analyses (default); baselines = refit baselines + analyses; "
                          "data = rebuild the dataset + sensitivity check, then baselines + analyses")
-    ap.add_argument("--skip-slow", action="store_true", help="skip the class-project overlap analysis (~10 min) and the cross-editor test (~15 min)")
+    ap.add_argument("--skip-slow", action="store_true", help="skip the class-project overlap analysis (~12 min) and the cross-editor test (~20 min)")
     ap.add_argument("--cuneiform-font", type=Path, default=None,
                     help="cuneiform font for Figure 1 (scripts/analysis/word_levels_figure.py)")
     ap.add_argument("--dry-run", action="store_true", help="print the commands only")

@@ -34,7 +34,7 @@ the ORACC project, and compare five pretrained encoders with two n-gram baseline
 ```bash
 conda create -n oracc_bias python=3.12 -y && conda activate oracc_bias
 pip install -r requirements.txt
-python scripts/reproduce.py              # ~35 min (cross-editor test on 12 cores); --skip-slow: ~10 min
+python scripts/reproduce.py              # ~45 min (cross-editor test on 12 cores); --skip-slow: ~10 min
 ```
 
 This reads the committed run outputs and rewrites `results/` and `docs/figures/`; `git
