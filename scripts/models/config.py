@@ -3,7 +3,7 @@ Experimental design + config for the transformer grid. **Edit here, not in the s
 
 The grid is `model × word-level × task`, each cell trained with a small learning-rate
 sweep (LR selected on VAL macro-F1) and repeated over several seeds. Design and its
-rationale: `docs/worklog.md` §9.1. Runs locally on CUDA (RTX 4090), falling back to
+rationale: see the paper's Methods and Appendix. Runs locally on CUDA (RTX 4090), falling back to
 MPS/CPU.
 
 Only dependency on the rest of the repo is the frozen dataset parquet — this package is
@@ -15,7 +15,7 @@ from pathlib import Path
 
 REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 FROZEN = REPO_ROOT / "data" / "dataset" / "frozen" / "corpus_frozen.parquet"
-# The models train and evaluate on the CHUNKED corpus (worklog §2b): long texts cut at
+# The models train and evaluate on the CHUNKED corpus: long texts cut at
 # line boundaries into units that fit every model's input limit, each with its parent's
 # labels and split. Scores are reported per chunk AND per text (chunk probabilities
 # averaged over each parent text). Set DATASET = FROZEN for the unchunked texts.
@@ -36,7 +36,7 @@ LEVELS = {
     "unseg_unicode":   ("unicode_masked", True),
 }
 
-# Model grid (worklog §9.1). `family` drives tokenizer handling:
+# Model grid. `family` drives tokenizer handling:
 #   subword -> SentencePiece/BPE, no cuneiform in vocab -> optional vocab extension.
 #   char    -> CANINE, operates on Unicode codepoints (cuneiform signs = 1 codepoint).
 #   byte    -> ByT5 encoder, operates on UTF-8 bytes (cuneiform = 4 bytes/sign).
@@ -50,15 +50,14 @@ LEVELS = {
 #                 to run the model otherwise (see transformers_why)
 # `optional: True` models are skipped unless run_grid.py is given --include-optional.
 MODELS = {
-    # Runs in the transformers-4 env (`oracc_models_t4`, MODEL_GRID_GUIDE.md): under
+    # Runs in the transformers-4 env (see README.md, Environments): under
     # transformers 5.23 its fp32 forward pass turns NaN after one optimizer step (also on
     # CPU, any data/vocab setting); identical setup under 4.57.6 trains normally.
     "mdeberta":  dict(hf="microsoft/mdeberta-v3-base",              family="subword", max_len=512,
                       lrs=[1e-5, 2e-5, 5e-5], batch=16, grad_accum=1,
                       transformers="<5",
-                      transformers_why="DeBERTa-v2 under transformers 5 diverges to NaN "
-                                       "(worklog §9.2)."),
-    # replaces XLM-R (worklog §9.1). Gemma-2 tokenizer (byte fallback on cuneiform).
+                      transformers_why="DeBERTa-v2 under transformers 5 diverges to NaN."),
+    # replaces XLM-R. Gemma-2 tokenizer (byte fallback on cuneiform).
     # Needs transformers with ModernBERT support (the v5 env).
     "mmbert":    dict(hf="jhu-clsp/mmBERT-base",                    family="subword", max_len=512,
                       lrs=[1e-5, 3e-5, 5e-5], batch=16, grad_accum=1),
@@ -67,17 +66,17 @@ MODELS = {
     "canine":    dict(hf="google/canine-c",                         family="char",    max_len=2048,
                       lrs=[1e-5, 2e-5, 5e-5], batch=8, grad_accum=2,
                       eval_batch=8),   # 32 (17.7 GiB peak) spilled from the 2nd grid run on (2026-11-29)
-    # ByT5-base in the main grid; size scaling is future work (worklog §9.1).
+    # ByT5-base in the main grid; size scaling is future work.
     # 2,048 bytes: cuneiform is 4 UTF-8 bytes/sign, so the 100-word chunks need it at the
     # unicode level (calibrate_chunk_cap.py). Batch 2 x accum 8 = effective 16 like every
     # other model; no gradient checkpointing (none of the models use it): worst case
-    # 17.2 GiB on the 24 GB RTX 4090 (worklog §9.2 memory probe).
+    # 17.2 GiB on the 24 GB RTX 4090 (memory probe).
     "byt5":      dict(hf="google/byt5-base",                        family="byte",    max_len=2048,
                       lrs=[1e-4, 3e-4, 1e-3], batch=2, grad_accum=8,
                       eval_batch=8),   # eval at 2,048: 3.7 GiB peak; 32 spilled (§9.2)
 }
 
-# --- learning-rate sweep + seeds (worklog §9.1) ---
+# --- learning-rate sweep + seeds ---
 SEEDS = [42, 43, 44]       # SEEDS[0] is the sweep seed; the others run at the selected LR
 # Where the LR is selected (always on VAL macro-F1, using SEEDS[0]):
 #   "per_cell"  - sweep every (model, task, level) cell separately (each configuration
@@ -127,11 +126,11 @@ MIN_TOKEN_FREQ = 10              # only add tokens seen >= this many times in TR
 EMB_INIT = "mean"
 SIGN_LIST = REPO_ROOT / "data" / "sign_list" / "sign_readings.csv"   # from oracc-parser 0.1.7
 # Save the added tokens' embeddings (and a fixed sample of pretrained rows) before and
-# after training, to <RUNS_DIR>/<tag>_emb.pt, for scripts/analysis/embedding_drift.py.
+# after training, to <RUNS_DIR>/<tag>_emb.pt, for scripts/extra/embedding_drift.py.
 SAVE_EMB = False
 N_BASE_SAMPLE = 1000             # pretrained rows saved alongside, as the reference
 
-# Runtime + GPU energy per run (worklog §9.1). Energy comes from the NVML
+# Runtime + GPU energy per run. Energy comes from the NVML
 # total-energy counter (needs `nvidia-ml-py`); it covers the WHOLE GPU, so don't run
 # other GPU jobs alongside the grid. Ignored on non-NVIDIA devices.
 LOG_ENERGY = True

@@ -1,4 +1,4 @@
-% Generated 2026-12-24 11:08 by scripts/analysis/results_table.py -- paste into docs/ACL_article.tex; do not edit by hand.
+% Generated 2026-12-26 11:05 by scripts/analysis/results_table.py -- paste into docs/ACL_article.tex; do not edit by hand.
 
 \begin{table}[t]
 \centering
@@ -8,26 +8,26 @@
 \toprule
 Level & \rotatebox{90}{NB} & \rotatebox{90}{LR} & \rotatebox{90}{mmBERT} & \rotatebox{90}{CAMeLBERT} & \rotatebox{90}{mDeBERTa} & \rotatebox{90}{CANINE} & \rotatebox{90}{ByT5} \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Genre}} \\
+\multicolumn{8}{@{}l}{\textit{Genre} \quad (project majority: .781)} \\
 Translit. & .674 & .687 & .802 & .780 & .793 & .784 & \textbf{.829} \\
 Lemma. & .657 & .688 & \textbf{.825} & .786 & .769 & .783 & .812 \\
 Normal. & .722 & .742 & \underline{\textbf{.851}} & .829 & .817 & .803 & .834 \\
 Unicode & .682 & .680 & .793 & .734 & .776 & .704 & \textbf{.797} \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Provenience}} \\
+\multicolumn{8}{@{}l}{\textit{Provenience} \quad (project majority: .808)} \\
 Translit. & .498 & .434 & \textbf{.611} & .530 & .459 & .542 & .579 \\
 Lemma. & .372 & .403 & \textbf{.601} & .520 & .425 & .441 & .571 \\
 Normal. & .471 & .454 & \underline{\textbf{.617}} & .541 & .458 & .496 & .581 \\
 Unicode & .459 & .448 & .544 & \textbf{.560} & .393 & .469 & .535 \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Period}} \\
+\multicolumn{8}{@{}l}{\textit{Period} \quad (project majority: .853)} \\
 Translit. & .714 & .816 & \underline{\textbf{.891}} & .848 & .838 & .864 & .871 \\
 Lemma. & .626 & .786 & \textbf{.856} & .836 & .754 & .815 & .849 \\
 Normal. & .688 & .834 & .872 & .845 & .848 & .858 & \textbf{.880} \\
 Unicode & .747 & .838 & \textbf{.863} & .849 & .841 & .836 & .848 \\
 \bottomrule
 \end{tabular}
-\caption{Test macro-F1 per text (chunk probabilities averaged over each text). Transformers: mean over three seeds at the selected learning rate (the range over seeds is shown in Figure~\ref{fig:results}); NB and LR: one deterministic run. Bold: the best model for each word level; bold and underlined: the best score in the task.}
+\caption{Test macro-F1 per text (chunk probabilities averaged over each text). Transformers: mean over three seeds at the selected learning rate (the range over seeds is shown in Figure~\ref{fig:results}); NB and LR: one deterministic run. Bold: the best model for each word level; bold and underlined: the best score in the task. Project majority: the majority training label of the text's project, which reads no text (\S\ref{sec:overlap}); not marked as best.}
 \label{tab:main}
 \end{table}
 
@@ -39,25 +39,25 @@ Unicode & .747 & .838 & \textbf{.863} & .849 & .841 & .836 & .848 \\
 \toprule
 Level & \rotatebox{90}{NB} & \rotatebox{90}{LR} & \rotatebox{90}{mmBERT} & \rotatebox{90}{CAMeLBERT} & \rotatebox{90}{mDeBERTa} & \rotatebox{90}{CANINE} & \rotatebox{90}{ByT5} \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Genre}} \\
+\multicolumn{8}{@{}l}{\textit{Genre} \quad (project majority: .823)} \\
 Translit. & .702 & .701 & .779 & .759 & .759 & .750 & \underline{\textbf{.805}} \\
 Lemma. & .676 & .687 & \textbf{.797} & .771 & .742 & .753 & .786 \\
 Normal. & .736 & .730 & \underline{\textbf{.805}} & .795 & .789 & .775 & .793 \\
 Unicode & .693 & .652 & .758 & .713 & .738 & .686 & \textbf{.761} \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Provenience}} \\
+\multicolumn{8}{@{}l}{\textit{Provenience} \quad (project majority: .807)} \\
 Translit. & .499 & .439 & \underline{\textbf{.603}} & .529 & .457 & .527 & .568 \\
 Lemma. & .377 & .413 & \textbf{.586} & .515 & .416 & .446 & .540 \\
 Normal. & .475 & .457 & \textbf{.598} & .547 & .450 & .500 & .573 \\
 Unicode & .488 & .450 & .534 & \textbf{.543} & .410 & .457 & .527 \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Period}} \\
+\multicolumn{8}{@{}l}{\textit{Period} \quad (project majority: .844)} \\
 Translit. & .719 & .783 & \underline{\textbf{.858}} & .828 & .824 & .835 & .846 \\
 Lemma. & .610 & .726 & \textbf{.809} & .796 & .721 & .781 & .806 \\
 Normal. & .683 & .799 & .839 & .828 & .823 & .838 & \textbf{.857} \\
 Unicode & .743 & .796 & .816 & \textbf{.823} & .810 & .802 & .813 \\
 \bottomrule
 \end{tabular}
-\caption{Test macro-F1 per chunk. Transformers: mean over three seeds at the selected learning rate (the range over seeds is shown in Figure~\ref{fig:results}); NB and LR: one deterministic run. Bold: the best model for each word level; bold and underlined: the best score in the task.}
+\caption{Test macro-F1 per chunk. Transformers: mean over three seeds at the selected learning rate (the range over seeds is shown in Figure~\ref{fig:results}); NB and LR: one deterministic run. Bold: the best model for each word level; bold and underlined: the best score in the task. Project majority: the majority training label of the text's project, which reads no text (\S\ref{sec:overlap}); not marked as best.}
 \label{tab:chunk}
 \end{table}

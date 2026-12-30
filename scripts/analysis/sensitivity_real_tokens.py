@@ -2,7 +2,7 @@
 Sensitivity of the NB/LR baselines to the real-token corpus threshold.
 
 The frozen corpus keeps texts with >= label_mapping.CHOSEN_MIN_REAL_TOKENS REAL
-normalization tokens at break_t=0.5 (worklog §2). This re-runs the baselines with the
+normalization tokens at break_t=0.5. This re-runs the baselines with the
 TRAINING threshold at N = 5, 10, 15, 20, 25, scored on a test set that is the same for
 every N, so only the training data varies. Two test sets (``--test-set``):
 

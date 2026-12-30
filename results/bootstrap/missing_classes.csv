@@ -1,0 +1,4 @@
+task,n_classes,smallest_class_test_texts,share_of_resamples_missing_a_class,mean_classes_missing
+genre,11,8,0.002,0.002
+provenance,28,2,0.385,0.464
+period,9,6,0.003,0.003

@@ -4,9 +4,9 @@ set in a cuneiform font (default: Assurbanipal, Neo-Assyrian, by Sylvie Vanséve
 credit required: "Fonts created by Sylvie Vanséveren, available on the Hethitologie
 Portal Mainz"). Rendering it as an image avoids needing a cuneiform font in LaTeX.
 
-The phrase is a real line from the corpus (riao-ria2_Q005841, Middle Assyrian royal
-inscription from Assur). It is shown unmasked; in the corpus the city name and the
-number are masked (GN, NUM) at every level.
+The phrase is a real line from the corpus (rinap-rinap2_Q006488, line 99, a Neo-Assyrian
+royal inscription), chosen because its transliteration shows the editorial marks: a
+determinative in braces, a sign index, and damaged and restored signs in brackets.
 
     python scripts/analysis/word_levels_figure.py --cuneiform-font path/to/Assurbanipal.ttf
 
@@ -23,25 +23,25 @@ import matplotlib
 matplotlib.use("Agg")
 matplotlib.rcParams["pdf.fonttype"] = 42          # embed TrueType, keep glyphs as text
 import matplotlib.pyplot as plt
+from matplotlib import font_manager as fm
 from matplotlib.font_manager import FontProperties
 
 REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
 OUT = REPO_ROOT / "docs" / "figures" / "word_levels.pdf"
 
-# Shown UNMASKED for readability (from oracc_data/oracc_csvs/riao-ria2/Q005841.csv,
-# line 2). In the corpus, Aššur is masked as GN and 4-i as NUM at every level.
+# From oracc_data/oracc_csvs/rinap-rinap2/Q006488.csv, line 99 (no masked words).
 ROWS = [
-    ("Translit.", ["MAN", "KUR", "aš-šur", "MAN", "kib-rat", "4-i"]),
-    ("Norm.", ["šar", "māt", "Aššur", "šar", "kibrāt", "erbetti"]),
-    ("Lemma", ["šarru", "mātu", "Aššur", "šarru", "kibru", "erbe"]),
-    ("Unicode", ["𒎙", "𒆳", "𒀸 𒋩", "𒎙", "𒄒 𒋥", "𒐉 𒄿"]),
+    ("Translit.", ["it-ti", "{lu₂}qu-ra-di-ia", "ša₂", "a-⸢šar⸣", "[sa]-al-me"]),
+    ("Norm.", ["itti", "qurādīya", "ša", "ašar", "salmē"]),
+    ("Lemma", ["itti", "qurādu", "ša", "ašru", "salmu"]),
+    ("Unicode", ["𒀉𒋾", "𒇽𒄣𒊏𒁲𒅀", "𒃻", "𒀀𒊬", "𒊓𒀠𒈨"]),
 ]
-GLOSS = "king of the land of Assur, king of the four quarters"
+GLOSS = "with my warriors, who (even) in friendly territory ..."
 TAGS = {"GN", "NUM"}
 
 WIDTH = 3.03          # in: one ACL column
 SIZE = 8.5            # pt
-CUN_SIZE = 12.5       # pt: Assurbanipal glyphs read small at the text size
+CUN_SIZE = 10.0       # pt: Assurbanipal glyphs read small at the text size
 ROW_H = 0.205         # in
 LABEL_W = 0.55        # in
 PAD = 0.03            # in, outer
@@ -56,7 +56,10 @@ def main() -> None:
     ap.add_argument("--cuneiform-size", type=float, default=CUN_SIZE)
     args = ap.parse_args()
 
-    txt = FontProperties(fname=args.text_font, size=SIZE)
+    # ⸢ ⸣ are missing from Times New Roman: fall back to a font that has them
+    fm.fontManager.addfont(args.text_font)
+    txt = FontProperties(family=[FontProperties(fname=args.text_font).get_name(),
+                                 "Cambria Math", "Segoe UI Symbol", "DejaVu Sans"], size=SIZE)
     ital = FontProperties(fname=args.text_font_italic, size=SIZE)
     tag = FontProperties(fname=args.text_font, size=SIZE - 1)
     cun = FontProperties(fname=args.cuneiform_font, size=args.cuneiform_size)

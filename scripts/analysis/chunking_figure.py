@@ -1,5 +1,5 @@
 """
-Class distribution per task BEFORE vs AFTER chunking (paper Figure fig:chunking; worklog §2b).
+Class distribution per task BEFORE vs AFTER chunking (paper Figure fig:chunking).
 
 Dumbbell per class: hollow = the class's share of the task's TEXTS (frozen corpus, before
 chunking); filled = its share of the task's UNITS after chunking (data/dataset/chunked/).

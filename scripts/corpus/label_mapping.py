@@ -223,7 +223,7 @@ PERIOD_MERGE = {"Seleucid": "Hellenistic", "Unknown": "Uncertain"}
 #   - raw `date` "7th century BC" -> Neo-Assyrian (108 asbp = Ashurbanipal/Nineveh)
 #   - `goal_year` present (Seleucid-Era, only in adsd-adart6 goal-year texts) ->
 #     Hellenistic (coarse; goal year ≈ predicted year, so exact Seleucid/Parthian
-#     split is unreliable — user chose one coarse Hellenistic label).
+#     split is unreliable — one coarse Hellenistic label).
 PERIOD_DATE_RESCUE = {"7th century BC": "Neo-Assyrian"}
 
 # Rare-period cutoff (user, Session 3): mirror provenance — a period needs >= 20
@@ -354,7 +354,7 @@ def add_normalized_labels(df: pd.DataFrame, rare_merge: bool = True) -> pd.DataF
 
 # --- Chosen corpus: break_t=0.5, >= 10 REAL norm tokens ----------------------
 # "real" = present-and-unbroken norm tokens (non-X, non-UNK; masked count present)
-# = coverage * total. No coverage-ratio cutoff. See worklog §2.
+# = coverage * total. No coverage-ratio cutoff.
 # Lowered 20 -> 10 on 2026-11-18 after the real-token sensitivity check
 # (scripts/analysis/sensitivity_real_tokens.py): models trained on >= 20 lose
 # 14-19 accuracy points on 5-9-token texts, and training on shorter texts recovers
@@ -380,7 +380,7 @@ def real_token_counts(census: pd.DataFrame, break_t: float = CHOSEN_BREAK_T,
     return pd.Series(eff.values, index=census["id"].values, name="real_tokens")
 
 
-# --- Unicode normalization + duplicates (decided 2026-11-27, worklog §2c) -------------
+# --- Unicode normalization + duplicates (decided 2026-11-27) -------------
 # NFC: ORACC mixes precomposed and combining diacritics (two byte-different but identical
 # "qīpu"); NFC makes identical words identical bytes for every model.
 NFC_LEVELS = ("transliteration", "lemmatization", "normalization")

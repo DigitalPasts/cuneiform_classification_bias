@@ -1,5 +1,5 @@
 """
-CHUNK long texts into fragment-sized units (worklog §2b), derived from the frozen corpus.
+CHUNK long texts into fragment-sized units, derived from the frozen corpus.
 
 Why: every model has a fixed input limit (512 subword tokens; 2,048 ByT5 bytes), and a
 long text was silently cut to its beginning. Instead we cut long texts IN ADVANCE into
@@ -61,7 +61,7 @@ FROZEN = REPO_ROOT / "data" / "dataset" / "frozen" / "corpus_frozen.parquet"
 OUT_DIR = REPO_ROOT / "data" / "dataset" / "chunked"
 
 CHUNK_CAP_WORDS = 100          # calibrated with ByT5 at 2,048 bytes: calibrate_chunk_cap.py,
-                               # data/dataset/chunked/cap_calibration.csv, worklog §2b
+                               # data/dataset/chunked/cap_calibration.csv
 MIN_REAL = lm.CHOSEN_MIN_REAL_TOKENS
 LEVELS = ["transliteration", "lemmatization", "normalization", "unicode_masked"]
 TASKS = {"genre": "genre_norm", "provenance": "provenance_norm", "period": "period_norm"}
@@ -211,7 +211,7 @@ def card(frozen, ch, info, by_label, by_split) -> str:
         "# Chunked dataset — corpus_chunked",
         "",
         f"Derived from `data/dataset/frozen/corpus_frozen.parquet` by "
-        f"`scripts/corpus/chunk_corpus.py` (worklog §2b). Long texts are cut at line "
+        f"`scripts/corpus/chunk_corpus.py`. Long texts are cut at line "
         f"boundaries into near-equal parts of at most **{info['cap']} normalization words**, "
         f"each kept as its own unit with its parent's labels and frozen splits (all chunks "
         f"of a text are in the same split). Chunks with < {MIN_REAL} real tokens are dropped.",

@@ -1,5 +1,5 @@
 """
-Per-cell LR selection for a follow-up sweep (e.g. mDeBERTa on provenance, worklog §9.4).
+Per-cell LR selection for a follow-up sweep (e.g. mDeBERTa on provenance).
 
 The main grid freezes every cell's LR in results/models/fixed_lrs.csv (selected on genre).
 After `run_grid.py --models M --tasks T --sweep-scope per_cell --phase sweep` has trained

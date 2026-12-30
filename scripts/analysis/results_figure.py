@@ -4,7 +4,9 @@ Test scores of every model per task and word level (paper Figure fig:results).
 Macro-F1, one panel per task; word levels on the x axis; within
 each level every model has a fixed slot (baselines left, then the five transformers).
 Transformers: mean over the 3 seeds at the selected LR, with a bar from the lowest to the
-highest seed; NB / LR: one deterministic run (hollow markers).
+highest seed; NB / LR: one deterministic run (hollow markers). Dashed line: the
+project-majority baseline (scripts/analysis/project_controls.py), which reads no text and
+so has one score per task.
 
 Reads results/results_all.csv (written by scripts/analysis/results_table.py).
 Output: results/figures/results_<unit>.png/.pdf, and the PDF also to docs/figures/.
@@ -18,10 +20,13 @@ import argparse
 
 import matplotlib.pyplot as plt
 import pandas as pd
+from matplotlib.lines import Line2D
 
 import fig_style as S
 
 SRC = S.REPO_ROOT / "results" / "results_all.csv"
+PROJECT_MAJORITY = S.REPO_ROOT / "results" / "information" / "project_majority_baseline.csv"
+PM_STYLE = dict(color="#4d4d4d", linestyle=(0, (4, 2)), linewidth=0.9)
 UNIT_LABEL = {"text": "per text", "chunk": "per chunk"}
 SLOT = 0.11          # x offset between models within a level
 
@@ -58,6 +63,8 @@ def main() -> None:
     S.setup()
     df = pd.read_csv(SRC)
     df = df[df["unit"] == args.unit]
+    pm = pd.read_csv(PROJECT_MAJORITY)
+    pm = pm[(pm["unit"] == "project") & (pm["scored"] == args.unit)].set_index("task")
     metrics = ["f1_macro"]
     fig, axes = plt.subplots(len(metrics), len(S.TASKS), figsize=(6.8, 2.35), sharex=True,
                              squeeze=False)
@@ -65,11 +72,15 @@ def main() -> None:
         for c, (task, title) in enumerate(S.TASKS):
             ax = axes[r, c]
             panel(ax, df[df["task"] == task], metric)
+            if task in pm.index:
+                ax.axhline(pm.loc[task, metric], zorder=1, **PM_STYLE)
             if r == 0:
                 ax.set_title(title)
         axes[r, 0].set_ylabel(f"{S.METRIC_LABEL[metric]} ({UNIT_LABEL[args.unit]})")
-    fig.legend(handles=S.legend_handles([m[0] for m in S.MODELS]), loc="upper center",
-               ncol=len(S.MODELS), bbox_to_anchor=(0.5, 1.04), handletextpad=0.2,
+    handles = S.legend_handles([m[0] for m in S.MODELS])
+    handles.append(Line2D([], [], label="Project majority", **PM_STYLE))
+    fig.legend(handles=handles, loc="upper center", ncol=len(handles),
+               bbox_to_anchor=(0.5, 1.04), handletextpad=0.2, handlelength=1.6,
                columnspacing=1.1, borderpad=0.4)
     fig.tight_layout(rect=(0, 0, 1, 0.9), h_pad=0.6, w_pad=0.8)
     S.save(fig, f"results_{args.unit}")

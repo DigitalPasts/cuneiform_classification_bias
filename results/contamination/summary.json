@@ -1,0 +1,15 @@
+{
+  "snapshots": 99,
+  "queries_done": 480,
+  "queries_total": 495,
+  "corpus_texts": 16316,
+  "crawled_any": 2239,
+  "crawled_oracc": 979,
+  "crawled_cdli": 1455,
+  "test_genre": 1614,
+  "test_genre_crawled": 232,
+  "test_provenance": 1392,
+  "test_provenance_crawled": 188,
+  "test_period": 1575,
+  "test_period_crawled": 189
+}

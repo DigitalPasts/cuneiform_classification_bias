@@ -1,5 +1,5 @@
 """
-Overlap between classes and ORACC projects (paper §3.1.2; worklog §10).
+Overlap between classes and ORACC projects (paper §3.1.2).
 
 An ORACC (sub)project is an editorial unit. If projects are confounded with the labels,
 an editorial fingerprint can stand in for the label. Four measurements:

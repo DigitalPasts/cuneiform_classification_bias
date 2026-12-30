@@ -93,12 +93,11 @@ def data_card(df: pd.DataFrame) -> str:
         "",
         f"**{len(df):,} texts.** Frozen corpus for the cuneiform editorial-bias study.",
         f"Corpus filter: `break_t={lm.CHOSEN_BREAK_T}`, "
-        f"**≥{lm.CHOSEN_MIN_REAL_TOKENS} real normalization tokens** (see the main "
-        "worklog §2). Built with oracc-parser "
-        f"{_oracc_version()} (Zenodo record {_zenodo_record()}). Labels merged per `scripts/corpus/label_mapping.py` (§3); splits "
-        "are the frozen per-task stratified 80/10/10 (seed 42, §4). Word levels are "
+        f"**≥{lm.CHOSEN_MIN_REAL_TOKENS} real normalization tokens**. Built with oracc-parser "
+        f"{_oracc_version()} (Zenodo record {_zenodo_record()}). Labels merged per `scripts/corpus/label_mapping.py`; splits "
+        "are the frozen per-task stratified 80/10/10 (seed 42). Word levels are "
         "Unicode-NFC; duplicates (one tablet in several projects, or identical text) are "
-        "reduced to one row each, listed in `duplicates.csv` (§2c).",
+        "reduced to one row each, listed in `duplicates.csv`.",
         "",
         "## Load it",
         "```python",
@@ -147,7 +146,7 @@ def main() -> None:
     df = build()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     df.to_parquet(OUT_DIR / "corpus_frozen.parquet", index=False)
-    # duplicate groups removed by label_mapping.load_corpus (worklog §2c)
+    # duplicate groups removed by label_mapping.load_corpus
     census = pd.read_csv(lm.CENSUS_CSV)
     dup = lm.duplicate_groups(lm.load_corpus(dedupe=False), lm.real_token_counts(census))
     dup.to_csv(OUT_DIR / "duplicates.csv", index=False, encoding="utf-8")

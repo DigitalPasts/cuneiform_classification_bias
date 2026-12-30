@@ -1,5 +1,5 @@
 """
-Wall-clock + GPU energy for one training run (worklog §9.1: report cost with results).
+Wall-clock + GPU energy for one training run (reported with the results).
 
     with EnergyMeter(enabled=True) as em:
         ...train...
