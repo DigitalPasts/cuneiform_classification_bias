@@ -19,9 +19,15 @@ class, so every token of a text carries its label):
   I(Y; W_l)          label information in one token of level l
   I(Y; W_b | W_a)    label information level b adds beyond level a
 Plug-in estimates are biased upward for large vocabularies, so each is reported with
-its mean over K label permutations (labels shuffled across TEXTS; vocabulary and text
-lengths unchanged) and the EXCESS = observed - permutation mean, which is the quantity
-to interpret. Excess is also given as a share of H(Y).
+its mean over K label permutations and the EXCESS = observed - permutation mean, which
+is the quantity to interpret. Excess is also given as a share of H(Y).
+  I(Y; W_l)          labels are shuffled across all TEXTS (vocabulary and text lengths
+                     unchanged).
+  I(Y; W_b | W_a)    LOCAL permutation (Runge 2018; Kim et al. 2022): for each word w_a,
+                     labels are shuffled among the texts that contain w_a. This keeps the
+                     dependence of Y on W_a, which a shuffle across all texts destroys; that
+                     shuffle over-corrects. All tokens of w_a in one text move together,
+                     since a text renders the same word consistently.
 
 All entropies in bits.
 
@@ -120,6 +126,26 @@ def H(*codes: np.ndarray) -> float:
     return float(-(p * np.log2(p)).sum())
 
 
+def local_cmi(y_text: np.ndarray, text: np.ndarray, a: np.ndarray, b: np.ndarray,
+              rng: np.random.Generator, perms: int) -> tuple[float, np.ndarray]:
+    """I(Y; B | A) over tokens, and its values under `perms` local permutations.
+
+    y_text: label code per text; text: text index per token; a, b: codes per token (a may
+    be a joint code, e.g. of word and project). A block is one (a, text) pair; within each
+    value of a, the labels of its blocks are shuffled."""
+    a = np.unique(a, return_inverse=True)[1].astype(np.int64)
+    ab = np.unique(_joint(a, b), return_inverse=True)[1].astype(np.int64)
+    hA, hAB = H(a), H(ab)
+    cmi = lambda y: H(y, a) + hAB - hA - H(y, ab)
+    n_text = int(text.max()) + 1
+    blocks, block_of = np.unique(a * n_text + text, return_inverse=True)
+    y_block = y_text[blocks % n_text]
+    stratum = blocks // n_text                       # sorted, since `blocks` is
+    null = [cmi(y_block[np.lexsort((rng.random(len(blocks)), stratum))][block_of])
+            for _ in range(perms)]
+    return cmi(y_text[text]), np.array(null)
+
+
 def level_pairs(pos: pd.DataFrame) -> pd.DataFrame:
     h = {lv: H(pos[lv].values) for lv in LEVELS}
     rows = []
@@ -137,39 +163,35 @@ def level_pairs(pos: pd.DataFrame) -> pd.DataFrame:
 
 
 def label_information(pos: pd.DataFrame, df: pd.DataFrame, perms: int) -> pd.DataFrame:
-    """I(Y;W_l) and I(Y;W_b|W_a) per task, with a text-level permutation baseline."""
+    """I(Y;W_l) with labels permuted across texts, and I(Y;W_b|W_a) with labels permuted
+    among the texts that share w_a (local_cmi), per task."""
     rng = np.random.default_rng(SEED)
     rows = []
     for task, col in TASKS.items():
         tr = df[df[f"split_{task}"] == "train"][["id", col]]
         texts = tr["id"].values
-        y_text = pd.factorize(tr[col])[0]
+        y_text = pd.factorize(tr[col])[0].astype(np.int64)
         p = pos[pos["id"].isin(set(texts))]
         text_idx = pd.Series(np.arange(len(texts)), index=texts).loc[p["id"].values].values
         W = {lv: p[lv].values for lv in LEVELS}
-        # Y-independent terms, computed once
-        hW = {lv: H(W[lv]) for lv in LEVELS}
-        hAB = {(a, b): H(W[a], W[b]) for a in LEVELS for b in LEVELS if a != b}
+        hW = {lv: H(W[lv]) for lv in LEVELS}        # Y-independent, computed once
 
         def stats(y_tok: np.ndarray) -> dict:
             out = {"H_Y": H(y_tok)}
             hYW = {lv: H(y_tok, W[lv]) for lv in LEVELS}
             for lv in LEVELS:
                 out[f"I(Y;{SHORT[lv]})"] = out["H_Y"] + hW[lv] - hYW[lv]
-            for a in LEVELS:
-                for b in LEVELS:
-                    if a == b:
-                        continue
-                    hYAB = H(y_tok, W[a], W[b])
-                    out[f"I(Y;{SHORT[b]}|{SHORT[a]})"] = hYW[a] + hAB[(a, b)] - hW[a] - hYAB
             return out
 
         obs = stats(y_text[text_idx])
-        null = [stats(rng.permutation(y_text)[text_idx]) for _ in range(perms)]
-        for k in obs:
-            if k == "H_Y":
-                continue
-            vals = np.array([n[k] for n in null])
+        draws = [stats(rng.permutation(y_text)[text_idx]) for _ in range(perms)]
+        null = {k: np.array([n[k] for n in draws]) for k in obs if k != "H_Y"}
+        for a in LEVELS:
+            for b in LEVELS:
+                if a != b:
+                    k = f"I(Y;{SHORT[b]}|{SHORT[a]})"
+                    obs[k], null[k] = local_cmi(y_text, text_idx, W[a], W[b], rng, perms)
+        for k, vals in null.items():
             exc = obs[k] - vals.mean()
             rows.append({"task": task, "quantity": k, "observed": obs[k],
                          "perm_mean": vals.mean(), "perm_sd": vals.std(ddof=1),

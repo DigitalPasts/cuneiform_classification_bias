@@ -10,9 +10,10 @@ Project controls for the label measurements (reviewer requests, paper §4.1-4.2)
    train texts, as in level_information.py):
      I(Y; W_l | P)          label information in one word that the project does not give
      I(Y; W_b | W_a, P)     label information level b adds beyond level a and the project
-   The permutation baseline shuffles labels WITHIN each project (keeps the P-Y
-   dependence and the vocabulary; breaks only the link between words and labels
-   beyond the project). P = ORACC sub-project (`project`), and the umbrella.
+   The permutation baseline of I(Y; W_l | P) shuffles labels WITHIN each project (keeps
+   the P-Y dependence and the vocabulary; breaks only the link between words and labels
+   beyond the project). That of I(Y; W_b | W_a, P) shuffles them among the texts of a
+   project that share the word w_a (level_information.local_cmi). P = ORACC sub-project (`project`), and the umbrella.
 
 3. Project-majority baseline: each test text gets the majority label of its project's
    training texts (the overall training majority if the project has no training texts).
@@ -85,7 +86,6 @@ def label_info_given_project(pos: pd.DataFrame, df: pd.DataFrame, perms: int) ->
             # Y-independent terms
             hP = H(P)
             hWP = {lv: H(W[lv], P) for lv in LEVELS}
-            hABP = {(a, b): H(W[a], W[b], P) for a, b in pairs}
 
             def stats(y: np.ndarray) -> dict:
                 hYP = H(y, P)
@@ -93,9 +93,6 @@ def label_info_given_project(pos: pd.DataFrame, df: pd.DataFrame, perms: int) ->
                 out = {"H(Y|P)": hYP - hP}
                 for lv in LEVELS:
                     out[f"I(Y;{SHORT[lv]}|P)"] = hYP + hWP[lv] - hP - hYWP[lv]
-                for a, b in pairs:
-                    out[f"I(Y;{SHORT[b]}|{SHORT[a]},P)"] = (hYWP[a] + hABP[(a, b)]
-                                                           - hWP[a] - H(y, W[a], W[b], P))
                 return out
 
             def permute_within() -> np.ndarray:
@@ -107,11 +104,12 @@ def label_info_given_project(pos: pd.DataFrame, df: pd.DataFrame, perms: int) ->
             y = y_text[idx]
             hY = H(y)
             obs = stats(y)
-            null = [stats(permute_within()[idx]) for _ in range(perms)]
-            for k in obs:
-                if k == "H(Y|P)":
-                    continue
-                vals = np.array([n[k] for n in null])
+            draws = [stats(permute_within()[idx]) for _ in range(perms)]
+            null = {k: np.array([n[k] for n in draws]) for k in obs if k != "H(Y|P)"}
+            for a, b in pairs:
+                k = f"I(Y;{SHORT[b]}|{SHORT[a]},P)"
+                obs[k], null[k] = LI.local_cmi(y_text, idx, LI._joint(W[a], P), W[b], rng, perms)
+            for k, vals in null.items():
                 exc = obs[k] - vals.mean()
                 rows.append({"task": task, "unit": unit, "quantity": k, "observed": obs[k],
                              "perm_mean": vals.mean(), "perm_sd": vals.std(ddof=1),
